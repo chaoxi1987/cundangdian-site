@@ -1,0 +1,39 @@
+<main class="page-wrap" id="main" tabindex="-1">
+  <nav class="crumb ui" aria-label="位置导航">
+    <a href="{{ROOT}}index.html">首页</a> <span aria-hidden="true">›</span>
+    <span aria-current="page">工具</span>
+  </nav>
+
+  <header class="page-hero">
+    <p class="page-hero__kicker ui">工具</p>
+    <h1 class="page-hero__title">站内工具</h1>
+    <p class="page-hero__intro">六个算的、两个测的，全在本机浏览器里跑：打开就能用，不用注册，不收集数据。算出来的结果仅供参考，实际以厂商规格为准。</p>
+  </header>
+
+  <div class="tool-grid">
+{{TOOL_CARDS}}
+  </div>
+
+  <section class="picks-qa" aria-labelledby="tools-note-title">
+    <h2 class="label-tab" id="tools-note-title">这些数是怎么来的</h2>
+    <div class="picks-qa__grid">
+      <div class="px-frame picks-qa__item">
+        <h3 class="picks-qa__q">硬件数据</h3>
+        <p class="picks-qa__a">CPU 和显卡的功耗取厂商标称值，主板按接口和内存代际分类，显卡的「建议电源」用厂商自己公布的整机建议。档位是相对的，只用来比「谁比谁强一点」，不是跑分。</p>
+      </div>
+      <div class="px-frame picks-qa__item">
+        <h3 class="picks-qa__q">为什么不标价格</h3>
+        <p class="picks-qa__a">行情一周一变，站里存的价格过两天就是错的。所以价格留空，你自己填当时看到的价，工具只做加总。</p>
+      </div>
+      <div class="px-frame picks-qa__item">
+        <h3 class="picks-qa__q">算完能不能直接抄</h3>
+        <p class="picks-qa__a">别直接抄。分配比例是公开装机指南里的常见区间，不是唯一正确答案，具体还得看你要玩的游戏和机箱尺寸。</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="page-nav" aria-label="继续浏览">
+    <a class="px-frame sel" href="{{ROOT}}index.html"><span class="dir">‹ 回首页</span><span class="to">按分类找站点</span></a>
+    <a class="px-frame sel" href="{{ROOT}}blog/"><span class="dir">看文章 ›</span><span class="to">装机指南与配置单</span></a>
+  </nav>
+</main>

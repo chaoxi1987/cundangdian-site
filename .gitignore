@@ -1,0 +1,20 @@
+# ── 构建产物（可以随时重新生成，不入库）──
+/dist/
+dist-*.zip
+
+# ── 后台自动备份（本地快照，体积大、噪音多）──
+/backup/
+
+# ── 验证用的截图与临时产物 ──
+/_verify/shots/
+*.log
+
+# ── 系统 / 编辑器 ──
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ── 依赖（本项目没有，留着防手滑）──
+node_modules/

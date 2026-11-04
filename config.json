@@ -1,0 +1,113 @@
+{
+  "siteName": "存档点",
+  "siteNameCN": "SavePoint",
+  "domain": "https://cundangdian.com",
+  "description": "把常用的游戏站记在一起：模拟器、开源掌机、正版折扣、攻略与玩家社区。收录第三方站点，附预算分配 / 配置单 / 电源估算。",
+  "defaultPalette": "indigo",
+  "defaultTheme": "light",
+  "ogImage": "/assets/img/og-default.png",
+  "icp": "",
+  "psb": "",
+  "psbCode": "",
+  "startYear": 2026,
+  "contactEmail": "justqoo@163.com",
+  "showResources": true,
+  "live": false,
+  "tagline": "把常用的游戏站记在一起",
+  "subline": "本站只做导航，不提供游戏文件。",
+  "notice": "",
+  "ads": {
+    "enabled": false,
+    "provider": "",
+    "snippets": {}
+  },
+  "analytics": {
+    "provider": "",
+    "id": ""
+  },
+  "quickLinks": [
+    {
+      "name": "163 邮箱",
+      "url": "https://mail.163.com/",
+      "orb": "teal"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/",
+      "orb": "sky"
+    },
+    {
+      "name": "码云 Gitee",
+      "url": "https://gitee.com/",
+      "orb": "coral"
+    },
+    {
+      "name": "百度网盘",
+      "url": "https://pan.baidu.com/",
+      "orb": "yellow"
+    },
+    {
+      "name": "夸克网盘",
+      "url": "https://pan.quark.cn/",
+      "orb": "mint"
+    },
+    {
+      "name": "微信文件传输",
+      "url": "https://filehelper.weixin.qq.com/",
+      "orb": "grape"
+    },
+    {
+      "name": "B 站",
+      "url": "https://www.bilibili.com/",
+      "orb": "coral"
+    },
+    {
+      "name": "腾讯文档",
+      "url": "https://docs.qq.com/",
+      "orb": "sky"
+    }
+  ],
+  "postCategories": [
+    {
+      "id": "guide",
+      "name": "装机指南"
+    },
+    {
+      "id": "news",
+      "name": "新机资讯"
+    },
+    {
+      "id": "games",
+      "name": "游戏推荐"
+    },
+    {
+      "id": "site",
+      "name": "站务"
+    }
+  ],
+  "postTags": {
+    "开源掌机": "handheld",
+    "装机": "build",
+    "显卡": "gpu",
+    "CPU": "cpu",
+    "装系统": "os",
+    "复古": "retro",
+    "模拟器": "emu",
+    "折扣": "deal",
+    "正版": "genuine",
+    "推荐": "pick",
+    "站务": "site"
+  },
+  "redirects": {
+    "c/os/": "c/hardware/",
+    "c/platform/": "c/games/",
+    "c/newgames/": "c/games/",
+    "c/handheld/": "c/retro/",
+    "c/guides/": "c/community/",
+    "c/cloud/": "c/deals/",
+    "c/webgames/": "c/deals/",
+    "c/gametools/": "c/tools/",
+    "c/assist/": "c/tools/",
+    "c/tools/": "c/hardware/"
+  }
+}

@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="zh-CN" data-palette="indigo" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成网站 · PC Game Build</title>
+<style>
+@font-face{font-family:"FusionPixel";src:url("src/fonts/fusion-pixel-12px-zh_hans-subset.woff2") format("woff2");font-display:swap;}
+</style>
+<link rel="stylesheet" href="src/css/palettes.css">
+<link rel="stylesheet" href="src/css/components.css">
+<style>
+  * { box-sizing: border-box; }
+  html { background: var(--bezel); }
+  body {
+    margin: 0; padding: 16px; background: var(--bezel); color: var(--fg);
+    font: 15px/1.7 var(--font-body);
+  }
+  .shell {
+    max-width: 1080px; margin: 0 auto; padding: 24px 28px 32px;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 8px 8px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 8px 8px,
+      var(--bg);
+    box-shadow: 0 -4px 0 0 var(--line), 0 4px 0 0 var(--line), -4px 0 0 0 var(--line), 4px 0 0 0 var(--line),
+                inset 4px 4px 0 0 var(--lo);
+  }
+  .head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; margin-bottom: 20px;
+          box-shadow: 0 4px 0 0 var(--line); }
+  .head h1 { font-size: 36px; line-height: 1.1; margin: 0; text-shadow: 3px 3px 0 var(--c-teal); }
+  .head p { margin: 0; font-size: 14px; color: var(--muted); }
+  .head__badge { margin-left: auto; font-family: var(--font-ui); font-size: 12px; padding: 8px 12px;
+    background: var(--label); color: var(--label-fg); box-shadow: 0 0 0 4px var(--line); }
+  .grid { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { padding: 20px 22px; background: var(--card); }
+  .card h2 { font-size: 24px; line-height: 1.3; margin: 0 0 4px; }
+  .card .sub { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .status { margin: 14px 0 0; font-size: 14px; color: var(--muted); word-break: break-all; }
+  .status b { color: var(--fg); font-weight: 400; }
+  .status.ok { color: var(--accent-text); }
+  .warn { display: block; margin: 10px 0 0; padding: 10px 14px; font-size: 14px;
+    background: var(--hit-card); box-shadow: 0 0 0 2px var(--hit-ring); }
+  .err { display: block; margin: 10px 0 0; padding: 10px 14px; font-size: 14px;
+    background: var(--card); box-shadow: 0 0 0 2px var(--b-bili); }
+  .report { margin-top: 20px; }
+  .report ul { margin: 8px 0 0; padding-left: 22px; }
+  .report li { margin-bottom: 6px; font-size: 14px; line-height: 1.7; }
+  .report li.w { color: var(--muted); }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0 0 12px; font-family: var(--font-ui); font-size: 12px; }
+  .stats b { font-size: 24px; margin-right: 4px; color: var(--accent-text); font-weight: normal; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 2px solid var(--divider); }
+  th { font-family: var(--font-ui); font-size: 12px; background: var(--bar); border-bottom: 3px solid var(--line); }
+  td.url { word-break: break-all; color: var(--link); }
+  .foot { margin-top: 24px; padding-top: 16px; border-top: 4px dotted var(--divider);
+    font-family: var(--font-ui); font-size: 12px; color: var(--muted); }
+  .foot b { color: var(--fg); font-weight: normal; }
+  .kb { font-family: var(--font-ui); font-size: 12px; padding: 2px 6px; background: var(--inset); box-shadow: 0 0 0 2px var(--line); }
+  .nojs { margin: 0 0 20px; padding: 14px 18px; background: var(--hit-card); box-shadow: 0 0 0 4px var(--hit-ring); }
+  .linkbtn { font: inherit; color: var(--link); background: none; border: 0; padding: 0 0 2px; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px; }
+  .linkbtn:hover { color: var(--accent-text); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="head">
+    <h1>生成网站</h1>
+    <p>选文件夹 → 点生成 → 把 dist 上传到服务器</p>
+    <span class="head__badge">离线运行 · 不联网</span>
+  </div>
+
+  <div class="nojs" id="nojs" hidden>
+    这个浏览器不支持「选择文件夹」功能。请用 <b>Chrome</b> 或 <b>Edge</b> 打开本文件。
+  </div>
+
+  <div class="grid">
+    <section class="card px-frame">
+      <h2>1 · 选择项目文件夹</h2>
+      <p class="sub">选中包含 <span class="kb">config.json</span> 的那个文件夹（本文件所在的文件夹）。第一次会问「是否允许编辑」，点允许。</p>
+      <div class="row">
+        <button class="px-btn px-frame px-btn--primary px-btn--lg" id="pick" type="button">选择项目文件夹</button>
+      </div>
+      <p class="status" id="folderState">还没有选择文件夹</p>
+      <p class="status" id="restoreWrap" hidden>上次用的是 <b id="restoreName"></b>。<button class="linkbtn" id="restore" type="button">继续用这个文件夹</button></p>
+    </section>
+
+    <section class="card px-frame">
+      <h2>2 · 生成</h2>
+      <p class="sub">读取 sites.json、文章和模板生成 <span class="kb">dist</span>。只写入内容变了的页面，改一个链接通常一两秒就好。</p>
+      <div class="row">
+        <button class="px-btn px-frame px-btn--primary px-btn--lg" id="gen" type="button" disabled>生成网站</button>
+        <button class="px-btn px-frame px-btn--lg" id="genfull" type="button" disabled title="清空 dist 后从头重写全部文件">全部重写</button>
+        <button class="px-btn px-frame" id="preview" type="button" disabled>本地预览</button>
+      </div>
+      <p class="status" id="genState">先选择文件夹</p>
+    </section>
+  </div>
+
+  <section class="card px-frame report" id="reportCard" hidden>
+    <h2>生成报告</h2>
+    <p class="sub" id="reportTime"></p>
+    <div class="stats" id="reportStats"></div>
+    <div id="reportBody"></div>
+  </section>
+
+  <section class="card px-frame report">
+    <h2>检查链接</h2>
+    <p class="sub">逐个打开 sites.json 里的网址，把打不开的列出来。浏览器只能发现「连不上」的网站，查不出返回 404 的页面，列出来的请自己点开确认。</p>
+    <div class="row">
+      <button class="px-btn px-frame" id="check" type="button" disabled>开始检查</button>
+      <button class="px-btn px-frame" id="export" type="button" hidden>导出清单（txt）</button>
+    </div>
+    <p class="status" id="checkState"></p>
+    <div id="deadWrap" hidden></div>
+  </section>
+
+  <p class="foot">
+    生成器只在本机运行：读你选的文件夹、写里面的 <b>dist/</b>，不上传任何东西。<br>
+    改站点用 <b>admin.html</b>；写文章复制 <b>posts/模板.md</b>；上线流程见 <b>使用说明.md</b>。
+  </p>
+</div>
+
+<script src="tools/md.js"></script>
+<script src="tools/validate.js"></script>
+<script src="tools/icons.js"></script>
+<script src="tools/build.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var dirHandle = null;   // 项目根目录
+  var lastSource = null;  // 上次生成用的源文件（死链检测要读 sites.json）
+  var lastReport = null;
+  var deadLinks = [];
+
+  /* dist 是产物；docs 是给人看的文档；贴图工具是独立小页面。
+     这些 build 都不会用到，读进来纯浪费时间。 */
+  var SKIP = {
+    dist: 1, '.git': 1, node_modules: 1, '.workbuddy': 1, backup: 1,
+    docs: 1, '贴图工具': 1
+  };
+
+  if (!window.showDirectoryPicker) {
+    $('nojs').hidden = false;
+    $('pick').disabled = true;
+  }
+
+  /* ---------- 读整个项目文件夹 ---------- */
+  /* meta 记下每个文件的「大小 + 修改时间」，图标那一步靠它判断原图有没有换过 */
+  async function readTree(dir, base, acc, meta) {
+    for await (var entry of dir.entries()) {
+      var name = entry[0], handle = entry[1];
+      if (!base && SKIP[name]) continue;
+      if (name.charAt(0) === '.' && name !== '.htaccess') continue;
+      var rel = base ? base + '/' + name : name;
+      if (handle.kind === 'directory') {
+        await readTree(handle, rel, acc, meta);
+      } else {
+        var file = await handle.getFile();
+        meta[rel] = file.size + ':' + (file.lastModified || 0);
+        if (/\.(woff2?|png|jpe?g|gif|webp|ico)$/i.test(name)) {
+          acc[rel] = new Uint8Array(await file.arrayBuffer());
+        } else {
+          acc[rel] = await file.text();
+        }
+      }
+    }
+    return acc;
+  }
+
+  /* ---------- 写 dist ---------- */
+  /* 内容签名：内容一样的文件不重复写盘。改一个链接只会重写受影响的那几个页面。 */
+  function fnvStr(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
+    return s.length + '-' + h.toString(36);
+  }
+  function fnvBytes(b) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < b.length; i++) { h ^= b[i]; h = (h * 0x01000193) >>> 0; }
+    return b.length + '-' + h.toString(36);
+  }
+  function sigOf(o) { return o.bytes ? 'b' + fnvBytes(o.bytes) : 't' + fnvStr(o.text); }
+
+  /* 固定并发跑活。一个文件接一个文件地等，时间全耗在来回开销上了 */
+  async function runPool(items, limit, fn) {
+    var next = 0, boom = null;
+    async function worker() {
+      for (;;) {
+        var i = next++;
+        if (i >= items.length || boom) return;
+        try { await fn(items[i], i); } catch (e) { boom = boom || e; return; }
+      }
+    }
+    var ws = [];
+    for (var k = 0; k < Math.min(limit, items.length); k++) ws.push(worker());
+    await Promise.all(ws);
+    if (boom) throw boom;
+  }
+
+  /* 先把要用到的子目录一次建好，写文件时直接查表，省掉每个文件都逐段找目录 */
+  async function prepareDirs(dist, outputs) {
+    var map = { '': dist }, seen = { '': 1 }, need = [];
+    outputs.forEach(function (o) {
+      var parts = o.path.split('/'), cur = '';
+      for (var i = 0; i < parts.length - 1; i++) {
+        cur = cur ? cur + '/' + parts[i] : parts[i];
+        if (!seen[cur]) { seen[cur] = 1; need.push(cur); }
+      }
+    });
+    need.sort();
+    for (var i = 0; i < need.length; i++) {
+      var segs = need[i].split('/'), d = dist, cur = '';
+      for (var k = 0; k < segs.length; k++) {
+        cur = cur ? cur + '/' + segs[k] : segs[k];
+        if (map[cur]) { d = map[cur]; continue; }
+        d = await d.getDirectoryHandle(segs[k], { create: true });
+        map[cur] = d;
+      }
+    }
+    return map;
+  }
+
+  /**
+   * @param {object} root 项目根目录句柄
+   * @param {Array} outputs build 的输出
+   * @param {Function} onProgress (done, total)
+   * @param {boolean} force true = 清空 dist 全量重写
+   * @returns {{written:number, skipped:number, removed:number, total:number}}
+   */
+  async function writeTree(root, outputs, onProgress, force) {
+    var dist;
+    try { dist = await root.getDirectoryHandle('dist'); } catch (e) { dist = null; }
+
+    var prev = null;
+    try { prev = await idbGet('distSig'); } catch (e) { /* 没缓存就全量 */ }
+    var prevList = (prev && prev.list) || null;
+    /* 清单一周没用过就不敢信了，老老实实全部重写 */
+    var stale = !prevList || (Date.now() - (prev.ts || 0)) > 7 * 864e5;
+
+    /* 光有清单不够：dist 得真在，顶层结构也得对得上。
+       不然用户手动清空 dist 之后，增量会以为文件都还在，一个都不写。 */
+    if (!stale && !dist) stale = true;
+    if (!stale) {
+      var wantTop = {}, needN, gotN = 0;
+      Object.keys(prevList).forEach(function (p) { wantTop[p.split('/')[0]] = 1; });
+      needN = Object.keys(wantTop).length;
+      try { for await (var ent of dist.entries()) gotN++; } catch (e) { gotN = 0; }
+      if (gotN < needN) stale = true;
+    }
+
+    if (force || stale || !dist) {
+      if (dist) {
+        try { await root.removeEntry('dist', { recursive: true }); } catch (e) { /* 删不掉就往下走 */ }
+      }
+      dist = await root.getDirectoryHandle('dist', { create: true });
+      prevList = null;
+    }
+
+    var plan = outputs.map(function (o) { return { o: o, sig: sigOf(o) }; });
+    var todo = [], skipped = 0;
+    plan.forEach(function (p) {
+      if (prevList && prevList[p.o.path] === p.sig) { skipped++; return; }
+      todo.push(p);
+    });
+
+    /* 上次有、这次没有的页面（删了分类之类）要清掉，不然 dist 里留垃圾 */
+    var removed = 0;
+    if (prevList) {
+      var alive = {};
+      outputs.forEach(function (o) { alive[o.path] = 1; });
+      var dead = Object.keys(prevList).filter(function (p) { return !alive[p]; });
+      if (dead.length) {
+        await runPool(dead, 4, async function (p) {
+          var segs = p.split('/'), dir = dist;
+          try {
+            for (var i = 0; i < segs.length - 1; i++) dir = await dir.getDirectoryHandle(segs[i]);
+            await dir.removeEntry(segs[segs.length - 1]);
+            removed++;
+          } catch (e) { /* 本来就不在，忽略 */ }
+        });
+      }
+    }
+
+    if (todo.length) {
+      var dirs = await prepareDirs(dist, todo.map(function (p) { return p.o; }));
+      var done = 0;
+      await runPool(todo, 8, async function (p) {
+        var parts = p.o.path.split('/');
+        var dir = dirs[parts.slice(0, -1).join('/')] || dist;
+        var fh = await dir.getFileHandle(parts[parts.length - 1], { create: true });
+        var w = await fh.createWritable();
+        if (p.o.bytes) await w.write(p.o.bytes); else await w.write(p.o.text);
+        await w.close();
+        done++;
+        if (onProgress && done % 3 === 0) onProgress(done, todo.length);
+      });
+      if (onProgress) onProgress(todo.length, todo.length);
+    }
+
+    /* 记住这次每个文件长什么样，下次就能只写变化的部分 */
+    var list = {};
+    plan.forEach(function (p) { list[p.o.path] = p.sig; });
+    try { await idbSet('distSig', { ts: Date.now(), list: list }); } catch (e) { /* 存不了就下次全量 */ }
+
+    return { written: todo.length, skipped: skipped, removed: removed, total: outputs.length };
+  }
+
+  /* ---------- 记住上次选的文件夹（IndexedDB 能存 FileSystemDirectoryHandle） ---------- */
+  var DB = 'pcgamebuild-gen', STORE = 'kv';
+  function idb() {
+    return new Promise(function (res, rej) {
+      var r = indexedDB.open(DB, 1);
+      r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+  }
+  function idbGet(k) {
+    return idb().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(STORE, 'readonly');
+        var rq = tx.objectStore(STORE).get(k);
+        rq.onsuccess = function () { res(rq.result); };
+        rq.onerror = function () { rej(rq.error); };
+        tx.oncomplete = function () { db.close(); };
+      });
+    });
+  }
+  function idbSet(k, v) {
+    return idb().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).put(v, k);
+        tx.oncomplete = function () { db.close(); res(); };
+        tx.onerror = function () { db.close(); rej(tx.error); };
+      });
+    });
+  }
+
+  function setDir(h, perm) {
+    dirHandle = h;
+    $('folderState').innerHTML = '已选择：<b>' + h.name + '</b>（' + (perm === 'granted' ? '可读写' : '只读，无法写入 dist') + '）';
+    $('folderState').className = 'status' + (perm === 'granted' ? ' ok' : '');
+    $('gen').disabled = perm !== 'granted';
+    $('genfull').disabled = perm !== 'granted';
+    $('genState').textContent = perm === 'granted' ? '可以生成了' : '没有写入权限，请重新选择并点「允许」';
+    if (perm === 'granted') $('restoreWrap').hidden = true;
+  }
+
+  /* ---------- 选择文件夹 ---------- */
+  $('pick').addEventListener('click', async function () {
+    try {
+      var h = await window.showDirectoryPicker();
+      var perm = await h.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') perm = await h.requestPermission({ mode: 'readwrite' });
+      setDir(h, perm);
+      try { await idbSet('dir', h); } catch (e) { /* 存不了就算了，不影响生成 */ }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      $('folderState').textContent = '选择文件夹失败：' + (e && e.message ? e.message : e);
+    }
+  });
+
+  /* 打开页面时尝试恢复上次的文件夹；权限失效就显示一行「继续用这个文件夹」 */
+  (async function restoreDir() {
+    try {
+      var h = await idbGet('dir');
+      if (!h || typeof h.queryPermission !== 'function') return;
+      var perm = await h.queryPermission({ mode: 'readwrite' });
+      if (perm === 'granted') { setDir(h, perm); return; }
+      $('restoreName').textContent = h.name;
+      $('restoreWrap').hidden = false;
+    } catch (e) { /* 隐私模式 / 不支持，静默跳过 */ }
+  })();
+
+  $('restore').addEventListener('click', async function () {
+    try {
+      var h = await idbGet('dir');
+      var perm = await h.requestPermission({ mode: 'readwrite' });
+      setDir(h, perm);
+      if (perm !== 'granted') $('restoreWrap').hidden = false;
+    } catch (e) {
+      $('folderState').textContent = '恢复失败：' + (e && e.message ? e.message : e) + '。请重新选择文件夹。';
+      $('restoreWrap').hidden = true;
+    }
+  });
+
+  /* ---------- 生成 ---------- */
+  var lastMeta = {};   // 每个源文件的「大小:修改时间」，图标那步靠它判断原图换没换
+
+  async function runBuild(force) {
+    if (!dirHandle) return;
+    var t0 = Date.now();
+    $('gen').disabled = true; $('genfull').disabled = true;
+    $('preview').disabled = true; $('check').disabled = true;
+    $('genState').className = 'status';
+    $('genState').textContent = '正在读取源文件…';
+    try {
+      var meta = {};
+      var src = await readTree(dirHandle, '', {}, meta);
+      lastSource = src; lastMeta = meta;
+
+      /* 图标：先在本机把原图缩成 64×64，再交给 build 输出。原图没换过就直接用上次的结果 */
+      var iconNote = '';
+      if (window.SiteIcons) {
+        var iconCache = null;
+        try { iconCache = await idbGet('iconCache'); } catch (e) { iconCache = null; }
+        if (!iconCache || typeof iconCache !== 'object') iconCache = {};
+        try {
+          var ir = await window.SiteIcons.process(src, function (d, total) {
+            $('genState').textContent = '正在处理站点图标…' + d + ' / ' + total;
+          }, meta, iconCache);
+          if (ir.total) {
+            iconNote = '图标：成功 ' + ir.ok + ' 个' +
+              (ir.reused ? '（其中 ' + ir.reused + ' 个沿用上次，没重新缩）' : '') +
+              (ir.fail ? '，失败 ' + ir.fail + ' 个（已回退成首字方块）' : '') + '。';
+          }
+          try { await idbSet('iconCache', iconCache); } catch (e) { /* 存不了下次重缩，不影响结果 */ }
+        } catch (e) {
+          iconNote = '图标处理出错：' + (e && e.message ? e.message : e) + '，这次先用首字方块。';
+        }
+      }
+
+      $('genState').textContent = '正在生成页面…';
+      await new Promise(function (r) { setTimeout(r, 16); });
+
+      var res = window.SiteBuild.build(src);
+      lastReport = res.report;
+      if (iconNote) res.report.warnings.unshift(iconNote);
+
+      if (res.report.errors.length) {
+        $('genState').className = 'status';
+        $('genState').textContent = '生成失败，' + res.report.errors.length + ' 个问题要改：';
+        renderReport(res.report, null);
+        return;
+      }
+
+      $('genState').textContent = '正在写入 dist/ …';
+      await new Promise(function (r) { setTimeout(r, 16); });
+      var wr = await writeTree(dirHandle, res.outputs, function (d, total) {
+        $('genState').textContent = '正在写入 dist/ … ' + d + ' / ' + total;
+      }, force);
+
+      var spent = ((Date.now() - t0) / 1000).toFixed(1);
+      $('genState').className = 'status ok';
+      $('genState').textContent = '生成完成：' + wr.total + ' 个文件，写入 ' + wr.written +
+        ' 个、跳过 ' + wr.skipped + ' 个没变的' +
+        (wr.removed ? '、清掉 ' + wr.removed + ' 个旧页面' : '') +
+        '，用时 ' + spent + ' 秒。';
+      renderReport(res.report, wr.total);
+      $('preview').disabled = false;
+      $('check').disabled = false;
+    } catch (e) {
+      $('genState').className = 'status';
+      $('genState').textContent = '出错了：' + (e && e.message ? e.message : e) +
+        '。可以先点「全部重写」再试一次。';
+      console.error(e);
+    } finally {
+      $('gen').disabled = false; $('genfull').disabled = false;
+    }
+  }
+
+  $('gen').addEventListener('click', function () { runBuild(false); });
+  $('genfull').addEventListener('click', function () { runBuild(true); });
+
+  /* ---------- 报告 ---------- */
+  function renderReport(rep, fileCount) {
+    $('reportCard').hidden = false;
+    var d = new Date();
+    $('reportTime').textContent = '生成时间 ' + d.toLocaleString('zh-CN');
+    var st = '';
+    if (fileCount != null) st += '<span><b>' + fileCount + '</b>个文件</span>';
+    st += '<span><b>' + (rep.stats.sites || 0) + '</b>个站点</span>';
+    st += '<span><b>' + (rep.stats.posts || 0) + '</b>篇文章</span>';
+    st += '<span><b>' + (rep.missingChars ? rep.missingChars.length : 0) + '</b>个缺字</span>';
+    $('reportStats').innerHTML = st;
+
+    var html = '';
+    if (rep.errors.length) {
+      html += '<p class="err"><b>必须改（改完再点一次生成）</b></p><ul>';
+      rep.errors.forEach(function (e) { html += '<li>' + e + '</li>'; });
+      html += '</ul>';
+    }
+    if (rep.warnings.length) {
+      html += '<p class="warn"><b>提醒（不影响生成）</b></p><ul>';
+      rep.warnings.forEach(function (w) { html += '<li class="w">' + w + '</li>'; });
+      html += '</ul>';
+    }
+    if (!rep.errors.length && !rep.warnings.length) {
+      html += '<p class="status ok">没有发现问题。接下来双击项目文件夹里的 <b>打包上传.bat</b>，' +
+        '得到带日期的 zip，再传服务器（步骤见 docs\\上线操作手册-小白版.md）。</p>';
+    }
+    if (rep.errors.length) html += '<p class="status">错误全部改好后才会写入 dist，现在文件夹里还是上一次的结果。</p>';
+    $('reportBody').innerHTML = html;
+  }
+
+  /* ---------- 本地预览 ---------- */
+  $('preview').addEventListener('click', function () {
+    var url = new URL('dist/index.html', window.location.href).href;
+    window.open(url, '_blank');
+  });
+
+  /* ---------- 死链检测 ---------- */
+  async function probe(url) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 8000);
+    try {
+      await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
+      return null;
+    } catch (e) {
+      return (e && e.name === 'AbortError') ? '超过 8 秒没有响应' : '打不开（域名失效、被墙或拒绝连接）';
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  $('check').addEventListener('click', async function () {
+    if (!lastSource || !lastSource['sites.json']) {
+      $('checkState').textContent = '先点一次「生成网站」，再检查链接。';
+      return;
+    }
+    var data;
+    try { data = JSON.parse(lastSource['sites.json']); } catch (e) {
+      $('checkState').textContent = 'sites.json 读不出来，先把生成报告里的错误改掉。';
+      return;
+    }
+    var list = (data.sites || []).filter(function (s) { return s && /^https?:/i.test(s.url || ''); });
+    deadLinks = [];
+    $('check').disabled = true;
+    $('export').hidden = true;
+    var i = 0, finished = 0;
+
+    async function worker() {
+      while (i < list.length) {
+        var s = list[i++];
+        var reason = await probe(s.url);
+        finished++;
+        if (reason) deadLinks.push({ name: s.name, url: s.url, reason: reason });
+        $('checkState').textContent = '检查中… ' + finished + ' / ' + list.length;
+        renderDead();
+      }
+    }
+    await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+    $('check').disabled = false;
+    $('checkState').className = deadLinks.length ? 'status' : 'status ok';
+    $('checkState').textContent = deadLinks.length
+      ? '检查完：' + list.length + ' 个里 ' + deadLinks.length + ' 个打不开，请自己再确认。'
+      : '检查完：' + list.length + ' 个链接都能连上。';
+    $('export').hidden = deadLinks.length === 0;
+  });
+
+  function renderDead() {
+    var wrap = $('deadWrap');
+    if (!deadLinks.length) { wrap.hidden = true; wrap.innerHTML = ''; return; }
+    var h = '<table><thead><tr><th>站名</th><th>链接</th><th>原因</th></tr></thead><tbody>';
+    deadLinks.forEach(function (d) {
+      h += '<tr><td>' + esc(d.name) + '</td><td class="url">' + esc(d.url) + '</td><td>' + esc(d.reason) + '</td></tr>';
+    });
+    wrap.innerHTML = h + '</tbody></table>';
+    wrap.hidden = false;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  $('export').addEventListener('click', function () {
+    if (!deadLinks.length) return;
+    var txt = '失效链接清单（' + new Date().toLocaleString('zh-CN') + '）\n\n';
+    deadLinks.forEach(function (d, i) {
+      txt += (i + 1) + '. ' + d.name + '\n   ' + d.url + '\n   原因：' + d.reason + '\n\n';
+    });
+    txt += '说明：浏览器只能发现连不上的网站，查不出返回 404 的页面，以上条目需要人工打开确认。\n';
+    var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '失效链接清单.txt';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+  });
+
+  /* 给自检脚本用（_verify/write-probe.html）：在真浏览器里验一遍写盘逻辑，
+     平时点按钮不会走到这里，不影响任何行为。 */
+  window.__gen = { readTree: readTree, writeTree: writeTree, sigOf: sigOf };
+})();
+</script>
+</body>
+</html>

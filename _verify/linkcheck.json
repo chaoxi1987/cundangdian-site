@@ -1,0 +1,1523 @@
+[
+ {
+  "id": "manmanbuy",
+  "name": "慢慢买",
+  "cat": "deals",
+  "url": "https://www.manmanbuy.com/",
+  "status": 206,
+  "final": "https://www.manmanbuy.com/",
+  "ms": 271
+ },
+ {
+  "id": "epic-free",
+  "name": "Epic 免费游戏",
+  "cat": "deals",
+  "url": "https://store.epicgames.com/zh-CN/free-games",
+  "status": 403,
+  "final": "https://store.epicgames.com/zh-CN/free-games",
+  "ms": 576
+ },
+ {
+  "id": "steamdb",
+  "name": "SteamDB",
+  "cat": "deals",
+  "url": "https://steamdb.info/",
+  "status": 403,
+  "final": "https://steamdb.info/",
+  "ms": 667
+ },
+ {
+  "id": "gg-deals",
+  "name": "gg.deals",
+  "cat": "deals",
+  "url": "https://gg.deals/",
+  "status": 403,
+  "final": "https://gg.deals/",
+  "ms": 873
+ },
+ {
+  "id": "steamdb-upcoming",
+  "name": "SteamDB 发售表",
+  "cat": "newgames",
+  "url": "https://steamdb.info/upcoming/",
+  "status": 403,
+  "final": "https://steamdb.info/upcoming/",
+  "ms": 893
+ },
+ {
+  "id": "isthereanydeal",
+  "name": "IsThereAnyDeal",
+  "cat": "deals",
+  "url": "https://isthereanydeal.com/",
+  "status": 200,
+  "final": "https://isthereanydeal.com/",
+  "ms": 937
+ },
+ {
+  "id": "epic-",
+  "name": "Epic 游戏商城",
+  "cat": "platform",
+  "url": "https://store.epicgames.com/zh-CN/",
+  "status": 403,
+  "final": "https://store.epicgames.com/zh-CN/",
+  "ms": 511
+ },
+ {
+  "id": "steam-upcoming",
+  "name": "Steam 即将推出",
+  "cat": "newgames",
+  "url": "https://store.steampowered.com/explore/upcoming/",
+  "status": 206,
+  "final": "https://store.steampowered.com/explore/upcoming/",
+  "ms": 1229
+ },
+ {
+  "id": "wegame",
+  "name": "WeGame",
+  "cat": "platform",
+  "url": "https://www.wegame.com.cn/",
+  "status": 200,
+  "final": "https://www.wegame.com.cn/home/",
+  "ms": 365
+ },
+ {
+  "id": "cubejoy",
+  "name": "方块游戏",
+  "cat": "platform",
+  "url": "https://www.cubejoy.com/",
+  "status": 206,
+  "final": "https://www.cubejoy.com/",
+  "ms": 321
+ },
+ {
+  "id": "gamersky",
+  "name": "游民星空",
+  "cat": "platform",
+  "url": "https://www.gamersky.com/",
+  "status": 206,
+  "final": "https://www.gamersky.com/",
+  "ms": 109
+ },
+ {
+  "id": "sonkwo",
+  "name": "杉果",
+  "cat": "platform",
+  "url": "https://www.sonkwo.cn/",
+  "status": 200,
+  "final": "https://www.sonkwo.cn/",
+  "ms": 484
+ },
+ {
+  "id": "3dm",
+  "name": "3DM",
+  "cat": "platform",
+  "url": "https://www.3dmgame.com/",
+  "status": 206,
+  "final": "https://www.3dmgame.com/",
+  "ms": 151
+ },
+ {
+  "id": "ali213",
+  "name": "游侠网",
+  "cat": "platform",
+  "url": "https://www.ali213.net/",
+  "status": 200,
+  "final": "https://www.ali213.net/",
+  "ms": 177
+ },
+ {
+  "id": "fhyx",
+  "name": "凤凰游戏",
+  "cat": "platform",
+  "url": "https://www.fhyx.com/",
+  "status": 200,
+  "final": "https://www.fhyx.com/",
+  "ms": 233
+ },
+ {
+  "id": "ps-plus",
+  "name": "PS Plus 会免",
+  "cat": "newgames",
+  "url": "https://www.playstation.com/zh-hans-cn/ps-plus/",
+  "status": 200,
+  "final": "https://www.playstation.com/zh-hans-cn/ps-plus/",
+  "ms": 1638
+ },
+ {
+  "id": "site",
+  "name": "机核",
+  "cat": "platform",
+  "url": "https://www.gcores.com/",
+  "status": 200,
+  "final": "https://www.gcores.com/",
+  "ms": 297
+ },
+ {
+  "id": "steam",
+  "name": "Steam",
+  "cat": "platform",
+  "url": "https://store.steampowered.com/",
+  "status": 200,
+  "final": "https://store.steampowered.com/",
+  "ms": 1221
+ },
+ {
+  "id": "nintendo-store",
+  "name": "任天堂港服",
+  "cat": "platform",
+  "url": "https://store.nintendo.com.hk/",
+  "status": 202,
+  "final": "https://store.nintendo.com.hk/",
+  "ms": 711
+ },
+ {
+  "id": "yystv",
+  "name": "游研社",
+  "cat": "platform",
+  "url": "https://www.yystv.cn/",
+  "status": 200,
+  "final": "https://www.yystv.cn/",
+  "ms": 230
+ },
+ {
+  "id": "indienova",
+  "name": "indienova",
+  "cat": "platform",
+  "url": "https://indienova.com/",
+  "status": 200,
+  "final": "https://indienova.com/",
+  "ms": 222
+ },
+ {
+  "id": "ign-upcoming",
+  "name": "IGN 新游",
+  "cat": "newgames",
+  "url": "https://www.ign.com/upcoming/games",
+  "status": 206,
+  "final": "https://www.ign.com/upcoming/games",
+  "ms": 2207
+ },
+ {
+  "id": "steam-new",
+  "name": "Steam 新品",
+  "cat": "newgames",
+  "url": "https://store.steampowered.com/explore/new/",
+  "status": 206,
+  "final": "https://store.steampowered.com/explore/new/",
+  "ms": 2165
+ },
+ {
+  "id": "gamersky-gl",
+  "name": "游民星空·攻略",
+  "cat": "guides",
+  "url": "https://www.gamersky.com/handbook/",
+  "status": 206,
+  "final": "https://www.gamersky.com/handbook/",
+  "ms": 75
+ },
+ {
+  "id": "chuapp",
+  "name": "触乐",
+  "cat": "platform",
+  "url": "https://www.chuapp.com/",
+  "status": 200,
+  "final": "https://www.chuapp.com/",
+  "ms": 681
+ },
+ {
+  "id": "3dm-gl",
+  "name": "3DM·攻略",
+  "cat": "guides",
+  "url": "https://www.3dmgame.com/gl/",
+  "status": 200,
+  "final": "https://www.3dmgame.com/gl/",
+  "ms": 200
+ },
+ {
+  "id": "diershoubing",
+  "name": "二柄",
+  "cat": "platform",
+  "url": "https://www.diershoubing.com/",
+  "status": 200,
+  "final": "https://diershoubing.com/",
+  "ms": 556
+ },
+ {
+  "id": "huijiwiki",
+  "name": "灰机 wiki",
+  "cat": "guides",
+  "url": "https://huijiwiki.com/",
+  "status": 403,
+  "final": "https://huijiwiki.com/",
+  "ms": 86
+ },
+ {
+  "id": "bwiki",
+  "name": "BWIKI",
+  "cat": "guides",
+  "url": "https://wiki.biligame.com/",
+  "status": 206,
+  "final": "https://wiki.biligame.com/wiki/%E9%A6%96%E9%A1%B5",
+  "ms": 123
+ },
+ {
+  "id": "gog",
+  "name": "GOG",
+  "cat": "platform",
+  "url": "https://www.gog.com/",
+  "status": 200,
+  "final": "https://www.gog.com/zh/",
+  "ms": 1747
+ },
+ {
+  "id": "cowlevel",
+  "name": "奶牛关",
+  "cat": "guides",
+  "url": "https://cowlevel.net/",
+  "status": 200,
+  "final": "https://cowlevel.net/",
+  "ms": 242
+ },
+ {
+  "id": "humble-bundle",
+  "name": "Humble Bundle",
+  "cat": "platform",
+  "url": "https://www.humblebundle.com/",
+  "status": 200,
+  "final": "https://www.humblebundle.com/",
+  "ms": 1565
+ },
+ {
+  "id": "gamer520",
+  "name": "gamer520",
+  "cat": "platform",
+  "url": "https://gamer520.com/",
+  "status": 200,
+  "final": "https://www.gamer520.com/",
+  "ms": 1139
+ },
+ {
+  "id": "igdb",
+  "name": "IGDB",
+  "cat": "guides",
+  "url": "https://www.igdb.com/",
+  "status": 403,
+  "final": "https://www.igdb.com/",
+  "ms": 178
+ },
+ {
+  "id": "mapgenie",
+  "name": "MapGenie",
+  "cat": "guides",
+  "url": "https://mapgenie.io/",
+  "status": 200,
+  "final": "https://mapgenie.io/",
+  "ms": 518
+ },
+ {
+  "id": "xbox-pc",
+  "name": "Xbox PC",
+  "cat": "platform",
+  "url": "https://www.xbox.com/zh-CN/games/all-games/pc",
+  "status": 200,
+  "final": "https://www.xbox.com/zh-CN/games/all-games/pc?PlayWith=PC,CloudGaming,XboxPlayAnywhere",
+  "ms": 1967
+ },
+ {
+  "id": "mobygames",
+  "name": "MobyGames",
+  "cat": "guides",
+  "url": "https://www.mobygames.com/",
+  "status": 403,
+  "final": "https://www.mobygames.com/",
+  "ms": 721
+ },
+ {
+  "id": "pcgamingwiki",
+  "name": "PCGamingWiki",
+  "cat": "guides",
+  "url": "https://www.pcgamingwiki.com/",
+  "status": 403,
+  "final": "https://www.pcgamingwiki.com/",
+  "ms": 1179
+ },
+ {
+  "id": "ali213-zt",
+  "name": "游侠·专题",
+  "cat": "guides",
+  "url": "https://www.ali213.net/zhuanti/",
+  "status": 200,
+  "final": "https://www.ali213.net/zt/",
+  "ms": 1242
+ },
+ {
+  "id": "nexus-mods",
+  "name": "Nexus Mods",
+  "cat": "gametools",
+  "url": "https://www.nexusmods.com/",
+  "status": 403,
+  "final": "https://www.nexusmods.com/",
+  "ms": 184
+ },
+ {
+  "id": "battlenet",
+  "name": "战网 Battle.net",
+  "cat": "platform",
+  "url": "https://www.blizzard.com/zh-cn/apps/battle.net/desktop",
+  "status": 200,
+  "final": "https://download.battle.net/en-us/desktop",
+  "ms": 2523
+ },
+ {
+  "id": "fanatical",
+  "name": "Fanatical",
+  "cat": "platform",
+  "url": "https://www.fanatical.com/",
+  "status": 200,
+  "final": "https://www.fanatical.com/en/",
+  "ms": 2669
+ },
+ {
+  "id": "uu",
+  "name": "网易 UU 加速器",
+  "cat": "assist",
+  "url": "https://uu.163.com/",
+  "status": 200,
+  "final": "https://uu.163.com/",
+  "ms": 165
+ },
+ {
+  "id": "3dm-mod",
+  "name": "3DM Mod 站",
+  "cat": "gametools",
+  "url": "https://mod.3dmgame.com/",
+  "status": 200,
+  "final": "https://mod.3dmgame.com/",
+  "ms": 299
+ },
+ {
+  "id": "steam-2",
+  "name": "Steam++",
+  "cat": "assist",
+  "url": "https://steampp.net/",
+  "status": 206,
+  "final": "https://steampp.net/",
+  "ms": 52
+ },
+ {
+  "id": "leigod",
+  "name": "雷神加速器",
+  "cat": "assist",
+  "url": "https://www.leigod.com/",
+  "status": 206,
+  "final": "https://www.leigod.com/",
+  "ms": 155
+ },
+ {
+  "id": "fling",
+  "name": "风灵月影",
+  "cat": "gametools",
+  "url": "https://flingtrainer.com/",
+  "status": 200,
+  "final": "https://flingtrainer.com/",
+  "ms": 1074
+ },
+ {
+  "id": "xunyou",
+  "name": "迅游加速器",
+  "cat": "assist",
+  "url": "https://www.xunyou.com/",
+  "status": 200,
+  "final": "https://www.xunyou.com/",
+  "ms": 154
+ },
+ {
+  "id": "mod-organizer-2",
+  "name": "Mod Organizer 2",
+  "cat": "gametools",
+  "url": "https://www.modorganizer.org/",
+  "status": 206,
+  "final": "https://www.modorganizer.org/",
+  "ms": 929
+ },
+ {
+  "id": "gamepp",
+  "name": "游戏加加",
+  "cat": "assist",
+  "url": "https://www.gamepp.com/",
+  "status": 206,
+  "final": "https://gamepp.com/",
+  "ms": 268
+ },
+ {
+  "id": "steam-charts",
+  "name": "Steam 热销榜",
+  "cat": "newgames",
+  "url": "https://store.steampowered.com/charts/topselling/CN",
+  "status": 200,
+  "final": "https://store.steampowered.com/charts/topselling/CN",
+  "ms": 4738
+ },
+ {
+  "id": "moddb",
+  "name": "ModDB",
+  "cat": "gametools",
+  "url": "https://www.moddb.com/",
+  "status": 403,
+  "final": "https://www.moddb.com/",
+  "ms": 676
+ },
+ {
+  "id": "qiyou",
+  "name": "奇游加速器",
+  "cat": "assist",
+  "url": "https://www.qiyou.cn/",
+  "status": 206,
+  "final": "https://www.qiyou.cn/",
+  "ms": 687
+ },
+ {
+  "id": "tcrf",
+  "name": "TCRF",
+  "cat": "guides",
+  "url": "https://tcrf.net/",
+  "status": 403,
+  "final": "https://tcrf.net/",
+  "ms": 2032
+ },
+ {
+  "id": "wemod",
+  "name": "WeMod",
+  "cat": "gametools",
+  "url": "https://www.wemod.com/",
+  "status": 200,
+  "final": "https://www.wemod.com/",
+  "ms": 1975
+ },
+ {
+  "id": "cheat-engine",
+  "name": "Cheat Engine",
+  "cat": "gametools",
+  "url": "https://cheatengine.org/",
+  "status": 200,
+  "final": "https://cheatengine.org/",
+  "ms": 1945
+ },
+ {
+  "id": "ds4windows",
+  "name": "DS4Windows",
+  "cat": "assist",
+  "url": "https://ds4windows.com/",
+  "status": 0,
+  "err": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY",
+  "ms": 756
+ },
+ {
+  "id": "gpu-tier",
+  "name": "显卡天梯图",
+  "cat": "hardware",
+  "url": "https://www.mydrivers.com/zhuanti/tianti/gpu/",
+  "status": 206,
+  "final": "https://www.mydrivers.com/zhuanti/tianti/gpu/",
+  "ms": 81
+ },
+ {
+  "id": "launchbox",
+  "name": "LaunchBox",
+  "cat": "assist",
+  "url": "https://www.launchbox-app.com/",
+  "status": 200,
+  "final": "https://www.launchbox-app.com/",
+  "ms": 972
+ },
+ {
+  "id": "steamgriddb",
+  "name": "SteamGridDB",
+  "cat": "assist",
+  "url": "https://www.steamgriddb.com/",
+  "status": 200,
+  "final": "https://www.steamgriddb.com/",
+  "ms": 900
+ },
+ {
+  "id": "cpu-tier",
+  "name": "CPU 天梯图",
+  "cat": "hardware",
+  "url": "https://cpu.bmcx.com/",
+  "status": 200,
+  "final": "https://cpu.bmcx.com/",
+  "ms": 159
+ },
+ {
+  "id": "tbtool",
+  "name": "图吧工具箱",
+  "cat": "hardware",
+  "url": "https://www.tbtool.cn/",
+  "status": 206,
+  "final": "https://www.tbtool.cn/",
+  "ms": 130
+ },
+ {
+  "id": "jd-diy",
+  "name": "京东装机大师",
+  "cat": "hardware",
+  "url": "https://diy.jd.com/",
+  "status": 200,
+  "final": "https://diy.jd.com/",
+  "ms": 149
+ },
+ {
+  "id": "expreview",
+  "name": "超能网",
+  "cat": "hardware",
+  "url": "https://www.expreview.com/",
+  "status": 200,
+  "final": "https://www.expreview.com/",
+  "ms": 166
+ },
+ {
+  "id": "nvidia-drivers",
+  "name": "NVIDIA 驱动",
+  "cat": "hardware",
+  "url": "https://www.nvidia.cn/geforce/drivers/",
+  "status": 206,
+  "final": "https://www.nvidia.cn/geforce/drivers/",
+  "ms": 112
+ },
+ {
+  "id": "ventoy",
+  "name": "Ventoy",
+  "cat": "hardware",
+  "url": "https://www.ventoy.net/cn/",
+  "status": 200,
+  "final": "https://www.ventoy.net/cn/",
+  "ms": 138
+ },
+ {
+  "id": "chiphell",
+  "name": "Chiphell",
+  "cat": "hardware",
+  "url": "https://www.chiphell.com/",
+  "status": 200,
+  "final": "https://www.chiphell.com/",
+  "ms": 220
+ },
+ {
+  "id": "special-k",
+  "name": "Special K",
+  "cat": "assist",
+  "url": "https://special-k.info/",
+  "status": 206,
+  "final": "https://www.special-k.info/",
+  "ms": 984
+ },
+ {
+  "id": "playnite",
+  "name": "Playnite",
+  "cat": "assist",
+  "url": "https://playnite.link/",
+  "status": 206,
+  "final": "https://playnite.link/",
+  "ms": 1432
+ },
+ {
+  "id": "3dmark",
+  "name": "3DMark",
+  "cat": "hardware",
+  "url": "https://www.3dmark.com/",
+  "status": 200,
+  "final": "https://www.3dmark.com/",
+  "ms": 627
+ },
+ {
+  "id": "win11",
+  "name": "微软 Win11 下载",
+  "cat": "hardware",
+  "url": "https://www.microsoft.com/zh-cn/software-download/windows11",
+  "status": 206,
+  "final": "https://www.microsoft.com/zh-cn/software-download/windows11",
+  "ms": 789
+ },
+ {
+  "id": "gamepad-tester",
+  "name": "手柄测试",
+  "cat": "assist",
+  "url": "https://gamepad-tester.com/",
+  "status": 206,
+  "final": "https://hardwaretester.com/gamepad",
+  "ms": 1244
+ },
+ {
+  "id": "rufus",
+  "name": "Rufus",
+  "cat": "hardware",
+  "url": "https://rufus.ie/",
+  "status": 206,
+  "final": "https://rufus.ie/",
+  "ms": 922
+ },
+ {
+  "id": "directx",
+  "name": "DirectX",
+  "cat": "hardware",
+  "url": "https://www.microsoft.com/zh-cn/download/details.aspx?id=35",
+  "status": 200,
+  "final": "https://www.microsoft.com/zh-cn/download/details.aspx?id=35",
+  "ms": 1106
+ },
+ {
+  "id": "cpu-z",
+  "name": "CPU-Z",
+  "cat": "hardware",
+  "url": "https://www.cpuid.com/softwares/cpu-z.html",
+  "status": 200,
+  "final": "https://www.cpuid.com/softwares/cpu-z.html",
+  "ms": 904
+ },
+ {
+  "id": "wepe",
+  "name": "微 PE",
+  "cat": "hardware",
+  "url": "https://www.wepe.com.cn/",
+  "status": 206,
+  "final": "https://www.wepe.com.cn/",
+  "ms": 90
+ },
+ {
+  "id": "furmark",
+  "name": "FurMark",
+  "cat": "hardware",
+  "url": "https://geeks3d.com/furmark/",
+  "status": 200,
+  "final": "https://geeks3d.com/furmark/",
+  "ms": 678
+ },
+ {
+  "id": "uqitong",
+  "name": "优启通",
+  "cat": "hardware",
+  "url": "https://www.uqitong.com/",
+  "status": 206,
+  "final": "https://www.uqitong.com/",
+  "ms": 111
+ },
+ {
+  "id": "hwinfo",
+  "name": "HWiNFO",
+  "cat": "hardware",
+  "url": "https://www.hwinfo.com/",
+  "status": 206,
+  "final": "https://www.hwinfo.com/",
+  "ms": 776
+ },
+ {
+  "id": "firpe",
+  "name": "FirPE",
+  "cat": "hardware",
+  "url": "https://firpe.cn/",
+  "status": 200,
+  "final": "https://firpe.cn/WAF/VERIFY/CAPTCHA?info=r0ffeUFFU0obZNTLPECy4WkA1j3ZyWAQ6l6XER4nxv7iQNnFabYxOGNFNM251L9SFP6fs3StTrBx1S%2BmYmp6JHYy&from=%2F",
+  "ms": 173
+ },
+ {
+  "id": "edgeless",
+  "name": "Edgeless",
+  "cat": "hardware",
+  "url": "https://www.edgeless.top/",
+  "status": 206,
+  "final": "https://www.edgeless.top/",
+  "ms": 119
+ },
+ {
+  "id": "cinebench",
+  "name": "Cinebench",
+  "cat": "hardware",
+  "url": "https://www.maxon.net/en/cinebench",
+  "status": 200,
+  "final": "https://www.maxon.net/en/cinebench",
+  "ms": 1086
+ },
+ {
+  "id": "site-2",
+  "name": "快科技",
+  "cat": "hardware",
+  "url": "https://www.mydrivers.com/",
+  "status": 206,
+  "final": "https://www.mydrivers.com/",
+  "ms": 7
+ },
+ {
+  "id": "amd-drivers",
+  "name": "AMD 驱动",
+  "cat": "hardware",
+  "url": "https://www.amd.com/zh-hans/support",
+  "status": 200,
+  "final": "https://www.amd.com/zh-cn/support/download/drivers.html",
+  "ms": 1825
+ },
+ {
+  "id": "gpu-z",
+  "name": "GPU-Z",
+  "cat": "hardware",
+  "url": "https://www.techpowerup.com/gpuz/",
+  "status": 200,
+  "final": "https://www.techpowerup.com/gpuz/",
+  "ms": 1869
+ },
+ {
+  "id": "zol-diy",
+  "name": "中关村在线 DIY",
+  "cat": "hardware",
+  "url": "https://diy.zol.com.cn/",
+  "status": 206,
+  "final": "https://diy.zol.com.cn/",
+  "ms": 225
+ },
+ {
+  "id": "x360ce",
+  "name": "x360ce",
+  "cat": "assist",
+  "url": "https://x360ce.com/",
+  "status": 200,
+  "final": "https://www.x360ce.com/",
+  "ms": 2847
+ },
+ {
+  "id": "zhuangit",
+  "name": "装个机",
+  "cat": "hardware",
+  "url": "https://zhuangit.ababtools.com/guide/windows",
+  "status": 200,
+  "final": "https://zhuangit.ababtools.com/guide/windows",
+  "ms": 1086
+ },
+ {
+  "id": "diskgenius",
+  "name": "DiskGenius",
+  "cat": "hardware",
+  "url": "https://www.diskgenius.cn/",
+  "status": 200,
+  "final": "https://www.diskgenius.cn/",
+  "ms": 734
+ },
+ {
+  "id": "apple-macos",
+  "name": "Apple macOS",
+  "cat": "hardware",
+  "url": "https://www.apple.com/cn/macos/",
+  "status": 206,
+  "final": "https://www.apple.com.cn/os/macos/",
+  "ms": 953
+ },
+ {
+  "id": "pconline-diy",
+  "name": "太平洋 DIY",
+  "cat": "hardware",
+  "url": "https://diy.pconline.com.cn/",
+  "status": 206,
+  "final": "https://diy.pconline.com.cn/",
+  "ms": 76
+ },
+ {
+  "id": "iplaysoft",
+  "name": "异次元软件世界",
+  "cat": "hardware",
+  "url": "https://www.iplaysoft.com/",
+  "status": 200,
+  "final": "https://www.iplaysoft.com/",
+  "ms": 67
+ },
+ {
+  "id": "appinn",
+  "name": "小众软件",
+  "cat": "hardware",
+  "url": "https://www.appinn.com/",
+  "status": 206,
+  "final": "https://www.appinn.com/",
+  "ms": 124
+ },
+ {
+  "id": "cpcw",
+  "name": "电脑报",
+  "cat": "hardware",
+  "url": "https://www.cpcw.com/",
+  "status": 200,
+  "final": "https://www.cpcw.com/",
+  "ms": 308
+ },
+ {
+  "id": "ithome",
+  "name": "IT 之家",
+  "cat": "hardware",
+  "url": "https://www.ithome.com/",
+  "status": 206,
+  "final": "https://www.ithome.com/",
+  "ms": 148
+ },
+ {
+  "id": "pcpartpicker",
+  "name": "PCPartPicker",
+  "cat": "hardware",
+  "url": "https://pcpartpicker.com/",
+  "status": 403,
+  "final": "https://pcpartpicker.com/",
+  "ms": 618
+ },
+ {
+  "id": "uup-dump",
+  "name": "UUP Dump",
+  "cat": "hardware",
+  "url": "https://uupdump.net/",
+  "status": 200,
+  "final": "https://uupdump.net/",
+  "ms": 1251
+ },
+ {
+  "id": "tom-s-hardware",
+  "name": "Tom's Hardware",
+  "cat": "hardware",
+  "url": "https://www.tomshardware.com/",
+  "status": 206,
+  "final": "https://www.tomshardware.com/",
+  "ms": 586
+ },
+ {
+  "id": "cpu-monkey",
+  "name": "CPU-Monkey",
+  "cat": "hardware",
+  "url": "https://www.cpu-monkey.com/",
+  "status": 403,
+  "final": "https://www.cpu-monkey.com/",
+  "ms": 759
+ },
+ {
+  "id": "nintendo-hk",
+  "name": "任天堂香港官网",
+  "cat": "handheld",
+  "url": "https://www.nintendo.com.hk/",
+  "status": 206,
+  "final": "https://www.nintendo.com/hk/",
+  "ms": 398
+ },
+ {
+  "id": "vcredist",
+  "name": "VC++ 运行库",
+  "cat": "hardware",
+  "url": "https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist",
+  "status": 200,
+  "final": "https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170",
+  "ms": 2833
+ },
+ {
+  "id": "passmark",
+  "name": "PassMark",
+  "cat": "hardware",
+  "url": "https://www.cpubenchmark.net/",
+  "status": 200,
+  "final": "https://www.cpubenchmark.net/",
+  "ms": 991
+ },
+ {
+  "id": "anbernic",
+  "name": "Anbernic",
+  "cat": "handheld",
+  "url": "https://anbernic.com/",
+  "status": 200,
+  "final": "https://anbernic.com/",
+  "ms": 653
+ },
+ {
+  "id": "powkiddy",
+  "name": "Powkiddy",
+  "cat": "handheld",
+  "url": "https://powkiddy.com/",
+  "status": 200,
+  "final": "https://powkiddy.com/",
+  "ms": 759
+ },
+ {
+  "id": "retroid",
+  "name": "Retroid",
+  "cat": "handheld",
+  "url": "https://www.goretroid.com/",
+  "status": 200,
+  "final": "https://www.goretroid.com/",
+  "ms": 915
+ },
+ {
+  "id": "whycan",
+  "name": "哇酷开发者社区",
+  "cat": "handheld",
+  "url": "https://www.whycan.com/",
+  "status": 0,
+  "err": "ERR_TLS_CERT_ALTNAME_INVALID",
+  "ms": 111
+ },
+ {
+  "id": "ntlite",
+  "name": "NTLite",
+  "cat": "hardware",
+  "url": "https://www.ntlite.com/",
+  "status": 200,
+  "final": "https://ntlite.com/",
+  "ms": 1945
+ },
+ {
+  "id": "retro-game-corps",
+  "name": "Retro Game Corps",
+  "cat": "handheld",
+  "url": "https://www.retrogamecorps.com/",
+  "status": 403,
+  "final": "https://www.retrogamecorps.com/",
+  "ms": 955
+ },
+ {
+  "id": "ayn",
+  "name": "AYN",
+  "cat": "handheld",
+  "url": "https://www.ayntec.com/",
+  "status": 429,
+  "final": "https://www.ayntec.com/",
+  "ms": 1034
+ },
+ {
+  "id": "retro-handhelds",
+  "name": "Retro Handhelds",
+  "cat": "handheld",
+  "url": "https://retrohandhelds.gg/",
+  "status": 200,
+  "final": "https://retrohandhelds.gg/",
+  "ms": 828
+ },
+ {
+  "id": "bili-handheld",
+  "name": "B 站刷机教程",
+  "cat": "handheld",
+  "url": "https://search.bilibili.com/all?keyword=%E5%BC%80%E6%BA%90%E6%8E%8C%E6%9C%BA%20%E5%88%B7%E6%9C%BA",
+  "status": 200,
+  "final": "https://search.bilibili.com/all?keyword=%E5%BC%80%E6%BA%90%E6%8E%8C%E6%9C%BA%20%E5%88%B7%E6%9C%BA",
+  "ms": 522
+ },
+ {
+  "id": "muos",
+  "name": "muOS",
+  "cat": "handheld",
+  "url": "https://muos.dev/",
+  "status": 206,
+  "final": "https://muos.dev/",
+  "ms": 953
+ },
+ {
+  "id": "rocknix",
+  "name": "ROCKNIX",
+  "cat": "handheld",
+  "url": "https://rocknix.org/",
+  "status": 206,
+  "final": "https://rocknix.org/",
+  "ms": 727
+ },
+ {
+  "id": "techpowerup",
+  "name": "TechPowerUp",
+  "cat": "hardware",
+  "url": "https://www.techpowerup.com/",
+  "status": 200,
+  "final": "https://www.techpowerup.com/",
+  "ms": 2476
+ },
+ {
+  "id": "knulli",
+  "name": "Knulli",
+  "cat": "handheld",
+  "url": "https://knulli.org/",
+  "status": 206,
+  "final": "https://knulli.org/",
+  "ms": 749
+ },
+ {
+  "id": "onion-os",
+  "name": "Onion OS",
+  "cat": "handheld",
+  "url": "https://onionui.github.io/",
+  "status": 206,
+  "final": "https://onionui.github.io/",
+  "ms": 857
+ },
+ {
+  "id": "aw-ol",
+  "name": "全志在线",
+  "cat": "handheld",
+  "url": "https://bbs.aw-ol.com/",
+  "status": 200,
+  "final": "https://bbs.aw-ol.com/",
+  "ms": 621
+ },
+ {
+  "id": "steam-deck",
+  "name": "Steam Deck",
+  "cat": "handheld",
+  "url": "https://www.steamdeck.com/zh-cn/",
+  "status": 200,
+  "final": "https://www.steamdeck.com/zh-cn/",
+  "ms": 2156
+ },
+ {
+  "id": "nga",
+  "name": "NGA 玩家社区",
+  "cat": "community",
+  "url": "https://bbs.nga.cn/",
+  "status": 403,
+  "final": "https://bbs.nga.cn/",
+  "ms": 180
+ },
+ {
+  "id": "tieba-danji",
+  "name": "单机游戏吧",
+  "cat": "community",
+  "url": "https://tieba.baidu.com/f?kw=%E5%8D%95%E6%9C%BA%E6%B8%B8%E6%88%8F",
+  "status": 403,
+  "final": "https://tieba.baidu.com/f?kw=%E5%8D%95%E6%9C%BA%E6%B8%B8%E6%88%8F",
+  "ms": 85
+ },
+ {
+  "id": "minui",
+  "name": "MinUI",
+  "cat": "handheld",
+  "url": "https://github.com/shauninman/MinUI",
+  "status": 206,
+  "final": "https://github.com/shauninman/MinUI",
+  "ms": 1130
+ },
+ {
+  "id": "steam-remote-play",
+  "name": "Steam 远程同乐",
+  "cat": "handheld",
+  "url": "https://store.steampowered.com/remoteplay",
+  "status": 206,
+  "final": "https://store.steampowered.com/remoteplay",
+  "ms": 424
+ },
+ {
+  "id": "keylol",
+  "name": "其乐",
+  "cat": "community",
+  "url": "https://keylol.com/",
+  "status": 200,
+  "final": "https://keylol.com/",
+  "ms": 64
+ },
+ {
+  "id": "tieba-handheld",
+  "name": "开源掌机吧",
+  "cat": "community",
+  "url": "https://tieba.baidu.com/f?kw=%E5%BC%80%E6%BA%90%E6%8E%8C%E6%9C%BA",
+  "status": 403,
+  "final": "https://tieba.baidu.com/f?kw=%E5%BC%80%E6%BA%90%E6%8E%8C%E6%9C%BA",
+  "ms": 25
+ },
+ {
+  "id": "moonlight",
+  "name": "Moonlight",
+  "cat": "handheld",
+  "url": "https://moonlight-stream.org/",
+  "status": 206,
+  "final": "https://moonlight-stream.org/",
+  "ms": 722
+ },
+ {
+  "id": "pokeleaf",
+  "name": "口袋叶子",
+  "cat": "community",
+  "url": "https://pokeleaf.com/",
+  "status": 206,
+  "final": "https://pokeleaf.com/",
+  "ms": 223
+ },
+ {
+  "id": "a9vg",
+  "name": "A9VG 电玩部落",
+  "cat": "community",
+  "url": "https://www.a9vg.com/",
+  "status": 200,
+  "final": "https://www.a9vg.com/",
+  "ms": 394
+ },
+ {
+  "id": "xiaoheihe",
+  "name": "小黑盒",
+  "cat": "community",
+  "url": "https://www.xiaoheihe.cn/",
+  "status": 206,
+  "final": "https://www.xiaoheihe.cn/",
+  "ms": 208
+ },
+ {
+  "id": "parsec",
+  "name": "Parsec",
+  "cat": "handheld",
+  "url": "https://parsec.app/",
+  "status": 200,
+  "final": "https://parsec.app/",
+  "ms": 735
+ },
+ {
+  "id": "balena-etcher",
+  "name": "Balena Etcher",
+  "cat": "handheld",
+  "url": "https://etcher.balena.io/",
+  "status": 200,
+  "final": "https://etcher.balena.io/",
+  "ms": 1476
+ },
+ {
+  "id": "sunshine",
+  "name": "Sunshine",
+  "cat": "handheld",
+  "url": "https://github.com/LizardByte/Sunshine",
+  "status": 206,
+  "final": "https://github.com/LizardByte/Sunshine",
+  "ms": 973
+ },
+ {
+  "id": "arkos",
+  "name": "ArkOS",
+  "cat": "handheld",
+  "url": "https://github.com/christianhaitian/arkos",
+  "status": 206,
+  "final": "https://github.com/christianhaitian/arkos",
+  "ms": 1626
+ },
+ {
+  "id": "batocera",
+  "name": "Batocera",
+  "cat": "handheld",
+  "url": "https://batocera.org/",
+  "status": 200,
+  "final": "https://batocera.org/",
+  "ms": 1695
+ },
+ {
+  "id": "bili-emu",
+  "name": "B 站模拟器教程",
+  "cat": "retro",
+  "url": "https://search.bilibili.com/all?keyword=%E6%A8%A1%E6%8B%9F%E5%99%A8%20%E6%95%99%E7%A8%8B",
+  "status": 200,
+  "final": "https://search.bilibili.com/all?keyword=%E6%A8%A1%E6%8B%9F%E5%99%A8%20%E6%95%99%E7%A8%8B",
+  "ms": 551
+ },
+ {
+  "id": "retroarch",
+  "name": "RetroArch",
+  "cat": "retro",
+  "url": "https://www.retroarch.com/",
+  "status": 206,
+  "final": "https://www.retroarch.com/",
+  "ms": 847
+ },
+ {
+  "id": "openra",
+  "name": "OpenRA",
+  "cat": "retro",
+  "url": "https://www.openra.net/",
+  "status": 206,
+  "final": "https://www.openra.net/",
+  "ms": 681
+ },
+ {
+  "id": "disland",
+  "name": "模拟地带",
+  "cat": "community",
+  "url": "https://disland.emu-zone.org/",
+  "status": 200,
+  "final": "https://disland.emu-zone.org/",
+  "ms": 1129
+ },
+ {
+  "id": "emudeck",
+  "name": "EmuDeck",
+  "cat": "retro",
+  "url": "https://www.emudeck.com/",
+  "status": 206,
+  "final": "https://www.emudeck.com/",
+  "ms": 716
+ },
+ {
+  "id": "cncnet",
+  "name": "CnCNet",
+  "cat": "retro",
+  "url": "https://cncnet.org/",
+  "status": 200,
+  "final": "https://cncnet.org/",
+  "ms": 862
+ },
+ {
+  "id": "gog-classic",
+  "name": "GOG 经典专区",
+  "cat": "retro",
+  "url": "https://www.gog.com/en/games?tags=classic",
+  "status": 200,
+  "final": "https://www.gog.com/en/games?tags=classic",
+  "ms": 1402
+ },
+ {
+  "id": "ppsspp",
+  "name": "PPSSPP",
+  "cat": "retro",
+  "url": "https://www.ppsspp.org/",
+  "status": 200,
+  "final": "https://www.ppsspp.org/",
+  "ms": 1325
+ },
+ {
+  "id": "pcsx2",
+  "name": "PCSX2",
+  "cat": "retro",
+  "url": "https://pcsx2.net/",
+  "status": 200,
+  "final": "https://pcsx2.net/",
+  "ms": 1432
+ },
+ {
+  "id": "rpcs3",
+  "name": "RPCS3",
+  "cat": "retro",
+  "url": "https://rpcs3.net/",
+  "status": 403,
+  "final": "https://rpcs3.net/",
+  "ms": 620
+ },
+ {
+  "id": "dolphin",
+  "name": "Dolphin",
+  "cat": "retro",
+  "url": "https://dolphin-emu.org/",
+  "status": 200,
+  "final": "https://dolphin-emu.org/",
+  "ms": 1168
+ },
+ {
+  "id": "mesen",
+  "name": "Mesen",
+  "cat": "retro",
+  "url": "https://www.mesen.ca/",
+  "status": 200,
+  "final": "https://www.mesen.ca/",
+  "ms": 854
+ },
+ {
+  "id": "tgbus",
+  "name": "电玩巴士",
+  "cat": "retro",
+  "url": "https://www.tgbus.com/",
+  "status": 200,
+  "final": "https://www.tgbus.com/",
+  "ms": 323
+ },
+ {
+  "id": "ra2diy",
+  "name": "红警 DIY 论坛",
+  "cat": "community",
+  "url": "https://www.ra2diy.com/",
+  "status": 206,
+  "final": "https://www.ra2diy.com/",
+  "ms": 2298
+ },
+ {
+  "id": "4399",
+  "name": "4399",
+  "cat": "webgames",
+  "url": "https://www.4399.com/",
+  "status": 206,
+  "final": "https://www.4399.com/",
+  "ms": 63
+ },
+ {
+  "id": "7k7k",
+  "name": "7k7k",
+  "cat": "webgames",
+  "url": "https://www.7k7k.com/",
+  "status": 200,
+  "final": "https://www.7k7k.com/",
+  "ms": 59
+ },
+ {
+  "id": "openttd",
+  "name": "OpenTTD",
+  "cat": "retro",
+  "url": "https://www.openttd.org/",
+  "status": 200,
+  "final": "https://www.openttd.org/",
+  "ms": 987
+ },
+ {
+  "id": "scummvm",
+  "name": "ScummVM",
+  "cat": "retro",
+  "url": "https://www.scummvm.org/",
+  "status": 200,
+  "final": "https://www.scummvm.org/",
+  "ms": 1292
+ },
+ {
+  "id": "dosbox",
+  "name": "DOSBox",
+  "cat": "retro",
+  "url": "https://www.dosbox.com/",
+  "status": 200,
+  "final": "https://www.dosbox.com/",
+  "ms": 1321
+ },
+ {
+  "id": "devilutionx",
+  "name": "DevilutionX",
+  "cat": "retro",
+  "url": "https://github.com/diasurgical/devilutionX",
+  "status": 206,
+  "final": "https://github.com/diasurgical/devilutionX",
+  "ms": 865
+ },
+ {
+  "id": "qq-gamer",
+  "name": "腾讯先锋云游戏",
+  "cat": "cloud",
+  "url": "https://gamer.qq.com/",
+  "status": 200,
+  "final": "https://gamer.qq.com/",
+  "ms": 173
+ },
+ {
+  "id": "netease-cloud",
+  "name": "网易云游戏",
+  "cat": "cloud",
+  "url": "https://cg.163.com/",
+  "status": 206,
+  "final": "https://cg.163.com/",
+  "ms": 137
+ },
+ {
+  "id": "17yy",
+  "name": "17yy",
+  "cat": "webgames",
+  "url": "https://www.17yy.com/",
+  "status": 200,
+  "final": "http://www.17yy.com/",
+  "ms": 280
+ },
+ {
+  "id": "migufun",
+  "name": "咪咕快游",
+  "cat": "cloud",
+  "url": "https://www.migufun.com/",
+  "status": 0,
+  "err": "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED",
+  "ms": 103
+ },
+ {
+  "id": "shunwang",
+  "name": "顺网云电脑",
+  "cat": "cloud",
+  "url": "https://www.shunwang.com/",
+  "status": 200,
+  "final": "https://www.shunwang.com/",
+  "ms": 119
+ },
+ {
+  "id": "wuying",
+  "name": "阿里无影",
+  "cat": "cloud",
+  "url": "https://wuying.aliyun.com/",
+  "status": 206,
+  "final": "https://wuying.aliyun.com/",
+  "ms": 90
+ },
+ {
+  "id": "openrct2",
+  "name": "OpenRCT2",
+  "cat": "retro",
+  "url": "https://openrct2.io/",
+  "status": 200,
+  "final": "https://openrct2.io/",
+  "ms": 1446
+ },
+ {
+  "id": "gloud",
+  "name": "格来云游戏",
+  "cat": "cloud",
+  "url": "https://www.gloud.cn/",
+  "status": 200,
+  "final": "https://www.gloud.cn/",
+  "ms": 269
+ },
+ {
+  "id": "openmw",
+  "name": "OpenMW",
+  "cat": "retro",
+  "url": "https://openmw.org/",
+  "status": 403,
+  "final": "https://openmw.org/",
+  "ms": 1225
+ },
+ {
+  "id": "mgba",
+  "name": "mGBA",
+  "cat": "retro",
+  "url": "https://mgba.io/",
+  "status": 206,
+  "final": "https://mgba.io/",
+  "ms": 1940
+ },
+ {
+  "id": "dalongyun",
+  "name": "达龙云电脑",
+  "cat": "cloud",
+  "url": "https://www.dalongyun.com/",
+  "status": 206,
+  "final": "https://www.dalongyun.com/",
+  "ms": 278
+ },
+ {
+  "id": "taptap-cloud",
+  "name": "TapTap 云玩",
+  "cat": "cloud",
+  "url": "https://www.taptap.cn/cloud",
+  "status": 200,
+  "final": "https://www.taptap.cn/cloud",
+  "ms": 257
+ },
+ {
+  "id": "danyoucangshu",
+  "name": "单游仓鼠",
+  "cat": "retro",
+  "url": "https://danyoucangshu.xyz/",
+  "status": 200,
+  "final": "https://danyoucangshu.xyz/",
+  "ms": 1623
+ },
+ {
+  "id": "poki",
+  "name": "Poki",
+  "cat": "webgames",
+  "url": "https://poki.com/",
+  "status": 200,
+  "final": "https://poki.com/zh",
+  "ms": 1275
+ },
+ {
+  "id": "youxi360",
+  "name": "游戏 360",
+  "cat": "retro",
+  "url": "https://youxi360.net/roms",
+  "status": 0,
+  "err": "TIMEOUT",
+  "ms": 9001
+ },
+ {
+  "id": "itch-web",
+  "name": "itch.io 网页游戏",
+  "cat": "webgames",
+  "url": "https://itch.io/games/platform-web",
+  "status": 0,
+  "err": "TIMEOUT",
+  "ms": 9006
+ }
+]

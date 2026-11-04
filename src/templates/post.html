@@ -1,0 +1,42 @@
+<main class="page-wrap" id="main" tabindex="-1">
+  <nav class="crumb ui" aria-label="位置导航">
+    <a href="{{ROOT}}index.html">首页</a> <span aria-hidden="true">›</span>
+    <a href="{{ROOT}}blog/">文章</a> <span aria-hidden="true">›</span>
+    <a href="{{ROOT}}blog/c/{{POST_CAT}}/">{{POST_CAT_NAME}}</a> <span aria-hidden="true">›</span>
+    <span aria-current="page">{{POST_TITLE}}</span>
+  </nav>
+
+  <header class="page-hero">
+    <p class="page-hero__kicker ui">{{POST_CAT_NAME}}</p>
+    <h1 class="page-hero__title">{{POST_TITLE}}</h1>
+    <p class="page-hero__meta ui"><time datetime="{{POST_DATE}}">{{POST_DATE}}</time><span class="dot" aria-hidden="true">·</span>约 {{POST_MINS}} 分钟读完<span class="dot" aria-hidden="true">·</span>{{POST_TAGS}}</p>
+  </header>
+
+  <figure class="post-cover px-frame">
+    <img src="{{POST_COVER}}" alt="{{POST_TITLE}}" width="1200" height="675" loading="lazy" decoding="async">
+  </figure>
+
+  <article class="prose px-frame panel">
+{{POST_BODY}}
+  </article>
+
+{{POST_AD}}
+
+  <nav class="page-nav" aria-label="文章翻页">
+{{POST_NAV}}
+  </nav>
+
+  <section class="cat-rel" aria-labelledby="post-rel">
+    <h2 class="label-tab" id="post-rel">相关文章</h2>
+    <div class="post-list post-list--compact">
+{{POST_RELATED}}
+    </div>
+  </section>
+
+  <section class="cat-rel" aria-labelledby="post-rel2">
+    <h2 class="label-tab" id="post-rel2">相关分类与工具</h2>
+    <div class="mini-grid">
+{{POST_LINKS}}
+    </div>
+  </section>
+</main>

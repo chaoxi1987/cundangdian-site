@@ -1,0 +1,17 @@
+<form class="tool-form" id="hh-form" novalidate>
+  <div class="tool-row">
+    <div class="field"><label for="h-1">第一台</label><select class="px-input" id="h-1"></select></div>
+    <div class="field"><label for="h-2">第二台</label><select class="px-input" id="h-2"></select></div>
+    <div class="field"><label for="h-3">第三台（可以不选）</label><select class="px-input" id="h-3"></select></div>
+  </div>
+  <div class="tool-actions">
+    <button class="px-btn px-frame px-btn--primary" type="submit">并排对比</button>
+    <a class="px-btn px-frame" href="../../c/handheld/">掌机导航</a>
+  </div>
+</form>
+
+<div class="tool-out" id="h-out" aria-live="polite">
+  <p class="spec-note">选两台以上，点「并排对比」。参数只比较数值，不下结论。</p>
+</div>
+
+<script src="../../assets/js/tools/handheld.js" defer></script>

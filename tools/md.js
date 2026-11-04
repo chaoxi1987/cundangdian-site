@@ -1,0 +1,303 @@
+/* 极简 Markdown 解析器（零依赖）
+   支持：标题、段落、粗体、斜体、行内代码、链接、图片、有序 / 无序列表（可嵌套）、
+        引用、代码块、分隔线、表格、自动链接。
+   接口：MD.parse(text) -> { meta, body }   MD.toHtml(text, opts) -> string */
+(function (global) {
+  'use strict';
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---------- 头部信息（--- 包起来的「键: 值」） ---------- */
+  var META_ALIAS = {
+    '标题': 'title', 'title': 'title',
+    '日期': 'date', 'date': 'date',
+    '摘要': 'summary', 'summary': 'summary', '描述': 'summary',
+    '题图': 'cover', 'cover': 'cover', 'image': 'cover',
+    '标签': 'tags', 'tags': 'tags',
+    '分类': 'category', 'category': 'category',
+    '草稿': 'draft', 'draft': 'draft',
+    '广告': 'ads', 'ads': 'ads'
+  };
+
+  function parse(text) {
+    text = String(text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    var meta = {}, body = text;
+    var m = /^---\n([\s\S]*?)\n---\n?/.exec(text);
+    if (m) {
+      body = text.slice(m[0].length);
+      m[1].split('\n').forEach(function (line) {
+        var i = line.indexOf(':');
+        if (i < 1) return;
+        var k = line.slice(0, i).trim();
+        var v = line.slice(i + 1).trim().replace(/^["']|["']$/g, '');
+        var key = META_ALIAS[k];
+        if (key) meta[key] = v;
+      });
+    }
+    return { meta: meta, body: body };
+  }
+
+  /* ---------- 行内 ---------- */
+  function inline(text, opts) {
+    var store = [];
+    function keep(html) { store.push(html); return '\u0000' + (store.length - 1) + '\u0000'; }
+
+    var s = esc(text);
+
+    // 行内代码先抽出来，避免里面的符号被当成语法
+    s = s.replace(/`([^`]+)`/g, function (_, code) {
+      return keep('<code>' + code + '</code>');
+    });
+
+    // 图片
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, function (_, alt, src, title) {
+      src = fixSrc(src, opts);
+      return keep('<img src="' + src + '" alt="' + alt + '"' +
+        (title ? ' title="' + title + '"' : '') + ' loading="lazy" decoding="async">');
+    });
+
+    // 链接
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, function (_, txt, href, title) {
+      var ext = /^https?:\/\//i.test(href);
+      return keep('<a href="' + href + '"' + (title ? ' title="' + title + '"' : '') +
+        (ext ? ' target="_blank" rel="noopener"' : '') + '>' + txt + '</a>');
+    });
+
+    // 自动链接
+    s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, function (_, pre, url) {
+      return pre + keep('<a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>');
+    });
+
+    // 粗体 / 斜体
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+    s = s.replace(/(^|[^_\w])_([^_\n]+)_(?=[^\w]|$)/g, '$1<em>$2</em>');
+
+    // 还原行内代码 / 图片 / 链接
+    s = s.replace(/\u0000(\d+)\u0000/g, function (_, i) { return store[+i]; });
+    return s;
+  }
+
+  function fixSrc(src, opts) {
+    if (!opts || !opts.imagePrefix) return src;
+    if (/^(https?:|data:|\/)/i.test(src)) return src;
+    var p = src.replace(/^\.?\//, '').replace(/^images\//, '');
+    return opts.imagePrefix + p;
+  }
+
+  /* ---------- 段落内的软换行：中文之间不加空格 ---------- */
+  function joinLines(lines) {
+    var out = '';
+    for (var i = 0; i < lines.length; i++) {
+      var cur = lines[i].trim();
+      if (i === 0) { out = cur; continue; }
+      var prevCh = out.slice(-1), nextCh = cur.charAt(0);
+      var cjk = /[\u3000-\u9fff\uff00-\uffef]/;
+      out += (cjk.test(prevCh) && cjk.test(nextCh)) ? cur : ' ' + cur;
+    }
+    return out;
+  }
+
+  var RE_UL = /^(\s*)([-*+])\s+(.*)$/;
+  var RE_OL = /^(\s*)(\d+)[.)]\s+(.*)$/;
+  var RE_HR = /^ {0,3}(?:-{3,}|\*{3,}|_{3,})\s*$/;
+
+  /* ---------- 推广框 ---------- */
+  function productsBox(code, opts) {
+    if (opts && opts.products === false) {
+      return '<p class="spec-note">（这篇文章不允许放推广框，生成时已跳过。）</p>';
+    }
+    var rows = code.map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 4);
+    var h = '<div class="products px-frame"><p class="products__title"><span aria-hidden="true">★</span> 广告 · 推广链接</p><ul class="products__list">';
+    rows.forEach(function (row) {
+      var c = row.split('|').map(function (x) { return x.trim(); });
+      var name = esc(c[0] || ''), url = c[1] || '', note = esc(c[2] || '');
+      var href = /^https?:\/\//i.test(url) ? url : '#';
+      h += '<li><a href="' + esc(href) + '" target="_blank" rel="sponsored nofollow noopener" data-promo="1">' + name +
+        '</a>' + (note ? '<span class="products__note">' + note + '</span>' : '') + '</li>';
+    });
+    return h + '</ul><p class="products__tip">推广链接，点开前会提示一次。</p></div>';
+  }
+
+  function isTableSep(line) {
+    return /^\s*\|?[\s:-]*-[\s|:-]*\|?\s*$/.test(line) && line.indexOf('-') > -1 && /\|/.test(line);
+  }
+
+  function splitRow(line) {
+    var s = line.trim().replace(/^\|/, '').replace(/\|$/, '');
+    return s.split('|').map(function (c) { return c.trim(); });
+  }
+
+  /* 标题锚点：长文要在正文里写目录，目录项得能跳。
+     id 用标题原文（中文保留，英文统一小写，方便手写链接），重复的加 -2、-3。 */
+  function slug(s) {
+    return String(s).replace(/[`*_~]/g, '').replace(/\s+/g, '-')
+      .replace(/[^\w\u4e00-\u9fff\-]/g, '')
+      .replace(/[A-Z]/g, function (c) { return c.toLowerCase(); })
+      .replace(/^-+|-+$/g, '');
+  }
+  var usedIds = {};
+  function uniqueId(base) {
+    if (!base) return '';
+    var id = base, n = 1;
+    while (usedIds[id]) { n++; id = base + '-' + n; }
+    usedIds[id] = 1;
+    return id;
+  }
+
+  /* ---------- 块级 ---------- */
+  function blocks(lines, opts) {
+    var html = [], i = 0;
+
+    function flushParagraph(buf) {
+      if (!buf.length) return;
+      html.push('<p>' + inline(joinLines(buf), opts) + '</p>');
+      buf.length = 0;
+    }
+
+    var pbuf = [];
+    while (i < lines.length) {
+      var line = lines[i];
+
+      // 空行
+      if (!line.trim()) { flushParagraph(pbuf); i++; continue; }
+
+      // 代码块
+      var fence = /^\s*```(\S*)\s*$/.exec(line);
+      if (fence) {
+        flushParagraph(pbuf);
+        var lang = fence[1], code = [];
+        i++;
+        while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) { code.push(lines[i]); i++; }
+        i++;
+        // 推广框：```products 名称 | 链接 | 备注```
+        if (lang === 'products') { html.push(productsBox(code, opts)); continue; }
+        html.push('<pre><code' + (lang ? ' class="lang-' + esc(lang) + '"' : '') + '>' +
+          esc(code.join('\n')) + '</code></pre>');
+        continue;
+      }
+
+      // 分隔线
+      if (RE_HR.test(line)) { flushParagraph(pbuf); html.push('<hr>'); i++; continue; }
+
+      // 标题
+      var h = /^\s*(#{1,6})\s+(.*?)\s*#*\s*$/.exec(line);
+      if (h) {
+        flushParagraph(pbuf);
+        var lv = h[1].length;
+        var id = uniqueId(slug(h[2]));
+        html.push('<h' + lv + (id ? ' id="' + id + '"' : '') + '>' + inline(h[2], opts) + '</h' + lv + '>');
+        i++;
+        continue;
+      }
+
+      // 表格
+      if (line.indexOf('|') > -1 && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+        flushParagraph(pbuf);
+        var head = splitRow(line);
+        i += 2;
+        var rows = [];
+        while (i < lines.length && lines[i].indexOf('|') > -1 && lines[i].trim()) {
+          rows.push(splitRow(lines[i])); i++;
+        }
+        var t = '<div class="table-wrap"><table><thead><tr>';
+        head.forEach(function (c) { t += '<th>' + inline(c, opts) + '</th>'; });
+        t += '</tr></thead><tbody>';
+        rows.forEach(function (r) {
+          t += '<tr>';
+          for (var k = 0; k < head.length; k++) t += '<td>' + inline(r[k] || '', opts) + '</td>';
+          t += '</tr>';
+        });
+        html.push(t + '</tbody></table></div>');
+        continue;
+      }
+
+      // 引用
+      if (/^\s*>/.test(line)) {
+        flushParagraph(pbuf);
+        var quote = [];
+        while (i < lines.length && /^\s*>/.test(lines[i])) {
+          quote.push(lines[i].replace(/^\s*>\s?/, '')); i++;
+        }
+        html.push('<blockquote>' + blocks(quote, opts) + '</blockquote>');
+        continue;
+      }
+
+      // 列表
+      if (RE_UL.test(line) || RE_OL.test(line)) {
+        flushParagraph(pbuf);
+        var listHtml = buildList(lines, i, opts);
+        html.push(listHtml.html);
+        i = listHtml.next;
+        continue;
+      }
+
+      // 段落
+      pbuf.push(line);
+      i++;
+    }
+    flushParagraph(pbuf);
+    return html.join('\n');
+  }
+
+  function buildList(lines, start, opts) {
+    var first = RE_UL.exec(lines[start]) || RE_OL.exec(lines[start]);
+    var baseIndent = first[1].length;
+    var ordered = !RE_UL.test(lines[start]);
+    var items = [], i = start;
+
+    while (i < lines.length) {
+      var line = lines[i];
+      if (!line.trim()) {
+        // 空行后若仍是同级列表项则继续，否则结束
+        var j = i + 1;
+        while (j < lines.length && !lines[j].trim()) j++;
+        if (j >= lines.length) break;
+        var nxt = RE_UL.exec(lines[j]) || RE_OL.exec(lines[j]);
+        if (!nxt || nxt[1].length < baseIndent) break;
+        if (nxt[1].length > baseIndent) { items[items.length - 1].block.push(''); i = j; continue; }
+        i = j; continue;
+      }
+      var m = RE_UL.exec(line) || RE_OL.exec(line);
+      if (m && m[1].length === baseIndent) {
+        items.push({ text: m[3], block: [] });
+        i++;
+        continue;
+      }
+      if (m && m[1].length < baseIndent) break;
+      if (m && m[1].length > baseIndent) { items[items.length - 1].block.push(line); i++; continue; }
+      // 续行
+      if (items.length) { items[items.length - 1].block.push('   ' + line.trim()); i++; continue; }
+      break;
+    }
+
+    var tag = ordered ? 'ol' : 'ul';
+    var out = '<' + tag + '>';
+    items.forEach(function (it) {
+      var inner = inline(it.text, opts);
+      if (it.block.length) {
+        var sub = blocks(it.block, opts);
+        // 去掉续行被包成段落时的 <p>（保持紧凑）
+        sub = sub.replace(/^<p>([\s\S]*?)<\/p>/, '$1');
+        inner += sub;
+      }
+      out += '<li>' + inner + '</li>';
+    });
+    out += '</' + tag + '>';
+    return { html: out, next: i };
+  }
+
+  function toHtml(text, opts) {
+    var parsed = parse(text);
+    usedIds = {};   /* 每个文件单独解析，锚点编号从头来 */
+    return blocks(parsed.body.split('\n'), opts || {});
+  }
+
+  var API = { parse: parse, toHtml: toHtml, inline: inline, esc: esc };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  global.MD = API;
+})(typeof window !== 'undefined' ? window : globalThis);

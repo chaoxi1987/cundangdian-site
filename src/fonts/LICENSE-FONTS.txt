@@ -1,0 +1,24 @@
+# 字体授权记录
+
+## 像素字体（UI 层）：Fusion Pixel Font（缝合像素字体）12px · 比例宽度 · 简体中文（zh_hans）
+
+- 作者：TakWolf（https://takwolf.com）
+- 项目主页：https://github.com/TakWolf/fusion-pixel-font
+- 下载版本：v2026.10.25（GitHub Releases：`fusion-pixel-font-12px-proportional-otf.woff2-v2026.10.25.zip`）
+- 授权：**SIL Open Font License 1.1**（允许免费商用、允许嵌入网页、允许子集化 / 修改后再分发）
+  - 授权原文：本目录 `fonts/OFL-fusion-pixel.txt`；OFL 官方说明：https://openfontlicense.org
+  - 授权页面：https://github.com/TakWolf/fusion-pixel-font/blob/master/LICENSE-OFL
+- 该字体合并了以下上游字体（均为 OFL 1.1 或兼容授权），原文见 `fonts/LICENSES/`：
+  - Ark Pixel Font（方舟像素字体）
+  - Cubic 11（俐方体11号）
+  - Galmuri
+- 保留字体名（Reserved Font Name）：OFL.txt 中未声明，子集化后无需改名。
+- 本站使用方式：用 fonttools `pyftsubset` 按页面实际用字做子集，输出 `fonts/fusion-pixel-12px-zh_hans-subset.woff2`（约 19KB，远低于 300KB 上限），本地自托管，不使用字体 CDN。
+- 注意：OFL 不允许**单独售卖**字体文件本身；随网站一起分发没有问题。新增页面用到新汉字时，需要重新跑一次子集化。
+
+上线前待办：到上面的授权页面截图留存（方案 v2 第二章第 3 条要求）。
+
+## 正文字体（正文层）
+
+系统字体栈：Source Han Sans SC / Noto Sans CJK SC / PingFang SC / Microsoft YaHei / system-ui。
+不打包任何字体文件，使用访客设备已安装的系统字体，无授权问题。

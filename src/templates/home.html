@@ -1,0 +1,79 @@
+<div class="layout">
+  <main id="main" class="main" tabindex="-1">
+    <section class="home-hero px-frame" aria-labelledby="hero-title">
+      <h1 class="home-hero__title" id="hero-title">{{TAGLINE}}</h1>
+      <p class="home-hero__sub">{{SUBLINE}}</p>
+      {{NEW_LINE}}
+
+      <div class="searchbar">
+        <label class="sr-only" for="site-search">站内搜索</label>
+        <span class="px-input-wrap px-frame px-frame--inset">
+          <span class="prompt" aria-hidden="true">&gt;</span>
+          <input class="px-input" id="site-search" type="search" placeholder="搜索分类、站点、文章：Steam、红警、装机…" autocomplete="off">
+        </span>
+        <span class="searchbar__count ui" aria-live="polite" hidden><span class="num" id="result-count">0</span> <span id="result-unit">个结果</span></span>
+      </div>
+      <noscript><p class="spec-note">筛选需要 JavaScript。不搜索也能用：下面的分类、站点清单和侧栏都是排好的，直接点就行。</p></noscript>
+
+      {{REC_SLOTS}}
+    </section>
+
+    <section id="recent" class="recent" hidden aria-labelledby="recent-h">
+      <h2 class="recent__label" id="recent-h">最近访问</h2>
+      <div class="recent__row" role="list"></div>
+      <button class="px-btn px-frame recent__clear" type="button" data-recent-clear>清空</button>
+    </section>
+
+    <nav class="cat-pills" id="cat-grid" aria-label="分类">
+      <a class="cat-pill cat-pill--start px-frame sel" href="start/" data-start="1">
+        <span class="px-orb px-orb--sm orb--mint" aria-hidden="true"><b>新</b></span>
+        <span class="cat-pill__name">新手入口</span>
+      </a>
+{{CAT_PILLS}}
+    </nav>
+    <p class="empty-state px-frame px-frame--inset" id="empty-state" hidden>没有找到匹配的分类或站点 · 换个关键词试试</p>
+
+    <div id="search-extra" class="search-extra" hidden>
+      <h2 class="label-tab">搜索结果</h2>
+      <div class="search-extra__group"><h3 class="search-extra__title">文章</h3><div class="search-extra__list" id="search-posts"></div></div>
+      <div class="search-extra__group"><h3 class="search-extra__title">工具</h3><div class="search-extra__list" id="search-tools"></div></div>
+    </div>
+
+    <div class="site-list-head">
+      <h2 class="label-tab" id="site-list-title">站点导航</h2>
+      <p class="site-list-head__meta">{{CAT_TOTAL}} 个分类 · {{SITE_COUNT}} 个站</p>
+    </div>
+    <div class="site-legend" aria-label="标记说明">
+{{LEGEND_BADGES}}
+      <span class="site-legend__note">全部为第三方网站，本站不提供游戏文件</span>
+    </div>
+    <div class="site-list" aria-labelledby="site-list-title">
+{{SITE_SECTIONS}}
+    </div>
+
+{{QUICK_LINKS}}
+
+{{AD_HOME_END}}
+  </main>
+
+  <aside class="side" aria-label="侧栏">
+    <details class="side-details" id="side" open>
+      <summary class="side-details__summary"><span class="side-details__label">今日小工具</span><span class="side-details__hint">展开 / 收起</span></summary>
+      <div class="side-inner">
+        <section class="side-block px-frame" aria-labelledby="side-tools">
+          <h2 class="label-tab" id="side-tools">今日小工具</h2>
+{{SIDE_TOOLS}}
+{{SIDE_NOTICE}}
+        </section>
+
+        <section class="side-block px-frame" aria-labelledby="side-posts">
+          <h2 class="label-tab" id="side-posts">最新文章</h2>
+{{LATEST_POSTS}}
+          <a class="side-more ui" href="{{ROOT}}blog/">全部文章 ›</a>
+        </section>
+
+{{SIDE_AD}}
+      </div>
+    </details>
+  </aside>
+</div>

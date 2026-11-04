@@ -1,0 +1,37 @@
+<form class="tool-form" id="sc-form" novalidate>
+  <div class="tool-row">
+    <div class="field">
+      <label for="s-size">屏幕尺寸（英寸）</label>
+      <input class="px-input" id="s-size" type="number" inputmode="decimal" min="5" max="120" step="0.1" value="27">
+    </div>
+    <div class="field">
+      <label for="s-res">分辨率</label>
+      <select class="px-input" id="s-res">
+        <option value="1920x1080">1920×1080（FHD）</option>
+        <option value="2560x1440" selected>2560×1440（2K）</option>
+        <option value="3440x1440">3440×1440（带鱼屏）</option>
+        <option value="3840x2160">3840×2160（4K）</option>
+        <option value="1280x720">1280×720（HD）</option>
+        <option value="2560x1600">2560×1600（16:10）</option>
+        <option value="custom">自定义</option>
+      </select>
+    </div>
+    <div class="field" id="s-custom-wrap" hidden>
+      <label for="s-custom">自定义宽 × 高</label>
+      <input class="px-input" id="s-custom" type="text" placeholder="例如 2880x1800">
+    </div>
+  </div>
+  <div class="tool-actions">
+    <button class="px-btn px-frame px-btn--primary" type="submit">算一下</button>
+    <button class="px-btn px-frame" type="button" id="s-add">加入对比（最多 3 块）</button>
+    <button class="px-btn px-frame" type="button" id="s-clear">清空对比</button>
+    <button class="px-btn px-frame" type="button" id="s-copy">复制这组参数的链接</button>
+  </div>
+  <p class="tool-hint" id="s-copy-hint" hidden>链接已复制，发给别人也能打开这一组对比。</p>
+</form>
+
+<div class="tool-out" id="s-out" aria-live="polite">
+  <p class="spec-note">填尺寸和分辨率，点「算一下」。</p>
+</div>
+
+<script src="../../assets/js/tools/screen.js" defer></script>

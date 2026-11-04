@@ -1,0 +1,4 @@
+﻿const https=require('https');const UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36';
+const list=[['新浪游戏','https://games.sina.com.cn/'],['腾讯游戏','https://games.qq.com/'],['网易游戏','https://play.163.com/'],['178游戏网','https://www.178.com/'],['巴哈姆特','https://www.gamer.com.tw/'],['游侠网攻略','https://www.ali213.net/zhinan/']];
+function probe(u){return new Promise(r=>{const q=https.request(u,{method:'GET',headers:{'user-agent':UA,accept:'text/html'},timeout:9000},s=>{r({code:s.statusCode,loc:s.headers.location||''});s.destroy();});q.on('timeout',()=>{q.destroy();r({code:'TIMEOUT'})});q.on('error',e=>r({code:'ERR',err:e.code}));q.end();});}
+(async()=>{for(const [n,u] of list){const x=await probe(u);console.log([n,u,x.code,x.loc,x.err||''].join(' | '));}})();

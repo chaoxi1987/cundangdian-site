@@ -1,0 +1,40 @@
+<p class="pad-hint" id="k-hint">在下面这块键位图上敲键盘就行，按到的键会亮。用来验键盘有没有坏键、能同时按下几个键（防冲突）、以及鼠标左中右和侧键是否都还灵。</p>
+
+<section class="kb" aria-labelledby="k-kb-title">
+  <h3 class="pad-sub" id="k-kb-title">键盘 <span class="pad-sub__n" id="k-count">0 键按下</span>
+    <button class="px-btn px-frame kb-reset" type="button" id="k-reset">清零</button></h3>
+  <div class="kb-board" id="k-board"></div>
+</section>
+
+<div class="kb-cols">
+  <section class="kb-info" aria-labelledby="k-info-title">
+    <h3 class="pad-sub" id="k-info-title">最近一次</h3>
+    <dl class="kb-read">
+      <dt>按键</dt><dd id="k-key">—</dd>
+      <dt>物理位置 code</dt><dd id="k-code">—</dd>
+      <dt>同时按下最多</dt><dd id="k-max">0 键</dd>
+    </dl>
+    <p class="pad-note" id="k-note">同时按 6 个以上还能全亮，说明这把键盘不冲突（或者至少常用的几个键不冲突）。</p>
+  </section>
+
+  <section class="kb-info" aria-labelledby="k-mouse-title">
+    <h3 class="pad-sub" id="k-mouse-title">鼠标</h3>
+    <div class="kb-mouse" id="k-mouse">
+      <span class="kb-mbtn" data-b="0">左键</span>
+      <span class="kb-mbtn" data-b="1">中键</span>
+      <span class="kb-mbtn" data-b="2">右键</span>
+      <span class="kb-mbtn" data-b="3">侧键 1</span>
+      <span class="kb-mbtn" data-b="4">侧键 2</span>
+    </div>
+    <dl class="kb-read">
+      <dt>双击间隔</dt><dd id="k-dbl">点两下看看</dd>
+      <dt>滚轮</dt><dd id="k-wheel">滚一下看看</dd>
+    </dl>
+  </section>
+</div>
+
+<div class="tool-out" id="k-out" aria-live="polite">
+  <p class="spec-note">全部在本机跑，按键不会被上传，也不会被记录成文字。</p>
+</div>
+
+<script src="../../assets/js/tools/key.js" defer></script>

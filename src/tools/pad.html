@@ -1,0 +1,33 @@
+<p class="pad-hint" id="p-hint">把手柄插上（USB 或蓝牙），然后<b>按一下手柄上的任意键</b>。浏览器要等你按过才认这个设备，这是安全限制，不是站的问题。</p>
+
+<div class="pad-body" id="p-body" hidden>
+  <div class="pad-head">
+    <div>
+      <p class="pad-head__name" id="p-name">未识别</p>
+      <p class="pad-head__meta" id="p-meta"></p>
+    </div>
+    <div class="pad-head__acts">
+      <button class="px-btn px-frame" type="button" id="p-rumble">试一下震动</button>
+      <button class="px-btn px-frame" type="button" id="p-reset">清零</button>
+    </div>
+  </div>
+
+  <div class="pad-grid">
+    <section class="pad-btn-area" aria-labelledby="p-btn-title">
+      <h3 class="pad-sub" id="p-btn-title">按键 <span class="pad-sub__n" id="p-btn-count">0 / 18</span></h3>
+      <div class="pad-keys" id="p-keys"></div>
+    </section>
+
+    <section class="pad-axis-area" aria-labelledby="p-axis-title">
+      <h3 class="pad-sub" id="p-axis-title">摇杆与扳机</h3>
+      <div class="pad-axes" id="p-axes"></div>
+      <p class="pad-note" id="p-drift">松手后看这里：漂移超过 0.08 说明摇杆开始老化了。</p>
+    </section>
+  </div>
+</div>
+
+<div class="tool-out" id="p-out" aria-live="polite">
+  <p class="spec-note">没有手柄也能看这页：它能测按键是否响应、摇杆是否漂移、扳机行程是否线性、震动马达是否还转。</p>
+</div>
+
+<script src="../../assets/js/tools/pad.js" defer></script>

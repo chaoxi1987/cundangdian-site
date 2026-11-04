@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="{{DEFAULT_THEME}}" data-palette="{{DEFAULT_PALETTE}}" data-motion="on"{{ATTR_ROOT}}{{ATTR_ANALYTICS}}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+{{SITE_DOMAIN}}
+{{CANONICAL_TAG}}
+{{ROBOTS}}
+<!-- P2-6：明暗各一份，site.js 切主题时按 media 同步 -->
+<meta name="theme-color" content="#e4e2f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14121f" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:type" content="{{OG_TYPE}}">
+<meta property="og:url" content="{{OG_URL}}">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ROOT}}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ROOT}}assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ROOT}}assets/img/icon-192.png">
+<!-- 配色 / 日夜 / 动画在渲染前写入，避免闪白（FOUC） -->
+<script>
+(function(){var d=document.documentElement,t,p,m;
+try{t=localStorage.getItem('gba-theme');p=localStorage.getItem('gba-palette');m=localStorage.getItem('gba-motion');}catch(e){}
+d.setAttribute('data-theme',t==='dark'?'dark':(t==='light'?'light':'{{DEFAULT_THEME}}'));
+d.setAttribute('data-palette',/^(teal|indigo|candy)$/.test(p)?p:'{{DEFAULT_PALETTE}}');
+var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mo=r?'off':(m==='off'?'off':'on');
+d.setAttribute('data-motion',mo);
+if(mo==='on'){d.classList.add('is-booting');
+/* 兜底：site.js 挂了也要把载入遮罩撤掉，否则整页被盖住 */
+setTimeout(function(){d.classList.remove('is-booting')},2500);}})();
+</script>
+<link rel="stylesheet" href="{{ROOT}}assets/css/font-face.css?v={{VERSION}}">
+<link rel="stylesheet" href="{{ROOT}}assets/css/components.css?v={{VERSION}}">
+<link rel="stylesheet" href="{{ROOT}}assets/css/palettes.css?v={{VERSION}}">
+<link rel="stylesheet" href="{{ROOT}}assets/css/site.css?v={{VERSION}}">
+{{EXTRA_HEAD}}
+</head>
+<body class="{{BODY_CLASS}}">
+<div class="boot-scan" aria-hidden="true"></div>
+{{SPRITE}}
+<a class="skip-link px-btn px-frame" href="#main">跳到主要内容</a>
+
+<div class="screen">
+  <header class="topbar">
+    <a class="brand sel" href="{{ROOT}}index.html" aria-label="{{SITE_NAME}} · 返回首页">
+      <img class="brand__logo" alt="{{SITE_NAME}}" width="524" height="120"
+        src="{{ROOT}}assets/img/logo-header.png"
+        data-src-light="{{ROOT}}assets/img/logo-header.png"
+        data-src-dark="{{ROOT}}assets/img/logo-header-dark.png">
+      <script>(function(){var i=document.currentScript.previousElementSibling;if(i&&document.documentElement.getAttribute('data-theme')==='dark'){i.src=i.getAttribute('data-src-dark')||i.src;}})();</script>
+    </a>
+    {{TABS}}
+    <div class="topbar__links">
+      <form class="mini-search" action="{{ROOT}}index.html" method="get">
+        <label class="sr-only" for="top-search">站内搜索</label>
+        <input id="top-search" class="mini-search__input" type="search" name="q" placeholder="搜索" autocomplete="off">
+        <button class="sr-only" type="submit">搜索</button>
+      </form>
+      <a class="topbar__link topbar__link--blog sel" href="{{ROOT}}blog/">文章</a>
+      <a class="topbar__link sel" href="{{ROOT}}tools/">工具</a>
+    </div>
+  </header>
+
+  {{CONTENT}}
+
+  <footer class="statusbar">
+    <span class="seg seg--on">Link Start</span>
+    <span class="seg seg--hide-sm">Tools Ready</span>
+    <span class="seg seg--hide-sm">Navi On</span>
+    <div class="switcher" role="group" aria-label="配色切换">
+      <span class="switcher__label">配色</span>
+      <button class="seg seg--btn sel" type="button" data-palette-btn="teal" aria-pressed="false"><span class="pal-dot pal-dot--teal" aria-hidden="true"></span>青绿</button>
+      <button class="seg seg--btn sel" type="button" data-palette-btn="indigo" aria-pressed="true"><span class="pal-dot pal-dot--indigo" aria-hidden="true"></span>靛紫</button>
+      <button class="seg seg--btn sel" type="button" data-palette-btn="candy" aria-pressed="false"><span class="pal-dot pal-dot--candy" aria-hidden="true"></span>糖果</button>
+    </div>
+    <div class="switcher" role="group" aria-label="日夜切换">
+      <button class="seg seg--btn sel" type="button" data-theme-btn="light" aria-pressed="true">☀ 日间</button>
+      <button class="seg seg--btn sel" type="button" data-theme-btn="dark" aria-pressed="false">☾ 夜间</button>
+    </div>
+    <!-- 2026-11-03：动画 / 音效 / 新标签这三个开关挪进「设置」面板，
+         底栏只留一个入口。底栏原来 11 个控件，压到 9 个，且三个开关
+         不再是每页都占位置的常驻按钮。 -->
+    <button class="seg seg--btn sel" type="button" data-sheet="theme">设置</button>
+  </footer>
+
+  <div class="pagefoot">
+    <p class="pagefoot__line">本站仅提供导航与工具服务，不提供、不存储任何游戏文件。</p>
+    <nav class="pagefoot__links" aria-label="页脚导航">
+      <a href="{{ROOT}}start/">新手从这里开始</a>
+      <a href="{{ROOT}}about/">关于</a>
+      <a href="{{ROOT}}disclaimer/">免责声明</a>
+      <a href="{{ROOT}}privacy/">隐私说明</a>
+      <a href="{{ROOT}}rules/">收录规则</a>
+      <a href="{{ROOT}}changelog/">更新日志</a>
+      <a href="{{ROOT}}blog/">文章</a>
+      <a href="{{ROOT}}tools/">工具</a>
+      {{PICKS_LINK}}
+    </nav>
+    <p class="pagefoot__meta">{{ICP}}{{PSB}}{{FOOT_MAIL}}<span class="pagefoot__copy">© {{YEAR}} {{SITE_NAME}}</span></p>
+  </div>
+</div>
+
+<!-- 手机端底部栏 -->
+<nav class="bottombar" aria-label="快捷导航">
+  <a class="bottombar__btn sel" href="{{ROOT}}index.html#cat-grid" data-sheet="cats"><span class="bottombar__ico" aria-hidden="true">▦</span><span>分类</span></a>
+  <a class="bottombar__btn sel" href="{{ROOT}}index.html#site-search" data-focus-search><span class="bottombar__ico" aria-hidden="true">⌕</span><span>搜索</span></a>
+  <a class="bottombar__btn sel" href="{{ROOT}}tools/"><span class="bottombar__ico" aria-hidden="true">★</span><span>工具</span></a>
+  <a class="bottombar__btn sel" href="{{ROOT}}blog/"><span class="bottombar__ico" aria-hidden="true">▤</span><span>文章</span></a>
+  <a class="bottombar__btn sel" href="#theme-sheet" data-sheet="theme"><span class="bottombar__ico" aria-hidden="true">◐</span><span>主题</span></a>
+</nav>
+
+<dialog class="sheet" id="cats-sheet" aria-label="全部分类">
+  <div class="sheet__box">
+    <div class="sheet__head"><span>全部分类</span><button class="px-btn px-frame" type="button" data-sheet-close>关闭</button></div>
+    <div class="sheet__body">
+      <div class="sheet__grid">
+{{CAT_SHEET}}
+      </div>
+      <a class="px-btn px-frame sheet__wide" href="{{ROOT}}tools/">全部工具 ›</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="theme-sheet" aria-label="配色、日夜与音效">
+  <div class="sheet__box">
+    <div class="sheet__head"><span>配色 · 日夜 · 开关</span><button class="px-btn px-frame" type="button" data-sheet-close>关闭</button></div>
+    <div class="sheet__body">
+      <div class="switcher switcher--sheet" role="group" aria-label="配色切换">
+        <button class="seg seg--btn sel" type="button" data-palette-btn="teal" aria-pressed="false"><span class="pal-dot pal-dot--teal" aria-hidden="true"></span>青绿</button>
+        <button class="seg seg--btn sel" type="button" data-palette-btn="indigo" aria-pressed="true"><span class="pal-dot pal-dot--indigo" aria-hidden="true"></span>靛紫</button>
+        <button class="seg seg--btn sel" type="button" data-palette-btn="candy" aria-pressed="false"><span class="pal-dot pal-dot--candy" aria-hidden="true"></span>糖果</button>
+      </div>
+      <div class="switcher switcher--sheet" role="group" aria-label="日夜切换">
+        <button class="seg seg--btn sel" type="button" data-theme-btn="light" aria-pressed="true">☀ 日间</button>
+        <button class="seg seg--btn sel" type="button" data-theme-btn="dark" aria-pressed="false">☾ 夜间</button>
+      </div>
+      <div class="switcher switcher--sheet" role="group" aria-label="音效开关">
+        <button class="seg seg--btn sel" type="button" data-sfx-toggle aria-pressed="true">音效 <span class="label">开</span></button>
+        <span class="switcher__label">点击时发出掌机音</span>
+      </div>
+      <!-- 2026-11-03：从底栏挪进来的三个开关。id 没变，site.js / sfx.js 照旧绑定。 -->
+      <div class="switcher switcher--sheet" role="group" aria-label="页面开关">
+        <button class="seg seg--btn sel" id="motion-toggle" type="button" aria-pressed="true">动画 <span class="label">开</span></button>
+        <button class="seg seg--btn sel" id="link-target-toggle" type="button" aria-pressed="true">新标签 <span class="label">开</span></button>
+        <span class="switcher__label">外链默认在新标签打开</span>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+{{PROMO_MODAL}}
+
+{{EXTRA_BODY}}
+{{ANALYTICS}}
+<script src="{{ROOT}}assets/js/sfx.js?v={{VERSION}}" defer></script>
+<script src="{{ROOT}}assets/js/site.js?v={{VERSION}}" defer></script>
+</body>
+</html>

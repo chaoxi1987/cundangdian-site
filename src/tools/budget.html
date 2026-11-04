@@ -1,0 +1,32 @@
+<form class="tool-form" id="budget-form" novalidate>
+  <div class="tool-row">
+    <div class="field">
+      <label for="b-budget">总预算（元）</label>
+      <input class="px-input" id="b-budget" type="number" inputmode="numeric" min="1500" max="50000" step="100" value="6000">
+    </div>
+    <div class="field">
+      <label for="b-use">主要用途</label>
+      <select class="px-input" id="b-use"></select>
+    </div>
+    <div class="field">
+      <label for="b-monitor">显示器与外设</label>
+      <select class="px-input" id="b-monitor">
+        <option value="no">还没有，预算要留出来</option>
+        <option value="yes">已经有了，不用算</option>
+      </select>
+    </div>
+  </div>
+  <p class="tool-hint" id="b-hint">预算范围 1500–50000 元。分配比例来自公开装机指南的常见区间，仅供参考。</p>
+  <div class="tool-actions">
+    <button class="px-btn px-frame px-btn--primary" type="submit">开始分配</button>
+    <a class="px-btn px-frame" href="../build/">直接去配配置单</a>
+    <button class="px-btn px-frame" type="button" id="b-copy">复制这组参数的链接</button>
+  </div>
+  <p class="tool-hint" id="b-copy-hint" hidden>链接已复制，对方打开看到的就是这一组数。</p>
+</form>
+
+<div class="tool-out" id="b-out" aria-live="polite">
+  <p class="spec-note">填好预算和用途，点「开始分配」。</p>
+</div>
+
+<script src="../../assets/js/tools/budget.js" defer></script>

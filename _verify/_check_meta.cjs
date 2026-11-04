@@ -1,0 +1,12 @@
+const fs = require('fs');
+const dir = 'F:/AI/网站/网站项目/dist';
+const idx = fs.readFileSync(dir + '/index.html', 'utf8');
+const pick = (re) => { const m = idx.match(re); return m ? m[0] : '(无)'; };
+console.log('canonical:', pick(/<link rel="canonical"[^>]*>/));
+console.log('og:url   :', pick(/<meta property="og:url"[^>]*>/));
+console.log('og:image :', pick(/<meta property="og:image"[^>]*>/));
+console.log('robots   :', pick(/<meta name="robots"[^>]*>/));
+console.log('--- robots.txt ---');
+console.log(fs.readFileSync(dir + '/robots.txt', 'utf8').trim());
+console.log('--- sitemap 前 5 行 ---');
+console.log(fs.readFileSync(dir + '/sitemap.xml', 'utf8').split('\n').slice(0, 5).join('\n'));

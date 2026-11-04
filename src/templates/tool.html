@@ -1,0 +1,29 @@
+<main class="page-wrap" id="main" tabindex="-1">
+  <nav class="crumb ui" aria-label="位置导航">
+    <a href="{{ROOT}}index.html">首页</a> <span aria-hidden="true">›</span>
+    <a href="{{ROOT}}tools/">工具</a> <span aria-hidden="true">›</span>
+    <span aria-current="page">{{TOOL_TITLE}}</span>
+  </nav>
+
+  <header class="page-hero">
+    <p class="page-hero__kicker ui">{{TOOL_KICKER}}</p>
+    <h1 class="page-hero__title">{{TOOL_TITLE}}</h1>
+    <p class="page-hero__intro">{{TOOL_DESC}}</p>
+  </header>
+
+  <section class="tool-panel px-frame panel">
+    <noscript><p class="body-text tool-noscript">这个工具需要开启 JavaScript 才能计算。页面下方的相关链接仍然可以点击。</p></noscript>
+{{TOOL_BODY}}
+  </section>
+
+{{AD_TOOL}}
+
+  <section class="cat-rel" aria-labelledby="tool-rel">
+    <h2 class="label-tab" id="tool-rel">相关</h2>
+    <div class="mini-grid">
+{{TOOL_RELATED}}
+    </div>
+  </section>
+
+  <p class="spec-note tool-note">{{TOOL_NOTE}}</p>
+</main>

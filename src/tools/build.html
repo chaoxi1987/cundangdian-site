@@ -1,0 +1,83 @@
+<div class="tool-split tool-split--build">
+  <form class="tool-form" id="build-form" novalidate>
+    <div class="field">
+      <label for="k-name">配置名称</label>
+      <input class="px-input" id="k-name" type="text" maxlength="14" placeholder="例如：6000 元游戏机">
+    </div>
+
+    <div class="kit">
+      <div class="kit-head" aria-hidden="true"><span>配件</span><span>型号</span><span>价格</span></div>
+
+      <div class="kit-row">
+        <label class="kit-row__label" for="k-cpu">CPU</label>
+        <select class="px-input" id="k-cpu"></select>
+        <input class="px-input" id="k-price-cpu" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+      </div>
+      <div class="kit-row">
+        <label class="kit-row__label" for="k-gpu">显卡</label>
+        <select class="px-input" id="k-gpu"></select>
+        <input class="px-input" id="k-price-gpu" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+      </div>
+      <div class="kit-row">
+        <label class="kit-row__label" for="k-mb">主板</label>
+        <select class="px-input" id="k-mb"></select>
+        <input class="px-input" id="k-price-mb" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+      </div>
+      <div class="kit-row">
+        <label class="kit-row__label" for="k-mem">内存</label>
+        <select class="px-input" id="k-mem"></select>
+        <input class="px-input" id="k-price-mem" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+      </div>
+      <div class="kit-row">
+        <label class="kit-row__label" for="k-ssd">硬盘</label>
+        <select class="px-input" id="k-ssd"></select>
+        <input class="px-input" id="k-price-ssd" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+      </div>
+      <div class="kit-row">
+        <label class="kit-row__label" for="k-psu">电源</label>
+        <select class="px-input" id="k-psu"></select>
+        <input class="px-input" id="k-price-psu" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+      </div>
+      <div class="kit-row">
+        <label class="kit-row__label" for="k-cooler">散热</label>
+        <select class="px-input" id="k-cooler"></select>
+        <input class="px-input" id="k-price-cooler" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+      </div>
+      <div class="kit-row">
+        <label class="kit-row__label" for="k-case">机箱</label>
+        <select class="px-input" id="k-case"></select>
+        <input class="px-input" id="k-price-case" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+      </div>
+    </div>
+
+    <p class="tool-hint">价格留空就不计入合计。站内不存价格，自己填当时看到的价就行。选完会自动检查接口、内存类型、板型和散热。</p>
+    <div class="tool-actions">
+      <button class="px-btn px-frame px-btn--primary" type="submit">生成配置单</button>
+      <a class="px-btn px-frame" href="../budget/">先分预算</a>
+      <a class="px-btn px-frame" href="../psu/">单独算电源</a>
+    </div>
+  </form>
+
+  <div class="tool-preview">
+    <div class="tool-badges" id="k-badges" aria-live="polite"></div>
+    <button class="share-shot" id="k-zoom" type="button" aria-label="放大查看配置单图片">
+      <img class="share-preview" id="k-preview" alt="配置单分享图预览" width="1080" height="1440">
+      <span class="share-shot__hint ui">点一下看大图</span>
+    </button>
+    <p class="spec-note">竖版 1080×1440，微信、QQ、论坛都能直接发，图上不含任何厂商商标。</p>
+    <div class="tool-actions">
+      <button class="px-btn px-frame" type="button" id="k-download">下载图片</button>
+      <button class="px-btn px-frame" type="button" id="k-copyimg">复制图片</button>
+      <button class="px-btn px-frame" type="button" id="k-copy">复制文字版</button>
+      <button class="px-btn px-frame" type="button" id="k-share">复制分享链接</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="k-light" hidden role="dialog" aria-modal="true" aria-label="配置单大图">
+  <img id="k-light-img" alt="配置单大图" width="1080" height="1440" decoding="async">
+  <p class="lightbox__tip ui">点空白处关闭</p>
+</div>
+
+<canvas id="k-canvas" width="1080" height="1440" hidden></canvas>
+<script src="../../assets/js/tools/build.js" defer></script>

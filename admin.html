@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN" data-palette="indigo" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>站点数据后台 · 存档点</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="src/css/palettes.css">
+<link rel="stylesheet" href="src/css/components.css">
+<link rel="stylesheet" href="src/css/site.css">
+<link rel="stylesheet" href="src/css/admin.css">
+</head>
+<body class="adm-body">
+
+<div class="adm-shell" id="app">
+
+  <header class="adm-head">
+    <div class="adm-head__brand">
+      <h1>站点数据后台</h1>
+      <span class="adm-head__dir"><b id="dirName">未打开文件夹</b><i id="dirtyDot" class="dot-dirty" hidden title="有改动没保存"></i></span>
+    </div>
+    <div class="adm-head__acts">
+      <span class="badge badge--ok" id="errCount" title="错误（必须改）">0</span>
+      <span class="badge badge--ok" id="warnCount" title="提示（建议看）">0</span>
+      <button type="button" class="px-btn px-frame" id="openBtn">打开项目文件夹</button>
+      <button type="button" class="px-btn px-frame" id="undoBtn" title="Ctrl+Z">撤销</button>
+      <button type="button" class="px-btn px-frame" id="exportBtn">导出草稿</button>
+      <a class="px-btn px-frame" href="生成网站.html" target="_blank" title="改完数据后，去这一页把 dist 重新生成出来">生成网站 ↗</a>
+      <button type="button" class="px-btn px-btn--primary" id="saveBtn" title="Ctrl+S">保存</button>
+    </div>
+  </header>
+
+  <div class="adm-hintbar">
+    <span>改完点「保存」，会先写一份到 <code>backup/</code> 再写回原文件，只留最近 20 份。</span>
+    <span id="saveHint" class="ui"></span>
+  </div>
+
+  <nav class="adm-tabs" role="tablist">
+    <button type="button" class="adm-tab" data-tab="cats" aria-current="true">分类</button>
+    <button type="button" class="adm-tab" data-tab="sites">站点</button>
+    <button type="button" class="adm-tab" data-tab="hw">硬件数据</button>
+    <button type="button" class="adm-tab" data-tab="hh">掌机数据</button>
+    <button type="button" class="adm-tab" data-tab="posts">文章</button>
+    <button type="button" class="adm-tab" data-tab="settings">设置</button>
+    <button type="button" class="adm-tab" data-tab="issues">检查</button>
+  </nav>
+
+  <main class="adm-main">
+
+    <section class="adm-pane" data-pane="cats">
+      <div class="cat-wrap">
+        <aside class="cat-side">
+          <div class="cat-side__bar">
+            <span class="ui">类目（拖动可排序）</span>
+            <button type="button" class="mini" id="addCatBtn">+ 新增</button>
+          </div>
+          <ul class="cat-list" id="catLeft"></ul>
+          <div class="cat-side__foot">
+            <p class="adm-muted">历史</p>
+            <div id="historyBox"></div>
+          </div>
+        </aside>
+        <div class="cat-main" id="catForm"></div>
+      </div>
+    </section>
+
+    <section class="adm-pane" data-pane="sites" hidden>
+      <div id="sitePane"></div>
+    </section>
+
+    <section class="adm-pane" data-pane="hw" hidden>
+      <div id="hwPane"></div>
+    </section>
+
+    <section class="adm-pane" data-pane="hh" hidden>
+      <div id="hhPane"></div>
+    </section>
+
+    <section class="adm-pane" data-pane="posts" hidden>
+      <div id="postPane"></div>
+    </section>
+
+    <section class="adm-pane" data-pane="settings" hidden>
+      <div id="setPane"></div>
+    </section>
+
+    <section class="adm-pane" data-pane="issues" hidden>
+      <h2 class="adm-sub">检查结果</h2>
+      <p class="adm-hint">错误必须改完才能保存；提示可以不管，但建议看一眼。</p>
+      <div id="issueAll" class="issue-list"></div>
+    </section>
+
+  </main>
+
+  <div class="adm-lock" id="lock">
+    <div class="adm-lock__box px-frame">
+      <h2>先打开项目文件夹</h2>
+      <p class="body-text">点下面的按钮，选 <code>网站项目</code> 这一层（里面有 <code>config.json</code> 和 <code>sites.json</code>）。</p>
+      <p class="body-text">浏览器会问「是否允许修改文件」，点允许。改动只在本地，不会上传。</p>
+      <p class="adm-muted">需要 Chrome 或 Edge。Safari 和 Firefox 不支持这个能力。</p>
+      <button type="button" class="px-btn px-frame" id="lockOpen">选文件夹</button>
+    </div>
+  </div>
+
+</div>
+
+<dialog class="adm-dialog" id="admDialog">
+  <h2 id="dlgTitle"></h2>
+  <p class="adm-muted" id="dlgNote"></p>
+  <select class="inp" id="dlgSel"></select>
+  <div class="adm-dialog__acts">
+    <button type="button" class="px-btn" id="dlgCancel">算了</button>
+    <button type="button" class="px-btn px-frame px-btn--primary" id="dlgOk">确定</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script src="tools/validate.js"></script>
+<script src="tools/icons.js"></script>
+<script src="src/js/admin/core.js"></script>
+<script src="src/js/admin/cats.js"></script>
+<script src="src/js/admin/sites.js"></script>
+<script src="src/js/admin/data.js"></script>
+<script src="src/js/admin/posts.js"></script>
+<script src="src/js/admin/settings.js"></script>
+<script>
+(function () {
+  var ADM = window.ADM;
+  if (!ADM) return;
+  ADM.boot();
+
+  // 包一层：打开成功后收起「先打开文件夹」遮罩
+  var raw = ADM.openDir;
+  ADM.openDir = async function () {
+    await raw();
+    if (ADM.loaded) {
+      var lock = document.getElementById('lock');
+      if (lock) lock.hidden = true;
+    }
+  };
+})();
+</script>
+</body>
+</html>

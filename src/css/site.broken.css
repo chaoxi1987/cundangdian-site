@@ -1,0 +1,1497 @@
+/* 鍙樹綋 E 路 棣栭〉甯冨眬銆屽瓨妗ｇ偣銆嶏細娴呯伆闈?LCD 灞?+ 娣″儚绱犵綉鏍?+ 闈掕壊杈规 + 濂舵补榛勬爣绛?
+   铻嶅悎 A 鐨勭粡鍏搁潚缁夸笌 D 鐨勫渾娑﹂樁姊鍍忕礌鍥炬爣銆傞粯璁ゆ祬鑹诧紝鍙︽湁娣辫壊銆?*/
+/* 棰滆壊鍙橀噺瑙?css/palettes-e.css锛? 濂楅厤鑹?脳 鏃ラ棿 / 澶滈棿锛岀敱 tools/palettes-e.py 鐢熸垚锛?*/
+:root { --px: 4px; --orb: polygon(33.333% 0.000%, 66.667% 0.000%, 66.667% 8.333%, 83.333% 8.333%, 83.333% 16.667%, 91.667% 16.667%, 91.667% 33.333%, 100.000% 33.333%, 100.000% 66.667%, 91.667% 66.667%, 91.667% 83.333%, 83.333% 83.333%, 83.333% 91.667%, 66.667% 91.667%, 66.667% 100.000%, 33.333% 100.000%, 33.333% 91.667%, 16.667% 91.667%, 16.667% 83.333%, 8.333% 83.333%, 8.333% 66.667%, 0.000% 66.667%, 0.000% 33.333%, 8.333% 33.333%, 8.333% 16.667%, 16.667% 16.667%, 16.667% 8.333%, 33.333% 8.333%); }
+
+/* ---------- 灞忓箷澶栧３ ---------- */
+body { background: var(--bezel); padding: 12px; }
+.screen {
+  max-width: 1400px; margin: 4px auto; min-height: calc(100vh - 32px);
+  display: grid; grid-template-rows: auto 1fr auto;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 8px 8px,
+    var(--bg);
+  box-shadow: 0 -4px 0 0 var(--line), 0 4px 0 0 var(--line), -4px 0 0 0 var(--line), 4px 0 0 0 var(--line),
+    inset 4px 4px 0 0 var(--lo);
+}
+.skip-link { position: absolute; left: 16px; top: -80px; z-index: 50; background: var(--panel); }
+.skip-link:focus { top: 16px; }
+.main:focus { outline: none; }
+
+/* ---------- 鍦嗘鼎鍍忕礌鍥炬爣 ---------- */
+.pxi-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.pxi { width: 24px; height: 24px; flex: none; shape-rendering: crispEdges; display: inline-block; vertical-align: middle; color: var(--icon-main); }
+.pi-o { fill: currentColor; } .pi-hi { fill: var(--icon-hi); } .pi-ink { fill: var(--icon-ink); }
+.px-orb { position: relative; width: 48px; height: 48px; display: inline-grid; place-items: center; clip-path: var(--orb); background: var(--line); flex: none; }
+.px-orb::before { content: ""; position: absolute; inset: 4px; clip-path: var(--orb); background: var(--orb-c, var(--c-teal)); }
+.px-orb .pxi { position: relative; }
+.px-orb--sm { width: 36px; height: 36px; }
+.px-orb--sm::before { inset: 3px; }
+.px-orb--xs { width: 22px; height: 22px; }
+.px-orb--xs::before { inset: 2px; }
+.px-orb--xs .pxi { width: 13px; height: 13px; }
+.cat-card__orb { width: 32px; height: 32px; flex: 0 0 auto; }
+.cat-card__orb::before { inset: 4px; }
+.cat-card__orb .pxi { width: 18px; height: 18px; }
+.orb--teal { --orb-base: var(--c-teal); } .orb--yellow { --orb-base: var(--c-yellow); } .orb--mint { --orb-base: var(--c-mint); }
+.orb--sky { --orb-base: var(--c-sky); } .orb--coral { --orb-base: var(--c-coral); } .orb--grape { --orb-base: var(--c-grape); }
+/* 鍥炬爣搴曡壊缁熶竴浠?--orb-base 鍙栵紱绔欑偣鍗″啀鎸?tone-* 寰€涓嬫贩锛屾墍浠ヤ袱鑰呯殑 --orb-c 蹇呴』鍚屾簮 */
+.px-orb, .qlink__ico, .site-card__ico { --orb-c: var(--orb-base, var(--c-teal)); }
+
+/* ---------- 椤舵爮 ---------- */
+.topbar {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  padding: 12px 20px; background: var(--bar);
+  box-shadow: 0 4px 0 0 var(--line), 0 8px 0 0 var(--lo);
+  margin-bottom: 8px;
+}
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--fg); }
+.brand__logo { height: 40px; width: auto; display: block; flex: none; }
+.brand__text { font-family: var(--font-ui); font-size: 36px; line-height: 1; -webkit-font-smoothing: none;
+  color: var(--fg); text-shadow: 3px 3px 0 var(--c-teal); white-space: nowrap; }
+/* 椤电涓嶈嚜宸辨í鍚戞粴鍔細婧㈠嚭鏃舵暣缁勬崲鍒颁笅涓€琛岋紙.topbar 鏈韩 flex-wrap锛夈€?
+   鍘熸潵杩欓噷鍐欎簡 overflow-x:auto锛岀粨鏋滈〉绛惧湪绐勪竴鐐圭殑绐楀彛涓嬫案杩滃樊鍗佸嚑鍍忕礌锛?
+   鏍囬鏍忎笅鏂逛細鎸備竴鏉″彲鎷栧姩鐨勬粴鍔ㄦ潯銆?
+   2026-11-03锛?.10 绗?6 鏉★級锛氶〉绛炬敼鎴愬拰鍒嗙被鍚嶄竴鏍烽暱锛堛€屾姌鎵ｅ彶浣庛€嶈€屼笉鏄€屾姌鎵ｃ€嶏級锛?
+   12 涓〉绛句竴琛屾斁涓嶄笅浜嗭紝鎵€浠ュ厑璁哥粍鍐呮崲琛屸€斺€斿畞鍙鍗犱竴琛岋紝涔熶笉璁╂暣椤垫í鍚戞孩鍑恒€?
+   1000 浠ヤ笅鍙︽湁涓€濂楁í婊戣鍒欙紙瑙佷笅闈㈢殑 @media锛夛紝閭ｉ噷淇濇寔涓€琛屻€?*/
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; row-gap: 2px; }
+.tab {
+  appearance: none; border: 0; cursor: pointer;
+  font-family: var(--font-ui); font-size: 24px; line-height: 1; -webkit-font-smoothing: none;
+  color: var(--fg); background: transparent; padding: 10px 10px; white-space: nowrap;
+}
+.tab:hover { background: var(--inset); }
+/* 鍒嗛殧绔栫嚎锛氭妸 11 涓珯鐐圭被鐩拰鍚庨潰鐨勩€屾枃绔犮€嶅垏寮€ */
+.tabs__sep { width: 3px; height: 22px; background: var(--line); align-self: center; margin: 0 6px; flex: none; }
+/* 鏂囩珷涓撳尯锛氱珯鍐呴槄璇诲尯锛屼笉鏄 12 涓珯鐐圭被鐩紝鎵€浠ョ粰瀹炲績搴?+ 寮鸿皟鑹诧紝鍜岀被鐩〉绛惧垎寮€ */
+.tab--blog {
+  background: var(--c-yellow); color: #10141c;
+  box-shadow: 0 -3px 0 0 var(--line), 0 3px 0 0 var(--line), -3px 0 0 0 var(--line), 3px 0 0 0 var(--line);
+}
+.tab--blog:hover { background: var(--c-mint); }
+/* 2026-11-03锛氬垎绫婚〉涔熻鑳界湅鍑恒€屼綘鍦ㄥ摢涓€椤点€嶁€斺€?aria-current 娌跨敤鍚屼竴濂楀疄蹇冨簳銆?*/
+.tab[aria-pressed="true"], .tab[aria-current] {
+  background: var(--accent); color: var(--accent-fg);
+  box-shadow: 0 -4px 0 0 var(--line), 0 4px 0 0 var(--line), -4px 0 0 0 var(--line), 4px 0 0 0 var(--line), inset 4px 4px 0 0 var(--accent-hi);
+}
+.topbar__tagline { margin-left: auto; font-family: var(--font-ui); font-size: 24px; line-height: 1; color: var(--accent-text); white-space: nowrap; -webkit-font-smoothing: none; }
+
+/* ---------- 甯冨眬 ---------- */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; padding: 20px; align-items: start; }
+
+/* 棣栭〉绗竴灞忥細涓€鍙ヨ瘽瀹氫綅 + 鎼滅储 + 鍥涙潯璺嚎 + 鍏釜鏈虹銆?
+   涔嬪墠杩欓噷鍙湁涓€琛屽皬瀛楋紝璁垮鐪嬩笉鍑轰富鎵撲粈涔堬紙v1.3 绗叚鑺傦級銆?
+   鏍囬 36px 鏄儚绱犲瓧瑙勮寖閲岀殑鏈€澶ф。锛屾墜鏈洪檷鍒?24px銆?*/
+.home-hero {
+  margin: 0 0 16px; padding: 20px; display: grid; gap: 14px;
+  background: var(--card);
+}
+.home-hero__title {
+  font-family: var(--font-ui); font-size: 36px; line-height: 1.25; margin: 0;
+  -webkit-font-smoothing: none; color: var(--fg);
+}
+.home-hero__sub { font-size: 14px; line-height: 1.6; color: var(--muted); margin: -4px 0 0; }
+/* 銆屾湰鍛ㄦ柊澧?N 涓珯銆嶏細涓€琛屽皬瀛楋紝涓嶆姠鏍囬锛涙暟瀛楃敤寮鸿皟鑹诧紝鐐硅繘鍘绘槸绔欑偣瀵艰埅 */
+.home-hero__new { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.home-hero__new b { font-family: var(--font-ui); font-size: 14px; color: var(--accent); }
+.home-hero__new a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.home-hero__new a:hover { color: var(--accent); }
+.home-hero .searchbar { margin-bottom: 0; }
+
+/* 鍥涙潯璺嚎鎸夐挳锛氭闈竴鎺?4 涓紝鎵嬫満 2脳2锛屾瘡涓?鈮?4px 楂?*/
+.hero__paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.start-route {
+  display: grid; gap: 4px; align-content: center;
+  padding: 10px 12px; min-height: 52px; text-decoration: none;
+  background: var(--card); color: var(--fg);
+}
+.start-route__title {
+  font-family: var(--font-ui); font-size: 12px; line-height: 1.3;
+  -webkit-font-smoothing: none;
+}
+.start-route__desc { font-size: 11px; line-height: 1.3; color: var(--muted); }
+.start-route--accent { background: var(--accent); color: var(--accent-fg); }
+.start-route--accent .start-route__desc { color: var(--accent-fg); opacity: .8; }
+
+/* 鎸夋満绉嶆壘鎬庝箞鐜╋細妗岄潰 8 鏍间竴鎺掞紝鎵嬫満妯悜婊戝姩 */
+.hero__consoles { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.hero__consoles-label { flex: 0 0 auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.console-tile {
+  flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 6px;
+  padding: 5px 7px; text-decoration: none; background: var(--card); color: var(--fg);
+}
+.console-tile__name {
+  font-family: var(--font-ui); font-size: 12px; line-height: 1;
+  -webkit-font-smoothing: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* 缃《浣嶏細灏卞湪鏈虹鏍奸偅涓€甯︺€傜珯闀垮湪鍚庡彴鍕句簡銆岀疆椤躲€嶇殑绔欑偣鎺掑湪杩欓噷锛?
+   缃戝潃鐢ㄧ殑鏄珯鍐呮敹褰曠殑缃戝潃锛涙帹骞挎爣鐢辩珯闀垮彟涓€涓嬀閫夊喅瀹氾紝鍔犱簡鎵嶆樉绀恒€屾帹骞裤€嶄袱涓瓧銆?
+   娌″嬀浠讳綍绔欑偣鏃惰繖涓€鏁村潡涓嶅崰浣嶏紙HTML 閲屽氨鏄┖鐨勶級銆?*/
+.hero__pins { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.hero__pins:empty { display: none; }
+.hero__pins-label { flex: 0 0 auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.pin-tile {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0;
+  padding: 5px 9px; text-decoration: none; background: var(--card); color: var(--fg);
+}
+.pin-tile__name {
+  font-family: var(--font-ui); font-size: 12px; line-height: 1;
+  -webkit-font-smoothing: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pin-tile__promo {
+  font-size: 10px; line-height: 1; padding: 2px 4px;
+  background: var(--accent); color: var(--accent-fg); flex: 0 0 auto;
+}
+
+/* 鏈€杩戣闂細鍙湪鏈夎褰曟椂鍑虹幇锛屾病鏈夎褰曟椂 hidden 涓嶅崰浣?*/
+.recent {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 0 0 16px; padding: 8px 10px; background: var(--card);
+}
+/* 2026-11-03锛氳繖涓€鏉℃槸宸ュ叿鏉★紝涓嶆槸绔犺妭銆傚師鏉ュ 24px 榛勫簳澶ф爣锛屾瘮閲岄潰鐨勫唴瀹硅繕鎶㈢溂锛?
+   鐜板湪闄嶆垚 12px 鐏拌壊灏忔爣锛屾暣鏉￠珮搴︿粠 70 鏀跺埌 48锛屼笉鍐嶈窡棣栧睆鎶㈡敞鎰忓姏銆?
+   锛堟崲鎺?.label-tab 绫诲悕锛氶偅鏄珷鑺傛爣棰樼殑瑙勬牸锛屽埆鍊熴€傦級 */
+.recent__label {
+  margin: 0; flex: 0 0 auto;
+  font-family: var(--font-ui); font-size: 12px; line-height: 1;
+  -webkit-font-smoothing: none; color: var(--muted); letter-spacing: .08em; white-space: nowrap;
+}
+.recent__row { flex: 1 1 200px; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.recent__row::-webkit-scrollbar { display: none; }
+.recent__item {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 8px 3px 3px; text-decoration: none; color: var(--fg); background: var(--inset);
+  font-size: 12px; line-height: 1.2; white-space: nowrap;
+}
+.recent__ico {
+  width: 24px; height: 24px; display: grid; place-items: center; flex: 0 0 auto;
+  background: var(--accent); color: var(--accent-fg);
+  font-family: var(--font-pixel); font-size: 12px; line-height: 1;
+}
+.recent__clear { flex: 0 0 auto; min-height: 32px; padding: 4px 10px; font-size: 12px; background: var(--card); }
+/* 涓婇潰鐨?display:flex 浼氱洊鎺?hidden 灞炴€х殑 UA 鏍峰紡锛岃繖閲岃ˉ鍥炴潵 */
+.recent[hidden] { display: none; }
+
+/* 鎼滅储 */
+.searchbar { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.searchbar .px-input-wrap { flex: 1; }
+.searchbar__count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+/* 鍒嗙被鍗★細12 涓被鐩竴瑙嗗悓浠侊紝姣忓紶鍗￠兘鏄€屽浘鏍?+ 绫荤洰鍚嶃€嶄竴琛?+ 鍥涙牸閲嶇偣缃戠珯銆?
+   2026-11-03 鍐嶆敹涓€娆★細鍘熸潵鍥炬爣灞呬腑鍘嬪湪鏍囬涓婃柟銆佸洓鏍?chip 鍙堝ぇ鍙堣壋锛?2 寮犲崱
+   閾烘弧鏁村睆锛屼笅闈㈢殑绔欑偣瀵艰埅涓€鐪肩湅涓嶅埌锛堥绔?1481px锛夈€傛敼鎴愭í鍚戝ご閮?+ 灏忓洓鏍硷紝
+   鍗￠珮 182 鈫?116锛屾暣鍧椾粠 604 鏀跺埌 392锛涘悓鏃舵爣棰樺乏瀵归綈銆乧hip 鏀跺皬锛?
+   瑙嗚閲嶉噺涔熻窡鐫€闄嶄笅鏉ワ紝涓嶅啀鍍忎竴澧欐寜閽€?*/
+.cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cat-card {
+  background: var(--card); padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 10px; text-align: left;
+}
+.cat-card:focus-within::after { opacity: 1; }
+.cat-card__head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.cat-card__title { font-size: 18px; line-height: 1.2; margin: 0; min-width: 0; }
+.cat-card__title a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 2026-11-03锛氬崱澶村彸渚х殑瑙勬ā鏁板瓧锛?2 涓珯锛夈€? 寮犲崱姣斿師鏉ュ涓€鍊嶏紝
+   鏍囬鍙崰宸﹁竟涓€灏忔锛屽彸杈圭┖鐫€鍍忔病鍐欏畬锛涜繖涓暟瀛楁棦鏄俊鎭篃鏄彸绔殑鍘嬭埍鐗┿€?*/
+.cat-card__count { margin-left: auto; flex: 0 0 auto; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.cat-card .chips { margin-top: 0; gap: 6px; }
+/* 2026-11-03锛? 鍒椾箣鍚庢瘡鏍兼湁 190px 瀹斤紝11px 灞呬腑瀛楃湅鐫€鍍忔诞鍦ㄧ┖鐩掑瓙閲屻€?
+   瀛楁姮鍒?12px銆佸乏瀵归綈銆佽壊鐐瑰湪宸︺€佽嫳鏍囬潬鍙斥€斺€旀瘡涓?chip 璇昏捣鏉ユ槸涓€琛屻€岀珯鐐广€嶃€?*/
+.cat-card .chip {
+  font-size: 12px; min-height: 28px; padding: 0 8px; margin: 0;
+  justify-content: flex-start; text-align: left; gap: 6px;
+  background: var(--panel);
+}
+.cat-card .chip__txt { flex: 1 1 auto; }
+.cat-card .chip__mark { margin-left: auto; }
+/* 2026-11-03锛氭帓澶存牸鍙暀涓€涓?6px 鑹茬偣锛屾暣鎺掕璧锋潵鍙戠櫧銆佽涓嶅嚭绔欑偣銆?
+   缁?chip 搴曚笂涓€灞傚悓涓€涓壊鐨?14% 娣℃煋锛堣壊杩樻槸绔欑偣鑷繁鐨勶紝浣嗕笉鎴愬潡锛夛紝
+   鐐逛粛鍦紝杈圭晫闈犲師鏈夌殑 2px 澶栭槾褰便€?*/
+.cat-card .chip.tone-0 { background: color-mix(in srgb, var(--tone-c) 14%, var(--panel)); }
+.cat-card .chip.tone-1 { background: color-mix(in srgb, var(--tone-c) 14%, var(--panel)); }
+.cat-card .chip.tone-2 { background: color-mix(in srgb, var(--tone-c) 14%, var(--panel)); }
+.cat-card .chip.tone-3 { background: color-mix(in srgb, var(--tone-c) 14%, var(--panel)); }
+.cat-card .chip.tone-4 { background: color-mix(in srgb, var(--tone-c) 14%, var(--panel)); }
+.cat-card .chip.tone-5 { background: color-mix(in srgb, var(--tone-c) 18%, var(--panel)); }
+/* 2026-11-03锛氭殫鑹蹭笅 14% 鐨勫僵搴曞帇鍦ㄦ繁闈㈡澘涓婁細鍙樻垚涓€灞傚彂鐏扮殑娴戣壊锛?
+   鏃笉鍍忋€屾湁棰滆壊銆嶄篃涓嶅儚銆屾病棰滆壊銆嶃€傛殫鑹插崟鐙帇鍒?9%锛坱one-5 12%锛夛紝
+   璁╁簳鑹查€€鍥炶儗鏅紝鍙暀 6px 鑹茬偣鍜屾弿杈规潵璁ょ珯鐐广€?*/
+[data-theme="dark"] .cat-card .chip.tone-0,
+[data-theme="dark"] .cat-card .chip.tone-1,
+[data-theme="dark"] .cat-card .chip.tone-2,
+[data-theme="dark"] .cat-card .chip.tone-3,
+[data-theme="dark"] .cat-card .chip.tone-4 { background: color-mix(in srgb, var(--tone-c) 9%, var(--panel)); }
+[data-theme="dark"] .cat-card .chip.tone-5 { background: color-mix(in srgb, var(--tone-c) 12%, var(--panel)); }
+/* 2026-11-03锛?.16锛夛細鎺掑ご 48 涓牸瀛愪笉鍐嶆暣鍧椾笂鑹诧紝鏀规垚銆屾祬搴?+ 鎻忚竟 + 6px 鑹插潡銆嶃€?
+   鑹插潡璺熺珯鐐瑰浘鏍囩殑棰滆壊涓€鑷达紙tone-c锛夛紝鎵竴鐪艰兘瀵逛笂锛屼篃涓嶄細鎶婃暣寮犲崱鏌撴垚褰╃焊灞戙€?*/
+.cat-card .chip:hover { background: var(--inset); text-decoration: none; }
+.cat-card .chip__mark { box-shadow: none; opacity: .7; font-size: 10px; padding: 0 0 0 1px; }
+.chip__dot { width: 6px; height: 6px; flex: 0 0 auto; background: var(--tone-c, var(--line)); }
+.chip__dot.tone-5 { box-shadow: inset 0 0 0 1px var(--line); }
+.cat-card.is-hit { background: var(--hit-card);
+  box-shadow:
+    0 -4px 0 0 var(--line), 0 4px 0 0 var(--line), -4px 0 0 0 var(--line), 4px 0 0 0 var(--line),
+    inset 4px 4px 0 0 var(--hi), inset -4px -4px 0 0 var(--lo),
+    0 0 0 8px var(--hit-ring), 0 0 0 12px var(--line); }
+.cat-card[hidden] { display: none; }
+
+/* 銆屾洿澶氬垎绫汇€嶆姌鍙犲潡鍦?2026-11-03锛?.15锛夊幓鎺変簡锛?2 寮犲崱鍏ㄩ儴骞抽摵锛?
+   椤舵爮椤电灏辨槸杩?12 涓被鐩紝椤甸潰涓婁竴鐪艰兘鐪嬪埌鍏ㄩ儴绫荤洰锛屼笉浼氬啀鍜屽鑸涓嶄笂銆?*/
+
+/* ---------- 鏂版墜椤?/start/ ---------- */
+.start-routes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 18px; }
+.start-routes .start-route { min-height: 64px; padding: 12px 14px; }
+.start-block { margin: 0 0 18px; }
+.console-list { display: grid; gap: 14px; margin-top: 14px; }
+.console-block { background: var(--inset); padding: 12px 14px; }
+.console-block__head {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 6px;
+  font-family: var(--font-ui); font-size: 24px; line-height: 1.2; -webkit-font-smoothing: none;
+}
+.console-block__head .ui { font-size: 12px; color: var(--muted); }
+.console-block__intro { margin: 0 0 10px; font-size: 14px; line-height: 1.65; color: var(--muted); }
+.console-block__links { display: flex; flex-wrap: wrap; gap: 8px; }
+.console-block__links .mini-tile { padding: 6px 10px; }
+.console-block__links .ui { color: var(--muted); }
+.step-list { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 8px; font-size: 14px; line-height: 1.75; }
+.start-foot { margin-top: 18px; }
+
+/* 绫荤洰鍗￠噷鐨勯噸鐐圭綉绔欎節瀹牸锛?脳2锛夈€俢hip 楂樺害浠?32 鏀跺埌 28锛?
+   鍥涜 chip 鍙崰 62px锛屾槸鍗″唴鏈€璇ョ槮鐨勪竴鍧椼€?*/
+.chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; margin-top: auto; }
+.chip {
+  font-family: var(--font-ui); font-size: 12px; line-height: 1; -webkit-font-smoothing: none;
+  color: var(--chip-fg); text-decoration: none; text-align: center;
+  padding: 6px 2px; min-height: 26px; display: flex; align-items: center; justify-content: center; gap: 4px;
+  margin: 2px; min-width: 0; white-space: nowrap; overflow: hidden;
+  /* 2026-11-03锛?.16 C3锛夛細涓€у簳鑹插厹搴曘€傚紩鐢ㄥ緱鍒扮珯鐐圭殑 chip 浼氭崲鎴愰偅涓珯鐨勫浘鏍囪壊
+     锛堣涓嬮潰鐨?.chip[class*="tone-"]锛夛紝寮曠敤涓嶅埌鐨勶紙鐩撮摼锛夊氨鐢ㄨ繖涓€?*/
+  background: var(--chip-teal);
+  box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line), inset 2px 2px 0 0 rgba(255,255,255,.45);
+}
+/* 鍥涙牸閲岀殑銆岃嫳銆嶈鏍囷細璇存槑鐐硅繘鍘绘槸鑻辨枃绔欙紝鍗犱綅灏介噺灏忥紝鍚嶅瓧鏀句笉涓嬫椂鍏堢缉鍚嶅瓧 */
+.chip__txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.chip__mark {
+  flex: 0 0 auto; font-size: 11px; line-height: 1; padding: 2px;
+  box-shadow: inset 0 0 0 1px currentColor; opacity: .72;
+}
+/* 鎺ㄥ箍瑙掔殑銆屾帹骞裤€嶄袱瀛楋細绔欓暱鑷繁鏀堕挶鎺ㄥ箍鐨勪綅锛岄摼鎺ュ甫 nofollow銆?
+   鍐欍€屾帹骞裤€嶄笉鍐欍€屽箍鍛娿€嶁€斺€旇繖鏄粰浜虹湅鐨勮鏄庯紝涓嶆槸鍏嶈矗璇濇湳銆?*/
+.chip__promo {
+  flex: 0 0 auto; font-size: 11px; line-height: 1; padding: 2px;
+  background: var(--b-promo); color: var(--b-promo-fg);
+}
+.chip--promo { box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line), inset 2px 2px 0 0 rgba(255,255,255,.45); }
+.chip--teal { background: var(--chip-teal); } .chip--yellow { background: var(--chip-yellow); }
+/* 2026-11-03锛?.16 C3锛夛細绫荤洰鍗￠噷鐨勫洓鏍?chip 涓嶅啀鏁村潡鎹㈣壊鈥斺€旂珯鐐硅壊涓嬫矇鍒?
+   .chip__dot 閭ｄ釜 6px 鏂瑰潡锛堣涓婇潰鐨?.cat-card .chip 涓€娈碉級锛?
+   鍘熸潵鐨勬暣鍧?tone 搴曡壊浼氭妸 12 寮犲崱閾烘垚涓€澧欏僵鑹茬焊灞戙€?*/
+.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
+.chip:active { transform: translate(2px, 2px); }
+.subs { display: flex; gap: 8px; width: 100%; justify-content: center; flex-wrap: wrap; margin-top: auto; }
+.sub { flex: 1 1 0; justify-content: center; min-width: 0; padding: 10px 6px; white-space: nowrap; }
+
+/* 鏍囩椤电锛堝ザ娌归粍锛?*/
+.label-tab {
+  display: inline-block; margin: 0 0 16px; padding: 6px 12px;
+  /* 2026-11-03锛?.16 C1锛夛細鍘熸潵 36px锛屾瘮鍒嗙粍鏍囬锛?group-head 24px锛夎繕澶э紝
+     灞傜骇鏄鐨?鈥斺€?銆岀珯鐐瑰鑸€嶃€屾湰绫诲叏閮ㄧ珯鐐广€嶈繖绉嶅尯鍧楁爣棰樹笉璇ュ帇杩囩粍閲岀殑鍒嗙粍鏍囬銆?
+     鏀跺埌 24px 鍜屽垎缁勬爣棰橀綈骞炽€傛墜鏈虹鏈潵灏辨槸 24锛堜笅闈㈠獟浣撴煡璇㈤噷閭ｆ潯锛夛紝鐜板湪涓よ竟涓€鑷淬€?*/
+  font-size: 24px; line-height: 1.2;
+  background: var(--label); color: var(--label-fg);
+  box-shadow: 0 -4px 0 0 var(--line), 0 4px 0 0 var(--line), -4px 0 0 0 var(--line), 4px 0 0 0 var(--line);
+  margin-left: 4px;
+}
+.main > .label-tab { margin-top: 36px; }
+
+/* 绔欑偣瀵艰埅閭ｄ竴琛岀殑澶达細宸﹁竟鍖哄潡鏍囬锛屽彸杈广€? 涓垎绫?路 162 涓珯銆嶃€?
+   瑙勬ā鏁板瓧鍘熸潵鎸傚湪棣栧睆缃《琛屽彸绔紝绔欓暱瑕佹眰涓婄Щ鍒拌繖涓€琛屻€?*/
+.site-list-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 4px 16px; flex-wrap: wrap; margin-top: 36px;
+}
+.site-list-head > .label-tab { margin-top: 0; }
+.site-list-head__meta {
+  margin: 0 0 16px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; letter-spacing: .02em;
+}
+
+/* 鏇村鍏ュ彛 */
+.mini-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.mini-tile { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: var(--fg); text-decoration: none; background: var(--card); }
+.mini-tile .ui { font-size: 12px; }
+.mini-tile:active, .tool-card:active, .quick:active { transform: translate(4px, 4px); }
+
+/* 渚ф爮 */
+.side { display: grid; gap: 24px; }
+.side-block { padding: 16px; background: var(--panel); }
+.tool-card { display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 16px; background: var(--card); color: var(--fg); text-decoration: none; }
+.tool-card:last-child { margin-bottom: 4px; }
+.tool-card__body { display: flex; flex-direction: column; min-width: 0; }
+.tool-card__title { font-family: var(--font-ui); font-size: 24px; line-height: 1.25; -webkit-font-smoothing: none; }
+.tool-card__desc { font-size: 14px; line-height: 1.7; color: var(--muted); }
+.quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; }
+.quick { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 2px; color: var(--fg); text-decoration: none; text-align: center; }
+.quick .ui { font-size: 12px; line-height: 1.3; }
+.quick:hover .ui { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 搴曢儴鐘舵€佹爮 */
+.statusbar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 16px; background: var(--bar);
+  box-shadow: 0 -4px 0 0 var(--line), 0 -8px 0 0 var(--lo);
+  margin-top: 12px;
+}
+.seg {
+  font-family: var(--font-ui); font-size: 24px; line-height: 1; -webkit-font-smoothing: none;
+  padding: 8px 14px; color: var(--fg); background: var(--inset); border: 0;
+  box-shadow: inset 4px 4px 0 0 var(--lo), inset -4px -4px 0 0 var(--hi);
+}
+.seg--on { background: var(--accent); color: var(--accent-fg); box-shadow: inset 4px 4px 0 0 var(--accent-lo), inset -4px -4px 0 0 var(--accent-hi); }
+.seg--btn { font-size: 12px; padding: 12px 12px; cursor: pointer; }
+.seg--btn:active { transform: translate(2px, 2px); }
+.seg--btn[disabled] { cursor: not-allowed; color: var(--muted); }
+.statusbar__note { margin-left: auto; font-family: var(--font-ui); font-size: 12px; color: var(--fg); -webkit-font-smoothing: none; }
+.statusbar__note a { color: var(--link); }
+
+/* ---------- 鍝嶅簲寮?---------- */
+/* 椤电鏁磋鎽嗘斁鐨勪复鐣岀偣锛?2 涓〉绛剧害 816px锛屽姞涓婃柊 logo锛?08锛? 鍝佺墝瀛?+ 鍙充晶鎼滅储 220锛?
+   涓€琛岃绾?1400px銆傜獥鍙ｆ瘮杩欑獎灏卞埆纭尋鈥斺€旀暣缁勬崲鍒扮浜岃锛堝搧鐗屽拰鎼滅储鐣欑涓€琛岋級锛?
+   姣旀尋鎴愩€屽搧鐗?椤电 / 鎼滅储鍗曠嫭涓€琛屻€嶅ソ鐪嬨€?*/
+@media (max-width: 1460px) {
+  .tabs { order: 3; width: 100%; }
+}
+/* 1300 浠ヤ笅涓绘爮琚晶鏍忔尋绐勶紝8 涓満绉嶆牸鎺掍笉涓嬶紝flex 浼氭妸銆孲FC銆嶃€孭SP銆嶆埅鎴愩€孲鈥︺€嶏紝
+   杩欐椂鍏佽鎹㈣锛屾牸瀛愪繚鎸佹渶灏忓搴︼紙鎵嬫満绔彟鏈夋í婊戣鍒欙級 */
+@media (max-width: 1300px) and (min-width: 641px) {
+  /* 钘忔帀宸︿晶銆屾寜鏈虹鎵炬€庝箞鐜┿€嶇殑璇存槑鏂囧瓧锛堝鍣ㄦ湰韬湁 aria-label锛夛紝鎶婂搴﹁缁?8 涓牸瀛愶紝
+     杩欐牱 1200 涓婁笅浠嶇劧鏄竴鎺掞紱瀹炲湪鏀句笉涓嬫墠鎹㈣ */
+  .hero__consoles-label { display: none; }
+  .hero__consoles { flex-wrap: wrap; row-gap: 6px; }
+  .console-tile { flex: 0 0 auto; min-width: 72px; }
+}
+@media (max-width: 1240px) {
+  .topbar__tagline { display: none; }
+  .cat-grid { gap: 16px; }
+}
+/* 1200 浠ヤ笅鏀?2 鍒楋細杩欎竴娈典晶鏍忚繕鍦紝3 鍒楁椂 chip 鍙墿 80 澶氬儚绱狅紝
+   銆孯etroArch銆嶃€孉nbernic銆嶄細琚埅鎴愮渷鐣ュ彿銆?
+   锛?026-11-03锛氱被鐩粠 12 缂╁埌 6锛屾闈?3 鍒楁濂戒袱琛岋紱2 鍒楁椂鎺掍笁琛屼篃榻愩€傦級 */
+@media (max-width: 1200px) {
+  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1000px) {
+  /* grid 瀛愰」榛樿 min-width:auto锛宼abs 妯粦鍐呭浼氭妸瀹冮《瀹姐€佽繛甯︽暣椤垫í鍚戞孩鍑猴紝杩欓噷鏀惧紑 */
+  .main { min-width: 0; }
+  .tabs { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; padding: 6px 4px 8px; scrollbar-width: thin; }
+  .layout { grid-template-columns: 1fr; }
+  .side { grid-template-columns: 1fr 1fr; }
+  .mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  body { padding: 6px; }
+  .screen { min-height: calc(100vh - 12px); }
+  .topbar { padding: 10px 12px; gap: 8px; }
+  .brand__logo { height: 28px; }
+  .brand__text { font-size: 24px; text-shadow: 2px 2px 0 var(--c-teal); }
+  .tab { font-size: 12px; padding: 10px 10px; }
+  .layout { padding: 16px 12px; gap: 20px; }
+  .home-hero { margin-bottom: 12px; padding: 14px 12px; gap: 10px; }
+  .home-hero__title { font-size: 24px; line-height: 1.35; }
+  .home-hero__sub { font-size: 13px; }
+  /* 鍥涙潯璺嚎 2脳2锛? 涓満绉嶆í鍚戞粦涓€鎺掞紝鍙充晶鐣欏嚭鍗婃埅鎻愮ず杩樿兘婊?*/
+  .hero__paths { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .start-route { min-height: 48px; padding: 8px 10px; }
+  .hero__consoles { overflow-x: auto; scrollbar-width: none; margin-right: -12px; padding-right: 12px; }
+  .hero__consoles::-webkit-scrollbar { display: none; }
+  .console-tile { flex: 0 0 auto; }
+  /* 缃《浣嶅悓鏍锋í婊戜竴鎺掞紝鍒妸棣栧睆鎾戞垚涓ゅ睆 */
+  .hero__pins { overflow-x: auto; scrollbar-width: none; margin-right: -12px; padding-right: 12px; flex-wrap: nowrap; }
+  .hero__pins::-webkit-scrollbar { display: none; }
+  .hero__pins-label { display: none; }
+  .pin-tile { flex: 0 0 auto; }
+  /* 鎵嬫満涓婄疆椤惰鏄í婊戠殑锛岄摼鎺ヤ細琚尋鍒扮湅涓嶈鐨勪綅缃紱鎬绘暟鍦ㄤ笅闈㈢珯鐐瑰鑸偅琛屾湁銆?*/
+  .start-routes { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .console-block { padding: 10px; }
+  .console-block__head { font-size: 12px; }
+  /* 2026-11-03锛氱被鐩粠 12 缂╁埌 6锛屾墜鏈?3 鍒楀彧鍓╀袱琛岋紝chip 涓嶇敤鍐嶅線姝婚噷鍘嬨€?
+     浣?3 鍒楁椂 chip 鍙湁 90 澶氬儚绱犲锛屻€孯etroArch銆嶄細琚埅鎴愩€孯鈥︺€嶏紝
+     鎵€浠ユ墜鏈轰笂姣忎釜鍗″彧闇插墠涓や釜 chip锛堟渶甯哥敤鐨勪袱涓級锛屽崟鍒楅摵婊″崱瀹斤紝
+     骞朵笖涓嶆樉绀恒€岃嫳銆嶅皬鏍団€斺€旈偅涓爣鍦ㄧ珯鐐瑰垪琛ㄩ噷宸茬粡鏈変簡銆?
+     涓よ鍗?鈮?300px锛屾瘮鍘熸潵 12 鍗?900px 鐭緱澶氥€?*/
+  .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .cat-card { padding: 6px 7px; gap: 5px; }
+  .cat-card__head { gap: 6px; }
+  /* 鎵嬫満涓婂崱澶村彧鍓?90px 瀹斤紝鍐嶆斁銆?2 涓珯銆嶆爣棰樺氨琚尋鎴愪竴瀛椾竴琛屼簡銆?*/
+  .cat-card__count { display: none; }
+  .cat-card__title { font-size: 12px; line-height: 1.25; }
+  /* 6 涓被鐩噷銆屾姌鎵ｄ笌浜戞父鎴忋€嶆槸 6 涓瓧锛? 鍒楁椂鏀句笉涓嬩竴琛岋紝鍏佽鎶樹袱琛屻€?*/
+  .cat-card__title a { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .chips { gap: 3px; grid-template-columns: 1fr; }
+  .cat-card .chip:nth-child(n+3) { display: none; }
+  .cat-card .chip__mark { display: none; }
+  /* 鎵嬫満涓婃瘡鍗″彧鐣?2 涓?chip锛屾牸瀛愬彉瀹戒簡锛屽氨鎶婇珮搴﹁繕缁欐墜鎸囷細
+     24px 鐨勬潯鍦?390 瀹戒笂鐐归敊閭诲眳鐨勬鐜囧緢楂橈紝30px 鏄€屼笉鎸ゅ張鑳界偣涓€嶇殑鎶樹腑銆?*/
+  .cat-card .chip { min-height: 30px; font-size: 11px; padding: 2px 4px; }
+  /* 鍒嗙被鍗℃爣棰樺師鏉ュ彧鏈夋枃瀛楅偅 15px 鑳界偣锛屾寚澶翠竴鍋忓氨钀藉埌绌虹櫧澶勶紱鎾戝埌鏁磋瀹介珮 */
+  .cat-card__title { flex: 1 1 auto; min-width: 0; }
+  .cat-card__title a { display: block; width: 100%; padding: 4px 0; }
+  .cat-card__orb { width: 22px; height: 22px; } .cat-card__orb::before { inset: 3px; } .cat-card__orb .pxi { width: 13px; height: 13px; }
+  .sub { flex-basis: 100%; }
+  .side { grid-template-columns: 1fr; }
+  .mini-grid { gap: 16px; }
+  .seg { font-size: 12px; padding: 8px 10px; }
+  .statusbar__note { margin-left: 0; width: 100%; }
+  .searchbar { flex-wrap: wrap; gap: 8px; }
+  .searchbar .px-input-wrap { flex-basis: 100%; }
+}
+
+/* 闃叉闀垮唴瀹规拺鐮寸綉鏍硷紙绉诲姩绔〉绛炬í鍚戞粴鍔級 */
+.screen { grid-template-columns: minmax(0, 1fr); }
+.tabs { min-width: 0; max-width: 100%; }
+.topbar { gap: 16px; }
+.tab { padding: 10px 6px; }
+@media (max-width: 640px) { .tab { padding: 10px 8px; } }
+
+/* 2026-11-03锛?.16锛夛細12 涓被鐩〉绛惧湪 1600 浠ヤ笅涓€琛屾斁涓嶄笅锛屽師鏉?flex 鎹㈣浼氭帓鎴?
+   11 + 2锛堢浜岃鍙墿銆屼簯娓告垙 + 鏂囩珷銆嶏級锛岀湅鐫€鍍忔病鎺掑畬銆?
+   杩欎竴娈垫敼鎴?6 鍒楀畾瀹芥爡鏍硷紝12 涓被鐩濂?6 + 6 涓よ锛岃璺?4px锛?
+   銆屾枃绔犮€嶅湪杩欎釜瀹藉害閲屾敹杩涘彸涓婅閭ｄ釜鍏ュ彛锛堥〉绛捐鏈熬閭ｄ釜榛勫潡鍦ㄧ獎灞忎細鎶?
+   绗簩琛屾拺鎴愪竴鏉￠粍甯︼紝閲嶅涓旀姠鐪硷級銆?600 浠ヤ笂浠嶆槸涓€琛?+ 榛勫潡銆?*/
+@media (min-width: 1001px) and (max-width: 1599px) {
+  .tabs { order: 3; width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .tabs > * { min-width: 0; }
+  .tabs__sep { display: none; }
+  .tab { padding: 10px 4px; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .tab.tab--blog { display: none; }
+}
+
+/* 閰嶈壊棰勮鍒囨崲鍣紙鐘舵€佹爮锛?*/
+.switcher { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.switcher__label { font-family: var(--font-ui); font-size: 12px; color: var(--muted); -webkit-font-smoothing: none; }
+.seg--btn[aria-pressed="true"], .seg--btn[aria-selected="true"], .seg--btn.is-on { background: var(--accent); color: var(--accent-fg); box-shadow: inset 4px 4px 0 0 var(--accent-lo), inset -4px -4px 0 0 var(--accent-hi); }
+.pal-dot { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; box-shadow: 0 0 0 2px var(--line); }
+.pal-dot--teal { background: #3ed6b5; } .pal-dot--indigo { background: #a596ff; } .pal-dot--candy { background: #ff5d8f; }
+
+/* ========== 蹇嵎鍏ュ彛锛堥椤佃嚜鐢ㄩ珮棰戠綉绔欙級 ========== */
+.quickbar { margin: 24px 4px 26px; padding: 14px 16px 16px; }
+.quickbar__title { margin: 0 0 10px 2px; }
+.quickbar__hint { font-size: 11px; color: var(--muted); margin-left: 8px; font-weight: normal; letter-spacing: 0; }
+.quickbar__list { display: flex; flex-wrap: wrap; gap: 8px; }
+/* 绔欏蹇嵎鍏ュ彛锛氳交鐨勪竴妗ｃ€傛棤妗嗐€佺伆瀛椼€佸甫 鈫椻€斺€斿拰涓婇潰鏈夋鐨勭被鐩崱鏄庣‘鍒嗗紑锛?
+   鍥犱负鐐瑰畠鏄绂诲紑鏈珯锛屽睘浜庨檮甯﹀伐鍏凤紝涓嶈鍜岀被鐩姠瑙嗚銆?*/
+.qlink {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px 5px 4px; text-decoration: none; color: var(--muted);
+  transition: background .12s steps(2);
+}
+.qlink:hover, .qlink:focus-visible { background: var(--card); color: var(--fg); }
+.qlink__ico {
+  width: 20px; height: 20px; display: grid; place-items: center; flex: 0 0 auto;
+  background: var(--orb-c, var(--accent)); color: #10141c;
+  font-family: var(--font-pixel); font-size: 11px; line-height: 1;
+}
+.qlink__name { font-family: var(--font-ui); font-size: 12px; line-height: 1; -webkit-font-smoothing: none; white-space: nowrap; }
+/* 澶栭摼绠ご锛氬拰绫荤洰鍗＄殑銆岀珯鍐呫€嶅舰鎴愬鐓э紝鐐逛簡鏄寮€鏈珯 */
+.qlink__out { font-size: 11px; line-height: 1; color: var(--muted); margin-left: -2px; }
+@media (max-width: 640px) {
+  .quickbar { margin: 2px 4px 22px; padding: 12px 12px 14px; }
+  .quickbar__list { gap: 6px; }
+  .qlink { padding: 5px 9px 5px 5px; gap: 6px; }
+  .qlink__ico { width: 20px; height: 20px; font-size: 12px; }
+}
+
+/* ========== 绔欑偣鍒楄〃锛堢揣鍑戠珯鐐瑰崱锛屾寜鍒嗙被鍒嗙粍锛?========== */
+.site-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 20px 4px; }
+.site-legend__note { font-size: 14px; color: var(--muted); }
+.site-list { display: grid; gap: 28px; }
+/* 涓€绾у垎缁勬爣棰橈紙鍒嗙被椤电殑銆屽鍙や笓鍖哄鑸€嶃€屾姌鎵ｅ彶浣庡鑸€嶏級銆?
+   2026-11-03锛坴1.3锛夛細36px 鈫?24px銆傚師鏉?brand / hero / group-head 鍏ㄦ槸 36px锛?
+   涓変釜灞傜骇璇昏捣鏉ヤ竴鏍峰ぇ锛岄〉闈㈠儚涓€鏁村潡娌℃湁涓绘銆傞檷鍒?24 鍚庝笌 hero 鐨?36 鎷夊紑锛?
+   灞傜骇椤哄簭鍙樻垚 36锛堥椤典富寮狅級> 24锛堝垎缁勶級> 16锛堝瓙鍒嗙粍锛夛紝涓嶇敤鎶?hero 鎶埌 48锛?
+   棣栧睆涔熶笉浼氬啀澧為珮銆?*/
+.group-head {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 24px; line-height: 1.25; margin: 0 0 14px; padding: 0 170px 10px 0;
+  background: repeating-linear-gradient(90deg, var(--divider) 0 4px, transparent 4px 8px) left bottom / 100% 4px no-repeat;
+}
+.group-head__count { font-size: 16px; color: var(--muted); }
+.group-head__more { margin-left: auto; font-size: 12px; color: var(--link); }
+/* 浜岀骇鏍囬锛氱被鐩唴鐨勫瓙鍒嗙粍锛堣鏈虹敤锛氳鏈鸿祫鏂?/ 绯荤粺椹卞姩锛夛紝鍗犳弧缃戞牸涓€鏁磋銆?
+   2026-11-03锛氬師鏉ユ槸榛勫簳鍍忕礌妗嗭紝璺熶笂闈㈤偅鎺掔瓫閫?chip 闀垮緱涓€妯′竴鏍凤紝
+   璇荤殑浜哄垎涓嶆竻銆屽摢涓兘鐐广€嶃€傛敼鎴愬乏渚?4px 鑹叉潯 + 铏氱嚎搴曪紝鏄爣棰樹笉鏄寜閽紝
+   榛勫簳鍙暀缁欏尯鍧楁爣棰樺拰绛涢€夐噷鐨勫綋鍓嶉」銆?*/
+.sub-head {
+  grid-column: 1 / -1; justify-self: stretch;
+  display: flex; align-items: baseline; gap: 8px;
+  margin: 20px 0 4px; padding: 0 0 6px 10px;
+  font-size: 16px; line-height: 1.3;
+  color: var(--fg);
+  border-left: 4px solid var(--accent);
+  border-bottom: 2px dotted var(--divider);
+}
+.sub-head:first-child { margin-top: 0; }
+.sub-head__count { font-size: 12px; color: var(--muted); }
+.sub-head__note { font-size: 12px; color: var(--muted); margin-left: 4px; }
+.site-grid {
+  display: grid;
+  /* 鎸夋渶灏忓崱瀹借嚜閫傚簲鍒楁暟锛氬啓姝?4 鍒楁椂棣栭〉涓绘爮鍙湁 239px/鍒楋紝鍚嶅瓧鍖哄彧鍓?118px锛?
+     浼氭埅鏂繎涓€鍗娿€?026-11-03 绔欏悕瀛楀彿浠?24 鏀跺埌 18銆佹弿杩伴檺瀹氫竴琛岋紝300 鍙互闄嶅埌 264锛?
+     鍚嶅瓧鍖?鈮?90px锛屾渶闀跨珯鍚嶆斁寰椾笅锛屽悓涓€灞忚兘澶氭帓涓€鍒椼€傚鍣ㄧ獎灏辫嚜鍔ㄥ皯涓€鍒椼€?*/
+  grid-template-columns: repeat(auto-fill, minmax(264px, 1fr));
+  gap: 12px;
+}
+/* 绔欑偣鍗★細2026-11-03 鏁翠綋鏀朵竴妗ｏ紙鍙傜収甯歌瀵艰埅绔欑殑鏉＄洰瀵嗗害锛夈€?
+   鍘熸潵 40 鍥炬爣 + 24px 绔欏悕 + 涓よ 14px 鎻忚堪锛屼竴寮犲崱 104px锛屼竴灞忔斁涓嶄笅鍑犱釜锛?
+   鐜板湪 36 鍥炬爣 + 18px 绔欏悕 + 涓€琛?12px 鎻忚堪锛屽崱楂?72锛屽悓鏍风殑灞忚兘鐪嬪埌 1.5 鍊嶆潯鐩€?*/
+.site-card {
+  align-content: center;
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) auto;
+  /* 2026-11-03锛氬崱鏀剁獎鍚庯紙270px锛夊窘鏍囧崰 69px锛岀珯鍚嶅彧鍓?127px锛?
+     銆孯etro Game Corps銆嶉渶瑕?147px 琚埅鎴愩€孯etro Game 鈥︺€嶃€?
+     鏀规垚绔欏悕妯法绗?2銆? 鍒楃嫭鍗犻琛岋紝寰芥爣涓嬫矇鍒版弿杩拌鍙充晶锛?
+     绔欏悕鎷垮埌鏁磋瀹藉害锛堚増200px锛夛紝鍏ㄩ儴 169 涓珯鍚嶉兘鑳藉崟琛屾樉绀恒€?*/
+  grid-template-areas: "ico name name" "ico desc badge";
+  column-gap: 9px; row-gap: 2px; align-items: center;
+  position: relative;
+  min-height: 72px; padding: 10px; margin: 2px;
+  background: var(--card); color: var(--fg); text-decoration: none;
+  box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line),
+    inset 2px 2px 0 0 var(--hi), inset -2px -2px 0 0 var(--lo);
+}
+/* 2026-11-03锛?.16 C2锛夛細绔欑偣鍗℃偓鍋滅粰涓€鐐瑰弽棣?鈥斺€?鍙崲搴曡壊銆?
+   涓嶅姞浣嶇Щ銆佷笉鍔犻槾褰辨斁澶с€佷笉鍔?scale锛?
+   鍥涜妗嗭紙.sel锛夋槸閫変腑鎬侊紝鎮仠涓嶉噸澶嶅畠銆?
+   --hit-card 鏄皟鑹叉澘閲岄鐣欑殑銆屾敞鎰忚繖寮犲崱銆嶅簳鑹诧紝鏄庢殫涓ゅ涓嬮兘姣斿崱鐗囧簳鑹叉洿閱掔洰銆?*/
+.site-card:hover, .site-card:focus-visible { background: var(--hit-card); }
+/* 鍥涜妗嗗師鏉ュ悜澶?12px锛屾濂藉帇鍒伴殧澹佸崱鐨勮竟绾夸笂锛屽儚娌″榻愮殑纰庣墖銆?
+   绔欑偣鍗¤嚜宸卞凡缁忔湁 2px 杈癸紝瑙掓爣璐寸潃鑷繁鐨勮竟鐢伙紝璇昏捣鏉ユ墠鏄€屾浣忚繖涓€寮犮€嶃€?*/
+.site-card.sel::after { inset: 0; }
+.site-card:active { transform: translate(2px, 2px); }
+.site-card__ico {
+  grid-area: ico; position: relative; width: 36px; height: 36px; display: grid; place-items: center;
+  clip-path: var(--orb-sh, var(--orb)); background: var(--line);
+  font-family: var(--font-ui); font-size: 12px; line-height: 1; color: var(--icon-ink); -webkit-font-smoothing: none;
+}
+.site-card__ico::before {
+  content: ""; position: absolute; inset: var(--orb-inset, 2px);
+  clip-path: var(--orb-sh, var(--orb)); background: var(--orb-c, var(--c-teal));
+}
+.site-card__ico b { position: relative; font-weight: normal; }
+
+/* ---------- 绔欑偣鍥炬爣宸紓鍖栵細6 绉嶅舰鐘?脳 6 妗ｈ壊璋?----------
+   鍘熸潵鍚岀被鐩笅鍑犲崄涓珯鍏辩敤鍚屼竴涓渾鐞?+ 鍚屼竴涓壊锛屾壂涓€閬嶅垪琛ㄥ垎涓嶆竻璋佹槸璋併€?
+   褰㈢姸鍜岃壊璋冪敱 tools/build.js 鎸夌珯鐐?id 绋冲畾鍝堝笇鍒嗛厤锛坰h-0~5 / tone-*锛夛紝
+   杩欓噷鍙礋璐ｉ暱浠€涔堟牱銆傚舰鐘堕兘鐢?clip-path 澶氳竟褰㈢敾锛岃竟缂樹粛鏄‖鍍忕礌銆?*/
+.sh-1 { --orb-sh: polygon(0 0, 100% 0, 100% 100%, 0 100%); }                                   /* 鐩磋鏂?*/
+.sh-2 { --orb-sh: polygon(12.5% 0, 87.5% 0, 87.5% 12.5%, 100% 12.5%, 100% 87.5%, 87.5% 87.5%,
+        87.5% 100%, 12.5% 100%, 12.5% 87.5%, 0 87.5%, 0 12.5%, 12.5% 12.5%); }                  /* 灏忓渾瑙掓柟 */
+.sh-3 { --orb-sh: polygon(0 0, 87.5% 0, 100% 12.5%, 100% 100%, 12.5% 100%, 0 87.5%); }          /* 瀵硅鍒囪 */
+.sh-4 { --orb-sh: polygon(37.5% 0, 62.5% 0, 100% 37.5%, 100% 62.5%, 62.5% 100%, 37.5% 100%,
+        0 62.5%, 0 37.5%); --orb-inset: 3px; }                                                   /* 鍍忕礌鑿卞舰 */
+.sh-5 { --orb-sh: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%);
+        --orb-inset: 3px; }                                                                     /* 鍍忕礌鍏竟褰?*/
+
+/* 鑹茶皟锛氬厛鍦ㄧ被鐩壊鐨勮壊鐩哥幆涓婅浆涓€涓搴︼紝鍐嶇暀涓€妗ｃ€屾贰銆嶃€?
+   涓€寮€濮嬫槸寰€璋冭壊鏉块噷鍒殑鑹叉贩锛屼絾 --c-teal 鍜?--c-mint 鏈潵灏卞彧宸竴鐐癸紝
+   娣峰畬鑲夌溂鍒嗕笉鍑猴紝鏁撮〉鎵笅鍘昏繕鏄竴鐗囬潚锛涚洿鎺ユ敼鑹茬浉鎵嶆媺寰楀紑銆?
+   浜害鍩烘湰涓嶅姩锛堝彧寰皟锛夛紝鏄洜涓哄浘鏍囬噷鐨勫瓧鏄繁鑹茬殑锛屽簳鑹蹭竴鏆楀氨绯娿€?*/
+/* 鍏滃簳锛堜笉鏀寔鐩稿棰滆壊璇硶鐨勬祻瑙堝櫒锛夛細娣疯壊锛屽樊寮傚皬浣嗕笉浼氬潖鎺?*/
+.tone-0 { --tone-c: var(--orb-base); }
+.tone-1 { --tone-c: color-mix(in srgb, var(--orb-base) 58%, var(--c-mint)); }
+.tone-2 { --tone-c: color-mix(in srgb, var(--orb-base) 58%, var(--c-yellow)); }
+.tone-3 { --tone-c: color-mix(in srgb, var(--orb-base) 58%, var(--c-sky)); }
+.tone-4 { --tone-c: color-mix(in srgb, var(--orb-base) 64%, var(--c-grape)); }
+.tone-5 { --tone-c: color-mix(in srgb, var(--orb-base) 52%, #ffffff); }
+/* 绔欑偣鍥炬爣浠庤繖閲屽彇鑹诧紙鍊煎拰浠ュ墠涓€鏍凤紝鍙槸鎹簡涓彉閲忓悕锛夈€?
+   2026-11-03锛?.16 C3锛夛細鎶芥垚 --tone-c 鏄负浜嗚 chip 涔熻兘鐢ㄥ悓涓€濂?鈥斺€?
+   绫荤洰鍗￠噷鐨勫洓鏍?chip 鏀规垚璺熷畠鎸囧悜鐨勭珯鐐瑰浘鏍囦竴涓鑹层€?*/
+.site-card__ico.tone-0 { --orb-c: var(--tone-c); }
+.site-card__ico.tone-1 { --orb-c: var(--tone-c); }
+.site-card__ico.tone-2 { --orb-c: var(--tone-c); }
+.site-card__ico.tone-3 { --orb-c: var(--tone-c); }
+.site-card__ico.tone-4 { --orb-c: var(--tone-c); }
+.site-card__ico.tone-5 { --orb-c: var(--tone-c); }
+/* 涓荤敤锛氬彧鍦ㄨ壊鐩哥幆涓婅浆锛屾劅鐭ヤ寒搴︼紙L锛夊拰褰╁害锛圕锛夐兘涓嶅姩銆?
+   杩欓噷蹇呴』鐢?oklch 鑰屼笉鏄?hsl鈥斺€攈sl 鐨?l 鏄畻鏁板钩鍧囧€硷紝鍚屾牱鏄?70%锛?
+   钃濈传鐪嬬潃灏辨瘮榛勭豢鏆椾竴澶ф埅锛屽簳鑹蹭竴鏆楀浘鏍囬噷鐨勬繁鑹插瓧灏辩硦浜嗐€?
+   鈿?蹇呴』鍐欏湪涓婇潰鐨勫厹搴曚箣鍚庯細@supports 涓嶆敼鍙樼骇鑱旈『搴忥紝鏀惧墠闈細琚洊鎺夈€?*/
+@supports (color: oklch(from red l c h)) {
+  .tone-1 { --tone-c: oklch(from var(--orb-base) calc(l + .012) c calc(h + 50)); }
+  .tone-2 { --tone-c: oklch(from var(--orb-base) calc(l + .012) c calc(h - 50)); }
+  .tone-3 { --tone-c: oklch(from var(--orb-base) calc(l + .05) calc(c * .92) calc(h + 95)); }
+  .tone-4 { --tone-c: oklch(from var(--orb-base) calc(l + .05) calc(c * .92) calc(h - 95)); }
+  .tone-5 { --tone-c: oklch(from var(--orb-base) calc(l + .055) calc(c * .72) h); }
+}
+.site-card__name { grid-area: name; min-width: 0; font-family: var(--font-ui); font-size: 18px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-font-smoothing: none; }
+/* 寰芥爣缁勶細涓€寮犲崱涓婂彲鑳藉悓鏃舵湁銆屽閾?鈫椼€嶃€岃嫳鏂囥€嶃€岄渶鍔犻€熴€嶏紝骞舵帓鏀惧湪鍚嶅瓧鍙充晶銆?
+   2026-11-03锛坴1.3 绗節鑺傦級鐢卞崟涓窘鏍囨敼鎴愬鍣紝鏃х被 .site-card__badge 淇濈暀缁欐瘡棰楀皬寰芥爣銆?*/
+/* 2026-11-03锛氬窘鏍囨敼鏀炬弿杩拌鍙充晶銆傚崱鏀剁獎鍚庯紙270px锛夊窘鏍囨尋鍦ㄧ珯鍚嶅悗闈紝
+   绔欏悕鍙墿 127px锛屻€孯etro Game Corps銆嶉渶瑕?147px 琚埅鎴愩€孯etro Game 鈥︺€嶃€?
+   鏀规垚绔欏悕妯法绗?2銆? 鍒楃嫭鍗犻琛岋紙鎷垮埌鏁磋 205px锛夛紝寰芥爣涓嬪埌鎻忚堪琛岋紝
+   璋侀兘涓嶆尅璋併€?*/
+.site-card__badges { grid-area: badge; justify-self: end; align-self: center; display: flex; align-items: center; gap: 2px; }
+.site-card__badge { grid-area: badge; justify-self: end; }
+/* 璇█ / 鍙闂€у窘鏍囷細鎻忚竟 + 鍚屽簳鑹诧紝鍜屽疄蹇冪殑銆屽閾?/ 鎺ㄥ箍銆嶅垎寮€鈥斺€?
+   瀹冧滑璇寸殑鏄€岃繖绔欐€庝箞鐢ㄣ€嶏紝涓嶆槸銆岃繖绔欐槸浠€涔堛€嶃€?2px 鍍忕礌瀛椼€?px 鐩磋杈广€?*/
+.px-badge--lang, .px-badge--proxy {
+  background: var(--card); padding: 3px 5px;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.px-badge--lang { color: var(--muted); }
+.px-badge--proxy { color: var(--fg); box-shadow: inset 0 0 0 2px var(--accent); }
+.site-card__desc { grid-area: desc; min-width: 0; font-size: 12px; line-height: 1.4; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* 鏅€氬閾撅紙鏈€甯歌锛夊彧鏄剧ず 鈫?绗﹀彿锛屾枃瀛楃暀缁欒灞忥紱B绔?/ 鎺ㄥ箍 / 鍙嬮摼 鏄剧ず鏂囧瓧 */
+.site-card__badge--min .site-card__badge-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.site-card[hidden], .site-group[hidden], .sub-head[hidden] { display: none; }
+/* ---------- P3-2 璇箟绫伙細鏂版牱寮忎竴寰嬫寕杩欓噷锛?sel 淇濈暀浣嗕笉鍐嶆柊澧?---------- */
+.site-card.is-external { /* 璇箟鏍囪锛氳繖寮犲崱璺崇涓夋柟绔欙紝鏍峰紡娌跨敤 .sel */ }
+.site-card.is-owner-pick { order: 1; }          /* v1.3 R1锛氱涓夋柟璧勬簮绔欐案杩滄帓鍦ㄧ粍鏈紝涓嶆姠棣栦綅 */
+.site-card__time { margin-left: 8px; font-family: var(--font-ui); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.is-active { outline: 2px solid var(--sel); outline-offset: 1px; }   /* 褰撳墠椤癸細涓?aria-current 鎴愬鍑虹幇 */
+/* 鍒楁暟浜ょ粰 auto-fill锛岃繖閲屼笉鍐嶅啓姝?3 / 2 鍒?*/
+@media (max-width: 640px) {
+  .site-list { gap: 20px; }
+  .group-head { font-size: 12px; line-height: 1.5; gap: 8px; padding-right: 72px; }
+  .group-head__count, .group-head__all { font-size: 12px; }
+  .label-tab { font-size: 24px; padding: 4px 8px; }
+  .sub-head { margin-top: 8px; padding: 3px 8px; font-size: 13px; }
+  .site-grid { gap: 8px; }
+  .site-card__badge-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 359px) { .site-grid { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   浠ヤ笅涓烘寮忕珯鐐硅拷鍔犵殑鏍峰紡锛堥椤典箣澶栵細鍐呭椤点€侀〉鑴氥€佹姌鍙犱晶鏍忥級
+   ========================================================= */
+
+/* ---------- 鍍忕礌瀛楋細鍏ㄥ眬鍏抽棴鎶楅敮榻匡紙AC-5锛?---------- */
+.brand__text, .tab, .seg, .chip, .group-head, .label-tab, .cat-card__title,
+.site-card__name, .site-card__ico, .tool-card__title, .switcher__label,
+.px-badge, .px-btn, .px-tag, .crumb, .pagefoot, .page-hero__kicker,
+.page-hero__meta, .gameover__title, .gameover__sub, .gameover__hint,
+.post-card__date, .prose code, .prose th, .prose .ui,
+.ui, h1, h2, h3, .num {
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
+}
+
+/* ---------- 鍍忕礌婊氬姩鏉★紙AC-7锛?---------- */
+* { scrollbar-width: thin; scrollbar-color: var(--line) var(--inset); }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--inset); }
+::-webkit-scrollbar-thumb { background: var(--line); border: 2px solid var(--inset); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+::-webkit-scrollbar-corner { background: var(--inset); }
+
+/* ---------- 鍐呭椤靛澹?---------- */
+.screen > * { min-width: 0; }
+.page-wrap { width: 100%; max-width: 940px; margin: 0 auto; padding: 28px 24px 0; min-width: 0; }
+/* 鍒楄〃绫婚〉闈紙鍒嗙被椤?/ 宸ュ叿椤?/ 鏂版墜椤碉級鏀惧鍒?1180锛?40 鍙€傚悎姝ｆ枃锛?
+   鍒嗙被椤佃鏀剧珯鐐瑰崱锛?40 鏃跺彧鑳芥帓 3 鍒楋紝鍙宠竟鐨勭暀鐧藉叏娴垂浜嗐€傛鏂囬〉浠嶇敤 940銆?*/
+.page-wrap--wide { max-width: 1180px; }
+/* 瀹瑰櫒鏀惧鍚庝粙缁嶆浼氭媺鎴?1100 澶氬儚绱犻暱琛岋紝璇昏捣鏉ョ疮锛岄檺鍒跺埌 780 */
+.page-wrap--wide .page-hero__intro { max-width: 780px; }
+.page-wrap--center { display: grid; place-items: center; min-height: 62vh; padding-top: 48px; }
+.crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+.crumb a { color: var(--link); text-decoration: none; }
+.crumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.crumb span[aria-hidden] { color: var(--divider); }
+
+.page-hero { margin: 0 0 24px; padding-left: 4px; }
+.page-hero__kicker { font-size: 12px; line-height: 1; color: var(--accent-text); margin: 0 0 12px; letter-spacing: .12em; }
+.page-hero__title { font-size: 36px; line-height: 1.25; margin: 0; text-shadow: 3px 3px 0 var(--c-teal); }
+.page-hero__meta { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
+.page-hero__meta time { margin-right: 12px; }
+.page-hero__meta .dot { color: var(--divider); margin: 0 8px; }
+
+/* ---------- 姝ｆ枃鎺掔増锛?prose锛?---------- */
+.prose { padding: 32px 36px; min-width: 0; max-width: 100%; }
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose p { margin: 0 0 18px; font-size: 15px; line-height: 1.8; }
+.prose h2 { position: relative; font-size: 24px; line-height: 1.4; margin: 40px 0 16px; padding-left: 16px; }
+.prose h2::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 20px; background: var(--accent); }
+.prose h3 { font-size: 24px; line-height: 1.4; margin: 32px 0 12px; color: var(--accent-text); }
+.prose h4 { font-size: 15px; line-height: 1.6; margin: 24px 0 8px; }
+.prose ul, .prose ol { margin: 0 0 18px; padding-left: 4px; list-style: none; }
+.prose li { position: relative; padding-left: 22px; margin-bottom: 8px; font-size: 15px; line-height: 1.8; }
+.prose ul > li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 8px; height: 8px; background: var(--accent2); box-shadow: 0 0 0 2px var(--line); }
+.prose ol { counter-reset: ol; }
+.prose ol > li { counter-increment: ol; }
+.prose ol > li::before { content: counter(ol, decimal-leading-zero); position: absolute; left: 0; top: 0; font-family: var(--font-ui); font-size: 12px; color: var(--accent-text); line-height: 1.9; }
+.prose li > ul, .prose li > ol { margin: 8px 0 0; }
+.prose a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose a:hover { background: var(--inset); }
+.prose strong { color: var(--fg); font-weight: 700; }
+.prose em { font-style: italic; }
+.prose blockquote { margin: 20px 0; padding: 14px 18px; background: var(--inset); border-left: 4px solid var(--accent); }
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose hr { border: 0; height: 4px; margin: 32px 0; background: repeating-linear-gradient(90deg, var(--divider) 0 4px, transparent 4px 8px); }
+.prose code { font-family: var(--font-ui); font-size: 12px; background: var(--inset); padding: 2px 5px; box-shadow: 0 0 0 2px var(--line); margin: 0 2px; }
+.prose pre { margin: 20px 4px; padding: 16px; background: var(--inset); box-shadow: 0 0 0 4px var(--line); overflow-x: auto; }
+.prose pre code { background: none; box-shadow: none; padding: 0; margin: 0; font-size: 12px; line-height: 1.7; display: block; white-space: pre; }
+.prose .table-wrap { margin: 20px 0; overflow-x: auto; padding: 4px; min-width: 0; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 420px; }
+.prose th, .prose td { padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--divider); }
+.prose th { font-family: var(--font-ui); font-size: 12px; color: var(--fg); background: var(--bar); border-bottom: 3px solid var(--line); white-space: nowrap; }
+.prose tr:last-child td { border-bottom: 0; }
+.prose img { display: block; max-width: 100%; height: auto; margin: 20px auto; box-shadow: 0 0 0 4px var(--line); }
+.prose figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-top: 12px; }
+
+/* ---------- 鏂囩珷鍒楄〃 ---------- */
+.post-list { display: grid; gap: 20px; }
+.post-card { display: grid; gap: 8px; padding: 20px 22px; color: var(--fg); text-decoration: none; background: var(--card); }
+.post-card__date { font-size: 12px; color: var(--accent-text); }
+.post-card__title { font-size: 24px; line-height: 1.35; margin: 0; }
+.post-card__summary { font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0; }
+.post-card__more { font-family: var(--font-ui); font-size: 12px; color: var(--link); }
+.post-card:hover .post-card__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* ---------- 鏂囩珷缈婚〉 ---------- */
+.page-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 32px 0 8px; }
+.page-nav a { display: grid; gap: 6px; padding: 16px 18px; background: var(--card); color: var(--fg); text-decoration: none; font-family: var(--font-ui); font-size: 12px; }
+.page-nav .dir { color: var(--muted); }
+.page-nav .to { font-family: var(--font-body); font-size: 14px; line-height: 1.5; }
+.page-nav a:last-child:nth-child(odd), .page-nav a:only-child { grid-column: 1 / -1; }
+
+/* ---------- 渚ф爮鏈€鏂版枃绔?---------- */
+.side-post { display: grid; gap: 4px; padding: 10px 12px; margin-bottom: 8px; background: var(--card); color: var(--fg); text-decoration: none; }
+.side-post:last-child { margin-bottom: 0; }
+.side-post__date { font-family: var(--font-ui); font-size: 12px; color: var(--accent-text); }
+.side-post__title { font-size: 14px; line-height: 1.5; }
+.side-post:hover .side-post__title { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 404 GAME OVER ---------- */
+.gameover { text-align: center; padding: 48px 32px; max-width: 620px; }
+.gameover__title { font-size: 36px; line-height: 1.1; margin: 0 0 8px; color: var(--accent-text); letter-spacing: .08em; text-shadow: 4px 4px 0 var(--line); }
+.gameover__sub { font-size: 24px; line-height: 1.3; margin: 0 0 20px; }
+.gameover__text { font-size: 15px; line-height: 1.8; color: var(--muted); margin: 0 0 28px; }
+.gameover__actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.gameover__hint { font-size: 12px; color: var(--muted); margin: 28px 0 0; letter-spacing: .2em; animation: blink 1.6s steps(2) infinite; }
+@keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: .25; } }
+
+/* ---------- 宸ュ叿鍗犱綅椤?---------- */
+.tool-soon { text-align: center; padding: 48px 32px; display: grid; justify-items: center; gap: 16px; }
+.tool-soon__title { font-size: 24px; margin: 0; }
+.tool-soon__text { margin: 0; color: var(--muted); }
+.tool-soon__actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+
+/* ---------- 椤佃剼锛堝妗堝彿绛夛級 ---------- */
+.pagefoot { padding: 16px 20px 20px; border-top: 4px dotted var(--divider); margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
+.pagefoot__line, .pagefoot__meta { margin: 0; font-family: var(--font-ui); font-size: 12px; line-height: 1.6; color: var(--muted); }
+.pagefoot__links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: var(--font-ui); font-size: 12px; }
+.pagefoot__links a { color: var(--link); text-decoration: none; }
+.pagefoot__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pagefoot__meta { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin-left: auto; }
+.pagefoot__meta a { color: var(--link); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.pagefoot__meta a:hover { text-decoration: underline; }
+.pagefoot__meta img { width: 16px; height: 16px; }
+.pagefoot__copy { color: var(--muted); }
+
+/* ---------- 渚ф爮鎶樺彔锛堟墜鏈虹锛?---------- */
+.side { display: block; }
+.side-inner { display: grid; gap: 24px; }
+.side-details__summary { display: none; }
+
+/* ---------- 鍝嶅簲寮忥細鏂板鍧?---------- */
+@media (max-width: 1000px) {
+  .side-inner { grid-template-columns: 1fr 1fr; }
+  .page-hero__title { font-size: 24px; }
+  .gameover__title { font-size: 24px; text-shadow: 3px 3px 0 var(--line); }
+}
+@media (max-width: 640px) {
+  .side-inner { grid-template-columns: 1fr; }
+  .side-details__summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 16px; min-height: 48px; cursor: pointer;
+    background: var(--card); color: var(--fg);
+    font-family: var(--font-ui); font-size: 12px;
+    box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line);
+    margin: 2px; list-style: none;
+  }
+  .side-details__summary::-webkit-details-marker { display: none; }
+  .side-details__hint { color: var(--muted); }
+  .side-details[open] .side-details__hint::after { content: " 鈻?; }
+  .side-details:not([open]) .side-details__hint::after { content: " 鈻?; }
+  .side-details[open] .side-inner { margin-top: 20px; }
+  .page-wrap { padding: 20px 12px 0; }
+  .page-hero { margin-bottom: 20px; }
+  .page-hero__title { font-size: 24px; text-shadow: 2px 2px 0 var(--c-teal); }
+  .prose { padding: 20px 16px; }
+  .prose h2 { font-size: 24px; margin: 28px 0 12px; }
+  .prose h3 { font-size: 12px; line-height: 1.8; margin: 24px 0 8px; }
+  .post-card { padding: 16px 14px; }
+  .post-card__title { font-size: 24px; }
+  .page-nav { grid-template-columns: 1fr; gap: 12px; }
+  .gameover { padding: 32px 16px; }
+  .gameover__sub { font-size: 12px; }
+  .gameover__actions .px-btn { width: 100%; justify-content: center; }
+  .tool-soon { padding: 32px 16px; }
+  .pagefoot { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 12px 20px; }
+  .pagefoot__meta { margin-left: 0; }
+  /* 鎵嬫満鐘舵€佹爮鍙繚鐣欎袱缁勫垏鎹紙AC-15锛?*/
+  .seg--on, .seg--hide-sm, #motion-toggle { display: none; }
+}
+
+/* ---------- 瑙︽帶鐩爣 鈮?44px ---------- */
+@media (pointer: coarse) {
+  .chip { min-height: 44px; padding: 12px 6px; }
+  .sub, .px-btn { min-height: 44px; }
+  .tab { min-height: 44px; }
+  .seg--btn { min-height: 44px; }
+  .quick { min-height: 44px; }
+  .mini-tile { min-height: 56px; }
+  .site-card { min-height: 84px; }
+}
+
+/* ---------- 鎵嬫満绔珯鐐瑰鑸崟鍒楋紙AC-13锛?---------- */
+@media (max-width: 640px) {
+  .site-grid { grid-template-columns: 1fr; }
+  .site-card { grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-areas: "ico name name" "ico desc badge"; column-gap: 8px; min-height: 64px; padding: 9px 10px; }
+  .site-card__ico { width: 30px; height: 30px; }
+}
+
+/* ---------- 鎼滅储鏃堕珮浜?---------- */
+.site-card[hidden], .site-group[hidden], .cat-card[hidden] { display: none; }
+.cat-grid[hidden] { display: none; }
+
+/* ---------- 椤舵爮鍙崲琛岋紙绐勫睆椤电妯悜婊氬姩锛?---------- */
+@media (max-width: 1000px) {
+  .tabs { scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { height: 0; }
+}
+
+/* ---------- 绔欑偣鍥炬爣锛堣嚜鎵樼 16px 鍥剧墖锛屽姞杞藉け璐ラ€€鍥為瀛楋級 ---------- */
+.site-card__ico img { position: absolute; width: 20px; height: 20px; z-index: 1; image-rendering: pixelated; }
+
+/* ---------- 鍏畨澶囨鍥炬爣 ---------- */
+.psb-ico { vertical-align: -2px; margin-right: 4px; }
+.pagefoot__icp { color: var(--muted); }
+
+/* ---------- 妗岄潰绔晶鏍忚窡闅忔粴鍔?---------- */
+@media (min-width: 1001px) {
+  .side { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow-y: auto; overflow-x: hidden; }
+}
+
+/* ---------- 瀹藉睆锛氬澹抽殢瑙嗗彛鏀惧ぇ锛岄伩鍏嶄袱渚х暀鍑哄ぇ鐗囩┖鐧?---------- */
+@media (min-width: 1500px) {
+  .screen { max-width: 1560px; }
+}
+@media (min-width: 1800px) {
+  .screen { max-width: 1780px; }
+}
+@media (min-width: 2200px) {
+  .screen { max-width: 1980px; }
+  .layout { grid-template-columns: minmax(0, 1fr) 360px; }
+}
+
+
+/* ==========================================================================
+   v2 鏂板缁勪欢锛?026-11-02 瀹℃牳鎰忚钀藉湴锛?
+   绾﹀畾锛氬叏閮ㄧ洿瑙掞紱涓嶅姞缂╂斁/寮硅烦锛涘儚绱犺竟鐢?box-shadow 鎷硷紝涓嶇敤 border-radius銆?
+   ========================================================================== */
+
+/* ---------- 椤舵爮鍙充晶锛氬皬鎼滅储 + 鏂囩珷/宸ュ叿 ---------- */
+.topbar__links { margin-left: auto; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.topbar__link { font-family: var(--font-ui); font-size: 12px; line-height: 1; color: var(--link); text-decoration: none; padding: 8px 6px; -webkit-font-smoothing: none; }
+.topbar__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* 2026-11-03锛?.16锛夛細1600 浠ヤ笂椤电琛岄噷宸茬粡鏈夈€屾枃绔犮€嶉粍鍧楋紝鍙充笂瑙掕繖涓枃瀛楀叆鍙ｄ細
+   鍜屽畠骞舵帓鍑虹幇涓や釜銆屾枃绔犮€嶏紙鐩搁殧涓嶅埌 300px锛夛紝鎵€浠ヨ繖涓€妗ｈ棌鎺夋枃瀛楀叆鍙ｏ紱
+   1600 浠ヤ笅椤电琛岄噷娌℃湁榛勫潡锛屾枃瀛楀叆鍙ｄ繚鐣欙紝淇濊瘉銆屾枃绔犮€嶅缁堟湁涓€涓叆鍙ｃ€?*/
+@media (min-width: 1600px) { .topbar__link--blog { display: none; } }
+.mini-search { display: flex; }
+.mini-search__input {
+  font-family: var(--font-body, inherit); font-size: 14px; color: var(--fg);
+  background: var(--card); width: 128px; padding: 7px 9px; min-height: 32px;
+  box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line);
+  border: 0; outline: 0;
+}
+.mini-search__input:focus { box-shadow: 0 -2px 0 0 var(--sel), 0 2px 0 0 var(--sel), -2px 0 0 0 var(--sel), 2px 0 0 0 var(--sel), 0 0 0 3px var(--hit-ring); }
+
+/* ---------- 椤电鏀规垚閾炬帴鍚?---------- */
+a.tab { text-decoration: none; color: var(--fg); }
+a.tab.is-cur { background: var(--accent); color: var(--accent-fg); }
+.tabs a.tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- 鍚搁《鍖?+ 鍒嗙被蹇€熻烦杞潯 ---------- */
+.stickytop { display: grid; gap: 10px; }
+.tabstrip { display: none; gap: 4px; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tabstrip::-webkit-scrollbar { height: 0; }
+.tabstrip__item {
+  flex: 0 0 auto; white-space: nowrap; font-family: var(--font-ui); font-size: 12px; line-height: 1; -webkit-font-smoothing: none;
+  color: var(--fg); text-decoration: none; padding: 12px 10px; min-height: 44px; display: grid; place-items: center;
+  background: var(--card); box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line);
+}
+.tabstrip__item.is-cur { background: var(--accent); color: var(--accent-fg); }
+
+/* ---------- 鎵嬫満绔簳閮ㄦ爮 ---------- */
+.bottombar { display: none; }
+@media (max-width: 640px) {
+  .bottombar {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: var(--bar); padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: inset 0 2px 0 0 var(--line);
+  }
+  .bottombar__btn {
+    display: grid; place-items: center; gap: 2px; min-height: 48px; padding: 4px 2px;
+    font-family: var(--font-ui); font-size: 12px; line-height: 1; color: var(--muted);
+    text-decoration: none; -webkit-font-smoothing: none;
+  }
+  .bottombar__btn:active { color: var(--accent-text); }
+  .bottombar__ico { font-size: 16px; line-height: 1; }
+  .screen { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .tabs { display: none; }
+  .tabstrip { display: flex; }
+  .stickytop {
+    position: sticky; top: 0; z-index: 30; margin: 0 -12px 12px; padding: 8px 12px 4px;
+    background: var(--bg); box-shadow: 0 2px 0 0 var(--divider);
+  }
+  .stickytop.is-tight .searchbar { margin-bottom: 0; }
+  .stickytop.is-tight .px-input { min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
+  .topbar__links { gap: 4px; }
+  .mini-search { display: none; }
+  .topbar__link { display: none; }
+}
+
+/* ---------- 搴曢儴寮瑰嚭闈㈡澘 ---------- */
+.sheet { border: 0; padding: 0; background: transparent; max-width: 100%; width: 100%; margin: auto 0 0; }
+.sheet::backdrop { background: rgba(20,18,40,.55); }
+.sheet__box { background: var(--panel); box-shadow: inset 0 3px 0 0 var(--line); padding: 14px 14px calc(18px + env(safe-area-inset-bottom)); }
+.sheet__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--font-ui); font-size: 12px; color: var(--muted); margin-bottom: 12px; -webkit-font-smoothing: none; }
+.sheet__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sheet__item {
+  display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 10px;
+  font-size: 14px; color: var(--fg); text-decoration: none; background: var(--card);
+  box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line);
+}
+.sheet__wide { display: flex; justify-content: center; margin-top: 10px; width: 100%; }
+.switcher--sheet { margin: 0 0 10px; flex-wrap: wrap; }
+.switcher--sheet .seg--btn { min-height: 44px; }
+/* 妗岄潰绔細杩欎袱涓潰鏉垮師鏉ュ彧浼氫粠鎵嬫満搴曟爮寮瑰嚭锛屾墍浠ユ牱寮忓啓鎴愪簡鏁村搴曡创鐨?
+   bottom sheet銆傛闈㈢偣銆岃缃€嶆椂瀹冧細鍙樻垚涓€鏉℃í璐叏灞忕殑鐧芥澘锛屽唴瀹规尋鍦ㄥ乏杈广€?
+   杩欓噷缁?鈮?41px 涓€涓眳涓潰鏉匡細瀹氬 + 鍍忕礌澶栨 + 鍐呴儴婊氬姩銆?*/
+@media (min-width: 641px) {
+  .sheet {
+    width: min(600px, calc(100vw - 64px));
+    max-height: calc(100vh - 64px);
+    margin: auto;
+    box-shadow: 0 0 0 4px var(--line), 8px 8px 0 0 var(--lo);
+  }
+  .sheet__box { padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); max-height: calc(100vh - 64px); overflow: auto; }
+  .sheet__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sheet__head { font-size: 14px; }
+}
+
+/* ---------- 鍒嗙粍锛歞etails 鎶樺彔锛涖€屾煡鐪嬪叏閮ㄣ€嶅湪 summary 澶栵紝閬垮厤宓屽鍙氦浜?---------- */
+.site-group { position: relative; margin: 0 0 18px; }
+.site-group details { margin: 0; }
+.site-group summary.group-head { list-style: none; cursor: pointer; }
+.site-group summary.group-head::-webkit-details-marker { display: none; }
+.site-group summary.group-head::before { content: "鈻?"; font-family: var(--font-ui); font-size: inherit; }
+.site-group details:not([open]) > summary.group-head::before { content: "鈻?"; }
+/* 鏍囬瀛楀彿璺熺潃 .group-head 璧帮紙妗岄潰 24px锛屾墜鏈?12px锛夛紝鍒啀鍗曞啓 12px锛?
+   鍚﹀垯妗岄潰鍒嗙粍鏍囬鍙湁姝ｆ枃涓€鍗婂ぇ锛?2 涓被鐩湅璧锋潵鍍忎竴鎺掑皬瀛椼€?*/
+.group-head__name { font-family: var(--font-ui); font-size: inherit; -webkit-font-smoothing: none; }
+.group-head__all {
+  position: absolute; right: 0; top: 2px; z-index: 1;
+  font-family: var(--font-ui); font-size: 24px; color: var(--link); text-decoration: none;
+  padding: 6px 2px; -webkit-font-smoothing: none;
+}
+.group-head__all:hover { text-decoration: underline; text-underline-offset: 3px; }
+.group-toggle { display: block; width: 100%; justify-content: center; margin-top: 8px; }
+.site-group .group-head__count { font-family: var(--font-ui); -webkit-font-smoothing: none; }
+
+/* ---------- 鏂囩珷鍗★紙甯︾缉鐣ュ浘锛?---------- */
+.post-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: start; }
+.post-card__thumb { width: 96px; height: 54px; object-fit: cover; image-rendering: pixelated; box-shadow: 0 0 0 2px var(--line); }
+.post-card__body { display: grid; gap: 6px; min-width: 0; }
+.post-card__title { font-size: 20px; line-height: 1.4; margin: 0; }
+.post-list--compact .post-card { padding: 14px 16px; }
+.side-post { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; align-items: center; }
+.side-post__thumb { width: 48px; height: 48px; object-fit: cover; image-rendering: pixelated; box-shadow: 0 0 0 2px var(--line); }
+.side-post__body { display: grid; gap: 3px; min-width: 0; }
+.side-more { display: block; margin-top: 10px; font-size: 12px; color: var(--link); text-decoration: none; }
+.side-more:hover { text-decoration: underline; }
+
+/* ---------- 鏂囩珷棰樺浘 ---------- */
+.post-cover { margin: 0 0 20px; padding: 6px; background: var(--card); box-shadow: 0 -3px 0 0 var(--line), 0 3px 0 0 var(--line), -3px 0 0 0 var(--line), 3px 0 0 0 var(--line); }
+.post-cover img { display: block; width: 100%; height: auto; }
+
+/* ---------- 鍒嗙被钀藉湴椤?---------- */
+.page-hero__intro { font-size: 15px; line-height: 1.8; color: var(--muted); margin: 14px 0 0; max-width: 68ch; }
+.count-note { margin-left: 8px; color: var(--muted); font-size: 12px; }
+.cat-rel { margin-top: 26px; }
+/* 鍒嗙被椤电珯鐐瑰銆佸鍣ㄧ獎锛岄槇鍊兼斁瀹藉埌 280 淇濅綇瀵嗗害锛堝悕瀛楀尯 鈮?65px锛屾渶澶氫竴涓や釜闀垮悕鐪佺暐锛夈€?
+   鑷€夐〉绔欑偣灏戯紝浠嶇敤 300锛岄伩鍏嶅崱鐗囪繃瀹芥樉绌恒€?*/
+/* 鍒嗙被椤垫爡鏍艰窡棣栭〉鍚屼竴濂楋紙264 鏈€灏忓锛夛紝涓嶅啀鍗曠嫭鏀惧鈥斺€斿鍣ㄥ凡缁忕敤 .page-wrap--wide 鍙樺浜?*/
+
+/* ---------- 鏂囩珷绛涢€変笌鍒嗛〉 ---------- */
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.filter-row .chip { min-height: 36px; padding: 10px 10px; }
+/* 鍒嗙被椤电殑瀛愬垎绫诲垏鎹細杩欐帓 chip 鏄寜閽笉鏄摼鎺ワ紝鍘绘帀娴忚鍣ㄩ粯璁ょ殑鎸夐挳澶栬 */
+.cat-subs { margin: 0 0 16px; }
+.cat-subs .chip { border: 0; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.cat-subs .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.cat-subs .chip[aria-pressed="true"] .ui { color: inherit; opacity: .75; }
+/* 棣栭〉鍒嗙粍閲岀殑閭ｄ竴鎺掞細鍒嗙粍鏍囬鏈韩宸茬粡 24px锛宑hip 鍐嶅ぇ灏辨姠鎴忎簡锛屾敹涓€妗ｃ€?
+   鍒嗙粍鏄姌鍙犵殑锛宑hip 鏉′篃璺熺潃涓€鍧楁敹璧封€斺€旇繖鏄?details 鐨勯粯璁よ涓猴紝涓嶇敤棰濆澶勭悊銆?*/
+.cat-subs--group { margin: 0 0 12px; gap: 6px; }
+.cat-subs--group .chip { min-height: 28px; padding: 6px 8px; font-size: 12px; }
+.pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 24px 0 0; }
+.pager__now { color: var(--muted); font-size: 12px; }
+
+/* ---------- 绔欓暱鑷€夐〉 ---------- */
+.picks-note { padding: 20px 22px; margin-bottom: 22px; }
+.picks-note .body-text + .body-text { margin-top: 8px; }
+.site-card--pick { grid-template-columns: 40px minmax(0, 1fr) auto; }
+/* picks 椤靛崱鐗囨暟閲忓皯锛屽埆鎸変富绔欑殑 4 鍒楁帓锛屼笉鐒舵瘡寮犲崱鍙湁涓€鐧惧鍍忕礌瀹?*/
+.site-grid.picks-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.picks-grid .site-card { padding: 12px 14px; }
+.px-badge--pick { background: var(--accent2); color: var(--accent2-fg); }
+.picks-grid .site-card__desc { grid-column: 2 / -1; }
+.picks-qa { margin-top: 26px; }
+.picks-qa__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.picks-qa__item { padding: 16px 18px; }
+.picks-qa__q { font-family: var(--font-ui); font-size: 12px; line-height: 1.5; color: var(--fg); margin: 0 0 8px; -webkit-font-smoothing: none; }
+.picks-qa__q::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; vertical-align: 1px; background: var(--accent); }
+.picks-qa__a { font-size: 14px; line-height: 1.8; color: var(--muted); margin: 0; }
+
+/* ---------- 鑱旂郴鏂瑰紡涓庨偖绠遍槻鐖?---------- */
+.contact-box { margin-top: 22px; padding: 20px 22px; }
+.mail { font-family: var(--font-body, inherit); }
+.mail__at { color: var(--muted); }
+.mail-copy { margin-left: 10px; min-height: 36px; }
+.pagefoot__mail { color: var(--muted); margin: 0 10px 0 0; }
+.pagefoot__mail .mail-copy { display: none; }
+/* 椤佃剼閭锛歨ref 鐢?JS 琛ワ紝琛ヤ笂涔嬪墠涔熻闀垮緱鍍忓彲鐐圭殑涓滆タ */
+.pagefoot__mail a.mail { color: var(--link); text-decoration: none; cursor: pointer; }
+.pagefoot__mail a.mail:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- 鎼滅储缁撴灉鎵╁睍 ---------- */
+.search-extra { margin: 22px 0 0; }
+.search-extra__group { margin-bottom: 14px; }
+.search-extra__title { font-family: var(--font-ui); font-size: 12px; color: var(--muted); margin: 0 0 8px; -webkit-font-smoothing: none; }
+.search-extra__list { display: grid; gap: 8px; }
+
+/* ---------- 渚ф爮锛氶殢鏈哄彂鐜?/ 鍏憡 / 鏂版満 ---------- */
+.found, .side-news, .side-notice { display: grid; gap: 4px; padding: 10px 12px; margin-top: 10px; background: var(--card); color: var(--fg); text-decoration: none; }
+.found__label, .side-news__label { font-family: var(--font-ui); font-size: 12px; color: var(--muted); -webkit-font-smoothing: none; }
+.found__link { font-size: 14px; color: var(--link); text-decoration: none; }
+.found__link:hover, .side-news__title:hover { text-decoration: underline; }
+.side-news__title { font-size: 14px; line-height: 1.5; }
+.side-notice { font-size: 14px; line-height: 1.7; }
+
+/* ---------- 骞垮憡浣嶏紙杩欎竴鐗堥粯璁や笉杈撳嚭锛屾牱寮忓厛澶囧ソ锛?---------- */
+.ad-slot { display: grid; gap: 6px; margin: 22px 0; padding: 10px; background: var(--inset); min-height: 96px; }
+.ad-slot__tag { justify-self: start; font-family: var(--font-ui); font-size: 12px; line-height: 1; padding: 4px 6px; color: var(--accent2-fg); background: var(--accent2); -webkit-font-smoothing: none; }
+
+/* ---------- 鎺ㄥ箍妗?---------- */
+.products { margin: 22px 0; padding: 16px 18px; background: var(--card); }
+.products__title { font-family: var(--font-ui); font-size: 12px; color: var(--accent2-fg); background: var(--accent2); display: inline-block; padding: 5px 8px; margin: 0 0 10px; -webkit-font-smoothing: none; }
+.products__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.products__list li { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; font-size: 14px; }
+.products__note { color: var(--muted); font-size: 13px; }
+.products__tip { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+
+/* ---------- 宸ュ叿椤甸€氱敤 ---------- */
+.tool-panel { padding: 22px 22px 26px; }
+.tool-form { display: grid; gap: 14px; }
+.tool-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field > label { font-family: var(--font-ui); font-size: 12px; color: var(--muted); -webkit-font-smoothing: none; }
+/* 宸ュ叿椤电殑琛ㄥ崟鎺т欢鍗曠嫭鐢绘锛氳繖閲屾病鏈?.px-input-wrap 鍖呯潃锛屽緱鑷繁闀垮嚭杈?*/
+.field .px-input {
+  width: 100%;
+  font-size: 16px;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: var(--card);
+  color: var(--fg);
+  font-family: var(--font-body);
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 0 var(--line),
+    0 var(--px) 0 0 var(--line),
+    calc(-1 * var(--px)) 0 0 0 var(--line),
+    var(--px) 0 0 0 var(--line),
+    inset 3px 3px 0 0 var(--lo);
+}
+.field .px-input:hover { background: var(--inset); }
+.field .px-input:focus-visible,
+.field .px-input:focus { outline: none; background: var(--inset); }
+.field .px-input:focus-visible {
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 0 var(--focus),
+    0 var(--px) 0 0 var(--focus),
+    calc(-1 * var(--px)) 0 0 0 var(--focus),
+    var(--px) 0 0 0 var(--focus),
+    inset 3px 3px 0 0 var(--lo);
+}
+.field select.px-input { padding-right: 32px; cursor: pointer; }
+.field textarea.px-input { min-height: 96px; resize: vertical; line-height: 1.7; }
+.field .px-input::placeholder { color: var(--muted); opacity: 1; }
+.check-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.check { display: flex; align-items: center; gap: 6px; font-size: 14px; min-height: 44px; }
+.tool-hint, .tool-note-inline { font-size: 13px; line-height: 1.7; color: var(--muted); margin: 0; }
+
+/* ---------- 鎵嬫焺娴嬭瘯锛?tools/pad/锛?---------- */
+.pad-hint { font-size: 13px; line-height: 1.8; color: var(--muted); margin: 0 0 12px; }
+.pad-hint b { color: var(--fg); }
+.pad-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.pad-head__name { font-family: var(--font-ui); font-size: 16px; color: var(--fg); -webkit-font-smoothing: none; }
+.pad-head__meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.pad-head__acts { display: flex; gap: 8px; }
+.pad-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; }
+.pad-sub { font-family: var(--font-ui); font-size: 12px; color: var(--muted); font-weight: normal; letter-spacing: 1px; margin: 0 0 8px; }
+.pad-sub__n { color: var(--accent); margin-left: 6px; }
+.pad-keys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.pad-key { position: relative; min-height: 46px; padding: 4px 6px; background: var(--card); box-shadow: 0 0 0 2px var(--line), 2px 2px 0 0 var(--lo); display: flex; flex-direction: column; justify-content: center; }
+.pad-key__idx { position: absolute; top: 2px; left: 4px; font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pad-key__name { font-size: 11px; line-height: 1.3; text-align: center; margin-top: 8px; }
+.pad-key__val { font-size: 10px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; min-height: 12px; }
+.pad-key.is-on { background: var(--accent); color: #fff; box-shadow: 0 0 0 2px var(--line), inset 2px 2px 0 0 var(--accent-hi); }
+.pad-body.is-idle .pad-key { opacity: .45; }
+.pad-body.is-idle .pad-axis { opacity: .45; }
+.pad-key.is-on .pad-key__idx, .pad-key.is-on .pad-key__val { color: #fff; opacity: .85; }
+.pad-axes { display: grid; gap: 8px; }
+.pad-axis { display: grid; grid-template-columns: 76px minmax(0, 1fr) 52px; align-items: center; gap: 8px; font-size: 12px; }
+.pad-axis__name { color: var(--muted); }
+.pad-axis__track { position: relative; height: 12px; background: var(--inset); box-shadow: inset 0 0 0 2px var(--line); }
+.pad-axis__fill { display: block; height: 100%; width: 50%; background: var(--accent); }
+.pad-axis__mid { position: absolute; left: 50%; top: 0; width: 2px; height: 100%; background: var(--line); opacity: .55; }
+.pad-axis__val { text-align: right; font-variant-numeric: tabular-nums; }
+.pad-axis.is-live .pad-axis__name { color: var(--fg); }
+.pad-note { font-size: 12px; line-height: 1.7; color: var(--muted); margin: 10px 0 0; }
+
+/* ---------- 閿紶娴嬭瘯锛?tools/key/锛?---------- */
+.kb { margin-bottom: 18px; }
+.kb .pad-sub { display: flex; align-items: center; gap: 10px; }
+.kb-reset { margin-left: auto; min-height: 32px; font-size: 12px; padding: 4px 12px; }
+.kb-board { display: grid; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
+.kb-row { display: flex; gap: 4px; }
+/* 鏂瑰悜閿細3 鍒楀浐瀹?44px锛岄潬鍙筹紝璺熺湡瀹?104 閿竴鑷?*/
+.kb-nav { display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; justify-content: end; margin-top: 8px; }
+.kb-key--nav { flex: none; width: 44px; }
+.kb-nav__gap { display: block; }
+/* 鎵嬫満涓婇敭浣嶅浘缂╁埌 20px 灏辨病娉曠湅浜嗭細缁欏畠涓€涓渶灏忓搴︼紝鏁村潡妯悜婊?*/
+@media (max-width: 760px) {
+  .kb { overflow-x: auto; }
+  .kb-board { min-width: 700px; }
+  .kb-cols { grid-template-columns: 1fr; }
+}
+.kb-key { flex: 1 1 0; min-width: 0; min-height: 40px; display: flex; align-items: center; justify-content: center; font-family: var(--font-ui); font-size: 12px; background: var(--card); box-shadow: 0 0 0 2px var(--line), 2px 2px 0 0 var(--lo); cursor: default; -webkit-font-smoothing: none; }
+.kb-key--wide { font-size: 11px; }
+.kb-key.is-on { background: var(--accent); color: #fff; box-shadow: 0 0 0 2px var(--line), inset 2px 2px 0 0 var(--accent-hi); }
+.kb-gap { flex: 0 0 auto; }
+.kb-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.kb-read { margin: 0; font-size: 13px; }
+.kb-read dt { float: left; clear: left; width: 108px; color: var(--muted); }
+.kb-read dd { margin: 0 0 8px 108px; font-variant-numeric: tabular-nums; word-break: break-all; }
+.kb-mouse { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.kb-mbtn { flex: 1 1 auto; min-width: 64px; min-height: 34px; display: flex; align-items: center; justify-content: center; font-size: 12px; background: var(--card); box-shadow: 0 0 0 2px var(--line), 2px 2px 0 0 var(--lo); }
+.kb-mbtn.is-on { background: var(--accent); color: #fff; }
+.tool-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.tool-actions .px-btn { min-height: 44px; }
+.tool-out { margin-top: 18px; }
+.tool-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tool-table th, .tool-table td { padding: 10px 8px; text-align: left; vertical-align: middle; }
+.tool-table thead th { font-family: var(--font-ui); font-size: 12px; color: var(--muted); -webkit-font-smoothing: none; }
+.tool-table tbody tr { box-shadow: inset 0 -1px 0 0 var(--divider); }
+.tool-table .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar { display: inline-block; width: 72px; height: 10px; background: var(--inset); margin-right: 8px; vertical-align: -1px; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+/* 缁撹鍏堣锛氬ぇ澶氭暟浜哄彧鎯崇煡閬撱€岃繖涓绠楄兘鐜╁埌浠€涔堢▼搴︺€嶃€?*/
+.budget-verdict {
+  margin: 0 0 12px; padding: 10px 12px; font-size: 15px; line-height: 1.6;
+  background: var(--inset); box-shadow: inset 0 0 0 2px var(--line);
+}
+.budget-verdict b { color: var(--accent-text); }
+.budget-table td:first-of-type { width: 96px; }.budget-table th:nth-child(2), .budget-table td:nth-child(2) { width: 104px; white-space: nowrap; }
+.budget-table .bar { width: 44px; margin-right: 6px; }
+.budget-spec { color: var(--muted); margin-left: 6px; font-size: 13px; }
+.budget-table tr.is-reserved th,
+.budget-table tr.is-reserved td { color: var(--muted); }
+
+.psu-sub { font-size: 12px; color: var(--muted); margin: 6px 0 0; -webkit-font-smoothing: none; }
+.psu-ladder { margin-top: 8px; }
+.psu-ladder th[scope="row"] { font-weight: normal; width: 40%; }
+.psu-ladder thead th:nth-child(2), .psu-ladder tbody td:nth-child(2) { text-align: right; width: 22%; }
+.psu-ladder thead th:nth-child(3), .psu-ladder tbody td:nth-child(3) { width: 22%; }
+.psu-ladder tr.is-ok th[scope="row"] { color: var(--accent-text); }
+.psu-ladder tr.is-warn th[scope="row"] { color: var(--accent2-lo); }
+.psu-ladder tr.is-bad th[scope="row"] { color: var(--muted); text-decoration: line-through; }
+.psu-ladder tr.is-bad td { color: var(--muted); }
+
+.tool-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px; align-items: start; }
+/* 閰嶇疆鍗曪細宸﹁竟琛ㄥ崟瑕佸锛堜竴琛屼笁涓帶浠讹級锛屽彸杈规槸绔栧浘锛岀粰澶熼珮搴︽墠鐪嬪緱娓?*/
+.tool-split--build { grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); }
+.tool-preview { display: grid; gap: 10px; justify-items: stretch; position: sticky; top: 14px; }
+.share-shot {
+  display: block; width: 100%; padding: 0; border: 0; background: none;
+  cursor: zoom-in; position: relative; box-shadow: 0 0 0 3px var(--line);
+}
+.share-shot:hover, .share-shot:focus-visible { box-shadow: 0 0 0 3px var(--focus); }
+.share-preview { display: block; width: 100%; height: auto; }
+.share-shot__hint {
+  position: absolute; right: 6px; bottom: 6px; padding: 3px 7px;
+  font-size: 11px; line-height: 1.4; background: var(--fg); color: var(--bg); opacity: .74;
+}
+.tool-badges { display: grid; gap: 8px; }
+.tool-badge { font-size: 13px; line-height: 1.5; padding: 8px 10px; background: var(--inset); }
+.tool-badge--ok { background: var(--chip-teal); color: var(--chip-fg); }
+.tool-badge--warn { background: var(--accent2); color: var(--accent2-fg); }
+.tool-badge--bad { background: var(--accent); color: var(--accent-fg); }
+
+/* ---------- 閰嶇疆鍗曠殑閰嶄欢琛?---------- */
+.kit { display: grid; gap: 6px; }
+.kit-head, .kit-row { display: grid; grid-template-columns: 50px minmax(0, 1fr) 92px; gap: 8px; align-items: center; }
+.kit-head { font-family: var(--font-ui); font-size: 12px; color: var(--muted); padding: 0 2px; -webkit-font-smoothing: none; }
+.kit-head span:last-child { text-align: right; }
+.kit-row__label { font-family: var(--font-ui); font-size: 12px; color: var(--muted); -webkit-font-smoothing: none; }
+.kit-row .px-input {
+  width: 100%; font-size: 16px; min-height: 44px; padding: 8px 10px;
+  background: var(--card); color: var(--fg); font-family: var(--font-body);
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 0 var(--line),
+    0 var(--px) 0 0 var(--line),
+    calc(-1 * var(--px)) 0 0 0 var(--line),
+    var(--px) 0 0 0 var(--line),
+    inset 3px 3px 0 0 var(--lo);
+}
+.kit-row .px-input:hover { background: var(--inset); }
+.kit-row .px-input:focus { outline: none; background: var(--inset); }
+.kit-row select.px-input { padding-right: 28px; cursor: pointer; }
+.kit-row input.px-input { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- 鍥剧墖鏀惧ぇ ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 140; display: grid; place-items: center;
+  gap: 12px; padding: 24px; background: rgba(14, 12, 34, .84);
+}
+.lightbox[hidden] { display: none; }
+.lightbox img {
+  max-width: min(92vw, 780px); max-height: 84vh; width: auto; height: auto;
+  box-shadow: 0 0 0 3px var(--line);
+}
+.lightbox__tip { margin: 0; font-size: 12px; color: #e9e7f7; opacity: .8; }
+
+.psu-out { display: grid; gap: 14px; }
+.psu-empty { margin: 0; padding: 14px 16px; font-size: 14px; line-height: 1.7; color: var(--muted); background: var(--inset); }
+.psu-empty b { color: var(--fg); }
+.psu-num { display: grid; gap: 6px; justify-items: start; padding: 16px 18px; background: var(--card); box-shadow: 0 0 0 3px var(--line); }
+.psu-num__label { font-family: var(--font-ui); font-size: 12px; color: var(--muted); -webkit-font-smoothing: none; }
+.psu-num__val { font-family: var(--font-ui); font-size: 48px; line-height: 1; color: var(--accent-text); -webkit-font-smoothing: none; }
+.psu-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.psu-list li { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; font-size: 14px; }
+.psu-list span { color: var(--muted); }
+
+.tier-tabs { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; align-items: center; }
+/* 鍨嬪彿澶氳捣鏉ヤ互鍚庤鑳芥壘锛氭悳绱㈡璐村湪杩欎竴琛屽彸绔紝涓嶉澶栧崰涓€琛屻€?
+   .field .px-input 閭ｅ鏄粰琛ㄥ崟鍒楃敤鐨勶紝杩欓噷鍗曠嫭缁欐牱寮忋€?*/
+.tier-search {
+  margin-left: auto; min-width: 200px; max-width: 260px; min-height: 36px;
+  padding: 6px 10px; font: inherit; font-size: 14px; color: var(--fg);
+  background: var(--card); border: 0; border-radius: 0;
+  box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line);
+}
+.tier-search:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 640px) { .tier-search { margin-left: 0; width: 100%; max-width: none; } }
+.tier-grid { display: grid; gap: 12px; }
+/* 鍒楀悕锛氬拰 .tier-row__list li 鐢ㄥ悓涓€濂楁爡鏍硷紝鎵嶈兘瀵归綈 */
+.tier-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) 84px 60px 64px 40px;
+  gap: 8px; max-width: 680px; margin: 0 0 8px 14px;
+  font-family: var(--font-ui); font-size: 12px; color: var(--muted);
+  -webkit-font-smoothing: none;
+}
+.tier-head.no-price { grid-template-columns: minmax(0, 1fr) 84px 60px 40px; }
+.tier-head span:nth-child(2), .tier-head span:nth-child(3), .tier-head span:nth-child(4) { text-align: right; }
+.tier-row { padding: 12px 14px; }
+.tier-row__title { font-family: var(--font-ui); font-size: 12px; color: var(--accent-text); margin: 0 0 8px; -webkit-font-smoothing: none; }
+.tier-row__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 680px; }
+.tier-row__list li { display: grid; grid-template-columns: minmax(0, 1fr) 84px 60px 64px 40px; gap: 8px; align-items: center; font-size: 14px; }
+.tier-row__list.no-price li { grid-template-columns: minmax(0, 1fr) 84px 60px 40px; }
+.tier-row__meta { color: var(--muted); font-size: 13px; text-align: right; }
+.tier-row__src { font-size: 12px; color: var(--link); }
+
+.sc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.sc-card { padding: 14px 16px; }
+.sc-card__title { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+.sc-card__big { font-family: var(--font-ui); font-size: 32px; line-height: 1; color: var(--accent-text); margin: 0 0 10px; -webkit-font-smoothing: none; }
+.sc-card__big .ui { font-size: 12px; }
+.sc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+.sc-list li { display: flex; justify-content: space-between; gap: 8px; }
+.sc-list span { color: var(--muted); }
+
+.cmp-table th[scope="row"] { width: 96px; color: var(--muted); font-weight: normal; }
+.cmp-table td.is-best { color: var(--accent-text); font-weight: bold; }
+/* 涓ゅ彴濉緱瀹屽叏涓€鏍风殑琛屽帇鐏帮紝鍓╀笅鐨勮鎵嶆槸銆屽樊鍒湪鍝€嶃€?*/
+.cmp-table tr.is-same > th, .cmp-table tr.is-same > td { color: var(--muted); opacity: .72; }
+/* 鍒嗙粍鐨勯殧鏂锛氬睆骞?/ 鎬ц兘 / 鏈鸿韩锛屼笁鍧椾箣闂翠笉鐢ㄥ啀闈犵寽 */
+.cmp-table tr.cmp-group > th {
+  padding: 12px 0 4px; border: 0; text-align: left;
+  font-family: var(--font-ui); font-size: 12px; color: var(--accent-text);
+  -webkit-font-smoothing: none;
+}
+.cmp-table tr.cmp-group + tr > th, .cmp-table tr.cmp-group + tr > td { border-top: 0; }
+.hh-rank__title {
+  margin: 28px 0 6px; font-family: var(--font-ui); font-size: 16px;
+  color: var(--fg); -webkit-font-smoothing: none;
+}
+.hh-rank td, .hh-rank th { font-size: 13px; }
+.hh-rank .num { text-align: right; font-variant-numeric: tabular-nums; }
+.hh-rank__vendor { color: var(--muted); font-size: 12px; }
+/* 鎺掕涓婃柟鐨勭瓫閫夋潯锛氭瘮渚?/ 骞冲彴 / 鎺掑簭 */
+.hh-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 12px; }
+.hh-filters__label {
+  font-family: var(--font-ui); font-size: 12px; color: var(--muted);
+  margin-right: 2px; -webkit-font-smoothing: none;
+}
+.hh-filters .seg--btn { min-height: 32px; padding: 6px 10px; font-size: 12px; }
+/* 鏈鸿韩绀烘剰鍥?+ 涓€鍙ヨ瘽鍒ゆ柇 */
+.hh-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 10px; }
+.hh-card {
+  margin: 0; padding: 12px; background: var(--card);
+  box-shadow: 0 0 0 2px var(--line), 4px 4px 0 0 var(--lo);
+}
+.hh-art { display: block; width: 132px; height: 92px; margin: 0 auto; }
+.hh-card figcaption { display: grid; gap: 4px; margin-top: 8px; }
+.hh-card b { font-family: var(--font-ui); font-size: 14px; -webkit-font-smoothing: none; }
+.hh-card span { font-size: 13px; line-height: 1.6; color: var(--fg); }
+.hh-card em { font-style: normal; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* 鏈夊疄鎷嶅浘鏃剁敤瀹冩浛鎺夌ず鎰忓浘锛岄珮搴﹀榻愬師鏉?svg 鐨勪綅缃?*/
+.hh-shot { display: block; margin: 0 auto; max-width: 100%; max-height: 120px; width: auto; height: auto; }
+@media (max-width: 760px) { .hh-cards { grid-template-columns: 1fr; } }
+
+/* 分类页顶部「本类常用」：原首页卡里的四个排头搬过来的 */
+.cat-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; }
+.cat-chips__label { font-size: 12px; color: var(--muted); letter-spacing: .5px; }
+
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+/* 8 涓伐鍏锋椂 auto-fit 浼氭帓鎴?3+3+2锛屽彸涓嬬暀涓礊锛涘灞忓己鍒?4 鍒楁濂戒袱琛屻€?
+   4 鍒楁椂鍗＄墖鍙湁 230px锛?4px 鐨勬爣棰樹細鎶娿€岃鏈洪绠楀垎閰嶅櫒銆嶆媶鎴愪袱琛岋紝鍘嬪埌 20px銆?*/
+@media (min-width: 1180px) {
+  .tool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* 4 鍒楁椂鍗＄墖鍙墿 230px锛屽浘鏍囧拰鏍囬骞舵帓浼氭妸 7 瀛楁爣棰樻尋鎴愪袱琛岋細鏀规垚涓婁笅鎺?*/
+  .tool-card--big { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .tool-card--big .tool-card__title { font-size: 20px; }
+}
+.tool-card--big { align-items: flex-start; padding: 18px; }
+/* 鍗＄墖骞舵帓鏃舵弿杩伴暱鐭笉涓€锛岀粺涓€鏀跺埌 4 琛岋紝搴曢儴缁欎竴涓€屾墦寮€銆嶇殑钀界偣 */
+.tool-card--big .tool-card__desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.tool-card__go { font-size: 12px; color: var(--muted); margin-top: auto; padding-top: 8px; }
+.tool-card--big:hover .tool-card__go, .tool-card--big:focus-visible .tool-card__go { color: var(--link); }
+/* 渚ф爮鍏釜宸ュ叿锛氱珫鎺掔揣鍑戠増锛屼竴灞忚兘鐪嬪埌鍏ㄩ儴 */
+.side-tools { display: grid; gap: 8px; }
+.tool-card--mini { align-items: flex-start; gap: 10px; padding: 8px 10px; margin-bottom: 0; }
+.tool-card--mini .px-orb { width: 30px; height: 30px; flex: 0 0 30px; }
+.tool-card--mini .tool-card__title { font-size: 15px; line-height: 1.4; }
+.tool-card--mini .tool-card__desc {
+  font-size: 12px; line-height: 1.5; margin-top: 2px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.side-tools__more { font-size: 12px; color: var(--muted); text-decoration: none; padding: 2px 2px 0; }
+.side-tools__more:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.tool-noscript { color: var(--accent-text); }
+
+@media (max-width: 760px) {
+  /* 棰勭畻琛ㄥ洓鍒楀湪鎵嬫満涓婄‖鎸わ細鏀规垚涓€琛屼竴浠剁殑鍗＄墖寮忥紝鍚嶅瓧涓庨噾棰濆悓涓€琛岋紝鍗犳瘮鏉＄嫭鍗犱竴琛?*/
+  .budget-table { display: block; }
+  .budget-table thead { display: none; }
+  .budget-table tbody { display: block; }
+  .budget-table tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "n a" "b b" "t t";
+    column-gap: 10px; row-gap: 5px;
+    padding: 10px 0; border-bottom: 2px dashed var(--inset);
+  }
+  .budget-table tbody tr:last-child { border-bottom: 0; }
+  .budget-table th { grid-area: n; width: auto; text-align: left; font-size: 15px; }
+  .budget-table td:nth-child(2) { grid-area: b; width: auto; display: flex; align-items: center; gap: 6px; }
+  .budget-table td:nth-child(3) { grid-area: a; width: auto; text-align: right; font-size: 15px; }
+  .budget-table td:nth-child(4) { grid-area: t; width: auto; font-size: 12px; color: var(--muted); }
+  .budget-table .bar { width: 100%; display: block; margin: 0 0 3px; }
+}
+
+@media (max-width: 640px) {
+  .tool-split { grid-template-columns: 1fr; }
+  .tool-preview { position: static; }
+  /* 鎵嬫満涓婂瀷鍙峰拰浠锋牸鍒嗕袱琛岋細涓夊垪骞舵帓鏃跺瀷鍙峰彧鍓?8 涓瓧锛屻€宨5-13400F 路 65W銆嶈鎴柇 */
+  .kit-head { display: none; }
+  .kit-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-areas: "lab sel" ". price";
+    gap: 4px 6px;
+  }
+  .kit-row__label { grid-area: lab; align-self: center; }
+  .kit-row select.px-input { grid-area: sel; font-size: 15px; padding: 6px 8px; }
+  .kit-row input.px-input { grid-area: price; width: 100%; text-align: right; }
+  .tool-panel { padding: 16px 14px 20px; }
+  .tier-row__list li { grid-template-columns: minmax(0, 1fr) 70px 48px 52px 34px; font-size: 13px; gap: 6px; }
+  .tier-row__list.no-price li { grid-template-columns: minmax(0, 1fr) 62px 44px 32px; }
+  .tier-head { grid-template-columns: minmax(0, 1fr) 70px 48px 52px 34px; gap: 6px; margin-left: 14px; }
+  .tier-head.no-price { grid-template-columns: minmax(0, 1fr) 62px 44px 32px; }
+  .post-card { grid-template-columns: 72px minmax(0, 1fr); }
+  .post-card__thumb { width: 72px; height: 44px; }
+}
+
+/* =========================================================
+   鐐瑰嚮鍙嶉锛堝儚绱犳杩涳紝涓嶇敤缂╂斁/寮硅烦锛岄伒瀹堛€屼笉鍋氬脊璺炽€嶇殑鍐崇瓥锛?
+   [data-motion="off"] 涓嬬敱 components.css 鐨勫叏灞€瑙勫垯缁熶竴绂佺敤銆?
+   ========================================================= */
+
+/* 鐐归〉绛撅細鍏堥棯涓€甯ч粍锛屽啀钀藉埌寮鸿皟鑹诧紝鍍忔帉鏈烘寜閿?*/
+.tab.is-flash { animation: tab-flash 180ms steps(2) 1; }
+@keyframes tab-flash {
+  0% { background: var(--accent2); color: var(--accent2-fg); }
+  100% { background: var(--accent); color: var(--accent-fg); }
+}
+
+/* 璺冲埌鏌愪釜鍒嗙粍鏃讹紝鏍囬搴曡壊闂竴涓嬶紝鏂逛究鍦ㄩ暱椤甸潰閲屽畾浣?*/
+.group-head.is-flash { animation: head-flash 420ms steps(3) 1; }
+@keyframes head-flash {
+  0%, 66% { background-color: var(--hit-card); }
+  100% { background-color: transparent; }
+}
+
+/* 鐐圭珯鐐瑰崱锛氭暣鍧椾笅娌?2px锛堝拰鎸夐挳鐨勬寜涓嬫墜鎰熶竴鑷达級 */
+.site-card:active { transform: translate(2px, 2px); }
+
+/* 鎵嬫満绔脊灞傦細浠庡簳閮ㄦ帹杩涙潵锛屽垎 3 姝ワ紝涓嶅仛缂撳姩 */
+dialog.sheet[open] .sheet__box { animation: sheet-in 150ms steps(3) 1; }
+@keyframes sheet-in {
+  0% { transform: translateY(16px); }
+  100% { transform: translateY(0); }
+}
+
+/* ============ 2026-11-04锛堟柟妗?B锛夛細棣栭〉棣栧睆閲嶆帓 ============
+   椤堕儴浠庛€屾爣棰?鎼滅储+8 鏈虹鏍?缃《 4 涓?6 寮?2脳2 鍗°€嶆敹鎴?   銆屾爣棰?鎼滅储+鎺ㄨ崘浣?6 涓í鎺掋€嶏紝绔欑偣瀵艰埅浠?500px 涔嬪悗鎻愬埌 260px 涔嬪悗銆?*/
+.cat-pills { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.cat-pill { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--card); text-decoration: none; color: var(--fg); }
+.cat-pill:hover { background: var(--hit-card); }
+.cat-pill:active { transform: translate(2px, 2px); }
+.cat-pill__name { font-family: var(--font-ui); font-size: 16px; -webkit-font-smoothing: none; white-space: nowrap; }
+.cat-pill__num { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 1100px) { .cat-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cat-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .cat-pill { padding: 10px; gap: 8px; } }
+
+/* 鎺ㄨ崘浣嶏細4 涓瓑瀹芥牸锛岀幇鍦ㄦ斁缃《绔欙紝浠ュ悗鎹㈠箍鍛婂浘涓嶇敤鍔ㄥ竷灞€ */
+.rec-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.rec-row__label { flex: 0 0 auto; font-size: 12px; color: var(--muted); }
+.rec-slot { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 10px; background: var(--panel); text-decoration: none; color: var(--fg); }
+.rec-slot:hover { background: var(--hit-card); }
+.rec-slot__name { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rec-slot__promo { margin-left: auto; font-size: 11px; color: var(--muted); }
+.rec-slot--empty { justify-content: center; color: var(--muted); opacity: .55; box-shadow: none; border: 2px dashed var(--line); font-size: 12px; }
+@media (max-width: 900px) { .rec-row { flex-wrap: wrap; } .rec-slot { flex: 1 1 46%; } .rec-row__label { flex: 0 0 100%; } }
+
+/* 鍏釜鏈虹鏍硷細鐜板湪浣忓湪銆屽鍙ゆ帉鏈恒€嶅垎绫婚〉椤堕儴 */
+.cat-consoles { margin: 22px 0 26px; }
+.console-tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+@media (max-width: 900px) { .console-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

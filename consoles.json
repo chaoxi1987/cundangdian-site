@@ -1,0 +1,85 @@
+{
+  "_note": "复古机种表。emulators 只能填 sites.json 里已收录的站点 id，不编造未收录的模拟器。guide 是 B 站搜索词，页面会拼成搜索链接。handheldFilter 预留给掌机工具的「这台机器能跑吗」，现在只做锚点。",
+  "consoles": [
+    {
+      "id": "fc",
+      "name": "FC / NES",
+      "years": "1983–2003",
+      "emoji_orb": "yellow",
+      "emulators": ["mesen", "retroarch"],
+      "guide": "FC 模拟器 新手 教程",
+      "handheldFilter": "fc",
+      "intro": "红白机。体积很小，随便一台开源掌机都能跑，老电脑也不用挑。"
+    },
+    {
+      "id": "sfc",
+      "name": "SFC / SNES",
+      "years": "1990–2000",
+      "emoji_orb": "coral",
+      "emulators": ["mesen", "retroarch"],
+      "guide": "SFC 模拟器 教程",
+      "handheldFilter": "sfc",
+      "intro": "超任。以动作和 RPG 为主，很吃帧数，选能开满帧的模拟器比选功能多的重要。"
+    },
+    {
+      "id": "gb",
+      "name": "GB / GBC / GBA",
+      "years": "1989–2008",
+      "emoji_orb": "mint",
+      "emulators": ["mgba", "retroarch"],
+      "guide": "GBA 模拟器 教程",
+      "handheldFilter": "gba",
+      "intro": "掌机三代。GBA 是这个站的主力，开源掌机基本都能满帧跑，画面比例有两种，按自己喜好选。"
+    },
+    {
+      "id": "nds",
+      "name": "NDS",
+      "years": "2004–2013",
+      "emoji_orb": "sky",
+      "emulators": ["retroarch"],
+      "guide": "NDS 模拟器 教程",
+      "handheldFilter": "nds",
+      "intro": "双屏机器。要上下屏并排显示，横屏掌机看得更清楚；部分游戏强制触屏，选带触控的机器。"
+    },
+    {
+      "id": "ps1",
+      "name": "PS1",
+      "years": "1994–2006",
+      "emoji_orb": "grape",
+      "emulators": ["retroarch", "emudeck"],
+      "guide": "PS1 模拟器 教程",
+      "handheldFilter": "ps1",
+      "intro": "初代 PlayStation。光盘镜像要自己从正版盘提取，模拟器不提供游戏。3D 游戏多，开内部分辨率会好看很多。"
+    },
+    {
+      "id": "n64",
+      "name": "N64",
+      "years": "1996–2002",
+      "emoji_orb": "teal",
+      "emulators": ["retroarch"],
+      "guide": "N64 模拟器 教程",
+      "handheldFilter": "n64",
+      "intro": "N64。模拟难度比前几代高，个别游戏会有贴图和音效问题，先看兼容性再折腾。"
+    },
+    {
+      "id": "psp",
+      "name": "PSP",
+      "years": "2004–2016",
+      "emoji_orb": "coral",
+      "emulators": ["ppsspp"],
+      "guide": "PSP 模拟器 教程",
+      "handheldFilter": "psp",
+      "intro": "PSP 掌机。PPSSPP 是唯一在维护的可用方案，桌面和手机都有，中端手机就能跑。"
+    },
+    {
+      "id": "ps2",
+      "name": "PS2",
+      "years": "2000–2013",
+      "emoji_orb": "sky",
+      "emulators": ["pcsx2"],
+      "guide": "PS2 模拟器 教程",
+      "handheldFilter": "ps2",
+      "intro": "史上销量最高的主机。对电脑要求最高，开源掌机大多跑不动，想随身玩优先用串流。"
+    }
+  ]
+}

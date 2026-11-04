@@ -1,0 +1,32 @@
+<form class="tool-form" id="psu-form" novalidate>
+  <div class="tool-row">
+    <div class="field"><label for="p-cpu">CPU</label><select class="px-input" id="p-cpu"></select></div>
+    <div class="field"><label for="p-gpu">显卡</label><select class="px-input" id="p-gpu"></select></div>
+  </div>
+  <div class="tool-row">
+    <div class="field"><label for="p-ram">内存条数</label><input class="px-input" id="p-ram" type="number" inputmode="numeric" min="0" max="8" step="1" value="2"></div>
+    <div class="field"><label for="p-ssd">固态硬盘数</label><input class="px-input" id="p-ssd" type="number" inputmode="numeric" min="0" max="8" step="1" value="1"></div>
+    <div class="field"><label for="p-hdd">机械硬盘数</label><input class="px-input" id="p-hdd" type="number" inputmode="numeric" min="0" max="8" step="1" value="0"></div>
+    <div class="field"><label for="p-fan">机箱风扇数</label><input class="px-input" id="p-fan" type="number" inputmode="numeric" min="0" max="12" step="1" value="3"></div>
+  </div>
+  <div class="field">
+    <label>额外情况</label>
+    <div class="check-row">
+      <label class="check"><input type="checkbox" id="p-aio"> 一体水冷</label>
+      <label class="check"><input type="checkbox" id="p-oc"> 超频或长时间满载</label>
+    </div>
+  </div>
+  <div class="tool-actions">
+    <button class="px-btn px-frame px-btn--primary" type="submit">估算功耗</button>
+    <a class="px-btn px-frame" href="../build/">直接配一套</a>
+    <a class="px-btn px-frame" href="../tier/">看看档位</a>
+    <button class="px-btn px-frame" type="button" id="p-copy">复制这组参数的链接</button>
+  </div>
+  <p class="tool-hint" id="p-copy-hint" hidden>链接已复制，发给别人也能打开这一套。</p>
+</form>
+
+<div class="tool-result" id="p-out" aria-live="polite">
+  <p class="spec-note">选好 CPU 和显卡，点「估算功耗」。</p>
+</div>
+
+<script src="../../assets/js/tools/psu.js" defer></script>

@@ -1,0 +1,24 @@
+<main class="page-wrap" id="main" tabindex="-1">
+  <nav class="crumb ui" aria-label="位置导航">
+    <a href="{{ROOT}}index.html">首页</a> <span aria-hidden="true">›</span>
+    {{LIST_CRUMB}}
+  </nav>
+
+  <header class="page-hero">
+    <p class="page-hero__kicker ui">文章</p>
+    <h1 class="page-hero__title">{{LIST_TITLE}}</h1>
+    <p class="page-hero__meta ui">共 {{POST_COUNT}} 篇 · 按时间倒序</p>
+  </header>
+
+  <nav class="filter-row" aria-label="文章分类">
+{{LIST_FILTER}}
+  </nav>
+
+  <div class="post-list">
+{{POST_ITEMS}}
+  </div>
+
+  <nav class="pager" aria-label="分页">
+{{PAGER}}
+  </nav>
+</main>

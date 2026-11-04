@@ -1,0 +1,29 @@
+<main class="page-wrap page-wrap--wide" id="main" tabindex="-1">
+  <nav class="crumb ui" aria-label="位置导航">
+    <a href="{{ROOT}}index.html">首页</a> <span aria-hidden="true">›</span>
+    <span aria-current="page">{{CAT_NAME}}</span>
+  </nav>
+
+  <header class="page-hero">
+    <p class="page-hero__kicker ui">分类</p>
+    <h1 class="page-hero__title">{{CAT_NAME}}导航</h1>
+    {{CAT_SCOPE}}
+        <p class="page-hero__intro">{{CAT_INTRO}}</p>
+  </header>
+
+{{AD_CAT}}
+
+{{CAT_CONSOLE_TILES}}
+
+{{CAT_CHIPS}}
+
+  <h2 class="label-tab">本类全部站点 <span class="ui count-note" id="cat-count">共 {{CAT_SITE_COUNT}} 个</span></h2>
+{{CAT_SUBS}}
+  <div class="site-grid site-grid--wide" data-sub-scope="{{CAT_ID}}">
+{{CAT_SITES}}
+  </div>
+
+{{CAT_TOOLS_BLOCK}}
+
+{{CAT_POSTS_BLOCK}}
+</main>
