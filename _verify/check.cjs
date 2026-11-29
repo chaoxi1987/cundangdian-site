@@ -3672,6 +3672,11 @@ function nameNoindex(p){
   const urlsOk = n > 0 && list.itemListElement.every((it, i) => it['@type'] === 'ListItem' && it.position === i + 1
     && /^https:\/\/www\.cundangdian\.com\/blog\/[^/]+\/$/.test(it.url || ''));
   console.log('博客列表 ItemList:', (n === postPages.length && urlsOk) ? ('通过（' + n + ' 条，顺序与正式地址正确）') : ('失败：' + n + ' 条 / 文章 ' + postPages.length + ' 篇 / 顺序或地址异常'));
+
+  /* 2026-11-30（优化计划 C4）：天气接口挂掉时要能回退 24 小时内缓存并标注，不能直接白一块。 */
+  const siteJs = src['src/js/site.js'] || '';
+  console.log('天气降级缓存兜底:', /（缓存）/.test(siteJs) && /24 \* 3600000/.test(siteJs)
+    ? '通过（失败回退 24h 内缓存并标注）' : '失败：site.js 缺缓存兜底或标注');
 }
 console.log=__rawLog;
 console.log('验收汇总: 通过 '+__tally.ok+' 条 / 失败 '+__tally.fail+' 条 / 信息 '+__tally.info+' 条');

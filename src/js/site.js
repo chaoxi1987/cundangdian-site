@@ -1169,7 +1169,19 @@
       var w = WMO[o.code] || '';
       val.textContent = (o.city ? o.city + ' ' : '') + Math.round(o.temp) + '°' + (w ? ' ' + w : '');
     }
-    function fail() { val.textContent = '天气暂不可用'; }
+    /* 2026-11-30（优化计划 C4）：接口挂了不立刻白一块——先看 24 小时内的旧缓存，
+       有就显示旧值并标「（缓存）」，让访客知道这不是实时的；连缓存都没有才提示不可用。 */
+    function fail() {
+      try {
+        var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (s && typeof s.temp === 'number' && Date.now() - s.t < 24 * 3600000) {
+          paint(s);
+          val.textContent += '（缓存）';
+          return;
+        }
+      } catch (e) {}
+      val.textContent = '天气暂不可用';
+    }
 
     try {
       var c = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -1231,7 +1243,10 @@
       var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(lat) +
                 '&longitude=' + encodeURIComponent(lon) +
                 '&current=temperature_2m,weather_code&timezone=auto';
-      return getJson(url, 8000).then(function (w) {
+      /* 2026-11-30（C4）：天气接口偶发抽风（超时/5xx），隔几秒重试一次再认输。 */
+      return getJson(url, 8000).catch(function () {
+        return new Promise(function (res) { setTimeout(res, 1500); }).then(function () { return getJson(url, 4000); });
+      }).then(function (w) {
         var cur = (w && w.current) || {};
         if (typeof cur.temperature_2m !== 'number') throw new Error('no data');
         var out = { city: city, temp: cur.temperature_2m, code: cur.weather_code, t: Date.now() };
