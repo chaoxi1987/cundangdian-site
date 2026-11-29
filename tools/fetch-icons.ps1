@@ -1,4 +1,4 @@
-# 抓取站点图标（Windows 自带 PowerShell 5.1 就能跑，不用装任何东西）
+﻿# 抓取站点图标（Windows 自带 PowerShell 5.1 就能跑，不用装任何东西）
 # 用法：双击根目录的「更新站点图标.bat」，或者手动执行：
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\fetch-icons.ps1
 #   加 -Force 可以无视 90 天缓存全部重抓
@@ -16,13 +16,13 @@ $ErrorActionPreference = 'Stop'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 
 $root = Split-Path -Parent $PSScriptRoot
-if (-not (Test-Path (Join-Path $root 'sites.json'))) {
+if (-not (Test-Path (Join-Path $root 'data\sites.json'))) {
   # 脚本可能被放在别处，再从当前目录找一次
   $root = (Get-Location).Path
 }
-$sitesPath = Join-Path $root 'sites.json'
+$sitesPath = Join-Path $root 'data\sites.json'
 if (-not (Test-Path $sitesPath)) {
-  Write-Host "找不到 sites.json，请把脚本放在「网站项目」文件夹里。" -ForegroundColor Red
+  Write-Host "找不到 data\sites.json，请把脚本放在「网站项目」文件夹里。" -ForegroundColor Red
   exit 1
 }
 
@@ -53,20 +53,20 @@ function Add-Report($id, $url, $result, $from, $note) {
   [void]$report.Add([pscustomobject]@{ id = $id; url = $url; result = $result; from = $from; note = $note })
 }
 
-function Get-IconExt([string]$contentType, [string]$url) {
-  $ct = ''
-  if ($contentType) { $ct = $contentType.ToLower() }
-  if ($ct -match 'svg') { return 'svg' }
-  if ($ct -match 'png') { return 'png' }
-  if ($ct -match 'jpe?g') { return 'jpg' }
-  if ($ct -match 'webp') { return 'webp' }
-  if ($ct -match 'x-icon|vnd.microsoft.icon|icon') { return 'ico' }
-  $u = $url.ToLower()
-  if ($u -match '\.svg($|\?)') { return 'svg' }
-  if ($u -match '\.png($|\?)') { return 'png' }
-  if ($u -match '\.jpe?g($|\?)') { return 'jpg' }
-  if ($u -match '\.webp($|\?)') { return 'webp' }
-  return 'ico'
+# 按文件头判断真实格式。Content-Type 和 URL 都会骗人：
+# 有的站把 404 页 / 首页当图标返回（200 + HTML），存下来就是坏图。
+function Get-ImageExt([byte[]]$bytes) {
+  if (-not $bytes -or $bytes.Length -lt 8) { return $null }
+  if ($bytes[0] -eq 0x89 -and $bytes[1] -eq 0x50 -and $bytes[2] -eq 0x4E -and $bytes[3] -eq 0x47) { return 'png' }
+  if ($bytes[0] -eq 0xFF -and $bytes[1] -eq 0xD8 -and $bytes[2] -eq 0xFF) { return 'jpg' }
+  if ($bytes[0] -eq 0x47 -and $bytes[1] -eq 0x49 -and $bytes[2] -eq 0x46) { return 'gif' }
+  if ($bytes[0] -eq 0x52 -and $bytes[1] -eq 0x49 -and $bytes[2] -eq 0x46 -and $bytes[3] -eq 0x46 -and
+      $bytes[8] -eq 0x57 -and $bytes[9] -eq 0x45 -and $bytes[10] -eq 0x42 -and $bytes[11] -eq 0x50) { return 'webp' }
+  if ($bytes[0] -eq 0x00 -and $bytes[1] -eq 0x00 -and ($bytes[2] -eq 0x01 -or $bytes[2] -eq 0x02) -and $bytes[3] -eq 0x00) { return 'ico' }
+  if ($bytes[0] -eq 0x42 -and $bytes[1] -eq 0x4D) { return 'bmp' }
+  $head = [Text.Encoding]::UTF8.GetString($bytes[0..([Math]::Min(127, $bytes.Length - 1))])
+  if ($head -match '(?is)^\s*(<\?xml|<svg)') { return 'svg' }
+  return $null
 }
 
 function Get-Rel([string]$base, [string]$href) {
@@ -176,7 +176,8 @@ foreach ($s in $json.sites) {
         $r2 = Invoke-WebRequest -Uri $l.url -UseBasicParsing -TimeoutSec $TimeoutSec -UserAgent $ua -MaximumRedirection 5
         $bytes = $r2.RawContentStream.ToArray()
         if ($bytes.Length -lt 64) { continue }
-        $ext = Get-IconExt ([string]$r2.Headers['Content-Type']) $l.url
+        $ext = Get-ImageExt $bytes
+        if (-not $ext) { continue }
         [IO.File]::WriteAllBytes((Join-Path $rawDir "$id.$ext"), $bytes)
         $ok++
         $done = $true
@@ -195,8 +196,8 @@ foreach ($s in $json.sites) {
       $ico = $b.GetLeftPart([UriPartial]::Authority) + '/favicon.ico'
       $r3 = Invoke-WebRequest -Uri $ico -UseBasicParsing -TimeoutSec $TimeoutSec -UserAgent $ua -MaximumRedirection 5
       $bytes = $r3.RawContentStream.ToArray()
-      if ($bytes.Length -ge 64) {
-        $ext = Get-IconExt ([string]$r3.Headers['Content-Type']) $ico
+      $ext = Get-ImageExt $bytes
+      if ($bytes.Length -ge 64 -and $ext) {
         [IO.File]::WriteAllBytes((Join-Path $rawDir "$id.$ext"), $bytes)
         $ok++
         $done = $true

@@ -1,12 +1,12 @@
-/* T1 装机预算分配器 */
+/* 装机向导 · 第 1 步：预算怎么分
+   2026-11-09：四个工具合并进 tools/build/，档位口径与地址栏读写改走 hw-common.js。 */
 (function () {
   'use strict';
+  var C = window.HWCommon;
   var HW = window.HW_DATA || {};
   var rules = HW.budgetRules || {};
-  var tierByAmount = HW.tierByAmount || {};
-  var specByAmount = HW.specByAmount || {};
   var META = HW.budgetMeta || {};
-  var MIN = META.minTotal || 1500;
+  var MIN = META.minTotal || 800;
   var MAX = META.maxTotal || 50000;
   var RESERVE = typeof META.monitorShare === 'number' ? META.monitorShare : 0.18;
 
@@ -30,21 +30,43 @@
   });
   if (useSel.options.length > 1) useSel.value = 'aaa';
 
-  if (hintEl) hintEl.textContent = '预算范围 ' + MIN + '–' + MAX + ' 元。分配比例来自公开装机指南的常见区间，仅供参考。';
+  /* 2026-11-13（P2-3）：进来就有一组 6000 元的结果，评审说「没说明这是示例」。
+     地址栏已在 11-12 改成首次不写 hash，这里把话补上，免得被当成本站推荐配置。
+     文案要等 applyHash() 跑完再定，否则带 #b=8000 进来的链接会被说成 6000。 */
+  function syncHint() {
+    if (!hintEl) return;
+    hintEl.textContent = '下面是 ' + (budgetEl.value || MIN) + ' 元的预算分配示例（预算范围 ' + MIN + '–' + MAX +
+      ' 元），只分金额，不自动选型号或容量。CPU、显卡、内存行情变化快，请按当前实际成交价自行选型。';
+  }
   budgetEl.setAttribute('min', String(MIN));
   budgetEl.setAttribute('max', String(MAX));
 
-  /* 参数写进地址栏：同一组数发出去，对方打开看到的就是这一组 */
+  /* 配置摘要只读取「主机实际可分配」的钱，不把显示器与外设预留算进主机差额。
+     输入清空或尚未夹回有效区间时移除旧值，避免摘要拿上一次的预算继续比较。 */
+  function syncBudgetData(total, pool, reserved) {
+    if (!outEl) return;
+    if (isFinite(total) && isFinite(pool)) {
+      outEl.setAttribute('data-total', String(total));
+      outEl.setAttribute('data-host-pool', String(pool));
+      outEl.setAttribute('data-monitor-reserved', reserved ? '1' : '0');
+    } else {
+      outEl.removeAttribute('data-total');
+      outEl.removeAttribute('data-host-pool');
+      outEl.removeAttribute('data-monitor-reserved');
+    }
+    outEl.dispatchEvent(new CustomEvent('wz:budgetchange', { bubbles: true }));
+  }
+
+  /* 参数写进地址栏：同一组数发出去，对方打开看到的就是这一组。
+     只改 b 段，别把清单页的 c 段、电源页的 p 段一起抹掉。 */
   function hashSpec() {
     return Math.round(Number(budgetEl.value) || 0) + '-' + useSel.value + '-' +
       (monitorEl.value === 'yes' ? 1 : 0);
   }
-  function syncHash() {
-    var h = '#b=' + hashSpec();
-    if (location.hash !== h) history.replaceState(null, '', h);
-  }
+  function syncHash() { if (C) C.hashSet({ b: hashSpec() }); }
   function applyHash() {
-    var m = String(location.hash || '').match(/^#b=(\d+)-([a-z0-9_]+)-([01])$/i);
+    if (!C) return;
+    var m = String(C.hashGet('b') || '').match(/^(\d+)-([a-z0-9_]+)-([01])$/i);
     if (!m) return;
     var t = Number(m[1]);
     if (t >= MIN && t <= MAX) budgetEl.value = String(Math.round(t));
@@ -66,114 +88,101 @@
     });
   }
 
-  function tierFor(kind, amount) {
-    var t = tierByAmount[kind];
-    if (!t) return '';
-    for (var i = 0; i < t.length; i++) if (amount <= t[i][0]) return t[i][1];
-    return '';
-  }
-  function specFor(kind, amount) {
-    var t = specByAmount[kind];
-    if (!t) return '';
-    for (var i = 0; i < t.length; i++) if (amount <= t[i][0]) return t[i][1];
-    return '';
-  }
-  function fmt(n) { return Math.round(n).toLocaleString('zh-CN'); }
-  /* 金额取到 10 元：这套比例是经验值，精确到个位（1,082 元）会给人不该有的准头。 */
-  function fmt10(n) { return (Math.round(n / 10) * 10).toLocaleString('zh-CN'); }
+  /* 金额格式统一走公共层，和清单页、天梯页同一套口径 */
+  function fmt(n) { return C ? C.fmt(n) : String(Math.round(n)); }
+  function fmt10(n) { return C ? C.fmt10(n) : String(Math.round(n / 10) * 10); }
 
-  function render() {
-    var raw = Number(budgetEl.value) || 0;
+  /* 读输入框：空串或非数字返回 NaN，由 render 决定怎么收场 */
+  function readTotal() {
+    var v = String(budgetEl.value).trim();
+    if (v === '') return NaN;
+    var n = Number(v);
+    return isFinite(n) ? n : NaN;
+  }
+
+  /* commit = 失焦 / 回车 / 提交时才会把越界值夹回区间并写回输入框。
+     2026-11-09 修：原来 input 事件里也写回 value，用户清空或刚敲下首位「6」
+     （<1500）就被立刻改成 1500，手输完全进不去，只能点上下箭头。 */
+  function render(commit) {
+    var raw = readTotal();
+    if (commit && !isFinite(raw)) {
+      raw = MIN;
+      budgetEl.value = String(MIN);
+    }
+    if (!isFinite(raw)) {
+      syncBudgetData(NaN, NaN, false);         /* 正在清空：先不重算，也别回写 */
+      return;
+    }
     var total = Math.max(MIN, Math.min(MAX, raw));
-    if (raw !== total) budgetEl.value = String(total);
+    if (commit && total !== raw) budgetEl.value = String(total);
+    if (commit) syncHint();                   /* 夹回区间后，示例那句里的数字要跟着改 */
     var key = useSel.value;
     var r = rules[key] || rules.aaa;
     if (!r) { outEl.innerHTML = '<p class="spec-note">hardware.json 里没有分配比例。</p>'; return; }
 
     var reserve = monitorEl.value === 'no' ? total * RESERVE : 0;
     var pool = total - reserve;
+    /* 手输越界但尚未失焦时，输入框里的数还不是可用预算，摘要先不比较。 */
+    if (raw === total || commit) syncBudgetData(total, pool, reserve > 0);
+    else syncBudgetData(NaN, NaN, false);
+    /* 2026-11-12（P0-5）：占比口径统一到「总预算」。
+       原来主机 7 项按主机小计（pool）算满 100%，显示器一行按总预算算 18%，
+       照列出来的百分比加起来是 118%，怎么看都对不上。
+       现在每行都 = 金额 / 总预算，8 行加起来正好 100%。 */
     var rows = ORDER.filter(function (k) { return r[k]; }).map(function (k) {
-      return { k: k, amount: pool * r[k], pct: r[k] };
+      var amount = pool * r[k];
+      return { k: k, amount: amount, pct: amount / total };
     });
     var max = Math.max.apply(null, rows.map(function (x) { return x.amount; }));
 
-    /* 先给一句人话结论：大多数人来只是想问「这个预算能玩到什么程度」。 */
-    var gpuRow = rows.filter(function (x) { return x.k === 'gpu'; })[0];
-    var gpuTier = gpuRow ? tierFor('gpu', gpuRow.amount) : '';
-    var gpuHint = gpuTier && TIER_HINT.gpu ? (TIER_HINT.gpu[gpuTier] || '') : '';
     var useName = (r && r.label) || '';
     var h = '<p class="budget-verdict">' + fmt(total) + ' 元 · ' + (useName || '综合用途') +
-      (gpuHint
-        ? ' → 显卡落在 <b>' + gpuTier + '</b> 档，大致是 <b>' + gpuHint + '</b>'
-        : '') +
-      (reserve ? '（另留 ' + fmt10(reserve) + ' 元给显示器与外设）' : '') + '</p>';
+      (reserve ? '（另留 ' + fmt10(reserve) + ' 元给显示器与外设）' : '') +
+      '。这里只分预算，不预设型号或容量。</p>';
 
     h += '<table class="tool-table budget-table"><thead><tr>' +
-      '<th>配件</th><th>占比</th><th>金额</th><th>按这个金额大概能买到</th></tr></thead><tbody>';
+      '<th>配件</th><th>占比</th><th>金额</th></tr></thead><tbody>';
 
     rows.forEach(function (x) {
-      var cell = '';
-      if (x.k === 'cpu' || x.k === 'gpu') {
-        var tier = tierFor(x.k, x.amount);
-        if (tier) {
-          cell = '<a href="../tier/">' + tier + ' 档</a>' +
-            '<span class="budget-spec">' + specHint(x.k, tier) + '</span>';
-        }
-      } else {
-        var sp = specFor(x.k, x.amount);
-        if (sp) cell = sp;
-      }
       h += '<tr><th scope="row">' + LABEL[x.k] + '</th>' +
         '<td><span class="bar"><i style="width:' + Math.round(x.amount / max * 100) + '%"></i></span>' +
         Math.round(x.pct * 100) + '%</td>' +
-        '<td class="num">约 ' + fmt10(x.amount) + ' 元</td>' +
-        '<td>' + (cell || '—') + '</td></tr>';
+        '<td class="num">约 ' + fmt10(x.amount) + ' 元</td></tr>';
     });
 
     if (reserve) {
       h += '<tr class="is-reserved"><th scope="row">显示器与外设</th>' +
-        '<td>' + Math.round(RESERVE * 100) + '%</td>' +
-        '<td class="num">约 ' + fmt10(reserve) + ' 元</td>' +
-        '<td>一台 1080p 显示器 + 键鼠，占了就不够配主机</td></tr>';
+        '<td>' + Math.round(reserve / total * 100) + '%</td>' +
+        '<td class="num">约 ' + fmt10(reserve) + ' 元</td></tr>';
     }
     h += '</tbody></table>';
 
     h += '<p class="tool-note-inline">主机部分合计约 ' + fmt10(pool) + ' 元' +
-      (reserve ? '，另外留了约 ' + fmt10(reserve) + ' 元给显示器与外设' : '，显示器外设已另算') +
-      '。比例是经验值不是标准答案；档位是本站按单项预算反推的区间，不是跑分结论。</p>';
+      (reserve ? '，另外留了约 ' + fmt10(reserve) + ' 元给显示器与外设' : '，显示器外设已单独留出') +
+      '。上面每一行的占比都是按总预算 ' + fmt(total) + ' 元算的，合计为 100%，单行占比经过四舍五入。' +
+      '比例只用于安排预算，不代表当前能买到对应型号或容量；CPU、显卡、内存价格变化快，请按实际成交价自行选型。</p>';
 
     h += '<div class="tool-actions">' +
-      '<a class="px-btn px-frame px-btn--primary" id="b-carry" href="../build/">' +
-      '按这个预算配一套 ›</a>' +
-      '<a class="px-btn px-frame" href="../psu/">算电源瓦数</a></div>';
-    h += '<p class="tool-hint">带过去会按预算自动挑一版，配件能自己改，价格要自己填——站内不存价格。</p>';
+      '<button type="button" class="px-btn px-frame px-btn--primary" data-wz-go="2">自己去配 ›</button>' +
+      '<button type="button" class="px-btn px-frame" data-wz-go="3" data-wz-sub="psu">算电源瓦数</button></div>' +
+      '<p class="tool-hint">不自动挑件。型号、容量和价格都由你选，填好实际报价后再看合计与兼容性。</p>';
+
+    var bag = {};
+    rows.forEach(function (x) { bag[x.k] = fmt10(x.amount); });
+    window.__WZ_BUDGET__ = bag;
+    if (window.__WZ_BUILD__ && window.__WZ_BUILD__.showBudgetHints) window.__WZ_BUILD__.showBudgetHints();
 
     outEl.innerHTML = h;
-
-    var carry = document.getElementById('b-carry');
-    if (carry) {
-      carry.href = '../build/#b=' + encodeURIComponent(total + '-' + key + '-' + (monitorEl.value === 'yes' ? 1 : 0));
-    }
     syncHash();
   }
 
-  /* 给 CPU / 显卡补一句「这个档位大概是什么」，省得只看到一个 T3 不知道深浅 */
-  var TIER_HINT = {
-    cpu: { T1: '入门四核，办公和网游够用', T2: '六核主流，3A 能跑', T3: '六核新一代，甜点区',
-      T4: '六核高频或老平台高配', T5: '中高，不吃亏', T6: '八核，剪辑也够', T7: '高端，4K 不拖后腿', T8: '旗舰，堆料用' },
-    gpu: { T1: '1080p 低画质', T2: '1080p 中画质', T3: '1080p 高画质', T4: '1080p 拉满 / 2K 中',
-      T5: '2K 高画质', T6: '2K 拉满', T7: '4K 中高', T8: '4K 拉满' }
-  };
-  function specHint(kind, tier) {
-    var m = TIER_HINT[kind] || {};
-    return m[tier] ? '· ' + m[tier] : '';
-  }
-
-  form.addEventListener('submit', function (ev) { ev.preventDefault(); render(); });
-  budgetEl.addEventListener('change', render);
-  budgetEl.addEventListener('input', render);
-  useSel.addEventListener('change', render);
-  monitorEl.addEventListener('change', render);
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); render(true); });
+  budgetEl.addEventListener('change', function () { render(true); });
+  /* 打字过程中只重算表格，不动输入框里的字符 */
+  budgetEl.addEventListener('input', function () { render(false); });
+  useSel.addEventListener('change', function () { render(false); });
+  monitorEl.addEventListener('change', function () { render(false); });
   applyHash();
-  render();
+  syncHint();
+  render(false);
 })();

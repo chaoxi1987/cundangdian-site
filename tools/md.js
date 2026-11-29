@@ -19,7 +19,13 @@
     '标签': 'tags', 'tags': 'tags',
     '分类': 'category', 'category': 'category',
     '草稿': 'draft', 'draft': 'draft',
-    '广告': 'ads', 'ads': 'ads'
+    '广告': 'ads', 'ads': 'ads',
+    /* 2026-11-28：单篇阅读版式，compact = 小封面 + 宽目录 */
+    '版式': 'layout', 'layout': 'layout',
+    /* 2026-11-05（MUSE 执行文件 5.1）：文章顺序号，可以手动调，不只按日期排 */
+    '顺序': 'order', 'order': 'order',
+    /* 2026-11-22：文章改过正文时填「更新: YYYY-MM-DD」，sitemap 的 lastmod 和 dateModified 用它 */
+    '更新': 'updated', 'updated': 'updated'
   };
 
   function parse(text) {
@@ -55,7 +61,12 @@
     // 图片
     s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, function (_, alt, src, title) {
       src = fixSrc(src, opts);
+      /* 2026-11-21（SEO A2）：补 width/height，否则图片加载完页面会往下跳（CLS）。
+         尺寸不写在 markdown 里 —— 由 build 传入「文件名 → [宽, 高]」表，
+         构建时从 content/blog/images/ 里读真实尺寸。缺尺寸的图只出 src，不瞎填。 */
+      var size = imgSize(src, opts);
       return keep('<img src="' + src + '" alt="' + alt + '"' +
+        (size ? ' width="' + size[0] + '" height="' + size[1] + '"' : '') +
         (title ? ' title="' + title + '"' : '') + ' loading="lazy" decoding="async">');
     });
 
@@ -63,12 +74,12 @@
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, function (_, txt, href, title) {
       var ext = /^https?:\/\//i.test(href);
       return keep('<a href="' + href + '"' + (title ? ' title="' + title + '"' : '') +
-        (ext ? ' target="_blank" rel="noopener"' : '') + '>' + txt + '</a>');
+        (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + txt + '</a>');
     });
 
     // 自动链接
     s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, function (_, pre, url) {
-      return pre + keep('<a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>');
+      return pre + keep('<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a>');
     });
 
     // 粗体 / 斜体
@@ -87,6 +98,17 @@
     if (/^(https?:|data:|\/)/i.test(src)) return src;
     var p = src.replace(/^\.?\//, '').replace(/^images\//, '');
     return opts.imagePrefix + p;
+  }
+
+  /* 2026-11-21（SEO A2）：查这张图在 opts.imgSize 表里的真实尺寸。
+     表是构建时从 content/blog/images/ 现场读出来的，key 用文件名（不带目录）。
+     外链图 / data URI 不查（外部的量不到，也不该猜）。 */
+  function imgSize(src, opts) {
+    if (!opts || !opts.imgSize) return null;
+    if (/^(https?:|data:)/i.test(src)) return null;
+    var name = src.split('/').pop().split('?')[0];
+    var hit = opts.imgSize[name];
+    return (hit && hit.length === 2) ? hit : null;
   }
 
   /* ---------- 段落内的软换行：中文之间不加空格 ---------- */
@@ -117,7 +139,7 @@
       var c = row.split('|').map(function (x) { return x.trim(); });
       var name = esc(c[0] || ''), url = c[1] || '', note = esc(c[2] || '');
       var href = /^https?:\/\//i.test(url) ? url : '#';
-      h += '<li><a href="' + esc(href) + '" target="_blank" rel="sponsored nofollow noopener" data-promo="1">' + name +
+      h += '<li><a href="' + esc(href) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" data-promo="1">' + name +
         '</a>' + (note ? '<span class="products__note">' + note + '</span>' : '') + '</li>';
     });
     return h + '</ul><p class="products__tip">推广链接，点开前会提示一次。</p></div>';
@@ -147,6 +169,41 @@
     while (usedIds[id]) { n++; id = base + '-' + n; }
     usedIds[id] = 1;
     return id;
+  }
+
+  /* ---------- 史低 / 好价文章表格 ----------
+     只按表头语义增强，不拿 nth-child 猜列：其他文章表格仍沿用原样式。
+     状态、价格层级和手机端辅助信息都在构建期静态输出，不依赖 JS。 */
+  var TABLE_COLUMN_CLASS = {
+    '#': 'col-index', '游戏': 'col-name', '版本': 'col-version', '区服': 'col-region',
+    '到手价': 'col-price', '折后价': 'col-price', '截止': 'col-deadline', '备注': 'col-note'
+  };
+  var TABLE_TAG_CLASS = {
+    '新史低': 'tag--new', '非史低': 'tag--normal', '平史低': 'tag--low',
+    '史低': 'tag--low', '已截止': 'tag--expired', '当日截止': 'tag--ending'
+  };
+
+  function tableTags(html) {
+    return String(html).replace(/(当日截止|已截止|新史低|非史低|平史低|史低)/g, function (term) {
+      return '<span class="tag ' + TABLE_TAG_CLASS[term] + '">' + term + '</span>';
+    });
+  }
+
+  function tableCell(raw, columnClass, opts) {
+    var text = String(raw || '').trim();
+    var html;
+    if (columnClass === 'col-price') {
+      var split = text.indexOf('（');
+      if (split > 0) {
+        html = '<span class="price-main">' + inline(text.slice(0, split), opts) + '</span>' +
+          '<span class="price-sub">' + tableTags(inline(text.slice(split), opts)) + '</span>';
+      } else {
+        html = '<span class="price-main">' + inline(text, opts) + '</span>';
+      }
+    } else {
+      html = tableTags(inline(text, opts));
+    }
+    return html;
   }
 
   /* ---------- 块级 ---------- */
@@ -199,17 +256,56 @@
       if (line.indexOf('|') > -1 && i + 1 < lines.length && isTableSep(lines[i + 1])) {
         flushParagraph(pbuf);
         var head = splitRow(line);
+        var headClasses = head.map(function (c) {
+          return TABLE_COLUMN_CLASS[String(c).replace(/\*\*/g, '').trim()] || '';
+        });
+        var isDealTable = headClasses.indexOf('col-name') > -1 && headClasses.indexOf('col-price') > -1;
         i += 2;
         var rows = [];
         while (i < lines.length && lines[i].indexOf('|') > -1 && lines[i].trim()) {
           rows.push(splitRow(lines[i])); i++;
         }
-        var t = '<div class="table-wrap"><table><thead><tr>';
-        head.forEach(function (c) { t += '<th>' + inline(c, opts) + '</th>'; });
+        if (isDealTable) html.push('<p class="table-swipe-hint">← 左右滑动查看完整表格 →</p>');
+        /* 普通文章里的纯数字列加语义类，避免手机上把 153、36.4 这类数字逐字折行。
+           只在该列所有数据单元格都是数字时启用，不影响型号、说明等文字列。 */
+        var numericCols = head.map(function (_, n) {
+          return rows.length > 0 && rows.every(function (r) {
+            return /^\d+(?:\.\d+)?$/.test(String(r[n] || '').replace(/\*\*/g, '').trim());
+          });
+        });
+        function cellClass(n) {
+          return numericCols[n] ? ((headClasses[n] ? headClasses[n] + ' ' : '') + 'col-num') : headClasses[n];
+        }
+        var dealTableClass = 'deal-table' + (headClasses.indexOf('col-deadline') > -1 ? ' deal-table--dated' : '');
+        var t = '<div class="table-wrap' + (isDealTable ? ' deal-table-wrap' : '') + '"><table' +
+          (isDealTable ? ' class="' + dealTableClass + '"' : '') + '>' +
+          (isDealTable ? '<colgroup>' + headClasses.map(function (name) {
+            return '<col' + (name ? ' class="' + name + '"' : '') + '>';
+          }).join('') + '</colgroup>' : '') + '<thead><tr>';
+        head.forEach(function (c, n) {
+          t += '<th' + (cellClass(n) ? ' class="' + cellClass(n) + '"' : '') +
+            ' scope="col">' + inline(c, opts) + '</th>';
+        });
         t += '</tr></thead><tbody>';
         rows.forEach(function (r) {
-          t += '<tr>';
-          for (var k = 0; k < head.length; k++) t += '<td>' + inline(r[k] || '', opts) + '</td>';
+          var nameIndex = headClasses.indexOf('col-name');
+          var metaIndex = headClasses.findIndex(function (name) {
+            return name === 'col-version' || name === 'col-region';
+          });
+          var deadlineIndex = headClasses.indexOf('col-deadline');
+          var deadline = deadlineIndex > -1 ? String(r[deadlineIndex] || '') : '';
+          var rowClass = deadline.indexOf('已截止') > -1 ? ' class="is-expired"' :
+            (deadline.indexOf('当日截止') > -1 ? ' class="is-ending"' : '');
+          t += '<tr' + rowClass + '>';
+          for (var k = 0; k < head.length; k++) {
+            var raw = r[k] || '';
+            var cellHtml = tableCell(raw, headClasses[k], opts);
+            if (nameIndex === k && metaIndex > -1) {
+              var meta = String(r[metaIndex] || '').trim();
+              if (meta && meta !== '—') cellHtml += '<span class="mobile-subline">' + inline(meta, opts) + '</span>';
+            }
+            t += '<td' + (cellClass(k) ? ' class="' + cellClass(k) + '"' : '') + '>' + cellHtml + '</td>';
+          }
           t += '</tr>';
         });
         html.push(t + '</tbody></table></div>');

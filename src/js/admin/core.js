@@ -12,6 +12,7 @@
     tab: 'cats',
     sel: { cat: null },
     dirty: false,
+    baseline: {},
     history: [],
     errors: [],
     warnings: [],
@@ -43,6 +44,11 @@
     var d = new Date();
     var p = function (n) { return (n < 10 ? '0' : '') + n; };
     return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+  }
+  function stampSec() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
   }
   ADM.$ = $; ADM.$$ = $$; ADM.el = el; ADM.esc = esc; ADM.clone = clone; ADM.today = today;
 
@@ -86,9 +92,10 @@
   /* ---------------- 文件读写 ---------------- */
   async function readJsonFile(name, fallback) {
     try {
-      var fh = await ADM.dir.getFileHandle(name);
+      var fh = await getFileHandlePath(name, false);
       var f = await fh.getFile();
       var txt = await f.text();
+      if (ADM.baseline) ADM.baseline[name] = txt;
       return JSON.parse(txt);
     } catch (e) {
       return fallback;
@@ -96,23 +103,26 @@
   }
   async function readTextFile(name) {
     try {
-      var fh = await ADM.dir.getFileHandle(name);
+      var fh = await getFileHandlePath(name, false);
       var f = await fh.getFile();
       return await f.text();
     } catch (e) { return null; }
   }
-  async function ensureDir(path) {
+  async function ensureDir(path, create) {
     var parts = path.split('/').filter(Boolean);
     var cur = ADM.dir;
     for (var i = 0; i < parts.length; i++) {
-      cur = await cur.getDirectoryHandle(parts[i], { create: true });
+      cur = await cur.getDirectoryHandle(parts[i], { create: create !== false });
     }
     return cur;
   }
-  async function writeFile(name, text) {
+  async function getFileHandlePath(name, create) {
     var parts = name.split('/');
-    var dir = parts.length > 1 ? await ensureDir(parts.slice(0, -1).join('/')) : ADM.dir;
-    var fh = await dir.getFileHandle(parts[parts.length - 1], { create: true });
+    var dir = parts.length > 1 ? await ensureDir(parts.slice(0, -1).join('/'), create) : ADM.dir;
+    return dir.getFileHandle(parts[parts.length - 1], create ? { create: true } : {});
+  }
+  async function writeFile(name, text) {
+    var fh = await getFileHandlePath(name, true);
     var w = await fh.createWritable();
     await w.write(text);
     await w.close();
@@ -120,12 +130,32 @@
 
   /* 图片这类二进制文件走这个；text 版本会把字节写坏 */
   async function writeBin(name, data) {
-    var parts = name.split('/');
-    var dir = parts.length > 1 ? await ensureDir(parts.slice(0, -1).join('/')) : ADM.dir;
-    var fh = await dir.getFileHandle(parts[parts.length - 1], { create: true });
+    var fh = await getFileHandlePath(name, true);
     var w = await fh.createWritable();
     await w.write(data);
     await w.close();
+  }
+
+  /* 后台直接维护的 7 个数据文件。保存前统一快照，保存时只写变化文件。 */
+  var DATA_FILES = [
+    'data/sites.json',
+    'data/config.json',
+    'data/categories.json',
+    'data/hardware.json',
+    'data/handhelds.json',
+    'data/tools.json',
+    'consoles.json'
+  ];
+  function dataTexts() {
+    return {
+      'data/sites.json': JSON.stringify(ADM.data.sites, null, 2) + '\n',
+      'data/config.json': JSON.stringify(ADM.data.config, null, 2) + '\n',
+      'data/categories.json': JSON.stringify(ADM.data.categories, null, 2) + '\n',
+      'data/hardware.json': JSON.stringify(ADM.data.hardware, null, 2) + '\n',
+      'data/handhelds.json': JSON.stringify(ADM.data.handhelds, null, 2) + '\n',
+      'data/tools.json': JSON.stringify(ADM.data.tools, null, 2) + '\n',
+      'consoles.json': JSON.stringify(ADM.data.consoles, null, 2) + '\n'
+    };
   }
 
   async function listIcons() {
@@ -156,17 +186,27 @@
     try {
       ADM.dir = await global.showDirectoryPicker({ mode: 'readwrite', id: 'pcgb-admin' });
     } catch (e) { return; }
-    var cfg = await readJsonFile('config.json', null);
-    var sj = await readJsonFile('sites.json', null);
-    if (!cfg || !sj) {
-      ADM.toast('这个文件夹里找不到 config.json 或 sites.json，选「网站项目」那一层', 'bad');
+    /* 2026-11-05：数据文件按 MUSE 执行文件第 5.5 节归位：
+       config.json → data/config.json，sites.json → data/sites.json，
+       分类单独放 data/categories.json，文章 posts/ → content/blog/。 */
+    ADM.baseline = {};
+    var cfg = await readJsonFile('data/config.json', null);
+    var sj = await readJsonFile('data/sites.json', null);
+    var ct = await readJsonFile('data/categories.json', null);
+    if (!cfg || !sj || !ct) {
+      ADM.toast('这个文件夹里找不到 data/config.json、data/sites.json 或 data/categories.json，选「网站项目」那一层', 'bad');
       ADM.dir = null;
       return;
     }
     ADM.data.config = cfg;
     ADM.data.sites = sj;
+    ADM.data.categories = ct;
     ADM.data.hardware = await readJsonFile('data/hardware.json', { cpus: [], gpus: [] });
     ADM.data.handhelds = await readJsonFile('data/handhelds.json', { handhelds: [] });
+    /* 2026-11-05（MUSE 执行文件第 0 节）：工具定义也归数据文件 */
+    ADM.data.tools = await readJsonFile('data/tools.json', { tools: [], pro: [] });
+    /* 机种表（FC/SFC…）以前只能手改 JSON，现在也进后台 */
+    ADM.data.consoles = await readJsonFile('consoles.json', { consoles: [] });
     ADM.fileIndex = await listIcons();
     ADM.loaded = true;
     ADM.history = [];
@@ -187,20 +227,87 @@
       switchTab('issues');
       return;
     }
-    try {
-      var text = JSON.stringify(ADM.data.sites, null, 2) + '\n';
-      await writeFile('backup/sites-' + stamp() + '.json', text);
-      await writeFile('sites.json', text);
-      await writeFile('config.json', JSON.stringify(ADM.data.config, null, 2) + '\n');
-      await writeFile('data/hardware.json', JSON.stringify(ADM.data.hardware, null, 2) + '\n');
-      await writeFile('data/handhelds.json', JSON.stringify(ADM.data.handhelds, null, 2) + '\n');
-      await pruneBackups();
+    var intended = dataTexts();
+    var changed = DATA_FILES.filter(function (name) {
+      return intended[name] !== ADM.baseline[name];
+    });
+    if (!changed.length) {
       ADM.dirty = false;
-      ADM.toast('已保存，旧版本备份在 backup/ 里');
+      ADM.toast('没有需要保存的变化');
       $('#saveHint').textContent = '上次保存 ' + new Date().toLocaleTimeString('zh-CN');
       refreshDirty();
+      return;
+    }
+
+    var snapshotDir = 'backup/snapshot-' + stampSec();
+    var before = {};
+    var attempted = [];
+    try {
+      /* 先读当前磁盘内容：一方面做完整快照，一方面发现后台打开后的外部修改，
+         避免把用户在其他编辑器里改的内容直接覆盖。 */
+      for (var i = 0; i < DATA_FILES.length; i++) {
+        var name = DATA_FILES[i];
+        var current = await readTextFile(name);
+        if (current == null) throw new Error('找不到 ' + name + '，未保存');
+        if (ADM.baseline[name] == null) throw new Error('请重新打开项目文件夹后再保存');
+        if (current !== ADM.baseline[name]) {
+          throw new Error(name + ' 已在后台外被修改，请重新打开文件夹核对');
+        }
+        before[name] = current;
+      }
+      /* 完整快照必须先于任何源文件写入；快照失败时源文件一个都不会动。 */
+      for (var j = 0; j < DATA_FILES.length; j++) {
+        var snapName = DATA_FILES[j];
+        await writeFile(snapshotDir + '/' + snapName, before[snapName]);
+      }
+      /* 只写真正变化的文件，减少无关覆盖和中途失败的影响面。 */
+      for (var k = 0; k < changed.length; k++) {
+        var changedName = changed[k];
+        attempted.push(changedName);
+        await writeFile(changedName, intended[changedName]);
+      }
+      /* File System Access API 没有事务，只能写后读回校验；不一致就整体回滚。 */
+      var mismatch = [];
+      for (var m = 0; m < changed.length; m++) {
+        var checkName = changed[m];
+        if (await readTextFile(checkName) !== intended[checkName]) mismatch.push(checkName);
+      }
+      if (mismatch.length) throw new Error('写回校验失败：' + mismatch.join('、'));
+
+      ADM.baseline = intended;
+      ADM.dirty = false;
+      ADM.toast('已保存，完整快照在 ' + snapshotDir + '/');
+      $('#saveHint').textContent = '上次保存 ' + new Date().toLocaleTimeString('zh-CN');
+      refreshDirty();
+      try { await pruneBackups(); } catch (e) {}
     } catch (e) {
-      ADM.toast('保存失败：' + e.message, 'bad');
+      var rollbackBad = [];
+      for (var n = attempted.length - 1; n >= 0; n--) {
+        var rollbackName = attempted[n];
+        try {
+          await writeFile(rollbackName, before[rollbackName]);
+        } catch (rollbackError) {
+          rollbackBad.push(rollbackName);
+        }
+      }
+      for (var q = 0; q < attempted.length; q++) {
+        var verifyName = attempted[q];
+        if (rollbackBad.indexOf(verifyName) > -1) continue;
+        try {
+          if (await readTextFile(verifyName) !== before[verifyName]) rollbackBad.push(verifyName);
+        } catch (verifyError) {
+          rollbackBad.push(verifyName);
+        }
+      }
+      if (!attempted.length) {
+        ADM.toast('保存失败，未写入数据：' + e.message, 'bad');
+      } else if (!rollbackBad.length) {
+        ADM.toast('保存失败，已回滚到保存前：' + e.message, 'bad');
+      } else {
+        ADM.toast('保存失败且回滚不完整，请从 ' + snapshotDir + '/ 恢复：' + e.message, 'bad');
+      }
+      ADM.dirty = true;
+      refreshDirty();
     }
   };
 
@@ -208,13 +315,20 @@
     try {
       var bdir = await ADM.dir.getDirectoryHandle('backup');
       var names = [];
+      var snapshots = [];
       for await (var entry of bdir.values()) {
         if (entry.kind === 'file' && /^sites-[\d-]+\.json$/.test(entry.name)) names.push(entry.name);
+        if (entry.kind === 'directory' && /^snapshot-[\d-]+$/.test(entry.name)) snapshots.push(entry.name);
       }
       names.sort();
       while (names.length > 20) {
         var old = names.shift();
         try { await bdir.removeEntry(old); } catch (e) {}
+      }
+      snapshots.sort();
+      while (snapshots.length > 20) {
+        var oldSnapshot = snapshots.shift();
+        try { await bdir.removeEntry(oldSnapshot, { recursive: true }); } catch (e) {}
       }
     } catch (e) {}
   }
@@ -231,8 +345,8 @@
 
   /* ---------------- 校验 ---------------- */
   ADM.validate = function () {
-    var s = V.sites(ADM.data.sites);
     var c = V.config(ADM.data.config);
+    var s = V.sites(ADM.data.sites, c.value, ADM.data.categories);
     ADM.errors = s.errors.concat(c.errors);
     ADM.warnings = s.warnings.concat(c.warnings);
     ADM.checked = s.value;

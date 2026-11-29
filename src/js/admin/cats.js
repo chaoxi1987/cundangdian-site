@@ -5,13 +5,13 @@
   var $ = ADM.$, $$ = ADM.$$, esc = ADM.esc;
 
   /* 工具清单：和 tools/build.js 的 TOOLS 保持一致（validate.js 会交叉检查 id） */
+  /* 2026-11-09：budget / psu / tier 并进 build「装机向导」，后台只列还在的工具 */
   var TOOLS = [
-    { id: 'budget', name: '装机预算分配器' },
-    { id: 'build', name: '配置单生成器' },
-    { id: 'psu', name: '电源功耗估算' },
-    { id: 'handheld', name: '掌机参数对比' },
-    { id: 'tier', name: '硬件天梯' },
-    { id: 'screen', name: '屏幕分辨率计算' }
+    { id: 'build', name: '装机向导' },
+    { id: 'handheld', name: '掌机数据库' },
+    { id: 'screen', name: '屏幕分辨率计算' },
+    { id: 'pad', name: '手柄测试' },
+    { id: 'key', name: '键盘测试' }
   ];
   /* 文章分类从 config.json 读，不写死，改了设置页这里跟着变 */
   function postCats() {
@@ -19,7 +19,7 @@
     return arr.length ? arr : [{ id: 'guide', name: '装机指南' }];
   }
 
-  function cats() { return ADM.data.sites.categories || []; }
+  function cats() { return ADM.data.categories.categories || []; }
   function allSites() { return ADM.data.sites.sites || []; }
   function byOrder(a, b) { return (a.order || 0) - (b.order || 0); }
   function sorted() { return cats().slice().sort(byOrder); }
@@ -34,19 +34,7 @@
     sorted().forEach(function (c, i) { c.order = (i + 1) * 10; });
   }
 
-  function ensureChips(c) {
-    c.chips = Array.isArray(c.chips) ? c.chips : [];
-    c.chips.forEach(function (x, i) {
-      if (typeof x === 'string') { c.chips[i] = { label: x, url: '' }; x = c.chips[i]; }
-      if (!x.label) x.label = '';
-      if (!x.url) x.url = '';
-      if (!x.siteId) x.siteId = '';
-      if (!x.type || V.CHIP_TYPES.indexOf(x.type) < 0) x.type = 'demo';
-    });
-    return c.chips;
-  }
-
-  /* 本类已收录的站点（排头只能从这里选，避免选到别的类的站） */
+  /* 本类已收录的站点（子分组改名 / 合并时要顺着站点走） */
   function sitesOf(catId) {
     return allSites().filter(function (s) { return s.cat === catId; });
   }
@@ -80,9 +68,6 @@
     var box = $('#catForm');
     var c = ADM.sel.cat ? find(ADM.sel.cat) : null;
     if (!c) { box.innerHTML = '<p class="adm-muted">左边选一个类目，或者新建一个。</p>'; return; }
-    ensureChips(c);
-    var chipRows = chipRowsHtml(c);
-
     box.innerHTML =
       '<div class="adm-grid2">' +
         '<label class="adm-field"><span>中文名（首页卡和分组标题用）</span>' +
@@ -119,14 +104,7 @@
         '<button type="button" class="px-btn px-frame" id="fSubAdd">加一个分组</button>' +
       '</div>' +
 
-      '<h3 class="adm-sub">卡片排头（首页大卡里的四格）</h3>' +
-      '<p class="adm-hint">从本类已收录的站点里挑，排在最前面的 4 个会显示在首页卡片上。' +
-      '「演示」和「推荐」外观一样，只有后台备注不同；「推广」会在格子上标出「推广」两个字，链接自动加 nofollow。' +
-      '钱在站外收，本站不做支付。</p>' +
-      '<div class="chip-list" id="chipList">' + chipRows + '</div>' +
-      '<div class="adm-acts adm-acts--tight">' +
-        '<button type="button" class="px-btn px-frame" id="fChipAdd">加入排头</button>' +
-      '</div>' +
+      leadHtml(c) +
 
       '<h3 class="adm-sub">分类介绍</h3>' +
       '<label class="adm-field"><span>intro（建议 80–200 字，会显示在分类落地页和 SEO 描述里）' +
@@ -155,6 +133,38 @@
     bindForm(c);
   }
 
+  /* 首页排头：从本类站点里选，最多 4 个。只影响首页这一组的先后，不另画卡片。 */
+  function leadHtml(c) {
+    if (!Array.isArray(c.homeLead)) c.homeLead = [];
+    var mine = sitesOf(c.id).filter(function (s) { return !s.owner_pick; });
+    var byId = {};
+    mine.forEach(function (s) { byId[s.id] = s; });
+    var rows = c.homeLead.map(function (id, i) {
+      var s = byId[id];
+      var label = s ? s.name : (id + '（站已经不在）');
+      var note = (s && !s.home) ? ' <span class="num-note">未上首页</span>' : '';
+      return '<div class="sub-row">' +
+        '<span class="sub-row__no ui">' + (i + 1) + '</span>' +
+        '<span>' + esc(label) + note + '</span>' +
+        '<button type="button" class="px-btn px-frame" data-lead-up="' + i + '"' + (i === 0 ? ' disabled' : '') + '>上移</button>' +
+        '<button type="button" class="px-btn px-frame" data-lead-down="' + i + '"' + (i === c.homeLead.length - 1 ? ' disabled' : '') + '>下移</button>' +
+        '<button type="button" class="px-btn px-frame px-btn--danger" data-lead-del="' + i + '">去掉</button>' +
+        '</div>';
+    }).join('');
+    var opts = mine.filter(function (s) { return c.homeLead.indexOf(s.id) < 0; })
+      .sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'zh-CN'); })
+      .map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>'; }).join('');
+    var full = c.homeLead.length >= 4;
+    return '<h3 class="adm-sub">首页排头（最多 4 个）</h3>' +
+      '<p class="adm-hint">从本类已有站点里选。选中的排在首页这一组最前面，不另画一排卡片。不满 4 个不留空卡。第三方资源站不能选。没勾「上首页」的站不会出现在首页这一组。</p>' +
+      '<div class="sub-list">' + (rows || '<p class="adm-muted">这一类还没设排头。</p>') + '</div>' +
+      '<div class="adm-acts adm-acts--tight">' +
+        '<select class="inp" id="fLeadPick"' + (full || !opts ? ' disabled' : '') + '>' +
+          '<option value="">选一个站</option>' + opts + '</select>' +
+        '<button type="button" class="px-btn px-frame" id="fLeadAdd"' + (full ? ' disabled' : '') + '>加入排头</button>' +
+      '</div>';
+  }
+
   /* 二级分组列表：一行一个，可改名、上移、下移、删 */
   function subRowsHtml(c) {
     var subs = c.subs || [];
@@ -169,25 +179,6 @@
         '<button type="button" class="px-btn px-frame" data-sub-down="' + i + '"' + (i === subs.length - 1 ? ' disabled' : '') + '>下移</button>' +
         '<button type="button" class="px-btn px-frame px-btn--danger" data-sub-del="' + i + '">删</button>' +
       '</div>';
-    }).join('');
-  }
-
-  /* 排头列表：每一行一个站点，可改类型、可上移、可删 */
-  function chipRowsHtml(c) {
-    if (!c.chips.length) return '<p class="adm-muted">还没有排头。点下面的「加入排头」从本类站点里挑。</p>';
-    return c.chips.map(function (x, i) {
-      var s = x.siteId ? allSites().filter(function (y) { return y.id === x.siteId; })[0] : null;
-      var typeOpts = V.CHIP_TYPES.map(function (t) {
-        return '<option value="' + t + '"' + (x.type === t ? ' selected' : '') + '>' + esc(V.CHIP_TYPE_CN[t]) + '</option>';
-      }).join('');
-      return '<div class="chip-row chip-row--new" data-ci="' + i + '">' +
-        '<span class="ui">' + (i + 1) + '</span>' +
-        '<span class="chip-row__name">' + esc(x.label || (s ? s.name : '（没名字）')) + '</span>' +
-        '<select class="inp" data-chip-type="' + i + '">' + typeOpts + '</select>' +
-        '<button type="button" class="mini" data-chip-up="' + i + '" title="上移"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
-        '<button type="button" class="mini" data-chip-down="' + i + '" title="下移"' + (i === c.chips.length - 1 ? ' disabled' : '') + '>↓</button>' +
-        '<button type="button" class="mini mini--danger" data-chip-del="' + i + '" title="删掉">×</button>' +
-        '</div>';
     }).join('');
   }
 
@@ -352,74 +343,50 @@
       if (box) { box.focus(); box.select(); }
     });
 
-    /* 排头小格：改类型、上移、下移、删掉 */
-    $$('[data-chip-type]', $('#catForm')).forEach(function (sel) {
-      sel.addEventListener('change', function () {
-        ADM.dirty = true;
-        var i = Number(sel.dataset.chipType);
-        c.chips[i].type = sel.value;
-        ADM.validate();
-      });
-    });
-    $$('[data-chip-up]', $('#catForm')).forEach(function (b) {
+    $$('[data-lead-up]', $('#catForm')).forEach(function (b) {
       b.addEventListener('click', function () {
-        var i = Number(b.dataset.chipUp);
+        var i = Number(b.dataset.leadUp);
         if (i <= 0) return;
         ADM.snapshot('排头上移');
-        var tmp = c.chips[i - 1]; c.chips[i - 1] = c.chips[i]; c.chips[i] = tmp;
-        render();
-      });
-    });
-    $$('[data-chip-down]', $('#catForm')).forEach(function (b) {
-      b.addEventListener('click', function () {
-        var i = Number(b.dataset.chipDown);
-        if (i >= c.chips.length - 1) return;
-        ADM.snapshot('排头下移');
-        var tmp = c.chips[i + 1]; c.chips[i + 1] = c.chips[i]; c.chips[i] = tmp;
-        render();
-      });
-    });
-    $$('[data-chip-del]', $('#catForm')).forEach(function (b) {
-      b.addEventListener('click', function () {
-        var i = Number(b.dataset.chipDel);
-        var x = c.chips[i];
-        var ref = x.siteId ? allSites().filter(function (y) { return y.id === x.siteId; })[0] : null;
-        var nm = (x.label || (ref ? ref.name : '')) || '这一条';
-        if (!confirm('把「' + nm + '」从排头里删掉？站点本身还在列表里。')) return;
-        ADM.snapshot('删除排头');
-        c.chips.splice(i, 1);
-        render();
+        ADM.dirty = true;
+        var t = c.homeLead[i - 1]; c.homeLead[i - 1] = c.homeLead[i]; c.homeLead[i] = t;
         ADM.validate();
+        render();
       });
     });
-
-    /* 加入排头：从本类已收录的站点里挑一个 */
-    var addChip = $('#fChipAdd');
-    if (addChip) addChip.addEventListener('click', function () {
-      var used = {};
-      c.chips.forEach(function (x) { if (x.siteId) used[x.siteId] = true; });
-      var pool = sitesOf(c.id).filter(function (s) { return !used[s.id]; });
-      if (!pool.length) {
-        ADM.toast('本类的站点都已经加进排头了。先去「站点」页签加站，或把已有的删掉。', 'warn');
-        return;
-      }
-      openDialog('从「' + c.name + '」里挑一个加进排头',
-        pool.map(function (s) {
-          return '<option value="' + esc(s.id) + '">' + esc(s.name) + '（' + esc(s.url) + '）</option>';
-        }).join(''),
-        '排头最多显示前 4 个。演示 / 推荐只影响后台备注，只有推广会在格子上标出「推广」两个字。',
-        function (siteId) {
-          var s = allSites().filter(function (y) { return y.id === siteId; })[0];
-          if (!s) return;
-          ADM.snapshot('加入排头：' + s.name);
-          /* 只记 siteId：名字和网址跟着站点走，改了站名两边一起变，
-             「卡片上的名字」和「下面列表里的名字」永远对得上。 */
-          c.chips.push({ siteId: s.id, type: 'demo' });
-          /* 排头里的站要能在下面的「站点导航」里看到同名，所以顺手把它放上首页 */
-          if (!s.home) { s.home = true; ADM.toast('「' + s.name + '」已设为上首页'); }
-          render();
-          ADM.validate();
-        });
+    $$('[data-lead-down]', $('#catForm')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = Number(b.dataset.leadDown);
+        if (i >= c.homeLead.length - 1) return;
+        ADM.snapshot('排头下移');
+        ADM.dirty = true;
+        var t = c.homeLead[i + 1]; c.homeLead[i + 1] = c.homeLead[i]; c.homeLead[i] = t;
+        ADM.validate();
+        render();
+      });
+    });
+    $$('[data-lead-del]', $('#catForm')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = Number(b.dataset.leadDel);
+        ADM.snapshot('去掉排头');
+        ADM.dirty = true;
+        c.homeLead.splice(i, 1);
+        ADM.validate();
+        render();
+      });
+    });
+    var addLead = $('#fLeadAdd');
+    if (addLead) addLead.addEventListener('click', function () {
+      var pick = $('#fLeadPick');
+      var id = pick ? pick.value : '';
+      if (!id) { ADM.toast('先选一个站', 'warn'); return; }
+      if (c.homeLead.length >= 4) { ADM.toast('排头最多 4 个', 'warn'); return; }
+      if (c.homeLead.indexOf(id) > -1) return;
+      ADM.snapshot('加入排头');
+      ADM.dirty = true;
+      c.homeLead.push(id);
+      ADM.validate();
+      render();
     });
 
     /* 工具 / 文章分类多选 */
@@ -505,7 +472,7 @@
         mv.forEach(function (s, i) { s.cat = targetId; s.order = maxOrder + (i + 1) * 10; });
         ADM.data.config.redirects = ADM.data.config.redirects || {};
         ADM.data.config.redirects['c/' + c.id + '/'] = 'c/' + targetId + '/';
-        ADM.data.sites.categories = cats().filter(function (x) { return x.id !== c.id; });
+        ADM.data.categories.categories = cats().filter(function (x) { return x.id !== c.id; });
         ADM.sel.cat = targetId;
         ADM.toast('已合并，' + mv.length + ' 个站点移到「' + target.name + '」');
         render();
@@ -519,7 +486,7 @@
       if (!n) {
         if (!confirm('删除空类目「' + c.name + '」？')) return;
         ADM.snapshot('删除类目：' + c.name);
-        ADM.data.sites.categories = cats().filter(function (x) { return x.id !== c.id; });
+        ADM.data.categories.categories = cats().filter(function (x) { return x.id !== c.id; });
         ADM.sel.cat = null;
         render();
         return;
@@ -542,7 +509,7 @@
           }
           ADM.data.config.redirects = ADM.data.config.redirects || {};
           if (targetId !== '__del__') ADM.data.config.redirects['c/' + c.id + '/'] = 'c/' + targetId + '/';
-          ADM.data.sites.categories = cats().filter(function (x) { return x.id !== c.id; });
+          ADM.data.categories.categories = cats().filter(function (x) { return x.id !== c.id; });
           ADM.sel.cat = null;
           ADM.toast('已删除「' + c.name + '」');
           render();
@@ -594,7 +561,6 @@
     var c = {
       id: id, name: '新类目', tab: '新类目', orb: 'teal', icon: 'doc',
       order: maxOrder + 10, homeCard: false, page: '',
-      chips: [],
       intro: '', tools: [], postCats: [], dataCat: id
     };
     cats().push(c);

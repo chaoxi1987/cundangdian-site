@@ -96,6 +96,23 @@ textarea.inp { line-height: 1.7; resize: vertical; }
 .pill--pick { background: var(--accent2); color: var(--accent2-fg); }
 .pill--promo { background: var(--accent); color: var(--accent-fg); }
 .pill--bili { background: var(--chip-sky, var(--inset)); color: var(--fg); }
+.pill--status { background: var(--inset); color: var(--fg); }
+.pill--warn { background: #4a2a12; color: #ffd9a8; }
+.pill--muted { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+
+/* 设置页：首页推荐位编辑行 */
+.promo-row { display: grid; grid-template-columns: 1fr 1.5fr 1fr auto; gap: 8px; margin-bottom: 8px; }
+.promo-row .mini--danger { width: 32px; flex: none; }
+
+/* 页面页签：左列选文件，右列编辑 */
+.adm-2col { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .adm-2col { grid-template-columns: 1fr; } }
+.adm-col--side .adm-sub { margin-top: 16px; }
+.adm-col--side .doclist { flex-direction: column; }
+.adm-col--side .doclist button { width: 100%; text-align: left; }
+
+/* 硬件与掌机：一个页签里两段，给个跳转条 */
+.adm-anchor { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 8px 10px; background: var(--panel); }
 
 /* ---------- 分类页 ---------- */
 .cat-wrap { display: grid; grid-template-columns: 278px minmax(0, 1fr); gap: 20px; align-items: start; }
@@ -221,6 +238,16 @@ textarea.inp { line-height: 1.7; resize: vertical; }
 .doclist { display: flex; flex-wrap: wrap; gap: 6px; }
 .doclist button { font-size: 12px; padding: 7px 11px; }
 .doclist button[aria-current="true"] { background: var(--accent); color: var(--accent-fg); }
+
+/* 2026-11-05（MUSE 执行文件 5.1）：文章列表带顺序号 + 上移/下移 */
+.doclist--rows { flex-direction: column; gap: 4px; }
+.doclist__row { display: flex; align-items: center; gap: 6px; width: 100%; }
+.doclist__row > button { flex: 1 1 auto; text-align: left; }
+.doclist__ord { font-size: 11px; color: var(--muted); }
+.doclist__acts { display: flex; gap: 2px; }
+.doclist__acts button { padding: 3px 7px; font-size: 12px; line-height: 1.4; }
+.doclist__acts button:disabled { opacity: .35; cursor: default; }
+.adm-acts--tight { margin-top: 8px; }
 .adm-field textarea.inp { resize: vertical; line-height: 1.8; }
 
 /* ---------- 检查页 ---------- */
@@ -265,3 +292,46 @@ textarea.inp { line-height: 1.7; resize: vertical; }
 .sub-row .num-note { font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; }
 .sub-row .px-btn { min-height: 30px; padding: 4px 8px; font-size: 12px; }
 .sub-row .px-btn:disabled { opacity: .4; cursor: default; }
+
+/* 2026-11-05：总览页（MUSE 执行文件 5.2 第一个区） */
+.home-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:6px}
+.home-stat{display:flex;flex-direction:column;gap:2px;padding:12px;background:var(--panel)}
+.home-stat__n{font-family:var(--font-ui);font-size:26px;line-height:1.2}
+.home-stat__l{font-size:12px;color:var(--muted)}
+.home-table{width:100%;border-collapse:collapse;font-size:13px}
+.home-table td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.home-table code{font-family:var(--font-ui);font-size:12px}
+.home-steps{display:grid;gap:8px;margin-bottom:6px}
+.home-step{display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--panel)}
+.home-step__n{font-family:var(--font-ui);font-size:16px;flex:0 0 22px}
+.home-step p{margin:2px 0 0}
+.adm-sub--gap{margin-top:26px}
+.home-issues{display:grid;gap:6px;margin-bottom:12px}
+
+/* 机种表：介绍那行要能换行 */
+.adm-table--wrap td{vertical-align:top}
+.adm-table--wrap textarea{width:100%;resize:vertical}
+
+/* 2026-11-05 第二轮：卡片标签选择器 + 文章预览 */
+.tagpick { display: flex; flex-wrap: wrap; gap: 6px; }
+.tagpick__b {
+  appearance: none; cursor: pointer; font-family: var(--font-ui); font-size: 12px;
+  padding: 7px 12px; min-height: 32px; color: var(--fg);
+  background: var(--inset); border: 0; box-shadow: inset 0 0 0 2px var(--line);
+}
+.tagpick__b[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); box-shadow: none; }
+.tagpick__b:hover { box-shadow: inset 0 0 0 2px var(--accent); }
+.md-preview {
+  margin: 8px 0 4px; padding: 14px 16px; background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--line); max-height: 420px; overflow: auto;
+  font: 14px/1.8 var(--font-body); color: var(--fg);
+}
+.md-preview h1, .md-preview h2, .md-preview h3 { font-family: var(--font-ui); line-height: 1.35; margin: 14px 0 8px; }
+.md-preview h2 { font-size: 18px; }
+.md-preview h3 { font-size: 15px; }
+.md-preview p { margin: 0 0 10px; }
+.md-preview ul, .md-preview ol { margin: 0 0 10px; padding-left: 22px; }
+.md-preview blockquote { margin: 0 0 10px; padding: 6px 12px; box-shadow: inset 3px 0 0 var(--accent); color: var(--muted); }
+.md-preview img { max-width: 100%; height: auto; }
+.md-preview code { font-family: var(--font-mono, monospace); background: var(--inset); padding: 1px 4px; }
+.md-preview a { color: var(--link); }

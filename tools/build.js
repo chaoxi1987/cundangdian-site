@@ -24,54 +24,102 @@
   };
   var TAG_PRIORITY = ['sponsor', 'friend', 'bilibili', 'external'];
 
+  /* 2026-11-15 20:06 SEO 关键词落地（站长点头方案）：集中管理搜索抓取用的
+     <title> 与 meta description。只影响 head 文案，不改页面可见正文、不碰字体子集。
+     - 首页 description 沿用 C.description（原文已含核心词，不覆盖）。
+     - 图鉴内容页 /dex/ 不动：title 已含中文名+编号+图鉴，description 已很细。
+     - 各入口用 || 兜底，将来新增分类/工具不至于没标题。
+     - 2026-11-22：清掉 deals / community 两个死键（这两个类目早没了），补上一直缺的
+       playonline（缺它时 /c/playonline/ 掉进「点名 + 导航 · 存档点」兜底，只有 12 字）。
+       另外把 games / retro / hardware 三条 desc 补到 60 字以上 —— 原来 37~41 字，
+       搜索结果页里显示不满一行。断言见 _verify/check.cjs 的「SEO 标题与描述够长」。 */
+  /* 2026-11-22：文章分类页与标签页的 title 原来是 `名字 · 存档点` 拼的，只有 8~12 字，
+     搜索结果里等于没说清这一页讲什么。这里给每个分类/标签配一句能站住脚的长标题与完整
+     描述；没配到的仍然回落到 listDesc()，不会没标题、不会空。 */
+  var POST_CAT_SEO = {
+    news:      { t: '硬件观察：装机行情与硬件新闻', d: '硬件观察：内存与固态的行情、CPU 与显卡的新消息、掌机与开源硬件动态，以及我们自己做过的横评与实测数据，按时间倒序排，每周都有更新。' },
+    guide:     { t: '新手攻略：装系统、装机与上手教程', d: '新手攻略：电脑重装系统从备份到装好驱动、硬件组装十步、站内工具怎么用、老游戏怎么在 Win11 上跑起来，一篇一篇照着做就行。' },
+    deals:     { t: '好价情报：史低清单与正版折扣', d: '好价情报：Steam 与 Epic 的史低清单、Switch 卡带与 eShop 区服折扣、每周免费领取，价格按北京时间标注，一切以商店页为准。' },
+    site:      { t: '站务：收录规则与站点说明', d: '站务：这个导航站收什么站、不收什么站、同类站太多时怎么取舍、怎么推荐新站和报告失效的链接，以及每次改动背后的来龙去脉和判断依据。' },
+    cartridge: { t: '卡带拾录：老游戏与游戏史', d: '卡带拾录：卡带时代的老游戏、当年销量背后的故事、被删掉的内容与后来的同人续作，写给玩过和没玩过的人，每篇都标了资料出处。' }
+  };
+  var TAG_SEO = {
+    announce:       { t: '站点公告与收录规则更新', d: '站点公告：这个导航站收什么站、不收什么站、收录标准怎么调整，下线与新增了哪些站点，以及需要提前告知大家的变动，都记在这一类里。' },
+    build:          { t: '装机配置单与硬件选购', d: '装机相关文章：按预算配配置单、核对电源瓦数与型号档位、硬件组装十步、二手配件怎么挑怎么验，每篇都带可以直接照着抄的清单和价格区间。' },
+    deal:           { t: 'Steam 史低与正版折扣', d: '折扣相关文章：Steam 与 Epic 的史低清单、Switch 卡带与区服折扣、每周免费领取，含价格核对时间与截止日期。' },
+    genuine:        { t: '正版购买渠道与折扣', d: '正版相关文章：去哪买、什么时候买最划算、哪些渠道给的是激活码、哪些直接入账号，以及官网与第三方商店的差价怎么比、退款怎么办。' },
+    newbie:         { t: '新手入门：模拟器、装机与装系统', d: '新手向文章：第一次装系统、第一次装机、第一次用模拟器，从下载镜像到装好驱动一步一步来，不假设你已经会了任何前置知识，照着做就行。' },
+    nostalgia:      { t: '老游戏回忆与游戏史', d: '情怀相关文章：小时候玩过的那些老游戏、它们后来怎么样了、当年的卡带与主机长什么样，写给想回头看一眼那个年代的人，配当年的图和数据。' },
+    site:           { t: '站点说明与更新记录', d: '站务相关文章：这个导航站为什么这么分类排序、收录标准是什么、每次改动背后的来龙去脉，想了解这个站本身怎么回事，看这一栏就够了。' },
+    'game-history': { t: '游戏历史与老游戏背后的故事', d: '游戏史相关文章：主机大战怎么打的、当年的销量数据、被删掉的内容、后来的续作与同人作品，把老游戏放回它当年的处境里讲清楚，不吹不黑。' },
+    'retro-game':   { t: '老游戏回顾与怀旧玩法', d: '老游戏相关文章：DOS 与卡带时代的名作、现在用什么模拟器玩、去哪找资料、怎么存档，以及它们在今天的机器上还能跑成什么样、要不要额外设置。' },
+    handheld:       { t: '固件路线与硬件走向', d: '开源掌机相关文章：屏幕、芯片和体积这一年往哪走，以及 H700 机型上 Linux 固件、安卓、BaseOS 前端和游戏移植四条路线，各自的支持范围、成熟度和要付出的代价。' },
+    budget:         { t: '预算装机与配件价格参考', d: '预算装机相关文章：不同价位怎么分配预算、内存显卡涨价时如何调整配置，以及电源和机箱这些容易超支的配件该留多少余量，价格与兼容口径分别说清。' },
+    compare:        { t: '硬件参数与兼容性对比', d: '硬件对比相关文章：把尺寸、功耗、接口和兼容条件放在同一张表里，逐项说明哪些能直接比较、哪些必须限定档位，避免只看型号名或单个参数就下结论。' }
+  };
+
+  var SEO_META = {
+    home: { title: '存档点 - 游戏网站导航 | 单机游戏·掌机·史低·装机' },
+    cats: {
+      playonline: { title: '点开即玩导航 - 浏览器在线玩的经典游戏 - 存档点', desc: '不用装模拟器，浏览器打开就能玩的经典游戏、宝可梦同人游戏和网页小游戏：GBA 改版、红白机、DOS 老游戏、Flash 存档站都在这里，云游戏在「单机游戏」分类里。' },
+      games:     { title: '单机游戏导航 - 游戏资讯与独立游戏网站推荐 - 存档点', desc: '单机游戏站点导航：游戏资讯评测、流程攻略与玩家社区、Steam 史低与正版折扣、独立游戏作品与云端游戏入口，想玩的游戏站一次收齐。' },
+      retro:     { title: '掌机复古导航 - 开源掌机与模拟器推荐 - 存档点', desc: '开源掌机与复古游戏导航。资讯社区看讨论，模拟器与游戏合集找资料，工具里放模拟器、串流和刷机，厂商官网单独一组，从买机到刷好系统一条线收齐。' },
+      hardware:  { title: '硬件装机导航 - 电脑配置单与装机教程 - 存档点', desc: '电脑装机导航：按预算配齐零件、核对电源瓦数与型号档位、下载系统与驱动、跑分测画面、游戏工具，从选机到装好跑通，一条流程走完。' }
+    },
+    tools: {
+      handheld: '掌机数据库_{N}台掌机参数对比 - 存档点',
+      build:    '装机向导_电脑配置单与电源估算 - 存档点',
+      screen:   '屏幕测试_PPI与点距计算 - 存档点',
+      pad:      '手柄测试_按键摇杆扳机检测 - 存档点',
+      key:      '键盘测试_按键与多键无冲检测 - 存档点',
+      dex:      '宝可梦图鉴工具_九代1025只属性查询 - 存档点'
+    }
+  };
+
   var PAGES = [
     { slug: 'about', file: 'about.md', title: '关于本站', kicker: '关于', mail: true },
     { slug: 'disclaimer', file: 'disclaimer.md', title: '免责声明', kicker: '免责', mail: true },
     { slug: 'privacy', file: 'privacy.md', title: '隐私说明', kicker: '隐私', mail: true },
     { slug: 'rules', file: 'rules.md', title: '收录规则', kicker: '收录', mail: true },
-    { slug: 'changelog', file: 'changelog.md', title: '更新日志', kicker: '更新', mail: false }
+    { slug: 'changelog', file: 'changelog.md', title: '更新日志', kicker: '更新', mail: false },
+    /* 2026-11-05（MUSE 执行文件 3.5）：掌机模拟器总表。
+       从「掌机复古 / 游戏工具」和新手页第 4 步链过来。 */
+    { slug: 'emulators', file: 'emulators.md', title: '掌机模拟器总表', kicker: '模拟器', mail: false },
+    /* 2026-11-07 第四轮第 4 节：二级页面「好站收藏」。
+       内容是别家的 AI 好站，以后从 awesome-telegram（github.com/TGrpg/awesome-telegram）里挑，
+       本站只放链接，不托管内容、不加顶级分类，入口放页脚。现在是「待更新」的空页。 */
+    { slug: 'favs', file: 'favs.md', title: '好站收藏', kicker: '收藏', mail: false }
   ];
 
-  /* 工具：按优先级排列，未做的不写在这里（= 不生成页面、不显示） */
-  var TOOLS = [
-    { id: 'budget', title: '装机预算分配器', short: '预算分配器', kicker: '预算', icon: 'coin', orb: 'yellow',
-      brief: '输入预算，算出每件该花多少',
-      desc: '输入预算和用途，算出每样配件该花多少，顺带给个大概能买到的规格。', note: '预算比例是公开装机指南里的常见经验值，可以在后台调整。价格每周在变，站内不存，只做加总。' },
-    { id: 'build', title: '配置单生成器', short: '配置单生成器', kicker: '配置', icon: 'pc', orb: 'mint',
-      brief: '八件配齐，导一张询价单',
-      desc: '配一套拿得出手的机器：型号、接口、功耗、电源全部对齐，生成一张「询价单」——价格留给装机店和店家填。', note: '均衡度只比较档位差，不代表实际性能表现；兼容性只查最常见的四项，机箱限长、显卡厚度、BIOS 版本还得自己确认。' },
-    { id: 'psu', title: '电源功耗估算', short: '电源功耗估算', kicker: '电源', icon: 'chip', orb: 'teal',
-      brief: '按 CPU 和显卡算要多大电源',
-      desc: '按 CPU 和显卡估总功耗，给出建议瓦数，并列出各个瓦数档的余量。', note: '功耗取官网标称值。标称不等于瞬时峰值，高端卡有毫秒级尖峰；以显卡厂商推荐的电源为下限，别低于它。' },
-    { id: 'handheld', title: '掌机参数对比', short: '掌机参数对比', kicker: '掌机', icon: 'gb', orb: 'grape',
-      brief: '三台并排，比屏幕和参数',
-      desc: '最多 3 台并排比参数，下面还有全部机型的屏幕密度排行：同一块游戏，谁的屏更细一眼看得出来。', note: '数据来自厂商官网，价格与库存请以官方页面为准；参数有疑问以官网为准。像素密度由分辨率与尺寸算出，不是厂商标注值。' },
-    { id: 'tier', title: '硬件天梯', short: '硬件天梯', kicker: '天梯', icon: 'chart', orb: 'coral',
-      brief: '主流 CPU 显卡按档位分组',
-      desc: '精简版天梯：主流 CPU 与显卡按档位分组，每季度更新，完整榜单请见专业站。', note: '档位是本站人工划分，不是跑分排名；只收主流型号，完整榜单请看页面里的外链。' },
-    { id: 'screen', title: '屏幕分辨率计算', short: '屏幕计算', kicker: '屏幕', icon: 'tv', orb: 'sky',
-      brief: '算 PPI、屏幕尺寸和点距',
-      desc: '算 PPI、屏幕实际尺寸和点距，最多 3 块屏并排对比。', note: '纯数学计算，结果精确到小数点后两位。' },
-    { id: 'pad', title: '在线手柄测试', short: '手柄测试', kicker: '外设', icon: 'pad', orb: 'mint',
-      brief: '插上手柄，按键和摇杆逐个试',
-      desc: '连上手柄挨个按：哪个键没反应、摇杆回中准不准、扳机行程线不线性、震动马达还转不转，这一页全看得到。',
-      note: '在本机浏览器里直接读 Gamepad 接口，不上传、不用装驱动。部分手柄在网页里只认到 4 根轴，是浏览器给的限制，不是手柄坏了。' },
-    { id: 'key', title: '键鼠测试', short: '键鼠测试', kicker: '外设', icon: 'pc', orb: 'yellow',
-      brief: '按键高亮、同按几键、鼠标双击',
-      desc: '敲键盘逐键亮，看有没有坏键、能同时按下几个键；再试鼠标左中右、侧键、双击间隔和滚轮。',
-      note: '按键只在本机判定，不记录你按了什么内容。浏览器会拦掉少数系统级组合键（比如 Alt+F4），属于正常现象。' }
-  ];
+  /* 工具：2026-11-05（MUSE 执行文件 3.1 / 5.5）起，工具定义放在 data/tools.json。
+     这里只留占位数组，build() 里用数据文件把它填上。
+     顺序：5 个主推在前，3 个顺手（屏幕 / 手柄 / 键盘测试）在最后，不主推、不升级。 */
+  var TOOLS = [];
+  /* 链出去的专业工具：别人的东西比自己重做靠谱，只放链接（MUSE 执行文件 3.3）。 */
+  var PRO_TOOLS = [];
 
   /* 旧地址 → 新地址（自动生成跳转页，避免死链） */
   var BUILTIN_REDIRECTS = {
     'tools/build-check': 'tools/build',
-    'tools/cpu': 'tools/tier',
-    'tools/gpu': 'tools/tier',
+    'tools/cpu': 'tools/build',
+    'tools/gpu': 'tools/build',
+    /* 2026-11-09：四个装机工具合并进 tools/build/「装机向导」，旧地址全部保留 */
+    'tools/budget': 'tools/build',
+    'tools/psu': 'tools/build',
+    'tools/tier': 'tools/build',
     /* 2026-11-03 R9：原来指向 index.html#g-deals，canonical 带 # 不合法，改为首页 */
     'tools/deals': '',
     /* 2026-11-03 R1：游戏资源类目删除，旧地址跳到复古专区 */
-    'c/resources': 'c/retro/'
+    'c/resources': 'c/retro/',
+    /* 2026-11-13 站长拍板（改版 v5）：主机史低页取消、任天堂史低取消（以后写成文章），
+       首页只留 PC 一张卡。旧地址保留跳转，免得搜藏夹/搜索引擎死链。 */
+    'week/ns': 'week/',
+    'week/console': 'week/'
   };
+  /* 这些旧地址的分享链接常带参数（#b= / #p= / #t=）。meta refresh 不保留片段，
+     给它们加一段脚本把原 hash 拼到新地址；关掉 JS 时仍有 2 秒后的 meta 跳转兜底。
+     新页的四个引擎都能从同一条多段 hash 里读出自己那段，不用改段名。 */
+  var KEEP_HASH_REDIRECTS = ['tools/budget', 'tools/psu', 'tools/tier'];
 
   /* ---------------- 小工具 ---------------- */
   function esc(s) {
@@ -151,15 +199,56 @@
     return h;
   }
 
+  /* ---- 资源版本号（2026-11-15 方案 C）----------------------------------
+     `?v=` 只挂在 CSS / JS / 字体 / 站点图标这些「会被浏览器缓存的静态资源」
+     后面（见 src/templates/base.html、dex.css 注入、site-icons 注入）。
+     老口径把 file 里所有输入（含 data/*.json、content/*.md、data/deal-covers/）
+     一起算，结果每次史低采集写盘、甚至只是下载了一张新封面，1095 个 HTML
+     的 `?v=` 就全变一遍 —— 看起来像整站都要重传，实际一个 CSS 字节都没改。
+
+     现在只认 src/ 下这几类静态资源的路径 + 长度 + 首/中/尾字符。
+     效果：数据轮（价格、文章、站点）不再牵动 `?v=`，线上旧页面带着旧的
+     `?v=` 照样加载，日常只需上传真正变了的几个 HTML；改样式/脚本才必须
+     整包覆盖，`?v=` 也确实会变。
+     注意：build.cjs 与 check.cjs 读到的 src 范围不一样（后者会多读 backup/
+     docs/ 等），所以口径必须按前缀白名单筛，不能拿 Object.keys(file) 全量算。
+     单独导出给 check.cjs 做「数据变不动 / 样式变必动」的断言，避免两处算法走偏。 */
+  var VER_ASSET = /^src\/(css|js|fonts|img|site-icons|site-icons-custom|site-icons-raw)\//;
+  function versionOf(file) {
+    var seed = 0;
+    Object.keys(file).filter(function (k) { return VER_ASSET.test(k); }).sort().forEach(function (k) {
+      var v = file[k];
+      var n = typeof v === 'string' ? v.length : (v && v.byteLength) || (v && v.length) || 0;
+      seed = (seed * 31 + k.length + n) % 2147483647;
+      if (typeof v === 'string' && n) {
+        seed = (seed * 31 + v.charCodeAt(0) + v.charCodeAt(n >> 1) + v.charCodeAt(n - 1)) % 2147483647;
+      }
+    });
+    return seed.toString(36).slice(0, 6) || 'v1';
+  }
+
   /* ---------------- 主流程 ---------------- */
   function build(src) {
     if (DEP_ERROR) throw new Error(DEP_ERROR);
     var rep = {
-      errors: [], warnings: [], stats: {}, missingChars: [],
+      errors: [], warnings: [], infos: [], stats: {}, missingChars: [],
       links: [], icons: [], generatedAt: new Date().toISOString()
     };
     var outputs = [];
-    function out(path, text) { outputs.push({ path: path, text: text }); }
+    /* 2026-11-14（清单 11.13 第 1 条）：所有新标签打开的外链统一补 noreferrer，
+       不向第三方传递来源。放在唯一出口，避免二十来个生成点逐个改漏；
+       只处理 HTML 文本，已带 noreferrer 的跳过，无 rel 的保持原样（现状 0 个）。 */
+    function out(path, text) {
+      if (/\.html$/i.test(path) && typeof text === 'string') {
+        text = text.replace(/<a\b[^>]*>/g, function (tag) {
+          if (tag.indexOf('target="_blank"') < 0) return tag;
+          var m = /rel="([^"]*)"/.exec(tag);
+          if (!m || /\bnoreferrer\b/.test(m[1])) return tag;
+          return tag.replace(/rel="([^"]*)"/, 'rel="$1 noreferrer"');
+        });
+      }
+      outputs.push({ path: path, text: text });
+    }
     function outBin(path, bytes) { outputs.push({ path: path, bytes: bytes }); }
 
     var file = {};
@@ -167,22 +256,114 @@
     function get(p) { return file[p]; }
     function text(p) { return file[p] == null ? null : toText(file[p]); }
 
-    var cfgRaw = text('config.json'), sitesRaw = text('sites.json');
-    if (cfgRaw == null) rep.errors.push('找不到 config.json，请确认选的是项目文件夹（里面有 config.json、sites.json）。');
-    if (sitesRaw == null) rep.errors.push('找不到 sites.json。');
+    /* 2026-11-05：数据文件按 MUSE 执行文件第 5.5 节归位。
+       config.json → data/config.json；sites.json → data/sites.json；
+       分类拆出来单独放 data/categories.json（分类结构跟站点数据没关系，分开更好维护）；
+       文章 posts/ → content/blog/。 */
+    var cfgRaw = text('data/config.json'), sitesRaw = text('data/sites.json'), catsRaw = text('data/categories.json');
+    if (cfgRaw == null) rep.errors.push('找不到 data/config.json，请确认选的是项目文件夹（里面有 data/config.json、data/sites.json、data/categories.json）。');
+    if (sitesRaw == null) rep.errors.push('找不到 data/sites.json。');
+    if (catsRaw == null) rep.errors.push('找不到 data/categories.json。');
     if (rep.errors.length) return { outputs: [], report: rep };
 
-    var cfg, siteData;
-    try { cfg = JSON.parse(cfgRaw); } catch (e) { rep.errors.push('config.json 不是合法的 JSON：' + e.message); }
-    try { siteData = JSON.parse(sitesRaw); } catch (e) { rep.errors.push('sites.json 不是合法的 JSON：' + e.message + '（常见原因：少逗号、多逗号、引号用的是中文引号）'); }
+    var cfg, siteData, catsData;
+    try { cfg = JSON.parse(cfgRaw); } catch (e) { rep.errors.push('data/config.json 不是合法的 JSON：' + e.message); }
+    try { siteData = JSON.parse(sitesRaw); } catch (e) { rep.errors.push('data/sites.json 不是合法的 JSON：' + e.message + '（常见原因：少逗号、多逗号、引号用的是中文引号）'); }
+    try { catsData = JSON.parse(catsRaw); } catch (e) { rep.errors.push('data/categories.json 不是合法的 JSON：' + e.message); }
+
+    /* 工具定义：data/tools.json（2026-11-05 MUSE 执行文件 5.5）。
+       结构 { version, tools:[…], pro:[…] }——tools 是站内工具，pro 是链出去的专业工具。 */
+    var toolsRaw = text('data/tools.json');
+    var toolsData = null;
+    if (toolsRaw == null) {
+      rep.warnings.push('找不到 data/tools.json，工具页不会生成。');
+    } else {
+      try { toolsData = JSON.parse(toolsRaw); }
+      catch (e) { rep.errors.push('data/tools.json 不是合法的 JSON：' + e.message); }
+    }
     if (rep.errors.length) return { outputs: [], report: rep };
 
-    var cv = VAL.config(cfg), sv = VAL.sites(siteData, cv.value);
+    var cv = VAL.config(cfg), sv = VAL.sites(siteData, cv.value, catsData);
     cv.errors.forEach(function (m) { rep.errors.push(m); });
     cv.warnings.forEach(function (m) { rep.warnings.push(m); });
     sv.errors.forEach(function (m) { rep.errors.push(m); });
     sv.warnings.forEach(function (m) { rep.warnings.push(m); });
     if (rep.errors.length) return { outputs: [], report: rep };
+
+    TOOLS = (toolsData && Array.isArray(toolsData.tools)) ? toolsData.tools : [];
+    PRO_TOOLS = (toolsData && Array.isArray(toolsData.pro)) ? toolsData.pro : [];
+    if (!TOOLS.length) rep.warnings.push('data/tools.json 里 tools 是空的，工具页不会生成。');
+
+    /* 2026-11-15（站长拍板 C4）：图鉴登记为第 6 个工具，但它是 /dex/ 独立子站，
+       既没有 src/tools/dex.html，也没有自己的工具 JS。注册表里带 standalone + url，
+       下面凡是「按 id 拼 tools/<id>/」的地方一律走这两个函数，
+       否则会生成 /tools/dex/ 死链或漏文件警告。
+       toolPeerHref 用于「从某个工具页跳到另一个工具」，起点是 /tools/<id>/。 */
+    function toolRootHref(t) { return t.url || ('tools/' + t.id + '/'); }
+    function toolPeerHref(t) { return t.standalone ? '../../' + (t.url || '') : '../' + t.id + '/'; }
+    function ordinaryTools() { return TOOLS.filter(function (t) { return !t.standalone; }); }
+
+    /* ============ 宝可梦图鉴 /dex/：数据先读 ============
+       数据来自 _verify/dex_fetch.py 抓的 data/dex/pokemon/*.json，一只一个文件。
+       2026-11-11 挪到最前面读：首页工具条、工具页入口卡都要先知道收了多少只。 */
+    var DEX_LIST = [];
+    var DEX_SITEMAP = [];
+    Object.keys(file).forEach(function (p) {
+      if (!/^data\/dex\/pokemon\/\d{4}\.json$/.test(p)) return;
+      try {
+        DEX_LIST.push(JSON.parse(toText(file[p])));
+      } catch (e) {
+        rep.errors.push(p + ' 不是合法 JSON：' + e.message);
+      }
+    });
+    DEX_LIST.sort(function (a, b) { return a.id - b.id; });
+
+    /* ---- 世代分组（2026-11-11 站长选方案 A：各代并列，互不影响）----
+       GEN 1 沿用 /dex/，151 条老链接一个不动；2 代起放 /dex/gen2/、/dex/gen3/。
+       以后抓新一代，dex_fetch.py 抓完把这代的 status 改成 live 就会出整套页面。 */
+    var DEX_BY_GEN = {};
+    var DEX_GEN_INFO = {};
+    (function () {
+      var gd = file['data/dex/generations.json'] == null
+        ? null : JSON.parse(toText(file['data/dex/generations.json']));
+      ((gd && gd.items) || []).forEach(function (g) { DEX_GEN_INFO[g.gen] = g; });
+      DEX_LIST.forEach(function (d) {
+        if (!DEX_GEN_INFO[d.gen]) {
+          rep.warnings.push('No.' + d.id + ' ' + d.name_zh + ' 属于第 ' + d.gen +
+            ' 世代，但 generations.json 里没有这一代，页面不会生成。');
+        }
+        (DEX_BY_GEN[d.gen] = DEX_BY_GEN[d.gen] || []).push(d);
+      });
+    })();
+    function dexDir(gen) { return gen === 1 ? 'dex/' : 'dex/gen' + gen + '/'; }
+    function dexRegion(gen) { return (DEX_GEN_INFO[gen] || {}).region || ('第 ' + gen + ' 世代'); }
+    var DEX_LIVE_GENS = Object.keys(DEX_BY_GEN).map(Number).sort(function (a, b) { return a - b; })
+      .filter(function (g) { return (DEX_GEN_INFO[g] || {}).status === 'live'; });
+    /* 抓一半就开 live 会出半套页面，这里拦一下：数量对不上就报警（不拦，方便试跑） */
+    DEX_LIVE_GENS.forEach(function (g) {
+      var r = String((DEX_GEN_INFO[g] || {}).range || '');
+      var mm = r.match(/^(\d+)-(\d+)$/);
+      if (!mm) return;
+      var need = Number(mm[2]) - Number(mm[1]) + 1;
+      if (DEX_BY_GEN[g].length < need) {
+        rep.warnings.push('第 ' + g + ' 世代按 range ' + r + ' 应有 ' + need + ' 只，实际只有 ' +
+          DEX_BY_GEN[g].length + ' 只。');
+      }
+    });
+    /* 首页横卡、工具页入口卡的简介用，不要写成「关东 151 只」那种硬编码 */
+    /* 2026-11-12（P1-0）：首页工具卡只留一行副标题。
+       原来把九代只数一整串塞进 12px 小字（关东 151 只 · 城都 100 只 · …），
+       手机上折成三行，正是评审说的「一进去全是小字」。逐代明细图鉴首页都有，这里不重复。 */
+    var CN_NUM = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+    function cnNum(n) { return n >= 0 && n <= 10 ? CN_NUM[n] : String(n); }
+    function dexBrief() {
+      return '全国图鉴 ' + DEX_LIST.length + ' 只 · ' + cnNum(DEX_LIVE_GENS.length) + '代全收';
+    }
+    /* /tools/ 的大卡简介只有 4 行（-webkit-line-clamp:4），六代逐条列会被裁成断头句。
+       大卡只给总量 + 世代数，逐代只数留给首页横卡（手机端会折行显示）和图鉴首页。 */
+    function dexBriefShort() {
+      return '全国图鉴 ' + DEX_LIST.length + ' 只 · ' + DEX_LIVE_GENS.length + ' 个世代';
+    }
 
     var C = cv.value, V = sv.value;
     var cats = V.categories, catById = V.catById, cards = V.cards;
@@ -202,12 +383,15 @@
     /* 2026-11-03（v1.3 R1）：资源三站不再单独成类，改挂在 platform / retro 末尾的「更多资源」。
        showResources 是站长的一键下架开关：false 时三条和「更多资源」标题从全站消失，
        直接在数据层剔除，首页、分类页、搜索索引、复核清单都跟着干净，不用各处补判断。 */
-    var MORE_SUB = '更多资源';
+    /* 2026-11-12：原来写「更多资源」，数据里叫「第三方资源」，
+       于是下面那句「第三方站点，与本站无关」在线上从来没输出过。改成读数据里的真名字。 */
+    var MORE_SUB = '第三方资源';
+    var THIRD_SUB = '第三方资源';
     if (C.showResources === false) {
       var beforeHide = V.sites.length;
       V.sites = V.sites.filter(function (s) { return !s.owner_pick; });
       if (beforeHide !== V.sites.length) {
-        rep.warnings.push('showResources 是 false，' + (beforeHide - V.sites.length) + ' 条第三方资源站和「' + MORE_SUB + '」分组已隐藏。');
+        rep.infos.push('showResources 是 false，' + (beforeHide - V.sites.length) + ' 条第三方资源站和「' + MORE_SUB + '」分组已隐藏。');
       }
     }
 
@@ -233,7 +417,7 @@
 
     /* ---- 模板 ---- */
     var tpl = {};
-    ['base', 'home', 'category', 'post', 'list', 'page', 'tool', 'tools', '404', 'start'].forEach(function (n) {
+    ['base', 'home', 'blogindex', 'category', 'post', 'list', 'page', 'tool', 'tools', '404', 'start', 'week', 'deals', 'dexlist', 'dex'].forEach(function (n) {
       var t = text('src/templates/' + n + '.html');
       if (t == null) rep.errors.push('缺少模板文件 src/templates/' + n + '.html。');
       tpl[n] = t || '';
@@ -249,21 +433,229 @@
     }
     var HW = readJson('data/hardware.json', { cpus: [], gpus: [], mem: [], ssd: [], psu: [], budgetRules: {}, psuRule: {}, sources: [] });
     var HH = readJson('data/handhelds.json', { handhelds: [], sources: [] });
+    /* 2026-11-23：掌机库从 130 台扩到更多后，台数不再写死在代码与数据里。
+       库子变了只要改 data/handhelds.json，文案里的 {N} 自动换成当前台数。 */
+    var HH_N = (HH && Array.isArray(HH.handhelds)) ? HH.handhelds.length : 0;
+    if (HH_N) {
+      Object.keys(SEO_META.tools).forEach(function (k2) {
+        SEO_META.tools[k2] = String(SEO_META.tools[k2]).replace('{N}', HH_N);
+      });
+      TOOLS.forEach(function (t2) {
+        if (t2.brief) t2.brief = String(t2.brief).replace('{N}', HH_N);
+        if (t2.desc) t2.desc = String(t2.desc).replace('{N}', HH_N);
+      });
+    }
+    /* 本周史低是单独一页的空表。采集工具改 data/week-deals.json 的 name / price / url。
+       空字符串就留空格子，页面上不写「待填」。文件被清空时仍画出 8 行空位。 */
+    var weekFile = readJson('data/week-deals.json', { rows: [] });
+    var weekList = [];
+    var weekSrc = (weekFile && Array.isArray(weekFile.rows)) ? weekFile.rows : [];
+    weekSrc.forEach(function (r, i) {
+      if (!r || typeof r !== 'object' || weekList.length >= 40) return;
+      var name = String(r.name || '').trim();
+      var price = String(r.price || '').trim();
+      var url = String(r.url || '').trim();
+      if (url && !/^https?:\/\//i.test(url)) {
+        rep.errors.push('data/week-deals.json 第 ' + (i + 1) + ' 条的 url 要以 http:// 或 https:// 开头。');
+      }
+      weekList.push({ name: name, price: price, url: url });
+    });
+    if (weekSrc.length > 40) rep.warnings.push('data/week-deals.json 超过 40 条，多出来的不显示。');
+    if (!weekList.length) {
+      for (var wi = 0; wi < 8; wi++) weekList.push({ name: '', price: '', url: '' });
+    }
+    /* 三个史低页的真实价格：由 _verify/deal_collect.py 采集后写 data/deals.json。
+       某一条线没采到（任天堂 / PSN / Xbox 这轮没做）就保持空数组，
+       页面照旧输出「待更新」占位行 —— 宁可空着，也不编价格。 */
+    /* 2026-11-13（P3）：采来的「截止时间」只写了 月-日 时:分（采集脚本就是这种格式），
+       过期了还挂在页面上，访客会照着去领早已结束的 0 元 —— 实测 /week/pc/ 上
+       LISA 的截止时间是 11-10 14:59，页面却一直在推。
+       所以渲染前先按截止时间过一遍，过期的直接不输出。
+       写「见商店页」的（Steam / GOG）没有具体截止时间，不参与判断 ——
+       那类页面的折扣本身就滚动更新，没法也不需要本地判到期。 */
+    function dealDeadline(until, yearHint) {
+      var m = /^(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})$/.exec(String(until || '').trim());
+      if (!m) return null;
+      var y = parseInt(String(yearHint || '').slice(0, 4), 10);
+      if (!(y > 2000)) y = new Date().getFullYear();
+      /* 跨年兜底：采集时间在 12 月、截止写 01-03，算到明年 */
+      var mo = parseInt(m[1], 10), dy = parseInt(m[2], 10);
+      var upd = parseInt(String(yearHint || '').slice(5, 7), 10);
+      if (upd >= 11 && mo <= 2) y += 1;
+      return new Date(y, mo - 1, dy, parseInt(m[3], 10), parseInt(m[4], 10), 0, 0);
+    }
+    /* 返回还没过期的那些；没截止时间的原样留着。 */
+    function dealKept(rows, yearHint, now) {
+      var t = (now === undefined ? Date.now() : now);
+      return (rows || []).filter(function (r) {
+        var dl = dealDeadline(r.until, yearHint);
+        return !dl || dl.getTime() >= t;
+      });
+    }
+    var dealExpired = [];
+    var expiredNames = [];
+    var dealFile = readJson('data/deals.json', { updated: '', sections: {} });
+    var DEALS = {
+      updated: String((dealFile && dealFile.updated) || ''),
+      /* 只把「有来源失败」这个事实带到页面，不输出内部异常文本。 */
+      sourceErrors: Array.isArray(dealFile && dealFile.errors) ? dealFile.errors.length : 0,
+      sections: {}
+    };
+    var dealSections = (dealFile && dealFile.sections) || {};
+    /* 每节最多输出多少行。原来统一 20 行，2026-11-13 接 ITAD 与 CreatorHub 后不够用：
+       ITAD 一轮就能给 24 条第三方、卡带文案一次 53 条，被截掉等于白采。
+       这里要和采集器 `_verify/deal_hub.py` 的 LIMITS 保持一致 ——
+       两边不一致就会出现「采到 24 条、页面只有 20 条、验收报缺 4 条」这种假故障。 */
+    var DEAL_CAP = { free: 12, steam: 24, third: 24, eshop: 20, cartridge: 60, ps: 20, xbox: 20 };
+    Object.keys(dealSections).forEach(function (k) {
+      var cap = DEAL_CAP[k] || 20;
+      var arr = Array.isArray(dealSections[k]) ? dealSections[k] : [];
+      var clean = [];
+      arr.forEach(function (r, i) {
+        if (!r || typeof r !== 'object' || clean.length >= cap) return;
+        var name = String(r.name || '').trim();
+        var url = String(r.url || '').trim();
+        if (!name) return;
+        /* 2026-11-13：卡带价来自 UP 的图文/视频文案，只有「哪个服多少钱」，
+           没有落地页 —— 强行要求 https 会让整节报错（实测 53 条全被拦下，构建直接失败）。
+           规则改为：可以没有链接，但**有就必须是 http(s)**，防止塞进 javascript: 之类的东西。 */
+        if (url && !/^https?:\/\//i.test(url)) {
+          rep.errors.push('data/deals.json 的 ' + k + ' 第 ' + (i + 1) + ' 条 url 要以 http:// 或 https:// 开头。');
+          return;
+        }
+        clean.push({
+          name: name,
+          orig: String(r.orig || '').trim(),
+          price: String(r.price || '').trim(),
+          off: String(r.off || '').trim(),
+          until: String(r.until || '').trim(),
+          low: String(r.low || '').trim(),
+          /* 2026-11-26：保留真实史低金额与来源标记，页面用同一套金额比较渲染，
+             不再把「历史最低价」列写成只有「是 / —」的判定列。 */
+          histLow: String(r.histLow || '').trim(),
+          isLow: r.isLow === true,
+          flag: String(r.flag || '').trim().toUpperCase(),
+          url: url,
+          src: String(r.src || '').trim(),
+          /* 2026-11-13（站长拍板）：热度角标 + 中文名悬停要用的两个字段。
+             heat 缺省空串（parseInt 后 NaN → 不出角标）；origName 是日服折扣
+             主显中文时的日文原名（悬停 title 用），没映射就没有这个键。 */
+          heat: (r.heat === undefined || r.heat === null) ? '' : r.heat,
+          origName: String(r.origName || '').trim(),
+          /* 2026-11-13 改版 v5：限免 hero 卡封面 —— 值是 cover 文件名（itad.link
+             里的 deal uuid，采集器按这个名下载进 data/deal-covers/）。只收
+             「文件名安全」的值（32 位十六进制串），防止把任意外部 URL 带进页面。 */
+          cover: /^[0-9a-f]{32}$/.test(String(r.cover || '').trim()) ? String(r.cover).trim() : ''
+        });
+      });
+      /* P3：过期的先剔掉（截止时间明确写了、而且已经过了）。
+         剔掉的记进 rep.warnings，构建日志里看得见，不会悄悄少条数。 */
+      var before = clean.length;
+      var kept = dealKept(clean, DEALS.updated);
+      if (kept.length !== before) {
+        dealExpired.push(k + ' 剔掉 ' + (before - kept.length) + ' 条过期');
+        clean.forEach(function (r) {
+          var dl = dealDeadline(r.until, DEALS.updated);
+          if (dl && dl.getTime() < Date.now()) expiredNames.push(r.name);
+        });
+      }
+      DEALS.sections[k] = kept;
+    });
+    /* 本周史低那张简表（data/week-deals.json）只有 名字 / 现价 / 链接，没有截止时间，
+       自己判不了过期。但同一款游戏如果在上面的三个清单里已经过了截止时间，
+       简表里那条也一定是旧的 —— 按名字对一遍剔掉，别让 /week/ 继续推已结束的 0 元。 */
+    if (expiredNames.length) {
+      var wBefore = weekList.length;
+      weekList = weekList.filter(function (r) {
+        return !r.name || expiredNames.indexOf(r.name) < 0;
+      });
+      if (weekList.length !== wBefore) {
+        dealExpired.push('本周简表 剔掉 ' + (wBefore - weekList.length) + ' 条（与上面同款）');
+        if (!weekList.length) {
+          for (var wj = 0; wj < 8; wj++) weekList.push({ name: '', price: '', url: '' });
+        }
+      }
+    }
+    if (dealExpired.length) {
+      rep.warnings.push('史低有过期条目已自动剔除：' + dealExpired.join('；') + '（截止时间明确的才会判，写「见商店页」的不判）');
+    }
+    function dealRows(key) { return (key && DEALS.sections[key]) || []; }
+    function dealCount(keys) {
+      return (keys || []).reduce(function (n, k) { return n + dealRows(k).length; }, 0);
+    }
+    function dealPriceNum(value) {
+      var m = /-?\d[\d,]*(?:\.\d+)?/.exec(String(value || '').replace(/,/g, ''));
+      return m ? parseFloat(m[0]) : null;
+    }
+    function dealCutNum(off) {
+      var m = /^-(\d+)%$/.exec(String(off || ''));
+      return m ? parseInt(m[1], 10) : 0;
+    }
+    /* 史低展示只认同一货币下的金额比较。API 的 H/N 标记可能来自舍入或
+       不同历史区间，不能覆盖「现价高于历史最低价」这个事实。 */
+    function dealLowInfo(r) {
+      var price = dealPriceNum(r.price), hist = dealPriceNum(r.histLow);
+      if (price !== null && price <= 0) {
+        return { kind: 'free', label: '0 元底价', amount: r.histLow || r.price || '' };
+      }
+      if (hist === null) return { kind: 'none', label: '—', amount: '' };
+      var diff = price === null ? null : price - hist;
+      if (diff !== null && diff <= 0.005) {
+        return {
+          kind: diff < -0.005 ? 'new' : 'match',
+          label: diff < -0.005 ? '新史低' : '持平史低',
+          amount: r.histLow
+        };
+      }
+      if (diff !== null) {
+        var unit = (/^[^\d-]+/.exec(String(r.price || '')) || [''])[0];
+        return { kind: 'near', label: '距史低 ' + unit + diff.toFixed(2), amount: r.histLow };
+      }
+      return { kind: 'none', label: '—', amount: r.histLow };
+    }
+    function dealDataAttrs(r, key) {
+      var info = dealLowInfo(r), price = dealPriceNum(r.price);
+      return ' data-deal-key="' + esc(key) + '"' +
+        ' data-name="' + esc(r.name || '') + '"' +
+        ' data-orig-name="' + esc(r.origName || '') + '"' +
+        ' data-store="' + esc(r.src || '') + '"' +
+        ' data-price="' + (price === null ? '' : price) + '"' +
+        ' data-cut="' + dealCutNum(r.off) + '"' +
+        ' data-low-kind="' + info.kind + '"' +
+        ' data-free="' + (price !== null && price <= 0 ? '1' : '0') + '"' +
+        ' data-until="' + esc(r.until || '') + '"' +
+        ' data-heat="' + (dealPriceNum(r.heat) || 0) + '"';
+    }
+    function dealEndingBadge(r) {
+      if (!dealDeadline(r.until, DEALS.updated)) return '';
+      return '<span class="deal-ending" data-deal-ending hidden>即将结束</span>';
+    }
+    function dealUntilLabel(r) {
+      return r.until && r.until !== '见商店页' ? r.until + ' 截止' : '领取时限见商店页';
+    }
     if (rep.errors.length) return { outputs: [], report: rep };
 
-    /* ---- 资源版本号（路径 + 内容，css/js 改了 ?v= 必须变，否则浏览器一直用旧脚本） ---- */
-    var verSeed = 0, verKeys = Object.keys(file).sort();
-    verKeys.forEach(function (k) {
-      var v = file[k];
-      var n = typeof v === 'string' ? v.length : (v && v.byteLength) || (v && v.length) || 0;
-      verSeed = (verSeed * 31 + k.length + n) % 2147483647;
-      if (typeof v === 'string' && n) {
-        verSeed = (verSeed * 31 + v.charCodeAt(0) + v.charCodeAt(n >> 1) + v.charCodeAt(n - 1)) % 2147483647;
-      }
-    });
-    var VERSION = verSeed.toString(36).slice(0, 6) || 'v1';
+    /* ---- 资源版本号：口径见文件上部 versionOf()（2026-11-15 方案 C）---- */
+    var VERSION = versionOf(file);
 
     var ogImage = /^https?:/.test(C.ogImage) ? C.ogImage : ((C.domain || '') + '/' + C.ogImage.replace(/^\//, ''));
+
+    /* ---- 自定义页面（2026-11-05 后台「新增页面」功能）：pages/custom/<slug>.md ----
+       文件名就是网址（/<slug>/），front matter 只认「标题」和「摘要」。
+       必须在任何 page() 调用之前扫好，因为页脚导航要用它。 */
+    var customPages = [];
+    Object.keys(file).forEach(function (p) {
+      var m = /^pages\/custom\/([a-z0-9][a-z0-9-]*)\.md$/.exec(p);
+      if (!m) return;
+      var parsed = MD.parse(text(p));
+      customPages.push({
+        slug: m[1],
+        title: parsed.meta.title || m[1],
+        summary: parsed.meta.summary || '',
+        body: parsed.body
+      });
+    });
+    customPages.sort(function (a, b) { return a.slug < b.slug ? -1 : (a.slug > b.slug ? 1 : 0); });
 
     /* ---- 广告位（这一版只预留，enabled 为 false 时什么都不输出） ---- */
     function adSlot(id) {
@@ -282,6 +674,15 @@
         'var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>';
     } else if (C.analytics.provider === 'umami' && C.analytics.id) {
       ANALYTICS = '<script async src="' + esc(C.analytics.id) + '" data-website-id=""></script>';
+    } else if (C.analytics.provider === '51la' && C.analytics.id) {
+      /* 2026-11-22：接 51LA（站长注册）。官方代码是两条 script，第二条调 LA.init。
+         id 与 ck 同值（51LA 后台给的 ck 就是站点 id）。
+         用 https:// 而不是协议相对的 //，本地 file:// 预览时不会变成 file://sdk.51.la。
+         这个脚本不加 ?v= —— 第三方外链加版本号会破坏它自己的 CDN 缓存。
+         图鉴页不输出（meta.noAnalytics），见 dex 那两处 page() 调用。 */
+      var laId = esc(C.analytics.id);
+      ANALYTICS = '<script charset="UTF-8" id="LA_COLLECT" src="https://sdk.51.la/js-sdk-pro.min.js"><\/script>' +
+        '<script>LA.init({id:"' + laId + '",ck:"' + laId + '"});<\/script>';
     }
 
     /* ---------------- 文章解析 ---------------- */
@@ -289,8 +690,8 @@
     C.postCategories.forEach(function (c) { postCatName[c.id] = c.name; });
     var posts = [];
     Object.keys(file).forEach(function (p) {
-      if (!/^posts\/[^/]+\.md$/.test(p)) return;
-      var base = p.replace(/^posts\//, '').replace(/\.md$/, '');
+      if (!/^content\/blog\/[^/]+\.md$/.test(p)) return;
+      var base = p.replace(/^content\/blog\//, '').replace(/\.md$/, '');
       if (base.charAt(0) === '_' || /模板/.test(base)) return;
       var parsed = MD.parse(text(p));
       var m = parsed.meta;
@@ -314,13 +715,18 @@
         slug: slug,
         title: m.title || slug,
         date: m.date || '',
+        /* 2026-11-22：改过正文的日期；格式不对就忽略并警告，不让它进 sitemap */
+        updated: /^\d{4}-\d{2}-\d{2}$/.test(String(m.updated || '')) ? String(m.updated) : (m.updated ? (rep.warnings.push('文章「' + (m.title || slug) + '」的「更新」日期不是 YYYY-MM-DD，已忽略。'), '') : ''),
         summary: m.summary || '',
         cover: m.cover || '',
+        layout: m.layout || '',
         cat: cat,
         catName: postCatName[cat],
         tags: tags,
         draft: /^true$|^1$|^是$/.test(String(m.draft || '')),
         ads: !/^false$|^0$|^否$/.test(String(m.ads == null ? 'true' : m.ads)),
+        /* 2026-11-05（MUSE 执行文件 5.1）：顺序号。填了的文章按顺序号排，没填的按日期排 */
+        order: m.order == null || m.order === '' ? null : Number(m.order),
         md: parsed.body
       });
       if (!m.date) rep.warnings.push('文章「' + (m.title || slug) + '」没写 date（日期），列表排序会不准。');
@@ -329,49 +735,98 @@
       if (p.draft) { rep.warnings.push('文章「' + p.title + '」标了 draft: true（草稿），这次没有生成。'); return false; }
       return true;
     });
-    posts.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)) || String(b.slug).localeCompare(String(a.slug)); });
+    /* 2026-11-05（MUSE 执行文件 5.1）：填了「顺序」的文章按顺序号排，且排在前头；
+       没填的按日期倒序跟在后面。 */
+    posts.sort(function (a, b) {
+      var oa = a.order, ob = b.order;
+      if (oa != null && ob != null) {
+        if (oa !== ob) return oa - ob;
+      } else if (oa != null) {
+        return -1;
+      } else if (ob != null) {
+        return 1;
+      }
+      return String(b.date).localeCompare(String(a.date)) || String(b.slug).localeCompare(String(b.slug));
+    });
     rep.stats.posts = posts.length;
     rep.stats.sites = V.sites.length;
 
     /* ---------------- 公共渲染 ---------------- */
     var YEAR = String(new Date().getFullYear());
 
-    function pickChipHref(u, root) {
-      return /^https?:/i.test(u) ? u : root + u.replace(/^\.?\//, '');
-    }
-
-    function buildTabs(root, curCat) {
+    function buildTabs(root, curCat, isHome) {
       var h = '<nav class="tabs" aria-label="分类导航">';
+      /* 首页没有「当前类目」，但页签必须有一个亮着（第 11 条：一次只能一个选中）。
+         这里先算出第一个真的会渲染出来的类目，首页就亮它；site.js 的滚动监听会接管。 */
+      var firstId = null;
+      V.categories.forEach(function (c) {
+        if (firstId || !c.showTab) return;
+        if (!V.sites.filter(function (s) { return s.cat === c.id; }).length) return;
+        firstId = String(c.dataCat).split(' ')[0];
+      });
+      /* 2026-11-12（P1-1）：首页 / 工具页 / 新手页不属于任何分类，
+         以前 curCat 为空就退回 firstId，结果这几页全亮「单机游戏」。
+         传 '__none__' 表示「这一页没有当前类目」，一个都不亮；
+         首页带 #g-xxx 进来时仍由 site.js 按锚点点亮对应页签。 */
+      var noCat = curCat === '__none__';
       V.categories.forEach(function (c) {
         if (!c.showTab) return;
         if (!V.sites.filter(function (s) { return s.cat === c.id; }).length) return;
         var id = String(c.dataCat).split(' ')[0];
         var href = root ? root + 'index.html#g-' + id : '#g-' + id;
-        var cur = curCat && curCat === c.id ? ' aria-current="page"' : '';
-        h += '<a class="tab sel" href="' + esc(href) + '" data-scroll="' + esc(id) + '"' + cur + '>' + esc(c.tab) + '</a>';
+        /* 2026-11-05（修正文件第 11 条）：原来 5 个页签全带 sel，
+           站长看不出「现在在哪一类」。sel 只给当前这一类，其余保持普通态；
+           首页由 site.js 的滚动监听标出正在看的那一组。 */
+        var cur = noCat ? '' : (curCat ? (curCat === c.id ? ' aria-current="page"' : '') : (id === firstId ? ' aria-current="page"' : ''));
+        /* 2026-11-11：页签前面补一个像素图标，用站里现成的那套（src/img/icons.svg）。
+           底色沿用该类目自己的 orb 色，和分类页标题、工具卡保持同源。
+           图标默认只在芥末黄皮肤显示（见 site.css 末尾），其它三套外观完全不变。 */
+        var ico = '<span class="px-orb px-orb--sm tab__ico orb--' + esc(c.orb || 'teal') + '">' +
+          '<svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + esc(c.icon || 'bag') + '"/></svg></span>';
+        h += '<a class="tab' + (cur ? ' tab--cur sel' : '') + '" href="' + esc(href) + '" data-scroll="' + esc(id) + '"' + cur + '>' + ico + esc(c.tab) + '</a>';
       });
-      /* 类目之后接「文章」：上面 11 个是站外站点清单（点进去还是在本站分类页，
-         但内容是别家的站），这个是站内原创阅读区。两者性质不同，所以中间加一道竖线，
-         并给文章页签一个实心底，避免被当成第 12 个类目。 */
+      /* 2026-11-09 方案 A：删掉原来硬插在折扣类后面的「史低」页签。
+         它和「游戏史低」名字撞车，指向的又是一页还没采到价格的空表；
+         本周清单改从「游戏史低」分类页的三张卡进入，等有真实价格再考虑加回一级导航。 */
+      /* 2026-11-18（站长）：顶栏补「日常休闲」页签，只在首页出现——
+         休闲区是首页底部那一段（data-cat="leisure"），分类页/文章页没有它。
+         2026-11-28：不能再用 curCat==='__none__' 判断首页，因为工具页、文章页、
+         图鉴页等也属于「无分类页」。由 page() 显式传入 isHome，避免跨页坏锚点。 */
+      if (isHome) {
+        h += '<a class="tab tab--leisure" href="#g-leisure" data-scroll="leisure">' +
+          '<span class="px-orb px-orb--sm tab__ico orb--grape"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-star"/></svg></span>' +
+          '日常休闲</a>';
+      }
+      /* 类目之后接「文章」：上面 5 个是站外站点清单（点进去还是在本站分类页，
+         但内容是别家的站），这个是站内原创阅读区。两者性质不同，中间加一道竖线。
+         底色不再常驻，只有在文章区时才由 [aria-current] 高亮。 */
+      var bcur = curCat === 'blog' ? ' aria-current="page"' : '';
       h += '<span class="tabs__sep" aria-hidden="true"></span>' +
-        '<a class="tab tab--blog" href="' + root + 'blog/" aria-label="文章专区">文章</a>';
+        '<a class="tab tab--blog" href="' + root + 'blog/" aria-label="文章专区"' + bcur + '>' +
+        '<span class="px-orb px-orb--sm tab__ico orb--mint"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-doc"/></svg></span>' +
+        '文章</a>';
       return h + '</nav>';
     }
-    /* 站外快捷入口：站长自用的高频网站，点了就离开本站。
-       和上面的类目标签刻意拉开：这里是实心按钮 + 外链箭头，那里是无框文字链。 */
+    /* 便捷工具：站长自用的高频网站，点了就离开本站。
+       2026-11-05（修正文件第 17 条）：标题从「站外快捷入口」改成「便捷工具」。
+       2026-11-07 第五轮第 3 条：不为了凑满去加站，也不画占位框——只画真链接，
+       其余留白；以后在后台加多少，flex 自动换行排开。
+       2026-11-07 追加：标题挪到框外（跟「官方购买地址」「本周史低」那些区块一致），
+       有框的那一格里只放链接。 */
     function quickBarHtml() {
       var list = C.quickLinks || [];
       if (!list.length) return '';
-      var h = '<nav class="quickbar px-frame" aria-labelledby="quick-links-title">' +
-        '<h2 class="label-tab quickbar__title" id="quick-links-title">站外快捷入口<span class="quickbar__hint">点了离开本站</span></h2>' +
-        '<div class="quickbar__list">';
+      var h = '<section class="quickbar" aria-labelledby="quick-links-title">' +
+        /* 2026-11-16：星核勘探（站内 /ai/）加入本栏后，「点击将离开本站」提示不再准确，
+           去掉括号提示，标题统一叫「便捷工具」。本栏以站外链接为主，但也含站内入口。 */
+        '<h2 class="label-tab quickbar__title" id="quick-links-title">便捷工具</h2>' +
+        '<div class="quickbar__list px-frame">';
       list.forEach(function (q) {
         h += '<a class="qlink sel" href="' + esc(q.url) + '" target="_blank" rel="noopener">' +
           '<span class="qlink__ico orb--' + esc(q.orb || 'teal') + '" aria-hidden="true">' + esc(firstChar(q.name)) + '</span>' +
-          '<span class="qlink__name">' + esc(q.name) + '</span>' +
-          '<span class="qlink__out" aria-hidden="true">↗</span></a>';
+          '<span class="qlink__name">' + esc(q.name) + '</span></a>';
       });
-      return h + '</div></nav>';
+      return h + '</div></section>';
     }
 
     function iconBlock(site, cat, root, opts) {
@@ -394,37 +849,49 @@
 
     function badge(site) {
       var items = [];
-      /* 第三方资源站必须显示「第三方」文字徽标（v1.3 决策 3），不能被外链的 ↗ 盖掉 */
+      /* 2026-11-05 第二轮第 13 条：每张卡后面那个蓝色 ↗ 全部删掉——
+         点它和点整张卡都是跳外站，没有单独作用，留着只让卡片显得乱，手机上更挤。
+         第 7 条：资源站标签改成「第三方资源 · 与本站无关」，放卡片右上角。
+         第 16 条：火热 / 推荐 / 英文 / 第三方，顺序按 火热 → 推荐 → 英文 → 第三方。
+         2026-11-27：手机两列卡恢复紧凑徽标，data-short 只给窄屏短文案；
+         完整文案仍在桌面和 aria-label / title 里，不靠图标猜含义。 */
+      var T = site.tags || [];
       if (site.owner_pick) {
-        items.push('<span class="px-badge px-badge--third site-card__badge">' +
-          '<span class="site-card__badge-txt">第三方</span></span>');
-      } else {
-        var tag = 'external';
-        for (var i = 0; i < TAG_PRIORITY.length; i++) {
-          if ((site.tags || []).indexOf(TAG_PRIORITY[i]) > -1) { tag = TAG_PRIORITY[i]; break; }
-        }
-        var b = TAG_BADGE[tag];
-        var cls = 'px-badge ' + b.cls + ' site-card__badge' + (b.min ? ' site-card__badge--min' : '');
-        /* P2-1：最常见的「外链」只留 ↗ 图标，文字降级为 sr-only（B站/友链/推广仍显示文字） */
-        items.push('<span class="' + cls + '"><span aria-hidden="true">' + b.icon + '</span>' +
-          '<span class="site-card__badge-txt' + (b.min ? ' sr-only' : '') + '">' + b.text + '</span></span>');
+        var thirdTxt = site.badge || '第三方资源 · 与本站无关';
+        items.push('<span class="px-badge px-badge--third site-card__badge" data-short="第三方" aria-label="' + esc(thirdTxt) + '" title="' + esc(thirdTxt) + '">' +
+          '<span class="site-card__badge-txt">' + esc(thirdTxt) + '</span></span>');
+      } else if (T.indexOf('hot') > -1) {
+        items.push('<span class="px-badge px-badge--hot site-card__badge" data-short="热" aria-label="火热" title="火热">' +
+          '<span class="site-card__badge-txt">火热</span></span>');
+      } else if (site.pin) {
+        items.push('<span class="px-badge px-badge--pick site-card__badge" data-short="荐" aria-label="推荐" title="推荐">' +
+          '<span class="site-card__badge-txt">推荐</span></span>');
+      } else if (T.indexOf('sponsor') > -1) {
+        items.push('<span class="px-badge px-badge--promo site-card__badge" data-short="广" aria-label="推广" title="推广">' +
+          '<span class="site-card__badge-txt">推广</span></span>');
       }
       /* v1.3 第九节：语言和可访问性各挂一个小徽标，是「这站怎么用」的提示，
          和上面「这站是什么」的徽标并存，不互相替代。zh-partial / unknown 不出徽标，
-         unknown 只参与排序。 */
-      if (site.lang === 'en' || site.lang === 'ja') {
-        var langTxt = site.lang === 'ja' ? '日文' : '英文';
-        items.push('<span class="px-badge px-badge--lang site-card__badge" aria-label="' + langTxt + '网站">' +
-          '<span aria-hidden="true">' + langTxt + '</span></span>');
+         unknown 只参与排序。2026-11-27 补西语，pokesurvivor 官网不再误标英文。 */
+      var langTxt = site.lang === 'ja' ? '日文' : (site.lang === 'es' ? '西语' : (site.lang === 'en' ? '英文' : ''));
+      if (langTxt) {
+        var langShort = site.lang === 'ja' ? '日' : (site.lang === 'es' ? '西' : '英');
+        items.push('<span class="px-badge px-badge--lang site-card__badge" data-short="' + langShort + '" aria-label="' + langTxt + '网站" title="' + langTxt + '网站">' +
+          '<span class="site-card__badge-txt" aria-hidden="true">' + langTxt + '</span></span>');
       }
       if (site.access === 'proxy') {
-        items.push('<span class="px-badge px-badge--proxy site-card__badge" aria-label="国内访问可能需要加速">' +
-          '<span aria-hidden="true">需加速</span></span>');
+        items.push('<span class="px-badge px-badge--proxy site-card__badge" data-short="需加速" aria-label="国内访问可能需要加速" title="国内访问可能需要加速">' +
+          '<span class="site-card__badge-txt" aria-hidden="true">需加速</span></span>');
       }
+      /* 2026-11-15（V2 第 1 档 / 清单第 2 条）：核验月份只留在后台数据里，
+         用户可见页面不再挂「N 月核验」角标。字段保留（后台还要用），这里不输出。 */
       return '<span class="site-card__badges">' + items.join('') + '</span>';
     }
 
-    function siteCard(site, cat, root) {
+    /* opts.noBadge：第三方资源组的卡面上不再挂「第三方资源 · 与本站无关」徽标。
+       2026-11-12（P0-7）：这句话整组已经说过一遍（组名旁边 + 左侧色条），
+       每张卡再重复一次会把描述挤成两行断字，反而看不清。 */
+    function siteCard(site, cat, root, opts) {
       var isRes = !!site.owner_pick;
       var sponsored = (site.tags || []).indexOf('sponsor') > -1;
       /* 2026-11-03（v1.3 决策 3）：第三方资源站一律 nofollow + external，
@@ -438,19 +905,22 @@
       /* 2026-11-03：分类页可以按子分类筛选，卡片带上归属，JS 只做显隐，不发第二次请求 */
       if (site.sub) extra += ' data-sub="' + esc(site.sub) + '"';
       var track = ' data-track="' + esc(site.cat) + '/' + esc(site.id) + '"';
+      /* 2026-11-15 V2 视觉：推荐卡常态淡黄高亮。预览图靠 JS 找 .px-badge--pick
+         给卡片加类，落地改成生成时直接挂 is-pick，关 JS 也生效。
+         判定顺序与 badge() 一致：第三方 > 火热 > 推荐 > 推广。 */
+      var isPick = !isRes && !sponsored && (site.tags || []).indexOf('hot') < 0 && !!site.pin;
       /* P3-2：语义类只增不替，.sel 原样保留 */
       var cls = 'site-card sel is-external' + (sponsored ? ' site-card--promo' : '') +
-        (isRes ? ' is-owner-pick' : '');
-      /* 打 data-editor-pick；核验日期有值才渲染 <time>，没有就不编 */
+        (isRes ? ' is-owner-pick' : '') + (isPick ? ' is-pick' : '');
+      /* 打 data-editor-pick；核验日期已挪到右上角角标（见 badge()），描述里不再拼 */
       if (isRes) extra += ' data-editor-pick="true"';
-      var t = site.verified ? '<time class="site-card__time" datetime="' + esc(site.verified) + '">核验 ' + esc(site.verified) + '</time>' : '';
       /* title：名字放不下时会省略号，悬停能看全，读屏也能读到完整名字 */
       var tip = esc(site.name) + ' — ' + esc(site.desc);
       return '<a class="' + cls + '" href="' + esc(site.url) + '" target="_blank" rel="' + rel + '" title="' + tip + '"' + extra + track + '>' +
         iconBlock(site, cat, root) +
         '<span class="site-card__name">' + esc(site.name) + '</span>' +
-        badge(site) +
-        '<span class="site-card__desc">' + esc(site.desc) + t + '</span></a>';
+        ((opts && opts.noBadge) ? '<span class="site-card__badges"></span>' : badge(site)) +
+        '<span class="site-card__desc">' + esc(site.desc) + '</span></a>';
     }
 
     /* 2026-11-03（v1.3 第九节）：组内排序。
@@ -459,16 +929,30 @@
        第三方资源站（owner_pick）优先级最高——永远最后，不能被语言排序顶上来。 */
     function accessRank(s) {
       if (s.access === 'proxy') return 3;
-      if (s.lang === 'en' || s.lang === 'ja') return 2;
+      if (s.lang === 'en' || s.lang === 'ja' || s.lang === 'es') return 2;
       if (s.access === 'unknown') return 1;
       return 0;
     }
+    /* 2026-11-05：subs 里除了字符串，还可以写 { name, links:[站点id…] }——
+       「社区」这种「链过去、不重复计数」的分组用得上：它自己没有站点，
+       只放几个指向别类目的入口。 */
+    function subNames(subs) {
+      return (subs || []).map(function (x) {
+        return typeof x === 'string' ? x : ((x && x.name) || '');
+      }).filter(Boolean);
+    }
+    function subDef(subs, name) {
+      return (subs || []).filter(function (x) {
+        return (typeof x === 'string' ? x : (x && x.name)) === name;
+      })[0];
+    }
     function byGroupOrder(subs) {
+      var names = subNames(subs);
       return function (a, b) {
         var pa = a.owner_pick ? 1 : 0, pb = b.owner_pick ? 1 : 0;
         if (pa !== pb) return pa - pb;
         /* 有子分组的类目先按分组顺序排，保证 sub-head 不会散落在中间 */
-        var sa = a.sub ? subs.indexOf(a.sub) : -1, sb = b.sub ? subs.indexOf(b.sub) : -1;
+        var sa = a.sub ? names.indexOf(a.sub) : -1, sb = b.sub ? names.indexOf(b.sub) : -1;
         if (sa !== sb) return sa - sb;
         var ra = accessRank(a), rb = accessRank(b);
         if (ra !== rb) return ra - rb;
@@ -481,159 +965,271 @@
        类目没配 subs 时原样输出，不多一个 DOM 节点。 */
     function sitesGridHtml(list, cat, root) {
       var subs = cat.subs || [];
+      var names = subNames(subs);
       list = list.slice().sort(byGroupOrder(subs));
-      if (!subs.length) return list.map(function (s) { return siteCard(s, cat, root); }).join('\n');
-      var counts = {};
-      list.forEach(function (s) { var k = s.sub || ''; counts[k] = (counts[k] || 0) + 1; });
-      var out = [], last = null;
-      list.forEach(function (s) {
-        var k = s.sub || '';
-        if (k !== last) {
-          last = k;
-          if (k) {
-            /* 「更多资源」多一句免责说明（v1.3 R1 的示例输出） */
-            var note = (k === MORE_SUB) ? '<span class="sub-head__note ui">第三方站点，与本站无关</span>' : '';
-            out.push('<h3 class="sub-head" data-sub="' + esc(k) + '"><span class="sub-head__name">' + esc(k) + '</span>' + note +
-              '<span class="sub-head__count">' + counts[k] + ' 个</span></h3>');
-          }
+      if (!names.length) return list.map(function (s) { return siteCard(s, cat, root); }).join('\n');
+      /* 2026-11-05 第二轮第 11 条：B站那两个只是站内搜索页，不算真站点，
+         永远排在各自二级的最后。*/
+      function isBili(s) { return (s.tags || []).indexOf('bilibili') > -1; }
+      list = list.slice().sort(function (a, b) {
+        var x = isBili(a) ? 1 : 0, y = isBili(b) ? 1 : 0;
+        return x - y;
+      });
+      var bySub = {};
+      list.forEach(function (s) { var k = s.sub || ''; (bySub[k] = bySub[k] || []).push(s); });
+      var out = [], seen = {};
+      names.forEach(function (k) {
+        var arr = bySub[k] || [];
+        var def = subDef(subs, k);
+        var links = (def && typeof def === 'object' && Array.isArray(def.links)) ? def.links : null;
+        /* 空组不渲染（「游戏素材」「游戏直播」这类未来空组）；只有链接的组照常出标题 */
+        if (!arr.length && !links) return;
+        var isThird = k === MORE_SUB || (def && typeof def === 'object' && def.thirdParty === true);
+        var note = isThird ? '<span class="sub-head__note ui">第三方站点，与本站无关</span>' : '';
+        /* 2026-11-05（MUSE 执行文件 3.5）：二级标题可以挂一个「延伸页」链接，
+           比如「游戏工具」挂「掌机模拟器总表」。写在 categories.json 的 subs 里。 */
+        var subLink = (def && typeof def === 'object' && def.link) ? def.link : null;
+        /* 在线玩 / 云端玩：不新开分类，链回本组已有的站。 */
+        var playId = '';
+        var playLabel = '';
+        if (cat && cat.id === 'games' && k === '网页小游戏') { playId = 'sub-webgames'; playLabel = '在线玩'; }
+        if (cat && cat.id === 'games' && k === '云端游戏') { playId = 'sub-cloud'; playLabel = '云端玩'; }
+        var play = playId ? '<a class="sub-head__link ui" href="#' + playId + '">' + playLabel + '</a>' : '';
+        /* 2026-11-15（V2 第 2 档）：条数后面不再对用户解释筛选口径。 */
+        var subCount = arr.length || links.length;
+        var subExtra = '';
+        var head_ = '<h3 class="sub-head"' + (playId ? ' id="' + playId + '"' : '') + ' data-sub="' + esc(k) + '"><span class="sub-head__name">' + esc(k) + '</span>' + note +
+          (subLink ? '<a class="sub-head__link ui" href="' + root + esc(subLink.href) + '/">' + esc(subLink.label) + ' ›</a>' : '') +
+          play +
+          '<span class="sub-head__count">' + subCount + ' 个' + subExtra + '</span></h3>';
+        var cardOpts = isThird ? { noBadge: 1 } : null;
+        var cards = arr.map(function (s) {
+          return siteCard(s, cat, root, cardOpts);
+        });
+        out.push('<section class="sub-group' + (isThird ? ' sub-group--third' : '') +
+          '" data-sub-group="' + esc(k) + '">' + head_);
+        if (links) {
+          out.push('<div class="sub-links">' + links.map(function (id) {
+            var s = siteById[id];
+            if (!s) return '';
+            var cn = catById[s.cat] ? catById[s.cat].name : '';
+            return '<a class="sub-link px-frame sel" href="' + root + 'c/' + esc(s.cat) + '/">' +
+              esc(s.name) + '<span class="ui sub-link__cat">' + esc(cn) + '</span></a>';
+          }).filter(Boolean).join('') + '</div>');
         }
-        out.push(siteCard(s, cat, root));
+        var previewLimit = def && typeof def === 'object' && def.preview ? def.preview : SUB_PREVIEW;
+        var previewLabel = def && typeof def === 'object' && def.previewLabel ? def.previewLabel : '';
+        out.push(subGridHtml(cards, previewLimit, previewLabel));
+        out.push('</section>');
+        seen[k] = true;
+      });
+      /* 站点里出现了 subs 没列的 sub，兜底追加，免得站点凭空消失 */
+      Object.keys(bySub).forEach(function (k) {
+        if (seen[k] || !bySub[k].length) return;
+        out.push('<section class="sub-group" data-sub-group="' + esc(k) + '">' +
+          '<h3 class="sub-head" data-sub="' + esc(k) + '"><span class="sub-head__name">' + esc(k) + '</span>' +
+          '<span class="sub-head__count">' + bySub[k].length + ' 个</span></h3>' +
+          subGridHtml(bySub[k].map(function (s) { return siteCard(s, cat, root); })) + '</section>');
       });
       return out.join('\n');
     }
 
-    /* 首页分组：只显示 home:true 的条目；组头给「全部 N 个 ›」 */
+    /* 2026-11-12（P0-7）：每组先露 12 个，第 13 个起收进 <details>。
+       为什么用 details 而不是按钮 + JS：全站红线是「关 JS 也要能看到全部链接」，
+       details 是原生折叠，禁脚本也能点开。展开后按钮沉到组底（CSS column-reverse）。
+       12 个在分类页主栏（最大 4 列）下正好三整行，不剩半行豁口。 */
+    var SUB_PREVIEW = 16;
+    function subGridHtml(cards, previewLimit, previewLabel) {
+      if (!cards.length) return '';
+      previewLimit = Math.max(1, Number(previewLimit) || SUB_PREVIEW);
+      var first = cards.slice(0, previewLimit);
+      var rest = cards.slice(previewLimit);
+      var h = '<div class="site-grid site-grid--wide">' + first.join('\n') + '</div>';
+      if (!rest.length) return h;
+      var openText = previewLabel
+        ? previewLabel + '（' + rest.length + ' 个）'
+        : '展开全部 ' + cards.length + ' 个';
+      return h + '<details class="sub-more">' +
+        '<summary class="sub-more__btn">' +
+        '<span class="sub-more__open">' + esc(openText) + '</span>' +
+        '<span class="sub-more__close">收起</span>' +
+        '</summary>' +
+        '<div class="site-grid site-grid--wide sub-more__grid">' + rest.join('\n') + '</div>' +
+        '</details>';
+    }
+
+    /* 首页组内排序（修正文件第 15 / 16 条）：
+       homeLead 里的站按名单置顶（游民星空打头、小黑盒打头都是这条），
+       homeLast 里的站垫底（4399 那一批、SteamDB 这种），其余按 order。
+       首页不再按二级分组，所以不走 byGroupOrder（那个是先把 sub 排成块）。 */
+    function homeOrder(c) {
+      var lead = c.homeLead || [], last = c.homeLast || [];
+      function pos(arr, id) { return arr.indexOf(id); }
+      return function (a, b) {
+        var la = pos(lead, a.id), lb = pos(lead, b.id);
+        if (la !== lb) {
+          if (la < 0) return 1;
+          if (lb < 0) return -1;
+          return la - lb;
+        }
+        var ea = pos(last, a.id), eb = pos(last, b.id);
+        var ha = ea > -1, hb = eb > -1;
+        if (ha !== hb) return ha ? 1 : -1;
+        if (ha && hb) return ea - eb;
+        /* 第三轮第 9 条：B站那两个只是站内搜索页，永远排在本组最后 */
+        var ba = (a.tags || []).indexOf('bilibili') > -1 ? 1 : 0;
+        var bb = (b.tags || []).indexOf('bilibili') > -1 ? 1 : 0;
+        if (ba !== bb) return ba - bb;
+        var oa = a.order || 0, ob = b.order || 0;
+        if (oa !== ob) return oa - ob;
+        return String(a.id).localeCompare(String(b.id));
+      };
+    }
+
+    /* 首页组内的二级导航：数字写成「本页 / 全类」。
+       首页每个二级最多预览 4 张，点 chip 只筛当前页；分母是分类页的完整数量。
+       附录（noFilter）不出按钮，也不计入「可筛选」分母。 */
+    function homeSubChips(c, all, root, homeList) {
+      var subs = c.subs || [];
+      if (!subs.length) return '';
+      var counts = {}, hidden = 0;
+      all.forEach(function (s) {
+        var d = subDef(subs, s.sub || '');
+        if (d && d.noFilter) { hidden++; return; }
+        var k = s.sub || '';
+        counts[k] = (counts[k] || 0) + 1;
+      });
+      /* 首页 chip 只列真正露出了卡的二级，避免点出空组。 */
+      var homeCounts = {};
+      (homeList || []).forEach(function (s) {
+        var d = subDef(subs, s.sub || '');
+        if (d && d.noFilter) return;
+        var k = s.sub || '';
+        homeCounts[k] = (homeCounts[k] || 0) + 1;
+      });
+      var used = subNames(subs).filter(function (k) {
+        var d = subDef(subs, k);
+        return !(d && d.noFilter) && counts[k] && homeCounts[k];
+      });
+      if (used.length < 2) return '';
+      var chipLabel = hidden ? '可筛选' : '全部';
+      var pageTotal = used.reduce(function (n, k) { return n + homeCounts[k]; }, 0);
+      var fullTotal = used.reduce(function (n, k) { return n + counts[k]; }, 0);
+      function countSpan(page, full) {
+        return '<span class="ui"><b>' + page + '</b><span class="sub-count__all"> / ' + full + '</span></span>';
+      }
+      var h = '<nav class="filter-row cat-subs cat-subs--group" data-sub-group="' + esc(c.id) +
+        '" aria-label="' + esc(c.name) + '的子类筛选">' +
+        '<span class="sub-count-key" aria-hidden="true">本页 / 全类</span>' +
+        '<button class="chip chip--teal" type="button" data-sub-filter="" aria-pressed="true">' + chipLabel +
+        countSpan(pageTotal, fullTotal) + '<span class="sr-only">，本页 ' + pageTotal + ' 个，全类 ' + fullTotal + ' 个</span></button>';
+      used.forEach(function (k) {
+        h += '<button class="chip chip--yellow" type="button" data-sub-filter="' + esc(k) + '" aria-pressed="false">' +
+          esc(k) + countSpan(homeCounts[k], counts[k]) + '<span class="sr-only">，本页 ' + homeCounts[k] + ' 个，全类 ' + counts[k] + ' 个</span></button>';
+      });
+      return h + '</nav>';
+    }
+
+    /* 2026-11-21（站长第 3 条反馈）：首页每个二级都露 8 条。
+       旧口径是「只渲染 home:true」，结果 4 个二级在首页 0 张卡
+       （游戏辅助 / 云端游戏 / 模拟器与游戏合集 / 硬件游戏工具），
+       游戏攻略站和附录只露 1 张 —— 站长看着像「这个类目是空的」。
+       2026-11-21 晚（站长第二轮）：8 条铺开太满。首页 134 张
+       （单机游戏一组 6 个二级 × 8 条 = 43 张，整页 8 行 × 5 列铺到底），
+       站长原话「首页链接显示的太多了」，选「每二级 4 条」。
+       与手机端 (max-width:640px) 的折叠口径一致（site.js 的 clip 阈值也是 4）。
+       现在的口径：
+         每个二级先收 home:true 的（按 homeOrder）；不足 4 条再按 order 往上补，
+         够 4 条就停；超过 4 条的也只露前 4 条（不再「一条不砍」）。
+       第三方资源总共只有 3 站 —— 物理上凑不到 4，有几条露几条。
+       顺序仍然整组按 homeOrder 摊平，不按二级分块（保持 2026-11-05 第 10 条的样子）。 */
+    var HOME_PER_SUB = 4;
+    function homeList8(c, all) {
+      var subs = c.subs || [];
+      var names = subNames(subs);
+      /* 兜底：站点用了 subs 里没声明的二级时也给它 HOME_PER_SUB 条，
+         否则那些站永远上不了首页（分类页的 sitesGridHtml 同样有兜底分组）。 */
+      var extra = [];
+      all.forEach(function (s) {
+        var k = s.sub || '';
+        if (names.indexOf(k) < 0 && extra.indexOf(k) < 0) extra.push(k);
+      });
+      var keys = names.concat(extra);
+      var cmp = homeOrder(c);
+      var subCmp = byGroupOrder(subs);
+      var picked = {}, list = [];
+      keys.forEach(function (k) {
+        var group = all.filter(function (s) { return (s.sub || '') === k; });
+        if (!group.length) return;
+        var take;
+        if (c.id === 'retro') {
+          /* 掌机复古首页四格跟分类页同一套顺序：中文在前，英文在后，第三方垫底。 */
+          take = group.slice().sort(subCmp).slice(0, HOME_PER_SUB);
+        } else {
+          var home = group.filter(function (s) { return s.home; }).sort(cmp);
+          take = home.slice(0, HOME_PER_SUB);   /* 超过 4 条也只露 4 条 */
+          if (take.length < HOME_PER_SUB) {
+            var rest = group.filter(function (s) { return !s.home; }).sort(subCmp);
+            take = take.concat(rest.slice(0, HOME_PER_SUB - take.length));
+          }
+        }
+        take.forEach(function (s) {
+          if (picked[s.id]) return;
+          picked[s.id] = 1;
+          list.push(s);
+        });
+      });
+      /* 没有配 subs 的类目（现在四个类目都配了）保持老逻辑，不让人为漏配变空页 */
+      if (!keys.length) {
+        list = all.filter(function (s) { return s.home; });
+        if (!list.length) list = all;
+      }
+      if (c.id === 'retro') return list.sort(subCmp);
+      return list.sort(cmp);
+    }
+
+    /* 首页分组：按二级凑够 8 条（见上面的 homeList8）。
+       2026-11-05（修正文件第 2 / 10 / 12 / 15 / 16 条）：
+       - 组头不再折叠，点标题直接进分类页；「查看全部」从右上角挪到组末并放大
+       - 组内不再插二级小标题，按 homeLead → order → homeLast 摊成一片，
+         二级交给组头下面那排按钮
+       - 计数只写「共 N 个」（第三轮第 6 条） */
     function siteSections(root) {
       var outHtml = [];
       cats.forEach(function (c) {
         var all = V.sites.filter(function (s) { return s.cat === c.id; });
         if (!all.length) return;
-        var list = all.filter(function (s) { return s.home; });
-        if (!list.length) list = all;
-        /* 2026-11-03 R1：第三方资源站永远排在本组最末，绝不能占第一位。
-           CSS 的 order 是双保险；DOM 顺序决定手机端「前 4 条」和高亮。
-           第九节的 lang / access 排序在 byGroupOrder 里一起处理。 */
-        list = list.slice().sort(byGroupOrder(c.subs || []));
-        /* 用 details 做折叠；「查看全部」放在 summary 外面，避免 summary 里嵌 <a>。
-           HTML 全部带 open：默认全展开，也只有全展开，关 JS 时才不会丢链接。
-           site.js 只负责还原「用户自己收起过」的分组。 */
+        var list = homeList8(c, all);
+        /* 第 12 条：每组下面都要有「看全部」。整组都摆上首页时这个按钮看着多余，
+           但保持「每组位置一致」比省一个按钮重要——站长找不到入口才是真问题。 */
+        var more = true;
         var h = '<section class="site-group" data-cat="' + esc(c.id) + '">';
-        h += '<a class="group-head__all" href="' + root + 'c/' + esc(c.id) + '/">' +
-          (list.length < all.length ? '查看全部 ›' : '分类页 ›') + '</a>';
-        h += '<details open>';
-        h += '<summary class="group-head" id="g-' + esc(c.id) + '">';
+        h += '<a class="group-head" id="g-' + esc(c.id) + '" href="' + root + 'c/' + esc(c.id) + '/">';
         h += '<span class="px-orb px-orb--sm orb--' + esc(c.orb) + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + esc(c.icon) + '"/></svg></span>';
         h += '<span class="group-head__name">' + esc(c.name) + '</span>';
         h += '<span class="group-head__count">' +
-          (list.length < all.length ? '本页 ' + list.length + ' · 共 ' + all.length : '共 ' + all.length + ' 个') +
+          '首页精选 ' + list.length + ' / 全类 ' + all.length +
           '</span>';
-        h += '</summary>';
-        /* 2026-11-03（5.15）：这一组自己的三级切换条。
-           首页有 12 组，各切各的：chip 条带 data-sub-group，网格带 data-sub-scope，
-           JS 只在同一个 group 内显隐，不会串到别的类目。 */
-        h += catSubFilterHtml(c, list, 'cat-subs--group');
+        h += '</a>';
+        h += homeSubChips(c, all, root, list);
         h += '<div class="site-grid" data-sub-scope="' + esc(c.id) + '">';
-        h += sitesGridHtml(list, c, root);
-        outHtml.push(h + '</div></details></section>');
+        h += list.map(function (s) { return siteCard(s, c, root); }).join('\n');
+        h += '</div>';
+        if (more) {
+          h += '<a class="group-more px-btn px-frame sel" href="' + root + 'c/' + esc(c.id) + '/">' +
+            '查看全部 ' + all.length + ' 个 · ' + esc(c.name) + ' ›</a>';
+        }
+        outHtml.push(h + '</section>');
       });
       return outHtml.join('\n');
     }
 
-    /* 2026-11-03（v1.3 第九节）：四格里也有英文站，点进去前就该知道。
-       按 url 反查站点，英文站挂一个「英」角标；中文站和 zh-partial 不加，免得整排花花绿绿。
-       查不到对应站点的（外链到本站没收录的页面）按中文处理，不猜。 */
-    function chipSite(url) {
-      var key = String(url).toLowerCase().replace(/\/+$/, '');
-      return siteByUrl[key];
-    }
-    /* 2026-11-03（5.14）：排头小格。每张卡只画前 4 条——后台可以排更多，
-       多出来的排在后面，站长把前面的挪走才露出来（别一次性全铺开）。
-       type：demo 演示 / rec 推荐 外观一样；promo 推广 显示「推广」两个字并加 nofollow。 */
-    var CHIP_SHOW_LIMIT = 4;
-    /* 每个类目收了多少站点，首页卡头上直接写出来（见 catCardHtml）。 */
-    var catCountMap = {};
-    V.sites.forEach(function (s) { catCountMap[s.cat] = (catCountMap[s.cat] || 0) + 1; });
-    function catCount(id) { return catCountMap[id] || 0; }
-
-    /* 2026-11-04（方案 B）：首页不再画这 48 格，改到分类页顶部当「本类常用」。
-       理由：首页那 48 格和下面「站点导航」是同一批站，等于说两遍；
-       但后台「卡片排头」还得有个地方看得见，否则站长改了没反应。 */
-    function chipAnchors(c, root) {
-      var out = (c.chips || []).slice(0, CHIP_SHOW_LIMIT).map(function (ch, k) {
-        var ext = /^https?:/i.test(ch.url);
-        /* 排头引用了站点就按 id 找（名字、网址都跟着站点走），
-           没引用就退回按网址反查——两种都能判断是不是英文站。 */
-        var cs = ch.siteId ? siteById[ch.siteId] : chipSite(ch.url);
-        var foreign = cs && (cs.lang === 'en' || cs.lang === 'ja');
-        var mark = foreign
-          ? '<span class="chip__mark" aria-hidden="true">' + (cs.lang === 'ja' ? '日' : '英') + '</span>' : '';
-        /* 名字长的（Mod Organizer 2）在窄卡片里会显示成省略号，鼠标停上去能看到全名 */
-        var tip = ' title="' + esc(ch.label) + (foreign ? ' — ' + (cs.lang === 'ja' ? '日文网站' : '英文网站') : '') + '"';
-        var isPromo = ch.type === 'promo';
-        var promo = isPromo ? '<span class="chip__promo">推广</span>' : '';
-        /* 推广位加 nofollow；演示和推荐不加 */
-        var rel = ext ? (isPromo ? ' target="_blank" rel="nofollow noopener"' : ' target="_blank" rel="noopener"') : '';
-        /* 2026-11-03（5.16）：chip 底色统一，站点色收成名字前面一个小方块。
-           上一版把整块 chip 刷成站点图标色，12 张卡 48 个格子六种色一起铺开，
-           远看是一片彩色纸屑，反而找不到重点。现在 chip 一律浅底描边，
-           只有 6px 色块跟下面列表的图标同色——识别还在，噪声没了。 */
-        var chipTone = '';
-        if (cs) {
-          var icoCls = cs._ico || '';
-          var mBase = /orb--([a-z]+)/.exec(icoCls);
-          var mTone = /tone-(\d)/.exec(icoCls);
-          if (mTone) chipTone = (mBase ? ' orb--' + mBase[1] : '') + ' tone-' + mTone[1];
-        }
-        /* 2026-11-03：色点还在，另外把 tone / orb 也挂到 chip 本身，
-           让 CSS 能用同一个 --tone-c 给底色加 14% 淡染（只染一层，不成块）。 */
-        var cls = 'chip' + (isPromo ? ' chip--promo' : '') + (chipTone ? ' ' + chipTone.trim() : '');
-        var dot = chipTone ? '<span class="chip__dot' + chipTone + '" aria-hidden="true"></span>' : '';
-        return '<a class="' + cls + '" href="' + esc(pickChipHref(ch.url, root)) + '"' + rel + tip + '>' +
-          dot + '<span class="chip__txt">' + esc(ch.label) + '</span>' + mark + promo + '</a>';
-      });
-      return out.join('');
-    }
-
-    function catCardHtml(c, root) {
-      var chips = chipAnchors(c, root);
-      return '<section class="cat-card px-frame sel" data-cat="' + esc(c.dataCat) + '" aria-labelledby="c-' + esc(c.id) + '">' +
-        '<div class="cat-card__head">' +
-          '<span class="px-orb cat-card__orb orb--' + esc(c.orb) + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + esc(c.icon) + '"/></svg></span>' +
-          '<h2 class="cat-card__title" id="c-' + esc(c.id) + '"><a class="sel" href="' + root + 'c/' + esc(c.id) + '/">' + esc(c.name) + '</a></h2>' +
-          /* 2026-11-03：卡头右侧补一句「22 个站」。
-             6 张卡变宽之后，标题只占左边一小截、右边全是空的，
-             加一个数字既填住了空、也回答了「这一类里到底有多少东西」。 */
-          '<span class="cat-card__count ui">' + catCount(c.id) + ' 个站</span>' +
-        '</div>' +
-        '<div class="chips">' + chips + '</div></section>';
-    }
-
-    /* 分类页顶部那排「本类常用」：就是原来首页卡里的四个排头，
-       换到这里既不跟下面的站点表重复太多（只 4 条），也让后台的排头编辑有意义。 */
-    function catChipsHtml(c, root) {
-      var body = chipAnchors(c, root);
-      if (!body) return '';
-      return '<div class="cat-chips"><span class="cat-chips__label ui">本类常用</span>' + body + '</div>';
-    }
-
-    /* 2026-11-04（方案 B）：首页不再用「卡 + 2×2 chip」，改成一条 6 格横排。
-       理由：那 48 个 chip 跟下面「站点导航」列的是同一批站，等于同样的东西说两遍，
-       而且把首屏推到了 500px 以下。现在一格就是「图标 + 类目名 + 数字」，点进去就是全表。 */
-    function catPillHtml(c, root) {
-      return '<a class="cat-pill px-frame sel" href="' + root + 'c/' + esc(c.id) + '/" data-cat="' + esc(c.dataCat) + '">' +
-        '<span class="px-orb px-orb--sm orb--' + esc(c.orb) + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + esc(c.icon) + '"/></svg></span>' +
-        '<span class="cat-pill__name">' + esc(c.name) + '</span>' +
-        '<span class="cat-pill__num ui">' + catCount(c.id) + '</span></a>';
-    }
-
-    /* 所有类目用同一张卡：类目名 + 像素图标 + 四格重点网站。
-       类目之间是并列关系，所以排列也一视同仁，不再有「主推大卡 / 次级标签」之分。
-       2026-11-03（5.15）：12 张卡全部平铺。顶栏页签就是这 12 个类目，
-       卡片必须和它一一对应——原来前 8 张进主栅格、后 4 张塞进「更多分类（4）」，
-       页面上一看只有 8 个类目，就跟导航对不上了。 */
-    function catCardsHtml(root) {
-      return cards.map(function (c) { return catCardHtml(c, root); }).join('\n');
-    }
+    /* 2026-11-05：整套「四格排头」代码（chipSite / catCount / chipAnchors /
+       catCardHtml / catChipsHtml / catCardsHtml）已删除。
+       原因：catCardsHtml 全项目没有任何地方调用，catChipsHtml 也没人用——
+       首页 2026-11-04 改完之后再没渲染过这些格子，后台却还在编辑它们，
+       站长改了没反应，才说「后台和新版网站对不上」。排头字段（chips）保留在
+       sites.json 里不碍事，只是不再读。 */
 
     /* 2026-11-03：分类页顶部的子分类切换（参照 toolsdar 那种点 chip 换列表的做法）。
        只有这一类真的分了 ≥2 个子分组才出这一排，没分组的类目不留空行。
@@ -642,10 +1238,15 @@
        data-sub-scope 这对属性划分作用域，分类页和首页共用一套 JS。 */
     function catSubFilterHtml(cat, list, extraCls) {
       var subs = cat.subs || [];
-      if (!subs.length) return '';
+      var names = subNames(subs);
+      if (!names.length) return '';
       var counts = {};
       list.forEach(function (s) { var k = s.sub || ''; counts[k] = (counts[k] || 0) + 1; });
-      var used = subs.filter(function (k) { return counts[k]; });
+      var used = names.filter(function (k) {
+        /* 第 3 条：附录（系统与刷机）不做筛选标签，它自己是一块 */
+        var d = subDef(subs, k);
+        return counts[k] && !(d && d.noFilter);
+      });
       if (used.length < 2) return '';
       var h = '<nav class="filter-row cat-subs' + (extraCls ? ' ' + extraCls : '') +
         '" data-sub-group="' + esc(cat.id) + '" aria-label="' + esc(cat.name) + '的子类筛选">' +
@@ -659,19 +1260,25 @@
     }
 
     function catSheetHtml(root) {
-      return V.categories.filter(function (c) {
+      /* 2026-11-05：首页那排 6 个胶囊整排撤掉（跟顶栏页签重复），
+         新手入口挪到这里和顶栏——手机上打开「分类」抽屉也能看到。 */
+      var startItem = '<a class="sheet__item sel" href="' + root + 'start/">' +
+        '<span class="px-orb px-orb--sm orb--mint" aria-hidden="true"><b>新</b></span>' +
+        '新手入口</a>';
+      var catItems = V.categories.filter(function (c) {
         return V.sites.some(function (s) { return s.cat === c.id; });
       }).map(function (c) {
         return '<a class="sheet__item sel" href="' + root + 'c/' + esc(c.id) + '/">' +
           '<span class="px-orb px-orb--sm orb--' + esc(c.orb) + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + esc(c.icon) + '"/></svg></span>' +
           esc(c.name) + '</a>';
       }).join('');
+      return startItem + catItems;
     }
 
     function postCard(p, root, opts) {
       var cover = root + 'assets/' + (p.cover ? 'posts-images/' + p.cover.replace(/^images\//, '') : 'img/covers/' + p.cat + '.png');
-      var h = '<a class="post-card px-frame sel" href="' + root + 'blog/' + esc(p.slug) + '/">';
-      h += '<img class="post-card__thumb" src="' + esc(cover) + '" alt="" width="96" height="54" loading="lazy" decoding="async">';
+      var h = '<a class="post-card px-frame sel" href="' + root + 'blog/' + esc(p.slug) + '">';
+      h += '<img class="post-card__thumb" src="' + esc(cover) + '" alt="" width="1200" height="675" loading="lazy" decoding="async">';
       h += '<span class="post-card__body">';
       h += '<span class="post-card__date ui">' + esc(p.date || '') + ' · ' + esc(p.catName) + '</span>';
       h += '<span class="post-card__title">' + esc(p.title) + '</span>';
@@ -680,11 +1287,52 @@
       return h;
     }
 
+    /* 2026-11-22（存档槽）：存档编号 = 列表倒数第几篇（最早一篇是 01，往后加 1）；
+       游玩时间 = 阅读时长（分钟）。文章列表、分类 / 标签页、文章页都从这里取，保证同一个数。
+       注意：补发一篇日期更早的旧文，排在它后面的编号会整体后移一位。 */
+    var SLOT_MAP = null;
+    function slotInfo(p) {
+      if (!SLOT_MAP) {
+        SLOT_MAP = {};
+        var n = posts.length;
+        posts.forEach(function (q, i) {
+          var no = n - i;
+          SLOT_MAP[q.slug] = { no: (no < 10 ? '0' : '') + no, mins: readingMinutes(q.md) };
+        });
+      }
+      return SLOT_MAP[p.slug] || { no: '--', mins: readingMinutes(p.md) };
+    }
+    function saveSlot(p, root, opts) {
+      opts = opts || {};
+      var info = slotInfo(p);
+      var cv = coverOf(p);
+      var src = /^https?:\/\//i.test(cv) ? cv : root + cv;
+      /* 整张槽是 <a>，里面的标签只能写成文字，不能再套链接 */
+      var tags = (p.tags || []).slice(0, 3).map(function (t) { return '#' + esc(t.name); }).join(' ');
+      return '<a class="slot px-frame sel' + (opts.first ? ' is-first' : '') + '" href="' + root + 'blog/' + esc(p.slug) + '/"' +
+        ' data-post-cat="' + esc(p.cat) + '">' +
+        (opts.isNew ? '<span class="slot__new ui">NEW</span>' : '') +
+        '<span class="slot__no ui"><small>存档</small><b>' + info.no + '</b></span>' +
+        '<img class="slot__img" src="' + esc(src) + '" alt="" width="1200" height="675" loading="lazy" decoding="async">' +
+        '<span class="slot__main">' +
+        '<span class="slot__chap ui"><span class="slot__cat">' + esc(p.catName) + '</span>' +
+        (opts.flag ? '<span class="slot__flag">' + esc(opts.flag) + '</span>' : '') +
+        (tags ? '<span class="slot__tags">' + tags + '</span>' : '') + '</span>' +
+        '<span class="slot__name">' + esc(p.title) + '</span>' +
+        (p.summary ? '<span class="slot__sum">' + esc(p.summary) + '</span>' : '') +
+        '</span>' +
+        '<span class="slot__stat ui"><span class="slot__date">' + esc(p.date || '') + '</span>' +
+        '<span class="slot__time">游玩时间 <em>' + info.mins + ' 分</em></span>' +
+        '<span class="slot__go">读档 ▶</span></span>' +
+        '</a>';
+    }
+
     function sidePost(p, root) {
       var cover = root + 'assets/' + (p.cover ? 'posts-images/' + p.cover.replace(/^images\//, '') : 'img/covers/' + p.cat + '.png');
       return '<a class="side-post px-frame sel" href="' + root + 'blog/' + esc(p.slug) + '/">' +
-        '<img class="side-post__thumb" src="' + esc(cover) + '" alt="" width="48" height="48" loading="lazy" decoding="async">' +
+        '<span class="side-post__thumb"><img class="side-post__img" src="' + esc(cover) + '" alt="" width="48" height="48" loading="lazy" decoding="async"></span>' +
         '<span class="side-post__body"><span class="side-post__title">' + esc(p.title) + '</span>' +
+        '<span class="side-post__summary">' + esc(p.summary || '') + '</span>' +
         '<span class="side-post__date">' + esc(p.date || '') + '</span></span></a>';
     }
 
@@ -715,6 +1363,13 @@
     function icpHtml() {
       if (!C.icp) return '<span class="pagefoot__icp">ICP 备案号待填写</span>';
       return '<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow">' + esc(C.icp) + '</a>';
+    }
+    /* 页脚网址（2026-11-12 站长要求）：纯文本，不做 mailto 那种跳转。
+       值只从 config.domain 取，取不到就不输出——不硬编码域名。 */
+    function siteHostHtml() {
+      var d = String(C.domain || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+      if (!d || /example\.(com|org)/i.test(d)) return '';
+      return '<span class="pagefoot__site">' + esc(d) + '</span>';
     }
     /* 推广位：一条 sponsor 都没有时，图例里的「广告」和弹窗都是死代码——
        与其让审计脚本永远报「有 modal 没触发标记」，不如直接按数据输出。
@@ -755,20 +1410,25 @@
       '</dialog>'
     ].join('\n') : '';
 
-    function psbHtml() {
+    /* 2026-11-23：公安备案。之前这里默认指向 beian.gov.cn —— 那个域名已经解析不出来，
+       号填了也点不开。公安部 2021 年把备案查询统一迁到 beian.mps.gov.cn，
+       默认链接改成新站，具体备案号页面由 psbCode 指定（带 ?code= 能直接查出本站）。
+       图标换成平台上提供的那张官方 PNG（src/img/psb.png，36×40），不再用自画的 SVG 盾牌。 */
+    var PSB_ICON = '<img class="psb-ico" src="{{ROOT}}assets/img/psb.png?v={{VERSION}}" alt="" width="18" height="20" loading="lazy" decoding="async">';
+    function psbHtml(root) {
       if (!C.psb) return '';
       var code = C.psbCode || '';
-      var link = /^https?:\/\//.test(code) ? code : 'https://beian.gov.cn/';
-      var icon = '<svg class="psb-ico" aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="14" height="14">' +
-        '<path fill="currentColor" d="M3 0h6v1H3zM2 1h8v1H2zM1 2h10v1H1zM1 3h2v1H1zM9 3h2v1H9zM1 4h2v1H1zM9 4h2v1H9zM1 5h2v1H1zM9 5h2v1H9zM2 6h2v1H2zM8 6h2v1H8zM2 7h8v1H2zM3 8h6v1H3zM4 9h4v1H4zM5 10h2v1H5z"/></svg>';
-      return '<a class="pagefoot__psb" href="' + esc(link) + '" target="_blank" rel="noopener">' + icon + esc(C.psb) + '</a>';
+      var link = /^https?:\/\//.test(code) ? code : 'https://beian.mps.gov.cn/';
+      var icon = PSB_ICON.replace('{{ROOT}}', root || '').replace('{{VERSION}}', VERSION);
+      return '<a class="pagefoot__psb" href="' + esc(link) + '" target="_blank" rel="noopener nofollow noreferrer">' + icon + esc(C.psb) + '</a>';
     }
 
     /* 页脚的「站长自选」入口已随 /picks/ 一起删除，变量名保留，模板不用改 */
     var PICKS_LINK = '';
+    /* 2026-11-05 第二轮第 5 条：页脚邮箱只留纯文字，不做 mailto 跳转，也不写 [at]，
+       访客自己复制去发。 */
     var FOOT_MAIL = C.contactEmail
-      /* 页脚邮箱做成可点的链接，但 href 由 site.js 在运行时补，静态 HTML 里不出现 mailto */
-      ? '<span class="pagefoot__mail">联系：' + mailHtml(C.contactEmail, { tag: 'a' }) + '</span>'
+      ? '<span class="pagefoot__mail">联系：' + esc(C.contactEmail) + '</span>'
       : '';
 
     function spriteFrom(svgText, names) {
@@ -816,8 +1476,19 @@
     function page(tplName, vars, path, meta) {
       meta = meta || {};
       var root = rootFor(path);
+      /* 元数据是字符串拼接的高发区：数据缺字段时很容易把 null / undefined
+         一起拼进 description 和 OG。这里在构建期直接报错，避免坏值发布后才被发现。 */
+      var metaFields = { title: meta.title, desc: meta.desc, ogTitle: meta.ogTitle };
+      Object.keys(metaFields).forEach(function (k) {
+        var value = metaFields[k];
+        if (value != null && /\b(?:null|undefined)\b/i.test(String(value))) {
+          rep.errors.push(path + ' 的 ' + k + ' 含有 null / undefined：' + String(value));
+        }
+      });
       var v = {
         ROOT: root,
+        /* 手机底栏默认回全站搜索；图鉴列表 / 详情页会覆盖成图鉴搜索入口。 */
+        DEX_SEARCH_HREF: root + 'index.html#site-search',
         DEFAULT_THEME: C.defaultTheme,
         DEFAULT_PALETTE: C.defaultPalette,
         SITE_NAME: esc(C.siteName),
@@ -826,11 +1497,37 @@
            都是本地地址，印上去等于把 127.0.0.1 发到群里，所以单独给一份权威值。 */
         SITE_DOMAIN: (C.domain && !/example\.(com|org)/i.test(C.domain))
           ? '<meta name="site-domain" content="' + esc(C.domain) + '">' : '',
-        TABS: meta.noTabs ? '' : buildTabs(root, meta.cat),
-        ICP: icpHtml(), PSB: psbHtml(), YEAR: YEAR,
+        TABS: meta.noTabs ? '' : buildTabs(root, meta.cat, meta.home === true),
+        ICP: icpHtml(), FOOT_SITE: siteHostHtml(), PSB: psbHtml(root), YEAR: YEAR,
+        /* 2026-11-14（清单 11.13 第 22 条）：页脚补静态更新日期。
+           取构建当天，不新增 config 字段（validate.js 是白名单式归一化，新字段会悄悄失效）。
+           顶部 clockbox 是访客本地实时时钟，两者语义不同，站长 11-14 拍板保留。
+           05:40 方案 R：站长反馈手机页脚占屏，改短为「更新于 MM-DD」并挪到版权之后，
+           让 pagefoot__meta 保持 2 行（长版会把 © 挤到第 3 行）。 */
+        UPDATED: '<span class="pagefoot__updated">更新于 ' + today().slice(5) + '</span>',
         PICKS_LINK: PICKS_LINK.replace(/\{\{ROOT\}\}/g, root),
         FOOT_MAIL: FOOT_MAIL,
-        LEGEND_BADGES: LEGEND_BADGES, PROMO_MODAL: PROMO_MODAL,
+        /* 2026-11-14：首页「站点导航」标题和「X 分类 Y 站」描述被站长要求挪到页脚。
+           这是全站通用统计，放 page() 全局 v 里，base.html 页脚引用即可全页显示。 */
+        SITE_STAT: (function () {
+          /* 2026-11-15（站长拍板）：整站链接一起算，收录站点 + 日常休闲 = 238，
+             只写总数，不再解释「另算」口径。
+             2026-11-20（巡站报告）：原来写「4 个分类」，可顶栏明明有 5 个入口
+             （4 个分类 + 日常休闲），访客数来数去对不上。改成「类目」，并把
+             日常休闲算进去；一个分类都没配的时候不至于说出「1 个类目」。 */
+          var lc = ((C.leisure || {}).film || []).length + ((C.leisure || {}).music || []).length;
+          var catAll = cats.length + (lc ? 1 : 0);
+          return catAll + ' 个类目 · ' + (V.sites.length + lc) + ' 个站';
+        })(),
+        /* 2026-11-05：后台新建的自定义页，追加到页脚导航末尾，不然没人找得到 */
+        FOOT_EXTRA: customPages.map(function (pg) {
+          return '<a href="' + root + pg.slug + '/">' + esc(pg.title) + '</a>';
+        }).join(''),
+        LEGEND_BADGES: LEGEND_BADGES,
+      FRIEND_LINKS: friendLinksHtml(), PROMO_MODAL: PROMO_MODAL,
+        /* 2026-11-05 第二轮第 9 条：子页面 logo 旁边给一个看得见的「‹ 返回首页」，
+           光靠一张 logo 图访客不知道能点回主页。首页自己不出现。 */
+        BACK_HOME: root ? '<a class="backhome px-btn px-frame sel" href="' + root + 'index.html">‹ 返回首页</a>' : '',
         CAT_SHEET: catSheetHtml(root),
         VERSION: VERSION,
         ANALYTICS: meta.noAnalytics ? '' : ANALYTICS,
@@ -852,8 +1549,13 @@
 
       var content = render(tpl[tplName], v);
       var used = {};
+      /* 2026-11-11：{{TABS}} 和 {{CAT_SHEET}} 在布局模板里，不在 content 里，
+         以前不参与扫描 → 分类页的页签图标、手机「分类」抽屉的类目图标全是空的
+         （页签是这次新加的，抽屉那个是早就存在的老问题：图标没进雪碧图就画不出来）。
+         把这两块拼进扫描范围，缺的符号就会按需补上。 */
+      var layoutIcons = (v.TABS || '') + (v.CAT_SHEET || '');
       content.replace(/#pi-([a-z0-9-]+)/g, function (_, n) { used[n] = 1; });
-      (content + v.EXTRA_BODY).replace(/#pi-([a-z0-9-]+)/g, function (_, n) { used[n] = 1; });
+      (content + v.EXTRA_BODY + layoutIcons).replace(/#pi-([a-z0-9-]+)/g, function (_, n) { used[n] = 1; });
       var spriteNames = Object.keys(used);
       if (spriteNames.indexOf('pc') < 0) spriteNames.push('pc');
 
@@ -867,7 +1569,13 @@
         CANONICAL_TAG: (meta.noindex || !canonical) ? '' : '<link rel="canonical" href="' + esc(canonical) + '">',
         OG_TITLE: esc(meta.ogTitle || meta.title || C.siteName),
         OG_DESC: esc(meta.desc || C.description),
-        OG_IMAGE: ogImage,
+        /* 2026-11-21（SEO A3）：允许单页覆盖 og:image。
+           文章页传自己的封面，其余页面继续用 config.ogImage。 */
+        OG_IMAGE: (function () {
+          if (!meta.ogImage) return ogImage;
+          return /^https?:/.test(meta.ogImage) ? meta.ogImage
+            : (C.domain ? C.domain + '/' + String(meta.ogImage).replace(/^\//, '') : meta.ogImage);
+        })(),
         OG_TYPE: meta.ogType || 'website',
         OG_URL: esc(canonical || dir)
       }));
@@ -938,11 +1646,13 @@
     }
 
     /* 首屏路线按钮：首页和 /start/ 共用一套，只是相对路径不同 */
+    /* 首屏路线按钮：2026-11-05（MUSE 执行文件第 6 节）改成两条主线——
+       掌机六步、装机四步，都收在同一个 /start/ 页里。 */
     var ROUTES = [
-      { id: 'retro', t: '我想玩老游戏', d: '按机种挑模拟器', href: 'start/#retro' },
-      { id: 'handheld', t: '我想买掌机', d: '先定用途再挑机器', href: 'tools/handheld/' },
-      { id: 'deals', t: '我想省钱买正版', d: '史低、周免、会免', href: 'start/#deals' },
-      { id: 'all', t: '新手从这里开始', d: '三条路一次看完', href: 'start/' }
+      { id: 'handheld', t: '我想买掌机', d: '六步：选机到模拟器', href: 'start/#handheld' },
+      { id: 'pc', t: '我想装电脑', d: '三步：预算到询价单', href: 'start/#pc' },
+      { id: 'deals', t: '我想省钱买正版', d: '史低、周免、会免', href: 'start/#deals' }
+      /* 2026-11-22 17:05：第 4 张「新手从这里开始 · 一次看完」链到的就是本页，删掉 */
     ];
     function routeHtml(root, cls) {
       return ROUTES.map(function (r) {
@@ -964,22 +1674,31 @@
       START_ROUTES: routeHtml(rootFor('start/index.html')),
       CONSOLE_SECTIONS: consoleSections,
       HANDHELD_LINKS: linkRow(['steam-deck', 'anbernic', 'muos', 'rocknix', 'knulli', 'bili-handheld']),
-      DEALS_LINKS: linkRow(['steam', 'epic-', 'sonkwo', 'isthereanydeal', 'steamdb', 'epic-free'])
+      DEALS_LINKS: linkRow(['steam', 'epic-', 'sonkwo', 'isthereanydeal', 'steamdb-upcoming'])
     }, 'start/index.html', {
-      title: '新手从这里开始 · ' + C.siteName,
-      desc: '玩老游戏、买掌机、省钱买正版三条路线：按机种选模拟器、挑开源掌机、查史低和周免，每一步都链到站内已收站点。',
+      cat: '__none__',
+      title: '新手从这里开始 - 玩老游戏、买掌机、省钱买正版 · ' + C.siteName,
+      desc: '玩老游戏、买掌机、省钱买正版三条路线：按机种选模拟器、挑开源掌机、查史低和周免，每一步都链到站内已经收录的站点，不用自己再搜一遍。',
       extraHead: crumbJsonLd([{ name: '首页', url: C.domain + '/' }, { name: '新手从这里开始', url: C.domain + '/start/' }])
     });
 
     /* ============ 首页 ============ */
-    var sideTools = '<div class="side-tools">';
+    /* 2026-11-05 第二轮第 14 条：侧栏从「今日小工具」改叫「站内工具」，
+       一张占一行的卡片改成两列小格子，只留图标 + 名字（说明缩成一行小字），
+       同一块地方能放 12 到 16 个，以后加工具不用改结构。 */
+    var sideTools = '<div class="side-tools side-tools--grid">';
     TOOLS.forEach(function (t) {
-      sideTools += '<a class="tool-card tool-card--mini px-frame sel" href="tools/' + t.id + '/">' +
-        '<span class="px-orb orb--' + t.orb + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + t.icon + '"/></svg></span>' +
-        '<span class="tool-card__body"><span class="tool-card__title">' + esc(t.short) + '</span>' +
-        '<span class="tool-card__desc">' + esc(t.brief || t.desc) + '</span></span></a>';
+      sideTools += '<a class="tool-mini px-frame sel' + (t.standalone ? ' tool-mini--dex' : '') + '" href="' + esc(toolRootHref(t)) + '" title="' + esc(t.desc) + '">' +
+        '<span class="px-orb px-orb--sm orb--' + t.orb + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + t.icon + '"/></svg></span>' +
+        '<span class="tool-mini__name">' + esc(t.short) + '</span></a>';
     });
-    sideTools += '<a class="side-tools__more" href="tools/">八个工具一起看 ›</a></div>';
+    /* 2026-11-15（站长拍板 C4 + 工具行 A）：图鉴正式登记为第 6 个工具，
+       侧栏变成 6 格 +「全部工具」= 7 格。两列 grid 里最后那格会落单，
+       所以「全部工具」始终输出、由 CSS 通栏收尾；不再按工具数奇偶决定补不补。 */
+    sideTools += '<a class="tool-mini px-frame sel tool-mini--more" href="tools/" title="查看全部工具">' +
+      '<span class="px-orb px-orb--sm orb--sky"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-bag"/></svg></span>' +
+      '<span class="tool-mini__name">全部工具</span></a>';
+    sideTools += '</div>';
     // 随机发现：取复古专区第一条（关 JS 时的默认），JS 打开后随机换
     /* 随机发现池：资源站不进（v1.3 决策 3 的「不进推荐位」） */
     var foundPool = V.sites.filter(function (s) { return s.home && !s.owner_pick && (s.tags || []).indexOf('sponsor') < 0; });
@@ -995,91 +1714,812 @@
     var newsPost = posts.filter(function (p) { return p.cat === 'news'; })[0];
     if (newsPost) {
       sideNotice += '<a class="side-news px-frame sel" href="blog/' + esc(newsPost.slug) + '/">' +
-        '<span class="ui side-news__label">最新新机</span><span class="side-news__title">' + esc(newsPost.title) + '</span></a>';
+        '<span class="ui side-news__label">硬件观察</span><span class="side-news__title">' + esc(newsPost.title) + '</span></a>';
     }
 
-    /* 首屏推荐位：2026-11-04 站长要求「留一部分以后接广告做推荐用」。
-       现在是 4 个等宽格，有置顶站就填置顶站；空着的格子保留虚线位，
-       以后换成广告图只要替换里面的内容，布局不用再动。 */
-    var pinSites = V.sites.filter(function (s) { return s.pin; });
+    /* 首页滚动公告（全站公告横幅）：config.announce 留空就不输出。
+       文本重复 16 次凑成一段，再复制一段（两段完全相同）→ 平移 -50% 即可无缝循环。
+       重复量足够大，宽屏（≤约 3200px 视口）下一屏也铺得满、不留豁口。
+       纯 CSS 动画，关 JS 也能看到文字（data-motion=off 时停在开头）。 */
+    var announceBar = '';
+    var announceText = (C.announce || '').trim();
+    if (announceText) {
+      var annItem = '<span class="announce-bar__item">' + esc(announceText) +
+        '<span class="announce-bar__sep" aria-hidden="true"></span></span>';
+      var annHalf = '';
+      for (var annI = 0; annI < 16; annI++) annHalf += annItem;
+      announceBar = '<div class="announce-bar" role="region" aria-label="站点公告">' +
+        '<span class="announce-bar__tag ui">公告</span>' +
+        '<div class="announce-bar__viewport"><div class="announce-bar__track">' + (annHalf + annHalf) + '</div></div>' +
+        '</div>';
+    }
+
+    /* 首页推荐位固定 4 格。只吃 config.promos 里填了网址的条目。
+       没填的格子是占位，写「预留」，不能点。不用置顶站去补。
+       「推广」两个字只有这一条自己勾了才出现。 */
+    var promos = (C.promos || []).filter(function (p) {
+      return p && String(p.url || '').trim();
+    }).slice(0, 4);
     function recSlotsHtml() {
+      /* 2026-11-07 第五轮第 1 节第 5 条：一个推广都没填的时候，整行推荐位
+         先在页面上藏起来（含 4 个「预留」空位），等以后有推广网站了再露出。
+         有推广时只画填了的那几格，不再补空位。 */
+      if (!promos.length) return '';
       var SLOTS = 4;
       var out = [];
       for (var i = 0; i < SLOTS; i++) {
-        var s = pinSites[i];
-        if (!s) {
-          out.push('<span class="rec-slot rec-slot--empty" aria-hidden="true">推荐位</span>');
-          continue;
-        }
-        var c = catById[s.cat] || {};
-        var promo = s.pinPromo ? '<span class="rec-slot__promo">推广</span>' : '';
-        var rel = s.pinPromo ? ' target="_blank" rel="nofollow noopener"' : ' target="_blank" rel="noopener"';
-        out.push('<a class="rec-slot px-frame sel" href="' + esc(s.url) + '"' + rel +
-          ' title="' + esc(s.name) + ' — ' + esc(s.desc) + '">' +
-          '<span class="px-orb px-orb--xs orb--' + esc(c.orb || 'teal') + '">' +
-          '<svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + esc(c.icon || 'doc') + '"/></svg></span>' +
-          '<span class="rec-slot__name">' + esc(s.name) + '</span>' + promo + '</a>');
+        var p = promos[i];
+        if (!p) break;
+        var href = String(p.url || '').trim();
+        var isExt = /^https?:/i.test(href);
+        var rel = isExt ? ' target="_blank" rel="' + (p.promo ? 'nofollow ' : '') + 'noopener"' : '';
+        var badge = p.promo ? '<span class="rec-slot__promo">推广</span>' : '';
+        out.push('<a class="rec-slot px-frame sel" href="' + esc(href) + '"' + rel +
+          ' title="' + esc(p.name || href) + (p.desc ? ' — ' + esc(p.desc) : '') + '">' +
+          '<span class="px-orb px-orb--xs orb--' + esc(p.orb || 'mint') + '">' +
+          '<svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + esc(p.icon || 'star') + '"/></svg></span>' +
+          '<span class="rec-slot__name">' + esc(p.name || href) + '</span>' + badge + '</a>');
       }
-      return '<div class="rec-row" aria-label="推荐位">' +
-        '<span class="rec-row__label ui">推荐</span>' + out.join('') + '</div>';
+      return '<div class="rec-row" data-rec-rail aria-label="推荐位">' +
+        '<span class="rec-row__tag ui">推荐位</span>' +
+        '<div class="rec-rail" data-rec-scroll tabindex="0" role="region" aria-label="推荐位，左右键切换">' + out.join('') + '</div>' +
+        '<div class="rec-controls" aria-label="推荐位翻页">' +
+        '<button class="rec-controls__btn" type="button" data-rec-prev aria-label="上一张推荐卡" disabled>◀</button>' +
+        '<output class="rec-controls__count ui" data-rec-count aria-live="polite">1 / ' + promos.length + '</output>' +
+        '<button class="rec-controls__btn" type="button" data-rec-next aria-label="下一张推荐卡">▶</button>' +
+        '</div></div>';
     }
 
-    /* 本周新增：只认 sites.json 里的 added 字段（YYYY-MM-DD），7 天内算数。
-       老站点没写 added 就不参与，宁可不显示也不猜。 */
-    function newLineHtml() {
-      var cutoff = Date.now() - 7 * 24 * 3600 * 1000;
-      var list = V.sites.filter(function (s) {
-        if (!s.added) return false;
-        var t = Date.parse(s.added + 'T00:00:00');
-        return !isNaN(t) && t >= cutoff;
+    /* 本周史低单独一页。行来自 data/week-deals.json。空字段不写字。
+       四个店是站内已有的站，排在名单下面。 */
+    function weekShopsHtml() {
+      var shopIds = ['steam', 'sonkwo', 'steamdb-upcoming', 'epic-'];
+      return shopIds.map(function (id) {
+        var s = siteById[id];
+        if (!s) return '';
+        return '<a class="week-shop px-frame sel" href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
+          esc(s.name) + '</a>';
+      }).join('');
+    }
+    function weekDealsHtml() {
+      var head = '<div class="week-row week-row--head">' +
+        '<span class="week-row__name">游戏名</span>' +
+        '<span class="week-row__price">现价</span>' +
+        '<span class="week-row__go">链接</span></div>';
+      var lis = weekList.map(function (r, i) {
+        var go = r.url
+          ? '<a class="week-row__go" data-field="url" href="' + esc(r.url) + '" target="_blank" rel="noopener">打开</a>'
+          : '<span class="week-row__go" data-field="url"></span>';
+        return '<li class="week-row" data-week-row="' + (i + 1) + '">' +
+          '<span class="week-row__name" data-field="name">' + esc(r.name) + '</span>' +
+          '<span class="week-row__price" data-field="price">' + esc(r.price) + '</span>' +
+          go + '</li>';
+      }).join('');
+      return '<section class="week-deals" aria-label="本周史低">' +
+        head +
+        '<ol class="week-deals__rows">' + lis + '</ol>' +
+        '<h2 class="week-deals__shops-title">商店</h2>' +
+        '<div class="week-deals__shops">' + weekShopsHtml() + '</div>' +
+        '</section>';
+    }
+    /* 首页那张「本周史低」卡：2026-11-13 站长拍板（改版 v5）后只剩 PC 一张
+       （weekCardsHtml 按 DEAL_LIVE.map 输出，DEAL_PAGES 只留 pc，不用另改）；
+       旧入口函数不再输出，留着会让首页出现两个史低入口。 */
+
+    /* ============ 2026-11-07 第四轮第 2 节第 1 步：史低清单页 ============
+       站长的要求：PC / 任天堂 / 主机各一页，三页格式必须一致。
+       （2026-11-13 拍板后只剩 PC 一页，格式要求不变。）
+       顶部 = 标题 + 更新时间 + 「本周最低价」一句话；
+       每条游戏固定 7 个字段、顺序不改：游戏名、原价、现价、折扣、截止时间、是不是史低、来源链接；
+       底部 = 官方购买地址 + 提示「去官方平台搜游戏名购买」。
+       现在一条真实价格都没有：每条写「待更新」，来源只放官方商店首页；
+       不编游戏名、价格、截止时间和「史低」标记——没有数据就留空。
+       第 2 步（填真实价格）这一轮不做。 */
+    var DEAL_PAGES = [
+      {
+        slug: 'pc',
+        tab: 'PC 史低',
+        kicker: '史低 · PC',
+        title: 'PC 史低',
+        /* 2026-11-22：<title> 原来只有「PC 史低 · 存档点」11 字、描述就是 intro 那 33 字。
+           页面头部仍显示 d.title / d.intro，这两项只给 <title> 与 meta description 用。 */
+        seoTitle: 'PC 史低 - Epic 免费、Steam 史低与第三方商店 · ' + C.siteName,
+        seoDesc: '本周 PC 平台的折扣：Epic 免费领与限时免费、Steam 的历史低价、Fanatical 与 GreenManGaming 等'
+          + '第三方商店的激活码折扣，含折后价、真实历史最低价与截止日期，按免费、史低、折扣和热度综合排序。',
+        intro: 'Epic 免费 / 限免、Steam 史低和第三方商店，一页看完。',
+        card: 'Epic 免费 · Steam 史低 · 第三方',
+        keys: ['free', 'steam', 'third'],
+        sections: [
+          {
+            key: 'free',
+            name: '免费 / 限免',
+            note: 'Epic 每周免费领、限时免费，加上 Steam 也有的 0 元领取；领到就是你的。Steam 的免费周末只能玩几天、领不到，不收。',
+            src: { name: 'Epic 商店', url: 'https://store.epicgames.com/' }
+          },
+          {
+            key: 'steam',
+            name: 'Steam 史低',
+            note: 'Steam 正在打折的游戏，综合折扣与热度排序。价格来自商店页。',
+            src: { name: 'Steam 商店', url: 'https://store.steampowered.com/' }
+          },
+          {
+            key: 'third',
+            name: '其他 PC 商店',
+            note: 'Steam 之外的主流 PC 商店折扣，每条都标了商店名，按热度和折扣排在前面。下面附官方入口。',
+            src: { name: 'GOG', url: 'https://www.gog.com/' }
+          }
+        ],
+        foot: [
+          { name: 'Epic 商店', url: 'https://store.epicgames.com/' },
+          { name: 'Steam 商店', url: 'https://store.steampowered.com/' },
+          { name: '杉果游戏', url: 'https://www.sonkwo.com/' },
+          { name: 'GOG', url: 'https://www.gog.com/' }
+        ]
+      }
+    ];
+
+    /* 2026-11-13 站长拍板（改版 v5）：任天堂史低页、主机史低页取消 —— 任天堂折扣
+       以后写成文章，PS/Xbox 暂时不做（data/deals.json 里 eshop/cartridge 两节照常
+       采集留着备用，只是不再出页面）。首页三卡因此自然只剩 PC 一张（weekCardsHtml
+       按 DEAL_LIVE.map 输出，不用另改）。旧地址 week/ns、week/console 的跳转
+       在 BUILTIN_REDIRECTS 里（:54-58）。 */
+
+    /* 2026-11-12（P0-2）曾按「有没有采到数据」决定露出哪些入口，主机史低（PS + Xbox）
+       因此从首页卡、页内导航和 sitemap 里整条下线。2026-11-13 站长看到首页史低从 3 张变 2 张，
+       以为数据丢了，拍板改回「三个平台入口固定都在」：没采到价格的那张写「待更新」，
+       点进去是空表 + 官方购买地址，不编游戏名、不编价格。
+       入口时有时无，比「多一张待更新」更难认，所以这里不再过滤。 */
+    var DEAL_LIVE = DEAL_PAGES.slice();
+    /* 还没采到价格的平台：用来在 /week/ 页说明白「哪一页是待更新」，别让访客以为价格丢了。 */
+    var DEAL_PENDING = DEAL_PAGES.filter(function (d) { return !dealCount(d.keys); });
+
+    function dealRowHtml(src) {
+      return '<tr class="deal-row">' +
+        '<td class="deal-row__game" data-field="name">待更新</td>' +
+        '<td class="deal-row__price" data-field="price">待更新</td>' +
+        '<td class="deal-row__low" data-field="low">待更新</td>' +
+        '<td data-field="until">待更新</td>' +
+        '<td class="deal-row__src" data-field="src">' +
+          '<a href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(src.name) + '</a></td>' +
+        '</tr>';
+    }
+    /* 有真实价格就逐条输出，没有就退回一行「待更新」。
+       标题属性放完整游戏名：窄屏下表名会被省略号截断，鼠标停一下能看到全名。
+       折扣按大小分四档上色（站长：折扣和价格一个颜色，看不出哪个折扣大；
+       2026-11-13 改版拍板：不写「超值」字样，折扣大的直接加重底色）：
+       ≥80% 橙底加重、≥70% 黄底、40–69% 青底、其余只写灰字。 */
+    function dealTier(off) {
+      var m = /^-(\d+)%$/.exec(off || '');
+      if (!m) return 'lo';
+      var n = parseInt(m[1], 10);
+      return n >= 80 ? 'top' : (n >= 70 ? 'hi' : (n >= 40 ? 'mid' : 'lo'));
+    }
+    function dealRowsHtml(sec) {
+      var rows = dealRows(sec.key);
+      if (!rows.length) return dealRowHtml(sec.src);
+      return rows.map(function (r, i) {
+        /* 2026-11-13：UP 文案里的卡带价没有链接（视频里只有价格，没有落地页）。
+           原来无条件输出 <a href="">，那种链接点了会跳回本页，比没有链接更糟。
+           没有 url 就渲染成纯文本，名字照常显示。 */
+        var srcText = esc(r.src || sec.src.name);
+        var srcCell = (r.url && String(r.url).trim())
+          ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + srcText + '</a>'
+          : '<span class="deal-row__src-plain">' + srcText + '</span>';
+        /* 2026-11-13（改版拍板）：站长后来定「不需要专门展示热门」——
+            角标输出已删，heat 字段照常采集，仍驱动排序（deal_hub 的 score()）。
+            2026-11-13（站长拍板中文名 A2）：日服折扣主显中文名时，悬停 title 放日文原名。 */
+        var gameTitle = r.origName ? r.origName : r.name;
+        var info = dealLowInfo(r);
+        var lowCell = info.amount
+          ? '<span class="deal-low__badge deal-low__badge--' + info.kind + '">' + esc(info.label) + '</span>' +
+            '<span class="deal-low__price">史低 ' + esc(info.amount) + '</span>'
+          : '<span class="deal-low__empty">—</span>';
+        var origCell = r.orig && r.orig !== r.price
+          ? '<span class="deal-row__orig" data-field="orig">原价 ' + esc(r.orig) + '</span>'
+          : '';
+        return '<tr class="deal-row"' + dealDataAttrs(r, sec.key + ':' + i) + '>' +
+          '<td class="deal-row__game" data-field="name" title="' + esc(gameTitle) + '">' + esc(r.name) + '</td>' +
+          '<td class="deal-row__price" data-field="price">' +
+            '<span class="deal-price__main">' + esc(r.price || '—') + '</span>' +
+            '<span class="deal-off deal-off--' + dealTier(r.off) + '" data-field="off">' +
+            '<span class="deal-off__v">' + esc(r.off || '—') + '</span></span>' +
+            origCell + '</td>' +
+          '<td class="deal-row__low" data-field="low">' + lowCell + '</td>' +
+          '<td class="deal-row__until" data-field="until">' + esc(r.until || '—') + dealEndingBadge(r) + '</td>' +
+          '<td class="deal-row__src" data-field="src">' + srcCell + '</td>' +
+          '</tr>';
+      }).join('');
+    }
+    function dealTableHtml(sec) {
+      var rows = dealRows(sec.key);
+      /* 2026-11-12（P0-1）：这一列原来叫「史低」却整列是「—」，改叫「历史最低价」。
+         2026-11-15：表头不再写「待接入」，表上方说明改成中性表述。 */
+      var table = '<div class="deal-table-wrap deal-table-wrap--pc">' +
+        '<table class="deal-table">' +
+        '<caption class="sr-only">' + esc(sec.name) + '：游戏名、现价与折扣、史低差额、截止时间、来源</caption>' +
+        '<thead><tr>' +
+        '<th scope="col">游戏名</th><th scope="col">现价 / 折扣</th>' +
+        '<th scope="col" class="deal-th-low">史低差额</th>' +
+        '<th scope="col">截止时间</th><th scope="col">来源</th>' +
+        '</tr></thead>' +
+        '<tbody>' + dealRowsHtml(sec) + '</tbody>' +
+        '</table></div>' +
+        /* 窄屏表格是横向滚动的；不加这句，右边被切断会像「内容就这么多」。
+           2026-11-13 改版 v5：手机不再横滑 —— 这句和表格一起在 ≤640px 隐藏，
+           换成下面注入的竖排小卡（每条一张卡，零裁切）。 */
+        '<p class="deal-scroll-hint">左右滑动看完整表格</p>' +
+        mcardHtml(sec);
+      if (rows.length) {
+        /* 有真实数据就直接摊开（details 只在空表时用来收纳占位行）。
+           2026-11-21：三节原来各带一段几乎重复的「历史最低价…」列说明，
+           已合并到页面顶部 dealHowtoHtml() 里只出现一次，这里只剩表格。 */
+        return table;
+      }
+      /* 2026-11-09 方案 A：一条真实价格都没有时，别让访客一进来就看到 7 列「待更新」。
+         空表收进原生 details（关 JS 也能点开），官方购买地址留在折叠区外、始终可见。 */
+      return '<p class="deal-empty-note">这周暂无价格数据，先去下面的官方购买地址看实时价格。</p>' +
+        '<details class="deal-fold"><summary>查看表格结构</summary>' +
+        '<p class="deal-col-note">「历史最低价」没有价格历史时留空。</p>' +
+        table + '</details>';
+    }
+    /* 2026-11-21 站长给了一份「读法块」要贴到 PC 史低页。
+       放在三张表之前、限免大卡之后 —— 它是读整页的前置知识，不是某一节的说明。
+       原来三张表各带一段几乎重复的列说明（「历史最低价没有价格历史时留空；
+       0 元免费按底价标『是』。价格以商店页为准。」），合并到这里只出现一次。
+       写法上刻意保持短句 + 粗体关键词：这页主体是表，文字再多就开始稀释。
+       注意：文案里不能出现「核验 / 未标 / 待接入」等内部口径词，
+       check.cjs:1697 的 BAN 列表会扫全站 HTML。 */
+    function dealHowtoHtml() {
+      var items = [
+        '先分清<b>两类折扣</b>。老游戏（发售五年以上、原价一百以内）的 -85% 到 -90% 是常年价，一年反复出现；3A 大作（原价 200 以上）-50% 到 -60% 属于常规促销，<b>-70% 以下才算下探</b>。',
+        '「历史最低价」列显示<b>真实历史金额</b>。现价不高于它才标「新史低／持平史低」；更高的如实显示「距史低差多少」。没有价格历史显示「—」，不代表贵。',
+        '<b>看来源再下单</b>。Steam 直接入库、可退款（14 天内、游玩不足 2 小时）；Fanatical、GreenManGaming、GameBillet、GamesPlanet 多是激活码，注意区服；Microsoft Store 绑账号；Epic 的「免费领」和「打折买」是两条路，别混。',
+        '截止时间按<b>北京时间</b>，一律以商店页为准；「见商店页」只表示本轮没拿到明确结束时间，<b>不代表永久有效</b>。',
+        '大促窗口只有几个：<b>黑五在 11 月下旬、冬促在 12 月中下旬</b>。窗口之外，老游戏的 -90% 不一定值得等，大作可以再比较。'
+      ];
+      return '<section class="deal-howto" aria-label="怎么读这张表">' +
+        '<h2 class="label-tab">怎么读这张表</h2>' +
+        '<p class="deal-howto__summary">先看现价、史低差额和截止时间，下单前再核对商店页。</p>' +
+        '<details class="deal-howto__more"><summary>展开 5 条读法</summary>' +
+        '<ul class="deal-howto__list">' +
+        items.map(function (t) { return '<li>' + t + '</li>'; }).join('') +
+        '</ul>' +
+        '<p class="deal-col-note">历史最低价没有价格历史时留空；0 元按底价显示。价格与截止时间以商店页为准。</p>' +
+        '</details>' +
+        '</section>';
+    }
+    /* 2026-11-13 改版 v5：手机（≤640px）明细表的替身 —— 每条游戏一张竖排小卡。
+       桌面隐藏（.deal-mcards 默认 display:none），手机隐藏整张表换它；
+       铁律是同一份数据两种摆法，信息一样（名字 / 现价 / 原价 / 截止 / 来源 / 链接），
+       少的只有「历史最低价」列 —— 手机上不占地方。
+       0 元的把按钮写成「免费领取」，普通条目写「去看」，折扣 ≥80% 的左边的条加重。 */
+    function mcardHtml(sec) {
+      var rows = dealRows(sec.key);
+      if (!rows.length) return '';
+      var cards = rows.map(function (r, i) {
+        var tier = dealTier(r.off);
+        var price = dealPriceNum(r.price);
+        var free = price !== null && price <= 0;
+        var info = dealLowInfo(r);
+        var hasLink = !!(r.url && String(r.url).trim());
+        var tag = hasLink ? 'a' : 'div';
+        var linkAttrs = hasLink ? ' href="' + esc(r.url) + '" target="_blank" rel="noopener"' : '';
+        var gameTitle = r.origName ? r.origName : r.name;
+        var lowMeta = info.amount
+          ? '<span class="deal-mlow deal-mlow--' + info.kind + '">' + esc(info.label) + ' · ' + esc(info.amount) + '</span>'
+          : '';
+        var priceMeta = '<span class="deal-mprice">' + esc(r.price || '—') +
+          (r.orig && r.orig !== r.price ? '<span class="deal-morig">原价 ' + esc(r.orig) + '</span>' : '') + '</span>';
+        var meta = priceMeta + lowMeta +
+          '<span class="deal-muntil">' + esc(r.until || '—') + dealEndingBadge(r) + '</span>' +
+          (r.src ? '<span class="deal-msrc">' + esc(r.src) + '</span>' : '');
+        return '<' + tag + ' class="deal-mitem' + (tier === 'top' ? ' deal-mitem--top' : '') + '"' +
+          linkAttrs + ' title="' + esc(gameTitle) + '"' + dealDataAttrs(r, sec.key + ':' + i) + '>' +
+          '<span class="deal-mrow1">' +
+          '<span class="deal-mname">' + esc(r.name || '') + '</span>' +
+          '<span class="deal-moff deal-moff--' + tier + '">' + esc(r.off || '—') + '</span>' +
+          '</span>' +
+          '<span class="deal-mmeta">' + meta + '</span>' +
+          '<span class="deal-mget">' + (free ? '免费领取' : '去看') + '</span>' +
+          '</' + tag + '>';
+      }).join('');
+      return '<div class="deal-mcards" aria-label="' + esc(sec.name) + '（手机版列表）">' + cards + '</div>';
+    }
+    /* 三页互相切换的小导航；当前页高亮。base 由调用页的相对深度决定。 */
+    function dealNavHtml(cur, base) {
+      /* 空字符串是合法值（/week/ 页就在三页的上一层），别用 || 把它吃掉。 */
+      base = base === undefined ? '../' : base;
+      return '<nav class="deal-nav" aria-label="史低清单">' + DEAL_LIVE.map(function (d) {
+        var on = d.slug === cur;
+        return '<a class="deal-nav__a' + (on ? ' sel' : '') + '" href="' + base + d.slug + '/index.html"' +
+          (on ? ' aria-current="page"' : '') + '>' + esc(d.tab) + '</a>';
+      }).join('') + '</nav>';
+    }
+    /* 页面头部只报数据文件的更新时间（由 deals.json 的 updated 自动带出），
+       不写「试采 / 已采 / 待接入」这类内部口径。2026-11-15 站长拍板。 */
+    function dealUpdatedText(short) {
+      var u = String(DEALS.updated || '').trim();
+      var m = /^\d{4}-(\d{2})-(\d{2})(?:\s+(\d{1,2}):(\d{2}))?/.exec(u);
+      if (!m) return short ? String(today()).slice(5) : (u || today());
+      if (short) return m[1] + '-' + m[2];
+      var text = parseInt(m[1], 10) + ' 月 ' + parseInt(m[2], 10) + ' 日';
+      if (m[3]) text += ' ' + ('0' + m[3]).slice(-2) + ':' + m[4] + '（北京时间）';
+      return text;
+    }
+    function dealStatusText(d) {
+      var n = dealCount(d.keys);
+      if (!n) return '价格：待更新';
+      return '价格更新于 ' + dealUpdatedText() +
+        (DEALS.sourceErrors ? ' <span class="deal-source-warn">部分来源本轮未更新</span>' : '');
+    }
+    /* 2026-11-13 改版 v5：PC 页顶部「免费领」大卡（限免缩略图）。
+       数据就吃 sections.free 的前 3 条 0 元（dealKept 已把过期的剔掉）；
+       封面图 = 采集器 --write 时从 ITAD 下载的 banner300（文件名 = itad.link 跳转链里的 uuid），
+       dist 里没有对应图就退回首字母色块 —— 页面永远不为缺图开天窗。
+       小字标明封面来自商店素材；整卡一个链接（领取按钮是视觉样式，不是第二个链接）。 */
+    function dealHeroHtml(d) {
+      var free = dealRows('free').filter(function (r) {
+        var p = dealPriceNum(r.price);
+        return p !== null && p <= 0;
       });
-      if (!list.length) return '';
-      return '<p class="home-hero__new">本周新增 <b>' + list.length + '</b> 个站 · ' +
-        '<a href="#site-list-title">往下看是哪些</a></p>';
+      /* 有明确截止时间的排前面，越近越急；「见商店页」不是永久有效，排在有期限的之后。 */
+      free.sort(function (a, b) {
+        var da = dealDeadline(a.until, DEALS.updated), db = dealDeadline(b.until, DEALS.updated);
+        var ta = da ? da.getTime() : Infinity, tb = db ? db.getTime() : Infinity;
+        return ta === tb ? String(a.name).localeCompare(String(b.name), 'zh-CN') : ta - tb;
+      });
+      free = free.slice(0, 3);
+      if (!free.length) return '';
+      var root = rootFor('week/' + d.slug + '/index.html');
+      var cards = free.map(function (r, i) {
+        var lead = i === 0;
+        var m = /itad\.link\/([0-9a-f-]{36})\//.exec(r.url || '');
+        var uuid = m ? m[1] : '';
+        var cv = uuid ? file['data/deal-covers/' + uuid + '.jpg'] : null;
+        var cover;
+        if (cv) {
+          cover = '<span class="deal-hero__cover"><img src="' + root + 'assets/deal-covers/' + uuid +
+            '.jpg" alt="" width="460" height="140" loading="lazy"></span>' +
+            '<span class="deal-hero__credit">封面来自商店素材</span>';
+        } else {
+          var letter = (r.name || '?').charAt(0).toUpperCase();
+          cover = '<span class="deal-hero__cover deal-hero__cover--letter" aria-hidden="true">' + esc(letter) + '</span>';
+        }
+        var untilTxt = dealUntilLabel(r);
+        return '<a class="deal-hero__item px-frame sel' + (lead ? ' deal-hero__item--lead' : '') + '" href="' + esc(r.url) + '" target="_blank" rel="noopener"' +
+          dealDataAttrs(r, 'free:' + i) + ' title="' + esc(r.origName || r.name || '') + '">' +
+          cover +
+          '<span class="deal-hero__body">' +
+          '<span class="deal-hero__store">' + esc(r.src || '') + '</span>' +
+          '<span class="deal-hero__name">' + esc(r.name || '') + '</span>' +
+          '<span class="deal-hero__meta">' +
+          '<b class="deal-hero__zero">' + esc(r.price || '¥0.00') + '</b>' +
+          (r.orig && r.orig !== r.price ? '<s class="deal-hero__orig">' + esc(r.orig) + '</s>' : '') +
+          '<span class="deal-hero__until">' + esc(untilTxt) + dealEndingBadge(r) + '</span>' +
+          '</span>' +
+          '<span class="deal-hero__claim">免费领取</span>' +
+          '</span>' +
+          '</a>';
+      }).join('');
+      return '<section class="deal-hero' + (free.length === 1 ? ' deal-hero--single' : '') + '" aria-label="本周免费领">' +
+        (cards ? '<span class="deal-hero__label">本周免费领</span>' + cards : '') + '</section>';
+    }
+    function dealToolsHtml() {
+      var stores = {};
+      dealRows('free').concat(dealRows('steam'), dealRows('third')).forEach(function (r) {
+        if (r.src) stores[r.src] = true;
+      });
+      var names = Object.keys(stores).sort(function (a, b) { return a.localeCompare(b, 'zh-CN'); });
+      var total = dealCount(['free', 'steam', 'third']);
+      return '<section class="deal-tools" aria-label="筛选与排序" data-deal-tools data-updated="' + esc(DEALS.updated) + '" hidden>' +
+        '<div class="deal-tools__row">' +
+        '<label class="deal-tools__field deal-tools__field--search"><span>搜索游戏</span>' +
+        '<input type="search" data-deal-search placeholder="游戏名" autocomplete="off"></label>' +
+        '<label class="deal-tools__field"><span>商店</span><select data-deal-store>' +
+        '<option value="">全部商店</option>' + names.map(function (n) {
+          return '<option value="' + esc(n) + '">' + esc(n) + '</option>';
+        }).join('') + '</select></label>' +
+        '<label class="deal-tools__field"><span>范围</span><select data-deal-filter>' +
+        '<option value="all">全部价格</option><option value="low">只看史低</option><option value="free">只看免费</option>' +
+        '</select></label>' +
+        '<label class="deal-tools__field"><span>排序</span><select data-deal-sort>' +
+        '<option value="recommended">默认推荐</option><option value="price">现价最低</option>' +
+        '<option value="cut">折扣最大</option><option value="deadline">即将结束</option>' +
+        '</select></label>' +
+        '</div>' +
+        '<div class="deal-tools__foot"><p data-deal-count aria-live="polite">共 ' + total + ' 条</p>' +
+        '<button class="deal-tools__clear" type="button" data-deal-clear>清空条件</button></div>' +
+        '</section>';
+    }
+    function dealResultsHtml() {
+      return '<section class="deal-sec deal-results" data-deal-results aria-label="筛选结果" hidden>' +
+        '<h2 class="label-tab">筛选结果</h2>' +
+        '<p class="deal-results__count" data-deal-result-count aria-live="polite"></p>' +
+        '<div class="deal-table-wrap deal-table-wrap--pc"><table class="deal-table">' +
+        '<caption class="sr-only">筛选结果：游戏名、现价与折扣、史低差额、截止时间、来源</caption>' +
+        '<thead><tr><th scope="col">游戏名</th><th scope="col">现价 / 折扣</th>' +
+        '<th scope="col" class="deal-th-low">史低差额</th>' +
+        '<th scope="col">截止时间</th><th scope="col">来源</th></tr></thead><tbody data-deal-result-body></tbody></table></div>' +
+        '<p class="deal-scroll-hint">左右滑动看完整表格</p>' +
+        '<div class="deal-mcards" data-deal-result-cards aria-label="筛选结果（手机版列表）"></div>' +
+        '<p class="deal-results__empty" data-deal-empty hidden>没有符合条件的游戏，试试清空条件。</p>' +
+        '</section>';
+    }
+    function dealPageBody(d) {
+      var h = dealNavHtml(d.slug);
+      if (d.slug === 'pc') h += dealHeroHtml(d) + dealHowtoHtml() + dealToolsHtml() + dealResultsHtml();
+      d.sections.forEach(function (s) {
+        h += '<section class="deal-sec" data-deal-section="' + esc(s.key) + '">' +
+          '<h2 class="label-tab">' + esc(s.name) + '</h2>' +
+          '<p class="deal-sec__note">' + esc(s.note) + '</p>' +
+          dealTableHtml(s) +
+          (s.extra || '') +
+          '</section>';
+      });
+      h += '<section class="deal-sec deal-sec--foot">' +
+        '<h2 class="label-tab">官方购买地址</h2>' +
+        '<div class="week-deals__shops">' + d.foot.map(function (f) {
+          return '<a class="week-shop px-frame sel" href="' + esc(f.url) + '" target="_blank" rel="noopener">' +
+            esc(f.name) + '</a>';
+        }).join('') + '</div>' +
+        '<p class="spec-note">去官方平台搜游戏名购买。本站只做导航，不代购、不抽佣金；价格和截止时间以商店页面为准。</p>' +
+        '</section>';
+      return h;
+    }
+    /* 首页第一屏和「游戏折扣」分类页最前面那三张大卡：PC / 任天堂 / 主机。 */
+    /* 卡片第二行：有数据就报更新时间，没数据写「待更新」。
+       2026-11-15：不再向用户报「试采 N 条」，条数只在详情页看。 */
+    function dealCardNow(d) {
+      var n = dealCount(d.keys);
+      if (!n) return '待更新';
+      return '更新于 ' + dealUpdatedText(true);
+    }
+    function weekCardsHtml(base) {
+      return '<div class="week-cards" aria-label="史低清单">' + DEAL_LIVE.map(function (d) {
+        /* 2026-11-09 21:10（站长：PC 主打区占太大）：去掉与标题重复的「史低」小标签，
+           三张卡底部同一句「按平台看清单 · 价格待更新」也压成「价格待更新」，
+           卡片从三行降到两行（78→50），内容一个没少。 */
+        return '<a class="week-card week-card--' + d.slug + ' px-frame sel" href="' + base + d.slug + '/index.html">' +
+          '<span class="week-card__name">' + esc(d.tab) + '</span>' +
+          '<span class="week-card__desc">' + esc(d.card) + '</span>' +
+          '<span class="week-card__now">' + esc(dealCardNow(d)) + '</span>' +
+          '<span class="week-card__go" aria-hidden="true">打开 ›</span></a>';
+      }).join('') + '</div>';
+    }
+    /* 2026-11-14（站长点头方案 A）：首页把「史低」卡并入工具行，4 张等宽一排，
+       消掉史低独占窄卡时的右侧空白；史低卡沿用工具卡样式（kicker 写「史低」，
+       信息并进 brief）。分类页顶部的史低大卡（weekCardsHtml）不受影响，照常输出。 */
+    function toolBannersHtml(base) {
+      var items = [];
+      /* 史低卡：本站主打，排最前。DEAL_LIVE 现在只有 pc 一条（v5 取消主机/任天堂史低）。 */
+      DEAL_LIVE.forEach(function (d) {
+        /* 史低页都在 week/ 下（与工具页 tools/ 不同），链接要带 week/ 前缀 */
+        items.push('<a class="tool-banner px-frame sel" href="' + base + 'week/' + d.slug + '/index.html">' +
+          '<span class="tool-banner__body">' +
+          '<span class="tool-banner__name"><span class="tool-banner__kicker ui">史低</span>' + esc(d.tab) + '</span>' +
+          '</span>' +
+          '<span class="tool-banner__go">打开</span></a>');
+      });
+      /* 2026-11-15（站长拍板「工具行 A」）：图鉴已登记为第 6 个工具
+         （data/tools.json，带 standalone 标记），但首页工具行保持 4 张等宽不变，
+         图鉴仍是这里的固定入口，不跟着工具表增删。它指向 /dex/ 独立子站。
+         原先「图鉴不挂 tools.json」的注释已作废。 */
+      if (DEX_LIST.length) {
+        items.push('<a class="tool-banner px-frame sel" href="' + base + 'dex/">' +
+          '<span class="tool-banner__body">' +
+          '<span class="tool-banner__name"><span class="tool-banner__kicker ui">图鉴</span>宝可梦图鉴</span>' +
+          '</span>' +
+          '<span class="tool-banner__go">打开</span></a>');
+      }
+      /* 2026-11-09 21:00（站长问「装机向导和掌机数据库怎么让人一眼看到」）：
+         史低之后补两张工具横卡。名字和一句人话都从 data/tools.json 取。 */
+      ['handheld', 'build'].forEach(function (id) {
+        var t = TOOLS.filter(function (x) { return x.id === id; })[0];
+        if (!t) return;
+        items.push('<a class="tool-banner px-frame sel" href="' + base + 'tools/' + t.id + '/">' +
+          '<span class="tool-banner__body">' +
+          '<span class="tool-banner__name"><span class="tool-banner__kicker ui">' + esc(t.kicker) + '</span>' + esc(t.title) + '</span>' +
+          '</span>' +
+          '<span class="tool-banner__go">打开</span></a>');
+      });
+      /* 2026-11-14（站长）：推广位现在不显示空框，只留 config.promoSlots 备用。
+         以后有真实推广位时（promoSlots>0）渲染到工具行【下方】单独一行，不与内容卡混排。 */
+      var promoN = Number(C.promoSlots) || 0;
+      var promoHtml = '';
+      if (promoN > 0) {
+        var promoItems = [];
+        for (var p = 0; p < promoN; p++) {
+          promoItems.push('<div class="tool-banner tool-banner--promo" aria-disabled="true">' +
+            '<span class="tool-banner__body">' +
+            '<span class="tool-banner__name"><span class="tool-banner__kicker ui tool-banner__kicker--promo">推广</span>推广位</span>' +
+            '<span class="tool-banner__brief">招商中 · 虚位以待</span>' +
+            '</span>' +
+            '<span class="tool-banner__go">预留</span></div>');
+        }
+        promoHtml = '<div class="tool-banners tool-banners--promo" aria-label="推广位">' + promoItems.join('') + '</div>';
+      }
+      var main = items.join('');
+      if (!main) return '';
+      return '<div class="tool-banners" aria-label="热门工具">' + main + '</div>' + promoHtml;
     }
 
+    /* 2026-11-18（站长方案）：首页原来那排 4 张等宽横卡（PC史低/图鉴/掌机数据库/装机向导）
+       换成 3 条 44px 窄条：①PC史低 ②史低类最新文章 ③宝可梦专区占位。
+       图鉴/掌机库/装机向导的入口不丢——侧栏「站内工具」里都还在。
+       第三条是占位，不可点。窄条整体仍填在 {{TOOL_BANNERS}} 这个位置上。 */
+    function featureStripHtml(base) {
+      var rows = [];
+      /* ① PC 史低（DEAL_LIVE 现在只有 pc 一条） */
+      var d = DEAL_LIVE[0];
+      if (d) {
+        rows.push('<a class="feature-strip__row px-frame sel" href="' + base + 'week/' + d.slug + '/index.html">' +
+          '<span class="feature-strip__thumb feature-strip__thumb--deal ui" aria-hidden="true">折</span>' +
+          '<span class="feature-strip__tag ui">史低</span>' +
+          '<span class="feature-strip__title">' + esc(d.tab) + ' · 本周史低清单</span>' +
+          '<span class="feature-strip__go ui">打开 ›</span></a>');
+      }
+      /* ② 史低类最新文章（posts 已按日期倒序；没有史低类就退回全站最新一篇） */
+      var dealPost = posts.filter(function (p) { return p.cat === 'deals'; })[0] || posts[0];
+      if (dealPost) {
+        rows.push('<a class="feature-strip__row feature-strip__row--post px-frame sel" href="' + base + 'blog/' + esc(dealPost.slug) + '/" title="' + esc(dealPost.title) + '">' +
+          '<span class="feature-strip__thumb feature-strip__thumb--post ui" aria-hidden="true">文</span>' +
+          '<span class="feature-strip__tag ui">史低文章</span>' +
+          '<span class="feature-strip__title">' + esc(dealPost.title) + '</span>' +
+          '<span class="feature-strip__go ui">读全文 ›</span></a>');
+      }
+      /* ③ 宝可梦专区：同一行保留专区入口，并直接给出图鉴入口，不增加第四条窄条。 */
+      rows.push('<div class="feature-strip__row feature-strip__row--poko px-frame sel">' +
+        '<span class="feature-strip__thumb feature-strip__thumb--poko ui" aria-hidden="true">宝</span>' +
+        '<span class="feature-strip__tag ui">专题</span>' +
+        '<a class="feature-strip__title" href="' + base + 'pokemon/index.html">宝可梦专区 · 同人游戏</a>' +
+        '<span class="feature-strip__actions">' +
+        '<a class="feature-strip__go ui" href="' + base + 'dex/">宝可梦图鉴 ›</a>' +
+        '<a class="feature-strip__go ui" href="' + base + 'pokemon/index.html">进入 ›</a></span></div>');
+      return '<div class="feature-strip" aria-label="本周推荐">' + rows.join('') + '</div>';
+    }
+
+    /* 2026-11-09 方案 A：首页首屏不再摆三张大卡（手机端会挤成三条窄条），
+       降为一行文字链接；三张大卡只留在「游戏史低」分类页顶部。 */
+    function weekLinksHtml() {
+      var short = { pc: 'PC', ns: '任天堂', console: '主机' };
+      return '<p class="week-links">按平台看清单：' + DEAL_LIVE.map(function (d) {
+        return '<a href="week/' + d.slug + '/index.html">' + esc(short[d.slug] || d.tab) + '</a>';
+      }).join(' · ') + '</p>';
+    }
+
+    /* 2026-11-05（修正文件第 6 条）：站长要求「本周新增 29 个站」整句删掉。
+       原来那行数字没有去处，也不该在首屏抢位置，所以直接不渲染；
+       sites.json 里的 added 字段还留着，以后要做「最近收录」页可以再用。 */
+    function newLineHtml() {
+      return '';
+    }
+
+    /* 2026-11-05（修正文件第 8 条）：「大家常找」6 个词，站长人工定，
+       不是实时热搜（静态站没有统计）。点一下填进搜索框、只做站内筛选。 */
+    var hotWordsHtml = (C.hotWords || []).map(function (w) {
+      return '<button class="hotword" type="button" data-hot="' + esc(w) + '">' + esc(w) + '</button>';
+    }).join('');
+
+    /* 2026-11-14（首页优化打包）：侧栏在「站内工具」与「最新文章」之间补一块
+       「热门标签」，复用配置里的 hotWords，做成可点胶囊（data-hot 沿用站内搜索逻辑）。
+       零新增 JS——点击行为由 site.js 里 .hotword 的全局处理接管。 */
+    var sideTags = '<div class="hotwords">' + (C.hotWords || []).map(function (w) {
+      return '<button class="hotword" type="button" data-hot="' + esc(w) + '">' + esc(w) + '</button>';
+    }).join('') + '</div>';
+
+    /* 2026-11-05（修正文件第 18 条）：底部「日常休闲（非游戏）」预留区。
+       先摆空位，不编网址、不放没版权的站；不进主导航，也不算进主站表（数量跟着名单自动走）。
+       用「休闲」不用「娱乐」：「娱」字不在字体子集里，会掉回系统字体。 */
+    /* 2026-11-05 第四轮第 4 条：日常休闲不再自己一套小卡片，
+       排成跟上面五个分类一样的结构——组头 + 二级按钮 + 卡片网格。 */
+    function leisureHtml() {
+      var L = C.leisure || {};
+      var GROUPS = [['影视和电视', 'film'], ['音乐', 'music']];
+      var all = [];
+      GROUPS.forEach(function (g) {
+        (L[g[1]] || []).filter(Boolean).slice(0, 6).forEach(function (it) {
+          all.push({ sub: g[0], it: it });
+        });
+      });
+      if (!all.length) return '';
+      var chips = '<button class="chip chip--teal" type="button" data-sub-filter="" aria-pressed="true">全部 ' + all.length + '</button>';
+      GROUPS.forEach(function (g) {
+        var n = all.filter(function (x) { return x.sub === g[0]; }).length;
+        if (!n) return;
+        chips += '<button class="chip chip--yellow" type="button" data-sub-filter="' + esc(g[0]) + '" aria-pressed="false">' + g[0] + ' ' + n + '</button>';
+      });
+      var cards = all.map(function (x) {
+        var it = x.it;
+        return '<a class="site-card leisure-card sel is-external" href="' + esc(it.url || '#') + '"' +
+          ' target="_blank" rel="nofollow noopener"' +
+          ' data-sub="' + esc(x.sub) + '" data-name="' + esc(it.name || '') + '"' +
+          ' title="' + esc((it.name || '') + ' — ' + (it.desc || '')) + '">' +
+          '<span class="site-card__ico" aria-hidden="true"><span class="px-orb px-orb--sm orb--' + esc(it.orb || 'mint') + '">' +
+          '<svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + esc(it.icon || 'star') + '"/></svg></span></span>' +
+          '<span class="site-card__name">' + esc(it.name || '') + '</span>' +
+          '<span class="site-card__desc">' + esc(it.desc || '') + '</span></a>';
+      }).join('');
+      return '<section class="site-group site-group--leisure" data-cat="leisure" id="g-leisure">' +
+        '<h2 class="group-head"><span class="px-orb px-orb--sm orb--grape" aria-hidden="true">' +
+          '<svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-star"/></svg></span>' +
+          '<span class="group-head__name">日常休闲（非游戏）</span>' +
+        '<span class="group-head__count">共 ' + all.length + ' 个</span></h2>' +
+        '<nav class="filter-row cat-subs cat-subs--group" data-sub-group="leisure" aria-label="日常休闲的子类">' + chips + '</nav>' +
+        '<div class="site-grid" data-sub-scope="leisure">' + cards + '</div>' +
+        /* 2026-11-15：删掉「不计入统计」的口径说明；整站一起算，页脚统一显示总数。 */
+        '</section>';
+    }
+
+    /* 页脚那一行末尾的友情链接：config.friendLinks 里填，固定 8 个位置；
+       没填的只留一个空框、不写「待补」、不替站长编网址编号码。 */
+    function friendLinksHtml() {
+      var list = (C.friendLinks || []).filter(function (f) { return f && f.url; }).slice(0, 8);
+      if (!list.length) return '';
+      var h = '<span class="pagefoot__fl">友情链接：</span>';
+      list.forEach(function (f) {
+        h += '<a class="pagefoot__flink" href="' + esc(f.url) + '" target="_blank" rel="noopener nofollow">' + esc(f.name || f.url) + '</a>';
+      });
+      return h;
+    }
+
+    /* 文章封面：先看 front matter 的 cover，没有就用正文第一张图，再没有按分类兜底 */
+    function coverOf(p) {
+      if (p.cover) return 'assets/posts-images/' + String(p.cover).replace(/^images\//, '');
+      var m = /!\[[^\]]*\]\(([^)\s]+)/.exec(String(p.md || ''));
+      if (m) {
+        var src = String(m[1]).trim();
+        if (/^https?:\/\//i.test(src)) return src;
+        return 'assets/posts-images/' + src.replace(/^\.?\//, '').replace(/^images\//, '');
+      }
+      return 'assets/img/covers/' + p.cat + '.png';
+    }
+
+    /* ============ 文章首页（2026-11-07 第五轮：热门标签 + 一份按日期的清单） ============ */
+    (function blogIndex() {
+      /* 这个页面的产物在 /blog/index.html，回站根是 ../ */
+      var root = '../';
+      var use = {};
+      posts.forEach(function (p) {
+        (p.tags || []).forEach(function (t) {
+          var e = use[t.slug] || (use[t.slug] = { name: t.name, slug: t.slug, n: 0 });
+          e.n++;
+        });
+      });
+      var hot = Object.keys(use).map(function (k) { return use[k]; })
+        .sort(function (a, b) { return (b.n - a.n) || String(a.slug).localeCompare(String(b.slug)); })
+        .slice(0, 6);
+      var tagsHtml = hot.map(function (t) {
+        return '<a class="tag-chip" href="' + root + 'blog/tag/' + t.slug + '/index.html">#' + esc(t.name) +
+          ' <span class="ui">' + t.n + '</span></a>';
+      }).join('');
+
+      /* 2026-11-07 第五轮第 2 节：/blog/ 去重。
+         原来是「主推大卡 + 4 个分区（各 3 篇）+ 全部文章」三处都列同一篇，
+         一篇文章在一个页面上出现 3–5 次；只有 1 篇的分区看着空，「查看更多」
+         点进去还是同一篇。现在只留一份清单：按日期倒序，每篇一行，
+         写标题、日期、2–4 个标签、一句简介。不新写、不改写文章内容。 */
+      /* 2026-11-17 文章区重做：推荐三篇改成卡片角标「先读」，不再单独开竖卡区。
+         slug → 角标文字；不在这张表里的文章不挂角标。 */
+      var PICK_TAGS = {
+        '2026-11-02-hello': '先读',
+        '2026-11-15-tools-manual': '先读',
+        '2026-11-15-install-full': '先读'
+      };
+      /* 2026-11-22（站长点头「存档槽」风格）：卡片换成存档槽，生成函数见 saveSlot()。
+         「先读」角标照旧挂在分类后面；最新一篇挂 NEW，没悬停时第一条是选中态。 */
+      var items = posts.map(function (p, i) {
+        return saveSlot(p, root, { flag: PICK_TAGS[p.slug], isNew: i === 0, first: i === 0 });
+      }).join('\n');
+
+      /* 2026-11-17 文章区重做：取消独立的「先读这三篇」竖卡区。
+         同页原来横卡（post-card）+ 竖卡（pick-card）两种形态并存，是最显眼的排版混乱。
+         现在全站文章统一竖卡两列，推荐的三篇直接在卡片上挂「先读」角标。
+         .blog-picks 空壳保留，site.js 的筛选逻辑仍按它开关，不破坏其他交互。 */
+      var picksBlock = '<div class="blog-picks" hidden></div>';
+
+      /* 2026-11-12（P1-0b）：文章区顶部 3 类固定筛选条。
+         每一条都是真链接（关 JS 点它跳对应的分类页）；有脚本时就地筛，不跳页。 */
+      var blogFilter = '<nav class="filter-row blog-filter" aria-label="文章分类">' +
+        '<a class="chip chip--teal" href="' + root + 'blog/" data-blog-cat="" aria-pressed="true">全部 ' +
+        '<span class="ui">' + posts.length + '</span></a>' +
+        C.postCategories.map(function (c) {
+          var n = posts.filter(function (p) { return p.cat === c.id; }).length;
+          return '<a class="chip chip--yellow" href="' + root + 'blog/c/' + c.id + '/"' +
+            ' data-blog-cat="' + esc(c.id) + '" aria-pressed="false">' + esc(c.name) +
+            ' <span class="ui">' + n + '</span></a>';
+        }).join('') + '</nav>';
+
+      /* 2026-11-17：副标题里的分类名从 config 读，加「卡带拾录」后不用再手改模板。
+         只列有文章的分类，空分类不写进去（免得写成"卡带拾录 0 篇"）。 */
+      var catNamesText = C.postCategories.filter(function (c) {
+        return posts.filter(function (p) { return p.cat === c.id; }).length > 0;
+      }).map(function (c) { return c.name; }).join('、') || '各分类';
+
+      page('blogindex', {
+        POST_COUNT: posts.length,
+        POST_CATS: catNamesText,
+        BLOG_FILTER: blogFilter,
+        BLOG_TAGS: tagsHtml,
+        BLOG_PICKS: picksBlock,
+        POST_ITEMS: items
+      }, 'blog/index.html', {
+        cat: 'blog',
+        title: '文章列表 - 装机、掌机与老游戏长文 · ' + C.siteName,
+        desc: '存档点的 ' + posts.length + ' 篇文章：装机配置与硬件、掌机与模拟器、装系统教程、史低与好价、'
+          + '卡带时代的老游戏' + (posts[0] ? '，最新一篇是「' + posts[0].title + '」' : '') + '。',
+      });
+    })();
+
+    /* ============ 首页 ============ */
+    var leisureCount = 0;
+    ['film', 'music'].forEach(function (k) { leisureCount += ((C.leisure || {})[k] || []).length; });
     page('home', {
-      /* 方案 B：6 个类目压成一条横排，48 个 chip 不再在首页重复一遍 */
-      CAT_PILLS: cards.map(function (c) { return catPillHtml(c, ''); }).join('\n'),
-      CAT_TOTAL: String(cards.length),
-      TAGLINE: esc(C.tagline),
-      SUBLINE: esc(C.subline),
-      /* 「本周新增」：靠 sites.json 里的 added（YYYY-MM-DD）算，7 天内才算数。
-         没有 added 字段的老站点不参与——总比按文件时间瞎猜准。 */
-      NEW_LINE: newLineHtml(),
-      /* 2026-11-03：首页不再渲染那四颗路线按钮（/start/ 页仍用 ROUTES）。
-         「我想玩老游戏」读起来像点进去就能玩，备案口径上不吃。 */
-      CONSOLE_TILES: '',
+      HERO_KICKER: esc(C.siteName || C.siteNameCN || '存档点') + ' · 游戏导航',
+      TAGLINE: esc(C.tagline || ''),
+      HOT_WORDS: hotWordsHtml,
+      /* 2026-11-07 第四轮第 2 节：原来那条「本周史低 › 打开」的小条，
+         换成 PC / 任天堂 / 主机三张大卡横排。
+         2026-11-09 19:40 站长反馈「史低卡是本站主打，要放在前面」：
+         A-8 降成一行小字后首屏没有招牌，改回三张大卡。
+         weekLinksHtml() 保留未用，需要时可以一行切回。 */
+      /* 2026-11-14（方案 A）：史低卡已并进 TOOL_BANNERS（4 张一排），
+         首页不再单独输出史低那一行，这里置空（weekCardsHtml 仍在分类页顶部用）。 */
+      WEEK_CARDS: '',
+      TOOL_BANNERS: featureStripHtml(''),
       REC_SLOTS: recSlotsHtml(),
-      QUICK_LINKS: quickBarHtml(),
+      CAT_TOTAL: cats.length,
+      SITE_COUNT: V.sites.length + leisureCount,
+      /* 2026-11-15：与页脚 SITE_STAT 同口径，收录站点 + 日常休闲一起算。 */
+      LEISURE_COUNT: leisureCount,
       SITE_SECTIONS: siteSections(''),
-      /* 图例说「全站 N 个」，所以给总数，不是首页可见数 */
-      SITE_COUNT: String(V.sites.length),
-      LATEST_POSTS: posts.slice(0, 3).map(function (p) { return sidePost(p, ''); }).join('\n') ||
-        '<p class="spec-note">还没有文章。写好第一篇后重新生成，这里会自动出现。</p>',
+      LEISURE: leisureHtml(),
+      QUICK_LINKS: quickBarHtml(),
+      AD_HOME_END: adSlot('home-end'),
       SIDE_TOOLS: sideTools,
       SIDE_NOTICE: sideNotice,
-      SIDE_AD: adSlot('home-side'),
-      AD_HOME_END: adSlot('home-end')
+      ANNOUNCE: announceBar,
+      SIDE_TAGS: sideTags,
+      LATEST_POSTS: posts.slice(0, 3).map(function (p) { return sidePost(p, ''); }).join(''),
+      SIDE_AD: adSlot('home-side')
     }, 'index.html', {
-      /* 定位改成「怀旧领头」后，标题里的「单机玩家从买到玩」和首屏定位句不再一致 */
-      title: C.siteName + (C.siteNameCN ? ' · ' + C.siteNameCN : '') + ' · 怀旧游戏导航',
+      /* 首页没有所属分类，顶栏不预亮任何一个页签（P1-1，2026-11-12） */
+      cat: '__none__',
+      /* 2026-11-28：显式标记首页，供顶栏决定是否渲染「日常休闲」。
+         不能用 cat==='__none__' 代替，其他无分类页面并不存在休闲区。 */
+      home: true,
+      /* 第四轮第 3 节第 6 条：主名只用中文「存档点」，SavePoint 不做主名。 */
+      /* 2026-11-14（清单 11.13 第 16 条）：只补全首页 title。
+         description 用 C.description 原文（比清单给的建议更准，不照单覆盖），
+         其它页各有自己的 title，不动。 */
+      title: SEO_META.home.title,
       desc: C.description,
       extraHead: websiteJsonLd(),
-      /* 最近访问要能滤掉已下架的站，这里内联一份在架 id。
-         只放 id，不放名字和地址（约 2KB），也不能塞进 localStorage 之外的地方 */
-      extraBody: '<script>window.SITE_IDS=' + JSON.stringify(V.sites.map(function (s) { return s.id; })) + ';</script>'
+      /* 最近访问要滤掉已下架的站，这里内联一份在架 id（约 2KB，只放 id） */
+      extraBody: '<script>window.SITE_IDS=' + JSON.stringify(V.sites.map(function (s) { return s.id; })) +
+        ';window.SP_WEATHER=' + JSON.stringify(C.weather).replace(/</g, '\\u003c') + ';</script>'
     });
+
+    /* 2026-11-18：宝可梦专区——自包含静态页（35 站 <a> 全写进初始 DOM，爬虫可爬）。
+       源在 src/pokemon.html（生成脚本 _生成宝可梦正式版.py），不经 page() 模板，
+       自己带完整 head（SEO/canonical/og）与掌机外壳 CSS。
+       2026-11-19：这页改成本地字体，引了 assets/css/font-face.css，必须带 ?v=，
+       否则浏览器缓存的旧 font-face.css 会让新补的字（「棋」）继续缺字。
+       2026-11-21：新增精灵球 favicon 与分享二维码（assets/img/pokeball-*.png、
+       pokemon-qr.png），同样补 ?v= —— 图标一旦被浏览器缓存住，换图后不刷新看不出变化。 */
+    (function () {
+      var pk = text('src/pokemon.html');
+      if (pk == null) { rep.errors.push('src/pokemon.html 缺失'); return; }
+      pk = pk.replace(/\.\.\/assets\/css\/font-face\.css(")/g, '../assets/css/font-face.css?v=' + VERSION + '$1');
+      pk = pk.replace(/\.\.\/assets\/img\/(pokeball-(?:16|32|192)\.png|pokemon-qr\.png)(?=["'])/g,
+                      '../assets/img/$1?v=' + VERSION);
+      out('pokemon/index.html', pk);
+    })();
 
     /* ============ 分类落地页 ============ */
     var toolById = {};
     TOOLS.forEach(function (t) { toolById[t.id] = t; });
 
-    /* 2026-11-03（5.16 A5）：这一类没有相关工具 / 没有相关文章时，整块不输出。
-       以前固定渲染「标题 + 空容器 + 一句说明」，
-       12 个分类里 10 个的工具段、10 个的文章段都空着，页面上就是 20 个空区块。
-       现在按数据决定渲不渲染 —— 是真的不输出，不是拿 CSS 藏起来。 */
-    function catRelBlock(id, title, innerHtml) {
+  function catRelBlock(id, title, innerHtml) {
       if (!innerHtml) return '';
       return '  <section class="cat-rel" aria-labelledby="' + id + '">\n' +
         '    <h2 class="label-tab" id="' + id + '">' + title + '</h2>\n' +
@@ -1097,27 +2537,38 @@
       }
       var intro = c.intro || ('这里收录与「' + c.name + '」相关的第三方站点，按常用程度排序。本站只提供导航，内容由各自站点负责。');
       if (!c.intro) rep.warnings.push('分类「' + c.name + '」还没有写 intro（分类介绍），页面上先用了一句通用描述。');
+      /* 2026-11-28：「在线玩 / 云端玩」只在该分组真实存在时输出。
+         以前写死两个链接，单机游戏分类已没有「网页小游戏」分组，导致 #sub-webgames 是死锚点。 */
+      var gamePlayLinks = '';
+      if (c.id === 'games') {
+        var gameSubs = {};
+        list.forEach(function (s) { gameSubs[s.sub || ''] = true; });
+        var playLinks = [];
+        if (gameSubs['网页小游戏']) playLinks.push('<a class="play-links__a" href="#sub-webgames">在线玩</a>');
+        if (gameSubs['云端游戏']) playLinks.push('<a class="play-links__a" href="#sub-cloud">云端玩</a>');
+        if (playLinks.length) gamePlayLinks = '<p class="play-links">' + playLinks.join('') + '</p>';
+      }
       page('category', {
         CAT_NAME: esc(c.name),
         CAT_ID: esc(c.id),
-        CAT_INTRO: esc(intro),
-        CAT_SCOPE: c.scope ? '<p class="cat-scope">' + esc(c.scope) + '</p>' : '',
-        CAT_SITE_COUNT: String(list.length),
-        /* 机种格只在「复古掌机」这一类出现（方案 B：从首页搬过来）。
-           站长的原话：这些格子点进去是模拟器官网，不是能直接玩的游戏，
-           所以放在这一类的顶上当「按机种找模拟器」的入口，而不是首屏。 */
-        CAT_CHIPS: catChipsHtml(c, root),
-      CAT_CONSOLE_TILES: c.id === 'retro'
-          ? '<section class="cat-consoles">' +
-            '<p class="spec-note">按机种找模拟器：点进去是「新手从这里开始」里对应的模拟器、教程和掌机对比。</p>' +
-            '<div class="console-tiles" aria-label="按机种找模拟器">' + consoleTilesHtml(root) + '</div>' +
-            '</section>'
-          : '',
-        CAT_SUBS: catSubFilterHtml(c, list),
+        /* 书架脊标复用分类编号、图标和颜色，不另造一套视觉语言。 */
+        CAT_SHELF: '<span class="category-shelf ui"><span class="category-shelf__no">书架 / ' +
+          String(c.order < 10 ? '0' : '') + esc(c.order) + '</span>' +
+          '<span class="px-orb px-orb--xs orb--' + esc(c.orb) + '">' +
+          '<svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + esc(c.icon) + '"/></svg></span></span>',
+        /* 2026-11-07 第四轮第 2 节：折扣类最前面换成 PC / 任天堂 / 主机
+           三个入口卡，24 个站不动；原来的「看本周史低」小条一并去掉。 */
+        CAT_WEEK: c.id === 'deals' ? weekCardsHtml(root + 'week/') : '',
+        /* 2026-11-21 B 包：分类页机种格也撤了。站长原话「FC SFC 那几个按钮是模拟器不是游戏内容，
+           普通玩家根本不会进去，或者进去不知道做什么」。首页机种格早在 11-09 就撤过，
+           这次把「掌机复古」分类页顶部这最后一处也去掉。consoleTilesHtml() 与 consoles.json 保留，
+           因为 /start/ 新手页仍按机种分段（check.cjs 的机种段落断言验的是它，不受影响）。 */
+      CAT_CONSOLE_TILES: '',
+        CAT_SUBS: catSubFilterHtml(c, list) + gamePlayLinks,
         CAT_SITES: sitesGridHtml(list, c, root),
         CAT_TOOLS_BLOCK: relTools.length ? catRelBlock('cat-tools', '相关工具',
           '<div class="mini-grid">\n      ' + relTools.map(function (t) {
-            return '<a class="mini-tile px-frame sel" href="' + root + 'tools/' + t.id + '/">' +
+            return '<a class="mini-tile px-frame sel" href="' + root + toolRootHref(t) + '">' +
               '<span class="px-orb px-orb--sm orb--' + t.orb + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + t.icon + '"/></svg></span>' +
               '<span class="ui">' + esc(t.short) + '</span></a>';
           }).join('\n      ') + '\n    </div>') : '',
@@ -1125,11 +2576,18 @@
           '<div class="post-list post-list--compact">\n      ' +
           relPosts.map(function (p) { return postCard(p, root); }).join('\n      ') +
           '\n    </div>') : '',
-        AD_CAT: adSlot('cat-intro')
+        AD_CAT: adSlot('cat-intro'),
+        /* 2026-11-21 深夜（站长 m12254 选 A）：分类页大标题下显示 intro。
+           以前 intro 只被下面 desc 当兜底，而 SEO_META.cats 四个类目都写了 desc，
+           所以四个分类页的介绍文字从来没渲染过（改它等于白改）。现在真正显示出来。
+           四段已压到 50 字以内（categories.json）。为空时输出空串，不留空 <p>。 */
+        CAT_INTRO: intro
+          ? '    <p class="page-hero__intro">' + esc(intro) + '</p>\n'
+          : ''
       }, 'c/' + c.id + '/index.html', {
         cat: c.id,
-        title: c.name + '导航 · ' + C.siteName,
-        desc: String(intro).slice(0, 80),
+        title: (SEO_META.cats[c.id] && SEO_META.cats[c.id].title) || (c.name + '导航 · ' + C.siteName),
+        desc: (SEO_META.cats[c.id] && SEO_META.cats[c.id].desc) || String(intro).slice(0, 80),
         extraHead: crumbJsonLd([
           { name: '首页', url: C.domain + '/' }, { name: c.name, url: C.domain + urlPath('c/' + c.id + '/index.html') }
         ])
@@ -1147,13 +2605,14 @@
       if (cur < total) h += '<a class="px-btn px-frame" href="' + root + base + 'page/' + (cur + 1) + '/">下一页 ›</a>';
       return h;
     }
+    /* 文章分类筛选条。2026-11-12（P1-0b）：站长定了固定 3 类
+       （热门资讯 / 教学类 / 史低类），「史低类一周一期」，现在还是 0 篇——
+       所以 0 篇的类也照常出现，只是标 0，不再像 2026-11-03 那样直接藏掉。 */
     function filterRow(activeCat, root) {
-      var h = '<a class="chip ' + (!activeCat ? 'chip--teal' : '') + '" href="' + root + 'blog/">全部</a>';
+      var h = '<a class="chip ' + (!activeCat ? 'chip--teal' : '') + '" href="' + root + 'blog/">全部 ' +
+        '<span class="ui">' + posts.length + '</span></a>';
       C.postCategories.forEach(function (c) {
         var n = posts.filter(function (p) { return p.cat === c.id; }).length;
-        /* 2026-11-03：0 篇的分类不再出现在筛选条里。
-           原来「游戏推荐 0」这种空分类每页都挂一个，看着像没做完。 */
-        if (!n && activeCat !== c.id) return;
         h += '<a class="chip ' + (activeCat === c.id ? 'chip--teal' : 'chip--yellow') + '" href="' + root + 'blog/c/' + c.id + '/">' + esc(c.name) + ' <span class="ui">' + n + '</span></a>';
       });
       return h;
@@ -1169,8 +2628,10 @@
            传进来的 crumbs 又以「首页」开头，结果页面变成「首页 › 首页 › 文章」。
            这里统一把开头那个「首页」去掉，模板只管后面几段。 */
         var crumbList = opts.crumbs.filter(function (c, i) { return !(i === 0 && c.name === '首页'); });
+        /* 2026-11-22 17:05：最后一段就是页面大标题，不再在面包屑里重复 */
+        crumbList = crumbList.slice(0, -1);
         var crumb = crumbList.map(function (c, i) {
-          var last = i === crumbList.length - 1;
+          var last = false; /* 留下的都是上级，全部写成链接 */
           if (last) return '<span aria-current="page">' + esc(c.name) + '</span>';
           return '<a href="' + root + c.href + '">' + esc(c.name) + '</a>';
         }).join(' <span aria-hidden="true">›</span> ');
@@ -1179,23 +2640,24 @@
           LIST_CRUMB: crumb,
           POST_COUNT: String(list.length),
           LIST_FILTER: filterRow(opts.cat, root),
-          POST_ITEMS: chunk.map(function (p) { return postCard(p, root); }).join('\n') || '<p class="spec-note">这个分类下还没有文章。</p>',
+          /* 2026-11-22（存档槽）：分类 / 标签页也用存档槽；每页第一条是默认选中态 */
+          POST_ITEMS: chunk.map(function (p, i) { return saveSlot(p, root, { first: i === 0, isNew: p === posts[0] }); }).join('\n') || '<p class="spec-note">这个分类下还没有文章。</p>',
           PAGER: pagerHtml(pg, totalPages, opts.base, root)
         }, path, {
-          title: opts.title + ' · ' + C.siteName,
+          /* 2026-11-22：seoTitle 有值就用它（已含关键词），没有才回落到「名字 · 站点名」 */
+          title: (opts.seoTitle || opts.title) + ' · ' + C.siteName,
           desc: opts.desc,
+          /* 文章分类 / 标签页都属于文章区：顶栏只能亮「文章」，不能回退到第一个站点类目。 */
+          cat: 'blog',
           noindex: opts.noindex || false,
           extraHead: crumbJsonLd(opts.ld)
         });
       }
     }
 
-    emitList({
-      list: posts, base: 'blog/', cat: '', title: '文章',
-      crumbs: [{ name: '首页', href: 'index.html' }, { name: '文章' }],
-      desc: listDesc('存档点的', posts),
-      ld: [{ name: '首页', url: C.domain + '/' }, { name: '文章', url: C.domain + '/blog/' }]
-    });
+    /* 2026-11-05 第二轮第 18 条：文章首页改成分区排版，由上面的 blogIndex() 生成，
+       这里不再走旧的列表页模板（否则会把 blog/index.html 覆盖回旧的「一长列」）。 */
+
 
     /* 列表页的 description：至少说清「多少篇、最近写了什么」，
        别只丢一个分类名（10 个字），搜索结果里等于没写。 */
@@ -1208,10 +2670,12 @@
 
     C.postCategories.forEach(function (pc) {
       var list = posts.filter(function (p) { return p.cat === pc.id; });
+        var pcSeo = POST_CAT_SEO[pc.id];
       emitList({
         list: list, base: 'blog/c/' + pc.id + '/', cat: pc.id, title: pc.name,
         crumbs: [{ name: '首页', href: 'index.html' }, { name: '文章', href: 'blog/' }, { name: pc.name }],
-        desc: listDesc('「' + pc.name + '」分类的', list),
+        seoTitle: pcSeo ? pcSeo.t : '',
+        desc: (pcSeo && pcSeo.d) || listDesc('「' + pc.name + '」分类的', list),
         /* 2026-11-03：只有 0–1 篇的文章分类页是薄页，别让搜索引擎收。 */
         noindex: list.length < 2,
         ld: [{ name: '首页', url: C.domain + '/' }, { name: '文章', url: C.domain + '/blog/' }, { name: pc.name, url: C.domain + '/blog/c/' + pc.id + '/' }]
@@ -1223,28 +2687,110 @@
     Object.keys(tagSlugs).sort().forEach(function (slug) {
       var t = tagSlugs[slug];
       var thin = t.list.length < 2;
+        var tagSeo = TAG_SEO[slug];
       emitList({
         list: t.list, base: 'blog/tag/' + slug + '/', cat: '', title: '标签：' + t.name,
         crumbs: [{ name: '首页', href: 'index.html' }, { name: '文章', href: 'blog/' }, { name: t.name }],
-        desc: listDesc('标签「' + t.name + '」下的', t.list),
+        seoTitle: tagSeo ? ('「' + t.name + '」' + tagSeo.t) : '',
+        desc: (tagSeo && tagSeo.d) || listDesc('标签「' + t.name + '」下的', t.list),
         noindex: thin,
         ld: [{ name: '首页', url: C.domain + '/' }, { name: '文章', url: C.domain + '/blog/' }, { name: t.name, url: C.domain + '/blog/tag/' + slug + '/' }]
       });
     });
 
+    /* ============ 文章正文图片尺寸（2026-11-21，SEO A2） ============
+       图片不写 width/height，浏览器要等下载完才知道多高，正文会往下跳（CLS）。
+       markdown 里写尺寸太啰嗦、也容易和真图对不上，所以构建时把
+       content/blog/images/ 下每张图的真实尺寸读出来，传给 md.js 渲染时补上。
+       只认 PNG / WebP / JPEG 三种（站里就这三种），读不出就是 null，不瞎猜。 */
+    function imgPixels(buf) {
+      if (!buf || buf.length < 24) return null;
+      /* 图片进来是 Uint8Array（build.cjs 用 fs.readFileSync 读成 Uint8Array），
+         没有 Buffer 的 readUIntXX 方法，这里自己按字节拼，别依赖 Node 的 Buffer。 */
+      var u8 = function (i) { return buf[i] & 0xFF; };
+      var be16 = function (i) { return (u8(i) << 8) | u8(i + 1); };
+      var be32 = function (i) { return ((u8(i) << 24) >>> 0) + ((u8(i + 1) << 16) | (u8(i + 2) << 8) | u8(i + 3)); };
+      var le16 = function (i) { return u8(i) | (u8(i + 1) << 8); };
+      var le24 = function (i) { return u8(i) | (u8(i + 1) << 8) | (u8(i + 2) << 16); };
+      var le32 = function (i) { return (u8(i) | (u8(i + 1) << 8) | (u8(i + 2) << 16)) + ((u8(i + 3) << 24) >>> 0); };
+      var ascii = function (a, b) {
+        var s = '';
+        for (var i = a; i < b && i < buf.length; i++) s += String.fromCharCode(u8(i));
+        return s;
+      };
+      /* PNG：89 50 4E 47，IHDR 的宽高在 16..24 */
+      if (u8(0) === 0x89 && u8(1) === 0x50 && u8(2) === 0x4E && u8(3) === 0x47) {
+        return [be32(16), be32(20)];
+      }
+      /* WebP：RIFF....WEBP，三种块格式 */
+      if (ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WEBP') {
+        var fmt = ascii(12, 16);
+        if (fmt === 'VP8 ') {
+          return [le16(26) & 0x3FFF, le16(28) & 0x3FFF];
+        }
+        if (fmt === 'VP8L') {
+          var b = le32(21);
+          return [(b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1];
+        }
+        if (fmt === 'VP8X') {
+          return [le24(24) + 1, le24(27) + 1];
+        }
+        return null;
+      }
+      /* JPEG：扫 SOFn 段 */
+      if (u8(0) === 0xFF && u8(1) === 0xD8) {
+        var i = 2;
+        while (i + 9 < buf.length) {
+          if (u8(i) !== 0xFF) { i++; continue; }
+          var mk = u8(i + 1);
+          if (mk === 0xD8 || mk === 0xD9 || (mk >= 0xD0 && mk <= 0xD7) || mk === 0xFF) { i += 2; continue; }
+          var seg = be16(i + 2);
+          if (mk >= 0xC0 && mk <= 0xCF && mk !== 0xC4 && mk !== 0xC8 && mk !== 0xCC) {
+            return [be16(i + 7), be16(i + 5)];
+          }
+          i += 2 + seg;
+        }
+        return null;
+      }
+      return null;
+    }
+    var IMG_SIZE = {};
+    Object.keys(file).forEach(function (p) {
+      if (!/^content\/blog\/images\//.test(p)) return;
+      if (!isBin(file[p])) return;
+      var px = imgPixels(file[p]);
+      if (px && px[0] > 0 && px[1] > 0) {
+        IMG_SIZE[p.replace(/^content\/blog\/images\//, '')] = px;
+      }
+    });
+    /* 有图读不出尺寸就报出来：不是错，但说明这张图不会带宽高（多半是格式不认识） */
+    Object.keys(file).forEach(function (p) {
+      if (!/^content\/blog\/images\//.test(p)) return;
+      if (!isBin(file[p])) return;
+      if (!IMG_SIZE[p.replace(/^content\/blog\/images\//, '')]) {
+        rep.warnings.push('读不出尺寸，正文里不会带 width/height：' + p);
+      }
+    });
     /* ============ 文章页 ============ */
     posts.forEach(function (p, idx) {
       var root = '../../';
-      var isNews = p.cat === 'news' || p.cat === 'site';
+      /* 2026-11-12（P1-0b）：文章分类并成 3 类，site 并入教学类（guide）。
+         资讯类仍然不许塞推广框。 */
+      var isNews = p.cat === 'news';
       var bodyMd = p.md;
-      if (isNews && /```products/.test(bodyMd)) {
-        rep.errors.push('文章「' + p.title + '」是 ' + p.catName + ' 分类，不允许放推广框（```products）。请删掉，或改到其他分类。');
+      /* 2026-11-22 17:15（站长）：news 改名「硬件观察」，以后也放配置单，
+         取消「不许放推广框」和「评价性用词」两条限制。isNews 变量保留不再使用。 */
+      var body = MD.toHtml(bodyMd, { imagePrefix: '../../assets/posts-images/', products: p.ads, imgSize: IMG_SIZE });
+      /* 目录直接取 Markdown 渲染后的 h2 与 id：锚点和正文永远一致，关脚本也能跳转。
+         标题仅去掉行内标签，不另造 slug；短文的空状态由模板与样式处理。 */
+      var toc = [], tocMatch;
+      var tocRe = /<h2\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g;
+      while ((tocMatch = tocRe.exec(body))) {
+        var tocText = tocMatch[2].replace(/<[^>]+>/g, '')
+          .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+          .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ');
+        toc.push({ id: tocMatch[1], text: tocText });
       }
-      if (p.cat === 'news') {
-        var bad = ['最强', '吊打', '推荐购买', '值得买', '必买'].filter(function (w) { return String(p.md).indexOf(w) > -1; });
-        if (bad.length) rep.warnings.push('新机资讯「' + p.title + '」里出现了评价性用词：' + bad.join('、') + '。新机资讯只写客观信息。');
-      }
-      var body = MD.toHtml(bodyMd, { imagePrefix: '../../assets/posts-images/', products: p.ads && !isNews });
       var mins = readingMinutes(bodyMd);
       var cover = p.cover ? ('../../assets/posts-images/' + p.cover.replace(/^images\//, '')) : ('../../assets/img/covers/' + p.cat + '.png');
       var rel = relatedPosts(p, 3);
@@ -1254,28 +2800,48 @@
           '<span class="px-orb px-orb--sm orb--' + c.orb + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + c.icon + '"/></svg></span>' +
           '<span class="ui">' + esc(c.name) + '导航</span></a>';
       }).join('');
-      var ld = { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, dateModified: p.date, image: [C.domain + cover.replace(/^\.\.\/\.\.\//, '/')], author: { '@type': 'Organization', name: C.siteName }, publisher: { '@type': 'Organization', name: C.siteName }, mainEntityOfPage: C.domain + '/blog/' + p.slug + '/' };
+      /* 2026-11-24（站长）：不公开作者署名，结构化数据也不再输出 author。 */
+      var ld = { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, dateModified: postMod(p), image: [C.domain + cover.replace(/^\.\.\/\.\.\//, '/')], publisher: { '@type': 'Organization', name: C.siteName }, mainEntityOfPage: C.domain + '/blog/' + p.slug + '/' };
       page('post', {
         POST_TITLE: esc(p.title),
         POST_CAT: p.cat, POST_CAT_NAME: esc(p.catName),
         POST_DATE: esc(p.date),
         POST_MINS: String(mins),
-        POST_TAGS: p.tags.map(function (t) { return '<a href="' + root + 'blog/tag/' + t.slug + '/">#' + esc(t.name) + '</a>'; }).join(' ') || '—',
+        POST_SLOT: slotInfo(p).no,
+        /* 2026-11-22 17:05（站长：标题附近小字太多）：和分类同名的标签不再显示（分类已在面包屑里）；
+           一个标签都不剩时连前面的分隔点一起省掉。 */
+        POST_TAGS: (function () {
+          var tl = p.tags.filter(function (t) { return t.name !== p.catName; });
+          if (!tl.length) return '';
+          return '<span class="dot" aria-hidden="true">·</span>' + tl.map(function (t) { return '<a href="' + root + 'blog/tag/' + t.slug + '/">#' + esc(t.name) + '</a>'; }).join(' ');
+        })(),
         POST_COVER: cover,
+        POST_LAYOUT_CLASS: p.layout === 'compact' ? ' post--compact' : '',
         POST_BODY: body,
+        POST_TOC_COUNT: String(toc.length),
+        POST_TOC: toc.length ? '<ol class="post-toc__list">' + toc.map(function (h, n) {
+          return '<li><a href="#' + esc(h.id) + '" data-toc-link><span class="post-toc__no ui">' +
+            (n < 9 ? '0' : '') + (n + 1) + '</span><span>' + esc(h.text) + '</span></a></li>';
+        }).join('') + '</ol>' : '<p class="post-toc__empty ui">本文没有分节标题，可直接阅读。</p>',
         POST_AD: (p.ads && p.cat !== 'site') ? adSlot('post-end') : '',
         POST_NAV: (function () {
           var older = posts[idx + 1], newer = posts[idx - 1], h = '';
-          if (newer) h += '<a class="px-frame sel" href="' + root + 'blog/' + newer.slug + '/"><span class="dir">‹ 上一篇</span><span class="to">' + esc(newer.title) + '</span></a>';
-          if (older) h += '<a class="px-frame sel" href="' + root + 'blog/' + older.slug + '/"><span class="dir">下一篇 ›</span><span class="to">' + esc(older.title) + '</span></a>';
+          /* 2026-11-22（存档槽）：左边放更早的存档、右边放更新的存档，和编号顺序一致 */
+          if (older) h += '<a class="px-frame sel page-nav__older" href="' + root + 'blog/' + older.slug + '/"><span class="dir">◀ 存档 ' + slotInfo(older).no + '</span><span class="to">' + esc(older.title) + '</span></a>';
+          if (newer) h += '<a class="px-frame sel page-nav__newer" href="' + root + 'blog/' + newer.slug + '/"><span class="dir">存档 ' + slotInfo(newer).no + ' ▶</span><span class="to">' + esc(newer.title) + '</span></a>';
           return h;
         })(),
         POST_RELATED: rel.map(function (q) { return postCard(q, root, { noSummary: true }); }).join('\n') || '<p class="spec-note">还没有相关文章。</p>',
         POST_LINKS: catLinks + '<a class="mini-tile px-frame sel" href="' + root + 'tools/"><span class="px-orb px-orb--sm orb--mint"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-calc"/></svg></span><span class="ui">全部工具</span></a>'
       }, 'blog/' + p.slug + '/index.html', {
+        /* 2026-11-12（P1-1 收尾）：文章页亮「文章」，不亮第一个分类 */
+        cat: 'blog',
         title: p.title + ' · ' + C.siteName,
         desc: p.summary || C.description.slice(0, 80),
         ogTitle: p.title, ogType: 'article',
+        /* 2026-11-21（SEO A3）：og:image 用这篇文章自己的封面。
+           以前全站共用一张 og-default.png，分享到微信/微博只显示通用图。 */
+        ogImage: C.domain + cover.replace(/^\.\.\/\.\.\//, '/'),
         extraHead: '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>' +
           crumbJsonLd([
             { name: '首页', url: C.domain + '/' }, { name: '文章', url: C.domain + '/blog/' },
@@ -1305,6 +2871,8 @@
         PAGE_BODY: MD.toHtml(parsed.body),
         PAGE_CONTACT: contact
       }, pg.slug + '/index.html', {
+        /* 2026-11-12（P1-1 收尾）：附属页不属于任何分类，顶栏一个都不亮 */
+        cat: '__none__',
         title: (parsed.meta.title || pg.title) + ' · ' + C.siteName,
         desc: parsed.meta.summary || (C.siteName + ' · ' + pg.title),
         extraHead: crumbJsonLd([{ name: '首页', url: C.domain + '/' }, { name: parsed.meta.title || pg.title, url: C.domain + '/' + pg.slug + '/' }])
@@ -1312,40 +2880,99 @@
     });
 
     /* ============ 工具 ============ */
-    var toolCards = TOOLS.map(function (t) {
+    /* 2026-11-15：图鉴现在是注册表第 6 个工具，但它的入口卡仍用这张专用大卡
+       （简介是 dexBriefShort() 的短句，避免逐代只数被 4 行截断）。
+       所以下面生成普通工具卡时要跳过 standalone 项，不然 /tools/ 会出现两张图鉴卡。 */
+    var dexEntryCard = DEX_LIST.length
+      ? '<a class="tool-card tool-card--big px-frame sel" href="../dex/">' +
+        '<span class="px-orb orb--coral"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-book"/></svg></span>' +
+        '<span class="tool-card__body"><span class="tool-card__title">宝可梦图鉴</span>' +
+        '<span class="tool-card__desc">' + dexBriefShort() + '：属性、种族值、特性、进化链、招式表，每只一个独立页面。</span>' +
+        '<span class="tool-card__go" aria-hidden="true">打开 ›</span></span></a>'
+      : '';
+    var toolCards = ordinaryTools().map(function (t) {
       return '<a class="tool-card tool-card--big px-frame sel" href="../tools/' + t.id + '/">' +
         '<span class="px-orb orb--' + t.orb + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + t.icon + '"/></svg></span>' +
         '<span class="tool-card__body"><span class="tool-card__title">' + esc(t.title) + '</span>' +
         '<span class="tool-card__desc">' + esc(t.desc) + '</span>' +
         '<span class="tool-card__go" aria-hidden="true">打开 ›</span></span></a>';
     }).join('\n');
-    page('tools', { TOOL_CARDS: toolCards }, 'tools/index.html', {
-      title: '装机工具 · ' + C.siteName,
-      desc: '装机预算分配、配置单生成、电源功耗估算、掌机对比、硬件天梯、屏幕计算，全部本地运行。',
-      extraHead: crumbJsonLd([{ name: '首页', url: C.domain + '/' }, { name: '工具', url: C.domain + '/tools/' }])
+    /* 2026-11-05（MUSE 第 4 节）：站外专业工具 10 条，本站不重做，点了直接过去 */
+    var proCards = PRO_TOOLS.map(function (p) {
+      return '<a class="tool-card tool-card--mini px-frame sel" href="' + esc(p.url) + '" target="_blank" rel="noopener nofollow">' +
+        '<span class="px-orb px-orb--sm orb--sky"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-bag"/></svg></span>' +
+        '<span class="tool-card__body"><span class="tool-card__title">' + esc(p.name) + '</span>' +
+        '<span class="tool-card__desc">' + esc(p.desc || '') + '</span></span>' +
+        '<span class="tool-card__go" aria-hidden="true">去看 ↗</span></a>';
+    }).join('\n');
+
+    page('tools', { TOOL_CARDS: dexEntryCard + toolCards, PRO_CARDS: proCards }, 'tools/index.html', {
+      cat: '__none__',
+      /* 2026-11-09 21:00：原来叫「装机工具」，和顶栏的 hardware 类目同名，
+         搜进来的人以为这一页只讲装机。这一页其实是六个工具的总入口。 */
+      title: '站内工具 - 装机向导、掌机数据库与屏幕手柄测试 · ' + C.siteName,
+      desc: '六个站长自己写的小工具：装机向导算配置单与电源瓦数、' + HH_N + ' 台掌机参数对比、'
+        + 'PPI 与点距计算、手柄与键盘鼠标测试、宝可梦图鉴。全部在浏览器里跑，数据不上传。',
     });
 
-    var hwScript = '<script>window.HW_DATA=' + JSON.stringify(HW) + ';window.HH_DATA=' + JSON.stringify(HH) + ';</script>';
-    TOOLS.forEach(function (t) {
+    /* 2026-11-23：内联数据按需注入。
+       以前 hwScript 是「HW_DATA 和 HH_DATA 一股脑塞进每个工具页」，
+       而实测五个用得上数据的页面里，handheld.js 只要 HH_DATA、
+       装机向导那六个脚本只要 HW_DATA、key/pad/screen 两个都不要。
+       一份 231,552 B 乘五页 = 1,157,760 B，其中 926,208 B（904 KB）是白塞的：
+       /tools/key/ /tools/pad/ /tools/screen/ 各背 231 KB 死在首屏前，
+       掌机页白背 HW_DATA 27 KB，装机向导页白背 HH_DATA 204 KB。
+       现在从页面自己引的脚本反查用得上哪个，再决定塞什么。
+       注意：反查的是 src/js/tools/*.js 原文里有没有 HW_DATA / HH_DATA 字样，
+       以后新脚本换了变量名要同步这条，check.cjs 有一条断言盯着三页不许再出现。 */
+    function toolDataScript(tpl) {
+      var names = [];
+      String(tpl).replace(/assets\/js\/tools\/([a-z0-9-]+)\.js/g, function (m, n) { names.push(n); return m; });
+      var needHW = false, needHH = false;
+      names.forEach(function (n) {
+        var js = text('src/js/tools/' + n + '.js');
+        if (js == null) return;
+        if (js.indexOf('HW_DATA') > -1) needHW = true;
+        if (js.indexOf('HH_DATA') > -1) needHH = true;
+      });
+      var parts = [];
+      if (needHW) parts.push('window.HW_DATA=' + JSON.stringify(HW) + ';');
+      if (needHH) parts.push('window.HH_DATA=' + JSON.stringify(HH) + ';');
+      return parts.length ? '<script>' + parts.join('') + '</script>' : '';
+    }
+    /* 2026-11-15：图鉴是 standalone，页面在 /dex/（由图鉴段单独生成），
+       这里只给有 src/tools/<id>.html 的普通工具出页，避免生成空的 /tools/dex/。 */
+    ordinaryTools().forEach(function (t) {
       var bodyTpl = text('src/tools/' + t.id + '.html');
       if (bodyTpl == null) { rep.warnings.push('缺少工具页面片段 src/tools/' + t.id + '.html，工具「' + t.title + '」没有生成。'); return; }
+
+      /* 2026-11-23：片段里的静态资源补 ?v=。
+         以前只有 CSS 与 base.html 的 site.js 带版本号，src/tools/*.html 里的
+         <script src="../../assets/js/tools/handheld.js"> 是裸的 —— 改了工具脚本，
+         浏览器按 nginx 的 max-age=43200 读 12 小时缓存里的旧文件。
+         在唯一出口统一补，避免十几个标签逐个改、以后加工具又漏。 */
+      bodyTpl = String(bodyTpl).replace(
+        /(\.\.\/\.\.\/assets\/(?:js|css|fonts|img)\/[A-Za-z0-9._\/-]+?\.(?:js|css|woff2|png|jpe?g|webp|svg))(?=["'])/g,
+        function (m) { return m.indexOf('?v=') > -1 ? m : m + '?v=' + VERSION; }
+      );
       var relTools = TOOLS.filter(function (x) { return x.id !== t.id; }).slice(0, 3).map(function (x) {
-        return '<a class="mini-tile px-frame sel" href="../' + x.id + '/">' +
+        return '<a class="mini-tile px-frame sel" href="' + toolPeerHref(x) + '">' +
           '<span class="px-orb px-orb--sm orb--' + x.orb + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + x.icon + '"/></svg></span>' +
           '<span class="ui">' + esc(x.short) + '</span></a>';
       }).join('');
       page('tool', {
         TOOL_TITLE: esc(t.title),
         TOOL_KICKER: t.kicker,
-        TOOL_DESC: esc(t.desc),
+        TOOL_DESC: esc(t.intro || t.desc),
         TOOL_BODY: render(bodyTpl, { ROOT: '../../' }),
         TOOL_NOTE: esc(t.note),
         TOOL_RELATED: relTools + '<a class="mini-tile px-frame sel" href="../../c/hardware/"><span class="px-orb px-orb--sm orb--sky"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-bag"/></svg></span><span class="ui">装机导航</span></a>',
         AD_TOOL: adSlot('tool-below')
       }, 'tools/' + t.id + '/index.html', {
-        title: t.title + ' · ' + C.siteName,
+        cat: '__none__',
+        title: SEO_META.tools[t.id] || (t.title + ' · ' + C.siteName),
         desc: t.desc,
-        extraBody: (t.id === 'budget' || t.id === 'build' || t.id === 'psu' || t.id === 'tier') ? hwScript : (t.id === 'handheld' ? hwScript : hwScript),
+        extraBody: toolDataScript(bodyTpl),
         extraHead: crumbJsonLd([{ name: '首页', url: C.domain + '/' }, { name: '工具', url: C.domain + '/tools/' }, { name: t.title, url: C.domain + '/tools/' + t.id + '/' }])
       });
     });
@@ -1382,12 +3009,19 @@
           esc(String(C.domain).replace(/\/+$/, '') + '/' + target.replace(/index\.html$/, '')) + '">';
       }
 
+      /* 旧工具链接的参数要带过去：JS 立刻 replace 到「新地址 + 原 hash」，
+         关掉 JS 时 meta refresh 延迟 2 秒再跳（让上面的脚本先跑完）。 */
+      var keepHash = KEEP_HASH_REDIRECTS.indexOf(fromPath) >= 0;
+      var hashJs = keepHash
+        ? '<script>(function(){var u=' + JSON.stringify(href) +
+          ';location.replace(u+(location.hash||""));})();</script>'
+        : '';
       out(fromPath + '/index.html',
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">' +
-        '<meta http-equiv="refresh" content="0; url=' + esc(href) + '">' +
+        '<meta http-equiv="refresh" content="' + (keepHash ? '2' : '0') + '; url=' + esc(href) + '">' +
         canon +
         '<meta name="robots" content="noindex">' +
-        '<title>页面已移动</title></head><body>' +
+        '<title>页面已移动</title>' + hashJs + '</head><body>' +
         '<p>这个地址已经换成 <a href="' + esc(href) + '">新的地址</a>，正在跳转…</p></body></html>');
     });
 
@@ -1403,21 +3037,760 @@
     out('robots.txt', 'User-agent: *\n' + (C.live ? 'Allow: /\n' : 'Disallow: /\n') +
       (domain ? '\nSitemap: ' + domain + '/sitemap.xml\n' : ''));
 
+    /* 2026-11-19：IndexNow 验证文件。
+       必应官方现已明确推荐 IndexNow 胜过 URL Submission API（后者可能被弃用），
+       IndexNow 没有每日提交额度限制，可以一次推完整站。
+       规矩：key 必须能从站点根目录直接访问到，文件名 = key、内容 = key（纯文本）。
+       这个 key 是专门生成的随机串，**不是**必应站长后台给的 API key ——
+       那个 key 能改站长后台数据，绝不能公开在网站上。 */
+    var INDEXNOW_KEY = '98ad25623517694158bdac6a239f8524';
+    out(INDEXNOW_KEY + '.txt', INDEXNOW_KEY);
+
+    /* 2026-11-07 第四轮第 2 节：/week/ 从原来的空表改成三页汇总——
+       上面三张大卡（PC / 任天堂 / 主机），下面写清怎么读这三张表；
+       旧的「本周清单表」只在 data/week-deals.json 真有行时才输出，空表（8 行空格子）不再露出来；
+       没有真行时只留四个商店入口，点进去自己看。
+       2026-11-13 站长拍板（改版 v5）：只剩 PC 一页，任天堂折扣以后写成文章 —— 文案同步改。 */
+    var hasWeekRows = weekList.some(function (r) { return r.name || r.price || r.url; });
+    page('week', {
+      WEEK_BODY: dealNavHtml('', '') +
+        '<p class="deal-sec__note">PC 看 Epic 免费领与 Steam 史低；' +
+        '任天堂的折扣写成了文章，收在<a href="../blog/c/deals/index.html">好价情报</a>；PS / Xbox 暂时不做。' +
+        '</p>' +
+        '<p class="deal-updated">' + (hasWeekRows
+          ? '价格更新于 ' + dealUpdatedText() + ' · 本周 ' + weekList.filter(function (r) { return r.name; }).length + ' 条'
+          : '价格：待更新') + '</p>' +
+        (hasWeekRows
+          ? weekDealsHtml()
+          : '<section class="week-deals" aria-label="本周清单">' +
+            '<p class="week-deals__empty">这周暂无价格数据，表先空着。想买游戏可以先去「游戏史低」看实时价格。</p>' +
+            '<p class="spec-note"><a href="../c/deals/index.html">去「游戏史低」看实时价格</a>。</p>' +
+            '</section>')
+    }, 'week/index.html', {
+      cat: 'deals',
+      title: '本周史低 - Steam 与 Epic 折扣清单一页看完 · ' + C.siteName,
+      desc: '本周正在打折的游戏，按 ' + DEAL_LIVE.map(function (d) { return d.tab; }).join(' / ')
+        + ' 分开列：免费领取、历史低价、第三方商店激活码，含折后价与折扣截止日期，价格以各商店页面为准。',
+      extraHead: crumbJsonLd([
+        { name: '首页', url: C.domain + '/' }, { name: '本周史低', url: C.domain + '/week/' }
+      ])
+    });
+
+    /* 史低清单页：2026-11-13 站长拍板（改版 v5）后只剩 /week/pc/ 一页。
+       共用 src/templates/deals.html，正文由 dealPageBody() 生成。 */
+    DEAL_PAGES.forEach(function (d) {
+      page('deals', {
+        DEAL_NAME: esc(d.tab),
+        DEAL_KICKER: esc(d.kicker),
+        DEAL_TITLE: esc(d.title),
+        DEAL_INTRO: esc(d.intro),
+        DEAL_UPDATED: esc(DEALS.updated || today()),
+        DEAL_STATUS: dealStatusText(d),
+        DEAL_BODY: dealPageBody(d)
+      }, 'week/' + d.slug + '/index.html', {
+        cat: 'deals',
+        title: d.seoTitle || (d.title + ' · ' + C.siteName),
+        desc: d.seoDesc || d.intro,
+        extraHead: crumbJsonLd([
+          { name: '首页', url: C.domain + '/' },
+          { name: '本周史低', url: C.domain + '/week/' },
+          { name: d.tab, url: C.domain + '/week/' + d.slug + '/' }
+        ]),
+        extraBody: d.slug === 'pc' ? '<script src="' + rootFor('week/pc/index.html') + 'assets/js/deals.js?v=' + VERSION + '" defer></script>' : ''
+      });
+    });
+
+    /* ============ 宝可梦图鉴 /dex/（2026-11-11） ============
+       数据在「工具」那节之前就读好了，这里负责出页面。
+       页面全部静态生成：关掉脚本也能看到全部收录的宝可梦和每只的完整内容。
+       招式按站长 2026-11-11 的决定走「方案 A」：只列数值，不编效果说明
+       （PokéAPI 的 effect_entries 没有中文，只有英文，编不出来）。
+
+       2026-11-11 15:50 站长同意「方案 A」后加多世代：每一代一套列表页 + 详情页，
+       目录 /dex/（GEN 1）、/dex/gen2/、/dex/gen3/ …… 并列，各自独立分页、独立翻页，
+       跨代进化（伊布 → 太阳伊布）按 id 反查真正所在的世代给链接。 */
+    if (DEX_LIST.length) {
+      var DEX_META = readJson('data/dex/meta.json', {});
+      var DEX_REF_TYPES = readJson('data/dex/ref/types.json', {});
+      var DEX_BY_ID = {};
+      DEX_LIST.forEach(function (d) { DEX_BY_ID[d.id] = d; });
+
+      /* 全国编号补到至少 3 位，但四位编号（No.1000-1025）不能被截断。
+         slice(-3) 会把 1000 变成 000，导致详情页目录 / 进化链链接 / sitemap 全错。 */
+      function pad3(n) { return String(n).padStart(3, '0'); }
+      function pad4(n) { return String(n).padStart(4, '0'); }
+      function dexTypeTag(en, zh) {
+        return '<span class="dex-type" data-t="' + esc(en) + '">' + esc(zh || en) + '</span>';
+      }
+      var DEX_CLASS = { 'physical': '物理', 'special': '特殊', 'status': '变化' };
+      /* 进化主条件只保留了一个 version_group。这里把实际数据用到的版本组翻成中文，
+         「参考版本」仅说明该条记录的出处，不宣称这个条件是唯一版本。 */
+      var DEX_VERSION_GROUPS = {
+        'red-blue': '红／蓝',
+        'gold-silver': '金／银',
+        'ruby-sapphire': '红宝石／蓝宝石',
+        'diamond-pearl': '钻石／珍珠',
+        'black-white': '黑／白',
+        'x-y': 'X／Y',
+        'sun-moon': '太阳／月亮',
+        'ultra-sun-ultra-moon': '究极之日／究极之月',
+        'lets-go-pikachu-lets-go-eevee': "Let's Go 皮卡丘／Let's Go 伊布",
+        'sword-shield': '剑／盾',
+        'the-isle-of-armor': '剑／盾 铠之孤岛',
+        'scarlet-violet': '朱／紫',
+        'the-teal-mask': '朱／紫 碧之假面',
+        'the-indigo-disk': '朱／紫 蓝之圆盘',
+        'legends-arceus': '传说 阿尔宙斯'
+      };
+      var DEX_TYPE_ORDER = ['normal', 'fire', 'water', 'electric', 'grass', 'ice',
+        'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost',
+        'dragon', 'dark', 'steel', 'fairy'];
+
+      /* 属性中文名（取自 data/dex/pokemon/*.json 的 types[].zh，全 18 属性统一口径） */
+      var DEX_TYPE_ZH = {
+        normal: '一般', fire: '火', water: '水', electric: '电', grass: '草', ice: '冰',
+        fighting: '格斗', poison: '毒', ground: '地面', flying: '飞行', psychic: '超能力',
+        bug: '虫', rock: '岩石', ghost: '幽灵', dragon: '龙', dark: '恶', steel: '钢', fairy: '妖精'
+      };
+
+      /* 跨代搜索专用轻量索引：只带卡片需要的字段，不混进全站 search-index.json。
+         无关键词 / 属性时仍直接显示当前世代的静态 HTML；一旦激活筛选才按需加载本文件。
+         URL 用 dex/... 开头的站内相对路径，列表页再拼自己的 ROOT，九代目录深度都兼容。 */
+      var DEX_SEARCH_INDEX = DEX_LIST.map(function (d) {
+        return {
+          i: d.id,
+          n: d.name_zh || d.name_en || ('No.' + d.id),
+          e: d.name_en || '',
+          g: d.gen,
+          t: (d.types || []).map(function (t) { return t.en; }),
+          u: dexDir(d.gen) + pad3(d.id) + '/'
+        };
+      });
+      var DEX_SEARCH_JSON = JSON.stringify(DEX_SEARCH_INDEX);
+      var DEX_SEARCH_VERSION = hashStr(DEX_SEARCH_JSON).toString(36);
+      if (DEX_SEARCH_JSON.length > 180 * 1024) {
+        rep.warnings.push('dex-search.json 有 ' + Math.round(DEX_SEARCH_JSON.length / 1024) +
+          'KB，超过 180KB 预算；请缩减字段，别把完整物种数据塞进搜索索引。');
+      }
+      out('assets/data/dex-search.json', DEX_SEARCH_JSON);
+      /* 属性相克倍率表（攻击属性 → 防守属性），第六世代起（妖精加入）官方规则。
+         只列非 1 的项，其余默认 1；0 = 免疫，2 = 效果绝佳，0.5 = 效果不佳。
+         这是固定规则，写死一次即可，无需联网或抓数据。 */
+      var DEX_CHART = {
+        normal:  { rock: 0.5, ghost: 0, steel: 0.5 },
+        fire:    { fire: 0.5, water: 0.5, grass: 2, ice: 2, bug: 2, rock: 0.5, dragon: 0.5, steel: 2 },
+        water:   { fire: 2, water: 0.5, grass: 0.5, ground: 2, rock: 2, dragon: 0.5 },
+        electric:{ water: 2, electric: 0.5, grass: 0.5, ground: 0, flying: 2, dragon: 0.5 },
+        grass:   { fire: 0.5, water: 2, grass: 0.5, poison: 0.5, ground: 2, flying: 0.5,
+                   bug: 0.5, rock: 2, dragon: 0.5, steel: 0.5 },
+        ice:     { fire: 0.5, water: 0.5, grass: 2, ice: 0.5, ground: 2, flying: 2, dragon: 2, steel: 0.5 },
+        fighting:{ normal: 2, ice: 2, poison: 0.5, flying: 0.5, psychic: 0.5, bug: 0.5,
+                   rock: 2, ghost: 0, dark: 2, steel: 2, fairy: 0.5 },
+        poison:  { grass: 2, poison: 0.5, ground: 0.5, rock: 0.5, ghost: 0.5, steel: 0, fairy: 2 },
+        ground:  { fire: 2, electric: 2, grass: 0.5, poison: 2, flying: 0, bug: 0.5, rock: 2, steel: 2 },
+        flying:  { electric: 0.5, grass: 2, fighting: 2, bug: 2, rock: 0.5, steel: 0.5 },
+        psychic: { fighting: 2, poison: 2, psychic: 0.5, dark: 0, steel: 0.5 },
+        bug:     { fire: 0.5, grass: 2, fighting: 0.5, poison: 0.5, flying: 0.5, psychic: 2,
+                   ghost: 0.5, dark: 2, steel: 0.5, fairy: 0.5 },
+        rock:    { fire: 2, ice: 2, fighting: 0.5, ground: 0.5, flying: 2, bug: 2, steel: 0.5 },
+        ghost:   { normal: 0, psychic: 2, ghost: 2, dark: 0.5 },
+        dragon:  { dragon: 2, steel: 0.5, fairy: 0 },
+        dark:    { fighting: 0.5, psychic: 2, ghost: 2, dark: 0.5, fairy: 0.5 },
+        steel:   { fire: 0.5, water: 0.5, electric: 0.5, ice: 2, rock: 2, steel: 0.5, fairy: 2 },
+        fairy:   { fire: 0.5, fighting: 2, poison: 0.5, dragon: 2, dark: 2, steel: 0.5 }
+      };
+      /* 按这只的属性算出弱点(×2)/抗性(×½)/免疫(×0)。
+         双属性时把该攻击属性对每个属性的倍率相乘（如草/毒怕火：草受火 2 × 毒受火 1 = 2）。 */
+      function dexDefense(d) {
+        var groups = { weak: [], resist: [], immune: [] };
+        DEX_TYPE_ORDER.forEach(function (atk) {
+          var mult = 1;
+          d.types.forEach(function (def) {
+            var row = DEX_CHART[atk] || {};
+            var m = row[def.en];
+            mult *= (m == null ? 1 : m);
+          });
+          if (mult === 0) groups.immune.push({ atk: atk, mult: mult });
+          else if (mult > 1) groups.weak.push({ atk: atk, mult: mult });
+          else if (mult < 1) groups.resist.push({ atk: atk, mult: mult });
+        });
+        function fmt(m) {
+          return m === 0.25 ? '×1/4' : m === 0.5 ? '×½' : m === 4 ? '×4' :
+                 m === 2 ? '×2' : m === 1 ? '×1' : '×' + m;
+        }
+        function line(label, cls, arr) {
+          if (!arr.length) {
+            return '          <div class="dex-chart__row"><span class="dex-chart__k dex-chart__k--' +
+              cls + '">' + label + '</span><span class="dex-chart__v ui">—</span></div>';
+          }
+          var tags = arr.map(function (x) {
+            return '<span class="dex-chart__item">' + dexTypeTag(x.atk, DEX_TYPE_ZH[x.atk]) +
+              '<b class="dex-chart__m">' + fmt(x.mult) + '</b></span>';
+          }).join('');
+          return '          <div class="dex-chart__row"><span class="dex-chart__k dex-chart__k--' +
+            cls + '">' + label + '</span><span class="dex-chart__v">' + tags + '</span></div>';
+        }
+        return [
+          line('弱点', 'weak', groups.weak),
+          line('抗性', 'resist', groups.resist),
+          line('免疫', 'immune', groups.immune)
+        ].join('\n');
+      }
+
+      /* ---- 详情页各区块 ---- */
+      function dexFacts(d) {
+        var rows = [];
+        function row(k, v) { rows.push('            <dt>' + k + '</dt><dd>' + v + '</dd>'); }
+        row('分类', esc(d.genus_zh || '—'));
+        row('身高', (d.height_dm / 10).toFixed(1) + ' m');
+        row('体重', (d.weight_hg / 10).toFixed(1) + ' kg');
+        row('捕获率', d.capture_rate == null ? '—' : String(d.capture_rate));
+        row('基础经验', d.base_exp == null ? '—' : String(d.base_exp));
+        row('引入世代', '第 ' + d.gen + ' 世代');
+        if (d.is_legendary) row('标记', '传说的宝可梦');
+        if (d.is_mythical) row('标记', '幻之宝可梦');
+        return rows.join('\n');
+      }
+
+      function dexStats(d) {
+        /* 用 grid 而不是 table：表格里给最后列写百分比宽度，剩下那截永远空着
+           （实测 PC 上进度条只铺到 65% 就断了）。grid 的 1fr 一定吃满剩余宽度。 */
+        var out = d.stats.map(function (st) {
+          var pct = Math.max(3, Math.min(100, Math.round(st.base / 160 * 100)));
+          return '          <div class="dex-stat"><span class="dex-stat__k">' + esc(st.zh || st.en) +
+            '</span><span class="dex-stat__v">' + st.base +
+            '</span><span class="dex-stat__bar"><i style="width:' + pct + '%"></i></span></div>';
+        });
+        out.push('          <div class="dex-stat dex-stat--total"><span class="dex-stat__k">合计</span>' +
+          '<span class="dex-stat__v">' + d.stats_total + '</span><span></span></div>');
+        return out.join('\n');
+      }
+
+      function dexAbilities(d) {
+        return d.abilities.map(function (a) {
+          return '          <li><b>' + esc(a.zh || a.en) + '</b>' +
+            (a.hidden ? '<span class="tag">隐藏特性</span>' : '') +
+            (a.effect_zh ? '<span class="dex-ability__effect">' + esc(a.effect_zh) + '</span>' : '') +
+            '</li>';
+        }).join('\n');
+      }
+
+      /* 节点下面那一行小字：这次站长要的「怎么进化」。
+         站长 2026-11-11：「我看到没有记录如何进化？」——原来只写「道具」「亲密度」，
+         看不出是哪个道具、白天还是夜晚、亲密度要多少。 */
+      function dexEvoCond(n) {
+        /* 当前这只自己也要写条件：站长问的「怎么进化」十有八九问的就是打开的这一只。
+           原来这里 `if (n.id === curId) return ''` 把主角自己跳过了，
+           脱壳忍者那种页面就只剩「土居忍士 → 脱壳忍者」两个方块，中间什么都没写。 */
+        var txt = n.evo_zh || '';
+        if (!txt) return '';
+        var vg = n.evo_full && n.evo_full.version_group;
+        var scope = vg ? (DEX_VERSION_GROUPS[vg] || '版本未标注') : '版本未标注';
+        /* 版本组只表示这条主条件的资料来源，不代表它只在该版本生效。
+           替代条件改为图下可展开列表，手机和键盘都能看到，不再只藏在 title。 */
+        return '<em class="dex-evo__cond">' + esc(txt) +
+          '<span class="dex-evo__version">参考版本：' + esc(scope) + '</span></em>';
+      }
+
+      function dexEvoNode(n, curId, root, alts) {
+        if (n.evo_alt && n.evo_alt.length && !alts.some(function (x) { return x.id === n.id; })) {
+          alts.push(n);
+        }
+        /* 2026-11-11 多世代：链接目标按 id 反查这一只真正收在哪一代的目录里，
+           不然 196 太阳伊布会指到 /dex/196/（GEN 2 在 /dex/gen2/196/）。
+           有没有资格给链接，只看有没有数据文件（in_scope 是抓取时按文件算的，
+           本轮新抓的世代会把老文件里的 in_scope 更新过来，见 dex_fetch.py --fix-chains）。 */
+        var tgt = DEX_BY_ID[n.id];
+        var cls = 'dex-evo__node' +
+          (n.id === curId ? ' dex-evo__node--cur' : '') +
+          (tgt ? '' : ' dex-evo__node--off');
+        /* 精灵图单独下过（圈外的 37 只也下了），所以能画就画 */
+        var hasPng = !!get('src/img/dex/' + pad4(n.id) + '.png');
+        var inner = (hasPng
+          ? '<img src="' + root + 'assets/img/dex/' + pad4(n.id) + '.png" width="56" height="56" alt="" loading="lazy">'
+          : '') + '<span>' + esc(n.zh || n.en) + '</span>' + dexEvoCond(n, curId);
+        if (!tgt) return '<span class="' + cls + '">' + inner + '</span>';
+        return '<a class="' + cls + '" href="' + root + dexDir(tgt.gen) + pad3(n.id) + '/">' +
+          inner + '</a>';
+      }
+
+      /* 只画「根 → 当前这只」这条线，同族的其它分支另起一行挂个小列表。
+         伊布那种一条根分八叉的链，硬画成一排箭头会糊成一团。 */
+      function dexEvo(d, root) {
+        if (!d.evolution) return '        <p class="spec-note">这只没有进化链。</p>';
+        var tree = d.evolution.tree, path = null, alts = [];
+        (function dfs(node, acc) {
+          var cur = acc.concat([node]);
+          if (node.id === d.id) { path = cur; return true; }
+          for (var i = 0; i < node.evolves_to.length; i++) {
+            if (dfs(node.evolves_to[i], cur)) return true;
+          }
+          return false;
+        })(tree, []);
+        if (!path) path = [tree];
+        /* 单节点链 = 这只不会进化（肯泰罗、袋兽这些），画一个孤零零的块没意义 */
+        if (path.length === 1 && !(path[0].evolves_to || []).length) {
+          return '        <p class="spec-note">这只不会进化。</p>';
+        }
+
+        /* 2026-11-14 站长改选「方案 D · 完整链」：单线进化链一律从根画到顶。
+           原来只画到「当前这只」，001 根形态就一个孤块、002 中间形态两段 +
+           一行「进一步进化」，390 手机上右侧还空 101px。现在沿唯一孩子一路
+           延伸到链顶：001/002/003 都呈现 001→002→003 三段等分铺满，当前形态
+           照旧高亮；到顶后 kids 为空，「进一步进化」那行自然不再生成。
+           「每个节点恰好 1 个孩子」是硬条件：伊布这种 8 分支根形态必须保持
+           单块 + 8 个分支行，否则 8 个方块会被铺成一排糊掉。 */
+        var guard = 0, tail = path[path.length - 1];
+        while (tail.evolves_to && tail.evolves_to.length === 1 && guard++ < 20) {
+          tail = tail.evolves_to[0];
+          path = path.concat([tail]);
+        }
+
+        /* 2026-11-28（P2-1）：ul 只允许 li 作为直接子元素。
+           每个 li 是一个进化步骤，箭头紧跟节点；单节点链加 is-single，
+           桌面布局据此保持原来的 96px 小方块，不再依赖 :only-child。 */
+        var parts = path.map(function (n, i) {
+          var arrow = i < path.length - 1
+            ? '<span class="dex-evo__arrow" aria-hidden="true">→</span>'
+            : '';
+          return '<li class="dex-evo__item' +
+            (path.length === 1 ? ' dex-evo__item--single' : '') + '">' +
+            dexEvoNode(n, d.id, root, alts) + arrow + '</li>';
+        });
+
+        var html = '        <ul class="dex-evo">\n          ' + parts.join('\n          ') + '\n        </ul>';
+
+        /* 当前这只还能往下进化的话，把下一阶也列出来 —— 伊布这种是根节点，
+           只画「根→当前」等于什么都没画，8 个进化形态全藏在数据里。 */
+        var last = path[path.length - 1];
+        var kids = last.evolves_to || [];
+        if (kids.length) {
+          html += '\n        <p class="dex-evo__sib"><span class="ui">进一步进化：</span>' +
+            kids.map(function (c) {
+              return '<span class="dex-evo__step">' +
+                '<span class="dex-evo__arrow">→</span>' +
+                dexEvoNode(c, d.id, root, alts) + '</span>';
+            }).join(' ') + '</p>';
+        }
+
+        /* 同族其它分支：当前这只还有一个爹，爹又生了别的孩子（飞天螳螂 / 巨钳螳螂） */
+        var parent = null;
+        (function find(node) {
+          if (node.evolves_to.some(function (c) { return c.id === d.id; })) { parent = node; return true; }
+          return node.evolves_to.some(find);
+        })(tree);
+        if (parent && parent.evolves_to.length > 1) {
+          var sib = parent.evolves_to.filter(function (c) { return c.id !== d.id; });
+          html += '\n        <p class="dex-evo__sib"><span class="ui">同族其它分支：</span>' +
+            '<span class="dex-evo__step"><span class="dex-evo__arrow">←</span>' + dexEvoNode(parent, d.id, root, alts) + '</span>' +
+            sib.map(function (c) {
+              return '<span class="dex-evo__step"><span class="dex-evo__arrow">→</span>' +
+                dexEvoNode(c, d.id, root, alts) + '</span>';
+            }).join(' ') + '</p>';
+        }
+        if (alts.length) {
+          var altCount = alts.reduce(function (sum, n) {
+            return sum + (n.evo_alt_n || n.evo_alt.length);
+          }, 0);
+          html += '\n        <details class="dex-evo__alts"><summary>其他版本条件（' + altCount + '）</summary>' +
+            '<ul>' + alts.map(function (n) {
+              var total = n.evo_alt_n || n.evo_alt.length;
+              var missing = total > n.evo_alt.length
+                ? '<span class="dex-evo__missing">另有 ' + (total - n.evo_alt.length) + ' 种条件未收录</span>'
+                : '';
+              return '<li><b>' + esc(n.zh || n.en) + '：</b>' + esc(n.evo_alt.join('；')) + missing + '</li>';
+            }).join('') + '</ul>' +
+            '<p>这些条件来自其他版本组；当前数据未保留每条条件对应的具体版本，不据此判断某个版本能否进化。</p>' +
+            '</details>';
+        }
+        return html;
+      }
+
+      function dexMoveTable(rows, label) {
+        if (!rows.length) return '';
+        var head = '<thead><tr><th scope="col">等级</th><th scope="col">招式</th><th scope="col">属性</th><th scope="col">分类</th>' +
+          '<th scope="col">威力</th><th scope="col">命中</th><th scope="col">PP</th></tr></thead>';
+        var body = rows.map(function (m) {
+          var name = m.zh || m.en;
+          var type = m.type_zh || m.type || '—';
+          var cls = DEX_CLASS[m.class] || '—';
+          return '<tr data-dex-move-row data-move-name="' + esc(name) + '" data-move-en="' + esc(m.en || '') + '"' +
+            ' data-move-type="' + esc(type) + '" data-move-class="' + esc(m.class || '') + '"' +
+            ' data-level="' + esc(m.level == null ? '' : m.level) + '"' +
+            ' data-power="' + esc(m.power == null ? '' : m.power) + '"' +
+            ' data-accuracy="' + esc(m.accuracy == null ? '' : m.accuracy) + '"' +
+            ' data-pp="' + esc(m.pp == null ? '' : m.pp) + '">' +
+            '<td class="num">' + (m.level == null ? '—' : m.level) + '</td>' +
+            '<td>' + esc(name) + '</td>' +
+            '<td>' + dexTypeTag(m.type, m.type_zh) + '</td>' +
+            '<td>' + cls + '</td>' +
+            '<td class="num">' + (m.power == null ? '—' : m.power) + '</td>' +
+            '<td class="num">' + (m.accuracy == null ? '—' : m.accuracy) + '</td>' +
+            '<td class="num">' + (m.pp == null ? '—' : m.pp) + '</td></tr>';
+        }).join('\n');
+        /* 无脚本时保留完整七列表格，窄屏由外层区域横向滚动；脚本运行后才切换为手机卡片。
+           区域可聚焦，键盘用户也能用方向键滚动，不会像 display:none 列那样丢掉数据。 */
+        return '<div class="dex-moves-table-wrap" role="region" aria-label="' + esc(label + '完整招式表，可横向滚动') + '" tabindex="0">' +
+          '<table class="dex-moves"><caption class="sr-only">' + esc(label + '，共 ' + rows.length + ' 个招式') + '</caption>' +
+          head + '<tbody>\n' + body + '\n</tbody></table></div>';
+      }
+
+      function dexMoveGroup(rows, label, method) {
+        var attrs = 'class="dex-moves-group" data-dex-move-group data-move-method="' + method + '" data-label="' + esc(label) + '"';
+        var count = '<span data-dex-group-count>' + rows.length + '</span>';
+        var table = dexMoveTable(rows, label);
+        if (method === 'level-up') {
+          return '<section ' + attrs + '><h3 class="dex-moves-group__title">' + esc(label) +
+            '（' + count + '）</h3>' + table + '</section>';
+        }
+        return '<details ' + attrs + '><summary>' + esc(label) + '（' + count + '）</summary>' + table + '</details>';
+      }
+
+      function dexMoves(d) {
+        if (!d.moves.length) return '        <p class="spec-note">没有可学招式的记录。</p>';
+        var g = { 'level-up': [], egg: [], tutor: [], machine: [], other: [] };
+        d.moves.forEach(function (m) {
+          (Object.prototype.hasOwnProperty.call(g, m.method) ? g[m.method] : g.other).push(m);
+        });
+
+        /* 控件默认隐藏，dex.js 成功建立桌面表 / 手机卡配对后才显示。
+           关脚本或脚本失败时，完整表格仍可阅读和横滑，不把静态内容绑在交互上。 */
+        var html = '<div class="dex-moves-panel" data-dex-moves data-total="' + d.moves.length + '">' +
+          '<div class="dex-moves-tools" id="dex-moves-tools" role="group" aria-label="搜索、筛选和排序招式" aria-describedby="dex-moves-status" hidden>' +
+          '<div class="dex-moves-tools__search"><label for="dex-move-q">搜索招式</label>' +
+          '<input id="dex-move-q" type="search" placeholder="名称、英文名或属性" autocomplete="off" aria-controls="dex-moves-groups"></div>' +
+          '<div><label for="dex-move-class">分类</label><select id="dex-move-class" aria-controls="dex-moves-groups">' +
+          '<option value="all">全部分类</option><option value="physical">物理</option><option value="special">特殊</option><option value="status">变化</option></select></div>' +
+          '<div><label for="dex-move-sort">排序</label><select id="dex-move-sort" aria-controls="dex-moves-groups">' +
+          '<option value="default">数据顺序</option><option value="level">等级从低到高</option><option value="power">威力从高到低</option>' +
+          '<option value="accuracy">命中从高到低</option><option value="pp">PP 从多到少</option></select></div>' +
+          '<button class="dex-moves-tools__clear" type="button" data-dex-moves-clear disabled>清除</button>' +
+          '</div>' +
+          '<p class="dex-moves-status" id="dex-moves-status" role="status" aria-live="polite" aria-atomic="true">共 ' + d.moves.length + ' 个招式</p>' +
+          '<p class="dex-moves-empty" id="dex-moves-empty" hidden>没有符合条件的招式，请换个关键词或清除筛选。</p>' +
+          '<div class="dex-moves-groups" id="dex-moves-groups">';
+
+        if (g['level-up'].length) html += '\n        ' + dexMoveGroup(g['level-up'], '升级招式', 'level-up');
+        else html += '\n        <p class="spec-note">这只没有升级招式。</p>';
+
+        [['machine', '招式学习器'], ['egg', '蛋招式'], ['tutor', '教学招式'], ['other', '其他招式']].forEach(function (x) {
+          if (!g[x[0]].length) return;
+          html += '\n        ' + dexMoveGroup(g[x[0]], x[1], x[0]);
+        });
+        return html + '\n        </div></div>';
+      }
+
+      /* ---- 列表页 ---- */
+      function dexCell(d, root) {
+        var kw = (d.name_zh + ' ' + d.name_en + ' ' + pad3(d.id)).toLowerCase();
+        var ts = d.types.map(function (t) { return t.en; }).join(',');
+        return '          <li data-name="' + esc(kw) + '" data-label="' + esc(d.name_zh) + '" data-en="' + esc(d.name_en) + '"' +
+          ' data-id="' + d.id + '" data-gen="' + d.gen + '" data-types="' + esc(ts) + '">' +
+          '<a class="dex-cell" href="' + pad3(d.id) + '/">' +
+          '<span class="dex-cell__no">No.' + pad3(d.id) + '</span>' +
+          '<img class="dex-cell__img" src="' + root + 'assets/img/dex/' + pad4(d.id) + '.png" ' +
+          'width="72" height="72" alt="" loading="lazy">' +
+          '<span class="dex-cell__name">' + esc(d.name_zh) + '</span>' +
+          '<span class="dex-cell__types">' +
+          d.types.map(function (t) { return dexTypeTag(t.en, t.zh); }).join('') +
+          '</span></a>' +
+          '<button class="dex-fav" type="button" data-dex-fav="' + d.id + '" aria-pressed="false"' +
+          ' aria-label="收藏 ' + esc(d.name_zh) + '" title="收藏 ' + esc(d.name_zh) + '" hidden>☆</button></li>';
+      }
+
+      /* 2026-11-11：原来按编号每 32 只折一个 <details>，站长说「精灵下拉很长」。
+         现在整份平铺，翻页交给列表页脚本（每页 = 列数 × 行数）；关掉脚本不分页，全部可见。
+         多世代后每人一份清单，只出自己那一代的。 */
+      function dexCells(list, root) {
+        return list.map(function (d) { return dexCell(d, root); }).join('\n');
+      }
+
+      /* 世代选择：已收录的给链接（各自目录），没抓的占位不链接，避免死链。
+         名单在 data/dex/generations.json，以后抓新世代只要把 status 改成 live。 */
+      function dexGens(curGen, root) {
+        return (Object.keys(DEX_GEN_INFO).map(Number).sort(function (a, b) { return a - b; }))
+          .map(function (g) {
+            var info = DEX_GEN_INFO[g];
+            var n = (DEX_BY_GEN[g] || []).length;
+            var isLive = info.status === 'live' && n > 0 && DEX_LIVE_GENS.indexOf(g) >= 0;
+            var inner = '<span class="dex-gen__no">GEN ' + g + '</span>' +
+              '<span class="dex-gen__region">' + esc(info.region || '') + '</span>' +
+              '<span class="dex-gen__n">' + (isLive ? n + ' 只' : '待补') + '</span>';
+            if (!isLive) {
+              return '            <span class="dex-gen is-todo" title="第 ' + g + ' 世代还没收录">' +
+                inner + '</span>';
+            }
+            var href = g === curGen ? './' : root + dexDir(g);
+            return '            <a class="dex-gen is-live"' +
+              (g === curGen ? ' aria-current="page"' : '') +
+              ' href="' + href + '" title="第 ' + g + ' 世代 · ' + n + ' 只">' + inner + '</a>';
+          }).join('\n');
+      }
+
+      /* 面包屑：GEN 1 只到「宝可梦图鉴」，2 代起多一层地区名。
+         详情页要能一路退回自己那一代的列表，不能都指 /dex/。 */
+      function dexCrumb(gen, root, region, isList) {
+        if (isList) {
+          /* GEN 1 的列表页就是「宝可梦图鉴」本身，当前项由这里出 */
+          /* 2026-11-22 17:05：面包屑不再写当前页（就是下面的大标题），只留上级 */
+          if (gen === 1) return '';
+          return ' <span aria-hidden="true">›</span> <a href="' + root + 'dex/">宝可梦图鉴</a>';
+        }
+        var up = '<a href="' + root + 'dex/">宝可梦图鉴</a>';
+        if (gen === 1) return up;
+        return up + ' <span aria-hidden="true">›</span> <a href="' + root + dexDir(gen) + '">' + esc(region) + '</a>';
+      }
+
+      /* ---- 机身外壳：列表页和 151 个详情页共用一份，改一处全站跟着变 ---- */
+      function pdexTop(brand) {
+        return '    <div class="pdex__step">\n' +
+          '      <span class="pdex__lens" aria-hidden="true"></span>\n' +
+          '      <span class="pdex__leds" aria-hidden="true"><i></i><i></i><i></i></span>\n' +
+          '      <span class="pdex__brand">POKéDEX <b>' + brand + '</b></span>\n' +
+          '    </div>';
+      }
+
+      /* 底部按键区（2026-11-11 站长实拍后重做，方案 F「真机还原」）。
+         原来的排布有 6 处硬伤（站长实拍放大逐条核对出来的）：
+           1) 「返回上一页」是个横向黑长方块，5 个 12px 汉字挤成一团 —— 真机没有长条键；
+           2) B 键是方块（58×42）—— GBA 的 A/B 是圆键；
+           3) 左边孤零零一个黑圆点 + 一条不明绿条，没有含义；
+           4) 右侧 4×4 蓝色键盘格太扎眼，饱和蓝压过红色机身 —— 真机那个位置是喇叭网；
+           5) 最右黄金圆点悬空，像误画的点；
+           6) 中间那行小字直接飘在红壳上，像网页说明。
+         现在照 GBA SP 重排：左十字键 / 中 START+SELECT 两颗小椭圆 / 右下 B（左下）
+         与返回（右上）斜排圆键 / 右边一片喇叭网，说明文字全部降成键下丝印。
+         这段是静态 HTML：关掉脚本，链接照样点得动。 */
+      function pdexPad(o) {
+        function arm(dir, href, label, isPage) {
+          var cls = 'pdex__arm pdex__arm--' + dir;
+          var glyph = dir === 'l' ? '←' : '→';
+          if (isPage) {
+            return '<button class="' + cls + '" type="button" data-dex-page="' +
+              (dir === 'l' ? 'prev' : 'next') + '" aria-label="' + esc(label) + '">' + glyph + '</button>';
+          }
+          if (!href) {
+            return '<span class="' + cls + ' is-off" aria-hidden="true">' + glyph + '</span>';
+          }
+          return '<a class="' + cls + '" href="' + href + '" aria-label="' + esc(label) + '">' + glyph + '</a>';
+        }
+        return '      <div class="pdex__pad" role="navigation" aria-label="' + esc(o.nav) + '">\n' +
+          '        <span class="pdex__grp pdex__grp--dpad">\n' +
+          '          <span class="pdex__dpad" role="group" aria-label="' + esc(o.dpad) + '">' +
+          arm('l', o.prev, o.prevLabel, o.isPage) + arm('r', o.next, o.nextLabel, o.isPage) + '</span>\n' +
+          '          <span class="pdex__silk">' + esc(o.silkDpad) + '</span>\n' +
+          '        </span>\n' +
+          '        <span class="pdex__grp pdex__grp--mid" aria-hidden="true">\n' +
+          '          <span class="pdex__mini">SELECT</span>\n' +
+          '          <span class="pdex__mini pdex__mini--sta">START</span>\n' +
+          '        </span>\n' +
+          '        <span class="pdex__grp pdex__grp--ab">\n' +
+          '          <span class="pdex__col">\n' +
+          '            <a class="pdex__key pdex__key--b" href="' + o.back + '"' +
+          (o.backData ? ' ' + o.backData : '') +
+          ' aria-label="' + esc(o.backLabel) + '">B</a>\n' +
+          '            <span class="pdex__silk">回图鉴</span>\n' +
+          '          </span>\n' +
+          '          <span class="pdex__col">\n' +
+          '            <a class="pdex__key pdex__key--back" href="' + o.back + '" data-dex-back' +
+          ' aria-label="返回上一页" title="返回上一页">←</a>\n' +
+          '            <span class="pdex__silk">返回上一页</span>\n' +
+          '          </span>\n' +
+          '        </span>\n' +
+          '        <span class="pdex__kbd" aria-hidden="true">' + new Array(17).join('<i></i>') + '</span>\n' +
+          '      </div>\n' +
+          /* 脚本跟在按键后面，元素已经解析完；两个图鉴页共用这一段，不必在模板里各写一遍。
+             只在「来源是本站在内」时才历史后退，从搜索引擎直接进来的照 href 走图鉴首页。 */
+          '      <script>(function () {\n' +
+          '  var b = document.querySelector("[data-dex-back]");\n' +
+          '  if (!b) return;\n' +
+          '  b.addEventListener("click", function (e) {\n' +
+          '    var r = document.referrer || "";\n' +
+          '    if (history.length > 1 && r && r.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); }\n' +
+          '  });\n' +
+          '})();</script>';
+      }
+
+      /* 属性筛选一旦启用就是跨九代搜索，因此固定展示全 18 类。
+         GEN 1 也会出现钢 / 恶 / 妖精，这不是空按钮：点它会检索后面世代。 */
+      function dexFilterBtns() {
+        return DEX_TYPE_ORDER.map(function (k) {
+          return '        <button type="button" data-type="' + k + '" aria-pressed="false">' +
+            esc(DEX_TYPE_ZH[k] || k) + '</button>';
+        }).join('\n');
+      }
+
+      /* extraHead 是一次性拼进 <head> 的，里面再写 {{ROOT}} 不会被二次替换，
+         所以这里按页面实际层级算好纯相对路径（三层深的 gen2 详情页是 ../../../）。 */
+      function dexHead(p) {
+        return '<link rel="stylesheet" href="' + rootFor(p) + 'assets/css/dex.css?v=' + VERSION + '">';
+      }
+
+      DEX_LIVE_GENS.forEach(function (gen) {
+        var list = DEX_BY_GEN[gen];
+        var region = dexRegion(gen);
+        var dir = dexDir(gen);
+        var listPath = dir + 'index.html';
+        var listRoot = rootFor(listPath);
+
+        page('dexlist', {
+          DEX_GEN: gen,
+          DEX_REGION: esc(region),
+          DEX_COUNT: list.length,
+          DEX_DATE: esc(DEX_META.fetched_at || '—'),
+          DEX_SEARCH_HREF: '#dex-q',
+          DEX_INDEX_VERSION: DEX_SEARCH_VERSION,
+          DEX_TYPE_ZH_JSON: JSON.stringify(DEX_TYPE_ZH),
+          /* 标题区右栏的卡带编号：取自 generations.json 的 range，9 张列表页各不同 */
+          DEX_RANGE: esc(String((DEX_GEN_INFO[gen] || {}).range || '')),
+          DEX_CRUMB: dexCrumb(gen, listRoot, region, true),
+          DEX_FILTER_BTNS: dexFilterBtns(),
+          DEX_CELLS: dexCells(list, listRoot),
+          DEX_GENS: dexGens(gen, listRoot),
+          PDEX_TOP: pdexTop('GEN ' + gen),
+          PDEX_PAD: pdexPad({
+            nav: '图鉴翻页 / 返回',
+            dpad: '上一页 / 下一页',
+            isPage: true,
+            /* 站长 2026-11-11：B 键要回「图鉴首页」，不是回站内工具页。
+               列表页本身就是这一代的图鉴首页，所以这里指 ./（第一页），
+               脚本会拦截点击、清掉筛选和搜索再回第一页，不刷新整页。 */
+            back: './',
+            backData: 'data-dex-home',
+            backLabel: '回到图鉴首页',
+            silkDpad: '翻页'
+          })
+        }, listPath, {
+          /* 图鉴是站内工具，不属于任何分类：顶栏不预亮页签（P1-1） */
+          cat: '__none__',
+          title: '宝可梦图鉴 · ' + region + ' ' + list.length + ' 只 · ' + C.siteName,
+          desc: '站点版宝可梦图鉴，' + region + ' ' + list.length + ' 只：属性、种族值、特性、进化链、招式表，' +
+            '每只一个独立页面。第 ' + gen + ' 世代，全国编号 ' + (DEX_GEN_INFO[gen] || {}).range + '。数据来自 PokéAPI，图鉴说明部分取自神奇宝贝百科。',
+          extraHead: dexHead(listPath),
+          extraBody: '<script src="' + listRoot + 'assets/js/dex-local.js?v=' + VERSION + '" defer></script>',
+          bodyClass: 'page-dex',
+          /* 2026-11-20 站长拍板：图鉴只留 /dex/ 首页（= 第一世代列表页）可收录，
+             另外 8 个世代列表页 + 1025 只详情页全部 noindex, follow 且不进 sitemap。
+             理由：图鉴 1034 条占 sitemap 96.6%，内容与全网几十个图鉴站重复、又没外链，
+             排不上去还稀释主题；把权重让给 36 个主页面。
+             用 follow 不用 nofollow：内链权重照样往下传，用户从搜索进来还能一路点下去。 */
+          noindex: gen !== 1,
+          /* 2026-11-22：图鉴不算 51LA 统计。1034 页，点几下就几万 PV，
+             后台真实访问量会被淹没。 */
+          noAnalytics: true
+        });
+        if (gen === 1) DEX_SITEMAP.push({ loc: '/' + dir, pri: '0.7' });
+
+        list.forEach(function (d, i) {
+          var p = dir + pad3(d.id) + '/index.html';
+          var root = rootFor(p);
+          var prev = list[i - 1], next = list[i + 1];
+          var nav = (prev
+            ? '<a href="../' + pad3(prev.id) + '/">‹ No.' + pad3(prev.id) + ' ' + esc(prev.name_zh) + '</a>'
+            : '<span class="is-off">已经是第一只</span>') +
+            (next
+              ? '<a href="../' + pad3(next.id) + '/">No.' + pad3(next.id) + ' ' + esc(next.name_zh) + ' ›</a>'
+              : '<span class="is-off">已经是最后一只</span>');
+
+          page('dex', {
+            DEX_NO: pad3(d.id),
+            DEX_IMG: pad4(d.id),
+            DEX_SEARCH_HREF: '../#dex-q',
+            DEX_CRUMB: dexCrumb(gen, root, region, false),
+            PDEX_TOP: pdexTop('No.' + pad3(d.id)),
+            PDEX_PAD: pdexPad({
+              nav: '上一只 / 下一只 / 回图鉴首页 / 返回上一页',
+              dpad: '上一只 / 下一只',
+              prev: prev ? '../' + pad3(prev.id) + '/' : '',
+              next: next ? '../' + pad3(next.id) + '/' : '',
+              prevLabel: prev ? '上一只：' + prev.name_zh : '已经是第一只',
+              nextLabel: next ? '下一只：' + next.name_zh : '已经是最后一只',
+              /* 回的是「这一代的图鉴首页」，不是统一的 /dex/ */
+              back: '../',
+              backLabel: '回到图鉴首页',
+              silkDpad: '上一只 / 下一只'
+            }),
+            DEX_NAME: esc(d.name_zh),
+            DEX_SUB: esc([d.name_en, d.name_ja, d.genus_zh].filter(Boolean).join(' · ')),
+            DEX_TYPES: d.types.map(function (t) { return dexTypeTag(t.en, t.zh); }).join(''),
+            DEX_ENTRY_JSON: esc(JSON.stringify({
+              i: d.id, n: d.name_zh, e: d.name_en || '', g: d.gen,
+              t: d.types.map(function (t) { return t.en; }), u: 'dex/' + pad3(d.id) + '/'
+            })),
+            DEX_FACTS: dexFacts(d),
+            DEX_FLAVOR: esc(d.flavor_zh[0] || '这只暂时没有中文图鉴说明。'),
+            DEX_STATS: dexStats(d),
+            DEX_ABILITIES: dexAbilities(d),
+            DEX_DEFENSE: dexDefense(d),
+            DEX_EVO: dexEvo(d, root),
+            DEX_MOVES: dexMoves(d),
+            DEX_NAV: '        ' + nav
+          }, p, {
+            cat: '__none__',
+            title: d.name_zh + '（No.' + pad3(d.id) + '）· 宝可梦图鉴 · ' + C.siteName,
+            desc: d.name_zh + '：' + d.types.map(function (t) { return t.zh; }).filter(Boolean).join('/') + '属性' +
+              (d.genus_zh ? '，' + d.genus_zh : '') +
+              '。种族值 ' + d.stats_total + '，' + d.abilities.map(function (a) { return a.zh; }).filter(Boolean).join('、') +
+              '。招式 ' + d.moves.length + ' 个。',
+            extraHead: dexHead(p),
+            extraBody: '<script src="' + root + 'assets/js/dex.js?v=' + VERSION + '" defer></script>' +
+              '<script src="' + root + 'assets/js/dex-local.js?v=' + VERSION + '" defer></script>',
+            bodyClass: 'page-dex',
+            ogType: 'article',
+            /* 同上：1025 只详情页全部 noindex, follow，且不进 sitemap。
+               站长 2026-11-20 拍板「只留 /dex/ 首页收录，其余 1033 页全 noindex」。 */
+            noindex: true,
+            /* 同上：图鉴详情页不进统计 */
+            noAnalytics: true
+          });
+        });
+      });
+
+    }
+    /* 2026-11-22：lastmod 按真实修改日期写，不再一律用出包当天。
+       文章 = 「更新」日期（没填用发布日期）；文章列表 / 分类 / 标签 = 其中最新一篇；
+       附属页 = 页面头部的「日期」。首页、类目页、史低、工具页每天有采集数据，仍用当天。 */
+    function postMod(p) { return (p.updated && p.updated > (p.date || '')) ? p.updated : (p.date || today()); }
+    function latestMod(list) {
+      var d = '';
+      (list || []).forEach(function (p) { var x = postMod(p); if (x > d) d = x; });
+      return d || today();
+    }
+    function pageMod(pg) {
+      var raw = get('pages/' + pg.file);
+      var d = raw == null ? '' : String(MD.parse(raw).meta.date || '');
+      return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : today();
+    }
     var urls = [{ loc: '/', mod: posts[0] ? posts[0].date : today(), pri: '1.0' }];
+    urls.push({ loc: '/week/', mod: today(), pri: '0.8' });
+    DEAL_LIVE.forEach(function (d) { urls.push({ loc: '/week/' + d.slug + '/', mod: today(), pri: '0.7' }); });
     cats.forEach(function (c) { if (V.sites.some(function (s) { return s.cat === c.id; })) urls.push({ loc: '/c/' + c.id + '/', mod: today(), pri: '0.8' }); });
-    PAGES.forEach(function (pg) { if (get('pages/' + pg.file) != null) urls.push({ loc: '/' + pg.slug + '/', mod: today(), pri: '0.4' }); });
-    urls.push({ loc: '/blog/', mod: posts[0] ? posts[0].date : today(), pri: '0.7' });
+    PAGES.forEach(function (pg) { if (get('pages/' + pg.file) != null) urls.push({ loc: '/' + pg.slug + '/', mod: pageMod(pg), pri: '0.4' }); });
+    urls.push({ loc: '/blog/', mod: latestMod(posts), pri: '0.7' });
     /* 新手页是首屏四条路线的主要落点，优先级排在分类页之后、工具之前 */
     urls.push({ loc: '/start/', mod: today(), pri: '0.7' });
     urls.push({ loc: '/tools/', mod: today(), pri: '0.6' });
+    /* 2026-11-17：AI 子站（/ai/）是独立静态目录，不参与 build，但它是本站的一级入口，
+       放在 sitemap 里让搜索引擎主动发现，而不是只靠首页那张卡被爬。 */
+    if ((C.quickLinks || []).some(function (q) {
+      return /\/ai\/?$/.test(String(q.url || ''));
+    })) {
+      urls.push({ loc: '/ai/', mod: today(), pri: '0.6' });
+    }
+    /* 宝可梦专区 /pokemon/：同人游戏导航一级入口 */
+    urls.push({ loc: '/pokemon/', mod: today(), pri: '0.6' });
+    /* 宝可梦图鉴：每一代的列表页 + 每只详情页（多世代后由 dex 段直接灌 loc） */
+    DEX_SITEMAP.forEach(function (u) {
+      urls.push({ loc: u.loc, mod: today(), pri: u.pri });
+    });
     C.postCategories.forEach(function (pc) {
-      if (posts.some(function (p) { return p.cat === pc.id; })) urls.push({ loc: '/blog/c/' + pc.id + '/', mod: today(), pri: '0.5' });
+      if (posts.filter(function (p) { return p.cat === pc.id; }).length >= 2) urls.push({ loc: '/blog/c/' + pc.id + '/', mod: latestMod(posts.filter(function (p) { return p.cat === pc.id; })), pri: '0.5' });
     });
     Object.keys(tagSlugs).forEach(function (slug) {
-      if (tagSlugs[slug].list.length >= 2) urls.push({ loc: '/blog/tag/' + slug + '/', mod: today(), pri: '0.4' });
+      if (tagSlugs[slug].list.length >= 2) urls.push({ loc: '/blog/tag/' + slug + '/', mod: latestMod(tagSlugs[slug].list), pri: '0.4' });
     });
-    posts.forEach(function (p) { urls.push({ loc: '/blog/' + p.slug + '/', mod: p.date || today(), pri: '0.6' }); });
-    TOOLS.forEach(function (t) { urls.push({ loc: '/tools/' + t.id + '/', mod: today(), pri: '0.5' }); });
+    posts.forEach(function (p) { urls.push({ loc: '/blog/' + p.slug + '/', mod: postMod(p), pri: '0.6' }); });
+    ordinaryTools().forEach(function (t) { urls.push({ loc: '/tools/' + t.id + '/', mod: today(), pri: '0.5' }); });
     out('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       urls.map(function (u) {
         return '  <url><loc>' + domain + u.loc + '</loc><lastmod>' + u.mod + '</lastmod><priority>' + u.pri + '</priority></url>';
@@ -1435,16 +3808,29 @@
       }).join('\n') + '\n</channel></rss>\n';
     out('rss.xml', rss);
 
-    /* 搜索索引：站点 + 文章 + 工具（不含站长自选） */
+    /* 搜索索引：站点库 + 日常休闲 + 便捷工具 + 文章 + 工具。 */
+    var indexSite = function (s, cat, internal) {
+      if (!s || !s.name || !s.url) return null;
+      var o = { n: s.name, u: s.url, c: cat, d: s.desc || '' };
+      if (s.owner_pick) o.p = 1;
+      if (internal) o.local = 1;
+      return o;
+    };
     var idx = {
-      /* p:1 = 第三方资源站，搜索结果里会标「第三方」（v1.3 R1） */
       sites: V.sites.map(function (s) {
-        var o = { n: s.name, u: s.url, c: s.cat, d: s.desc };
-        if (s.owner_pick) o.p = 1;
-        return o;
-      }),
+        return indexSite(s, s.cat, /^(?:\.\.?\/|\/|#)/.test(s.url));
+      }).filter(Boolean).concat(
+        ['film', 'music'].reduce(function (list, key) {
+          return list.concat((((C.leisure || {})[key]) || []).map(function (s) {
+            return indexSite(s, '日常休闲', /^(?:\.\.?\/|\/|#)/.test(s.url));
+          }));
+        }, []),
+        (C.quickLinks || []).map(function (s) {
+          return indexSite(s, '便捷工具', /^(?:\.\.?\/|\/|#)/.test(s.url));
+        })
+      ).filter(Boolean),
       posts: posts.map(function (p) { return { t: p.title, u: 'blog/' + p.slug + '/', s: p.summary, c: p.cat }; }),
-      tools: TOOLS.map(function (t) { return { t: t.title, u: 'tools/' + t.id + '/', d: t.desc }; })
+      tools: TOOLS.map(function (t) { return { t: t.title, u: toolRootHref(t), d: t.desc }; })
     };
     var idxJson = JSON.stringify(idx);
     if (idxJson.length > 30 * 1024) rep.warnings.push('search-index.json 有 ' + Math.round(idxJson.length / 1024) + 'KB，超过了 30KB 的预算，搜索会变慢。');
@@ -1459,19 +3845,38 @@
     copyText('src/css/components.css', 'assets/css/components.css');
     copyText('src/css/palettes.css', 'assets/css/palettes.css');
     copyText('src/css/site.css', 'assets/css/site.css');
+    /* 图鉴样式只在 /dex/ 页加载，不塞进全站 bundle */
+    copyText('src/css/dex.css', 'assets/css/dex.css');
+    /* 中文图鉴说明所用数据集的上游 MIT 许可全文，随静态包一起发布。 */
+    copyText('src/licenses/pokemon-dataset-zh-MIT.txt', 'licenses/pokemon-dataset-zh-MIT.txt');
     copyText('src/js/sfx.js', 'assets/js/sfx.js');
     copyText('src/js/site.js', 'assets/js/site.js');
-    TOOLS.forEach(function (t) {
+    copyText('src/js/deals.js', 'assets/js/deals.js');
+    copyText('src/js/dex.js', 'assets/js/dex.js');
+    copyText('src/js/dex-local.js', 'assets/js/dex-local.js');
+    ordinaryTools().forEach(function (t) {
       var js = text('src/js/tools/' + t.id + '.js');
       if (js == null) { rep.warnings.push('缺少 src/js/tools/' + t.id + '.js，工具页会是静态的。'); return; }
       out('assets/js/tools/' + t.id + '.js', js);
     });
+    /* 2026-11-09：budget / psu / tier 不再是独立工具 id，但它们的引擎脚本
+       和公共层、总控仍是 tools/build/ 这一页要加载的，显式列出来照常发布。 */
+    ['hw-common', 'wizard', 'checklist', 'budget', 'psu', 'tier'].forEach(function (name) {
+      var js = text('src/js/tools/' + name + '.js');
+      if (js == null) rep.warnings.push('缺少 src/js/tools/' + name + '.js，装机向导会缺一块。');
+      else out('assets/js/tools/' + name + '.js', js);
+    });
 
+    /* 2026-11-20：字体从 base64 内联改成独立文件。
+       原来把 137,848 B 的 woff2 转成 base64 塞进 font-face.css，虚胖到 183,943 B
+       （base64 比原始大 33%，而且这串字符 gzip 压不动，实测压完还有 139,316 B）。
+       它又是 <head> 里的同步样式表，等于首屏白等 139KB。
+       现在拆成 assets/fonts/fusion-pixel.woff2（浏览器能直接 gzip 不到 100KB 的量级、
+       也能被缓存单独命中），CSS 只留一行 url()，base.html 里再补一条 preload。 */
     var fontBytes = get('src/fonts/fusion-pixel-12px-zh_hans-subset.woff2');
     if (fontBytes) {
-      var b64 = base64(fontBytes);
-      out('assets/css/font-face.css', '@font-face{font-family:"FusionPixel";src:url(data:font/woff2;base64,' + b64 +
-        ') format("woff2");font-display:swap;font-weight:normal;font-style:normal;}\n');
+      outBin('assets/fonts/fusion-pixel.woff2', fontBytes);
+      out('assets/css/font-face.css', '@font-face{font-family:"FusionPixel";src:url("../fonts/fusion-pixel.woff2?v=' + VERSION + '") format("woff2");font-display:swap;font-weight:normal;font-style:normal;}\n');
     } else {
       rep.warnings.push('缺少字体文件 src/fonts/fusion-pixel-12px-zh_hans-subset.woff2，页面会退回系统字体。');
       out('assets/css/font-face.css', '');
@@ -1498,8 +3903,16 @@
           outBin('assets/site-icons/' + bid + '.png', file[p]);
           rep.icons.push({ file: p, fallback: true });
         }
-      } else if (/^posts\/images\//.test(p)) {
-        if (isBin(file[p])) outBin('assets/posts-images/' + p.replace(/^posts\/images\//, ''), file[p]);
+      } else if (/^content\/blog\/images\//.test(p)) {
+        /* 2026-11-05：文章配图搬到 content/blog/images/（MUSE 第 2 节），产物仍然落 assets/posts-images/ */
+        if (isBin(file[p])) outBin('assets/posts-images/' + p.replace(/^content\/blog\/images\//, ''), file[p]);
+      } else if (/^data\/deal-covers\//.test(p)) {
+        /* 2026-11-13 改版 v5：限免封面（banner300）由采集器 --write 时下载进 data/deal-covers/，
+           build 原样搬到 assets/deal-covers/ 供 /week/pc/ 顶部大卡引用。
+           只搬位图，非位图忽略；90 天保留由采集器负责，build 不删。 */
+        if (/\.(jpe?g|png|webp|gif)$/i.test(p) && isBin(file[p])) {
+          outBin('assets/deal-covers/' + p.split('/').pop(), file[p]);
+        }
       }
     });
 
@@ -1538,33 +3951,35 @@
     }
 
     /* ============ 第三方资源站（2026-11-03 起按 v1.3 第二节检查） ============
-       可以收录，但必须：只挂 platform / retro 的「更多资源」、排组末、带 nofollow、
-       不进四格、不标 sponsor、简介写明与本站无关、附近不放广告位。 */
-    var RES_DOMAINS = ['gamer520.com', 'danyoucangshu.xyz', 'youxi360.net'];
+       可以收录，但必须：排组末、带 nofollow、「与本站无关」徽标、不进四格、
+       不标 sponsor、简介写明是干什么的、附近不放广告位。
+       2026-11-21：站长要求把「游戏 360」「单游仓鼠」「上帝之右手」「耿库」
+       「中文 DOS 遊戲資料庫」这类带游戏文件下载的站按内容归类（复古合集 /
+       复古资讯），不再强制挤在「单机游戏 / 第三方资源」一组。
+       所以这里只保留「必须标 owner_pick」这一条——位置交给站长按内容定，
+       标记带来的安全行为（nofollow / 徽标 / 排组末 / 不进四格 / 一键隐藏）
+       一条没减。 */
+    var RES_DOMAINS = ['gamer520.com', 'danyoucangshu.xyz', 'youxi360.net',
+      'cbepx-me.github.io', 'gengku-games.pages.dev', 'cdosgame.simagame.me',
+      'jidiyouxi.com'];
     var resCount = 0;
     V.sites.forEach(function (s) {
       var hit = RES_DOMAINS.some(function (d) { return (s.url || '').indexOf(d) > -1; });
       if (!hit) return;
       resCount++;
       if (!s.owner_pick) rep.errors.push('「' + s.name + '」是第三方资源站，必须标 owner_pick（否则不会带 nofollow 和「第三方」徽标）。');
-      if (['games', 'retro'].indexOf(s.cat) < 0) {
-        rep.errors.push('「' + s.name + '」是第三方资源站，只能放在单机游戏 / 复古与掌机的「' + MORE_SUB + '」里，现在是「' + s.cat + '」。');
-      }
-      if (s.sub !== MORE_SUB) {
-        rep.errors.push('「' + s.name + '」的二级标题必须是「' + MORE_SUB + '」，现在是「' + (s.sub || '空') + '」。');
-      }
       if ((s.tags || []).indexOf('sponsor') > -1) {
         rep.errors.push('「' + s.name + '」是第三方资源站，不能标 sponsor（推广位）。');
       }
-      if (!s.desc || s.desc.indexOf('第三方') < 0) {
-        rep.warnings.push('「' + s.name + '」的简介里最好写明「第三方站点，与本站无关」，这是免责的一部分。');
+      if (!s.desc || Array.from(s.desc).length < 8) {
+        rep.warnings.push('「' + s.name + '」的简介太短，写一句能说明它是干什么的。');
       }
     });
     if (resCount) {
-      rep.warnings.push('收录了 ' + resCount + ' 个第三方资源站：不参与推广位、不进四格、排在组末，简介写明与本站无关。站长已知悉并承担相应责任。');
+      rep.infos.push('收录了 ' + resCount + ' 个第三方资源站：不参与推广位、不进四格、排在组末，组级说明已写明与本站无关。站长已知悉并承担相应责任。');
     }
     if (C.showResources === false) {
-      rep.warnings.push('showResources 是 false：三条第三方资源站已隐藏，广告联盟审核前可以一直保持这个状态。');
+      rep.infos.push('showResources 是 false：第三方资源站已全部隐藏，广告联盟审核前可以一直保持这个状态。');
     }
 
     /* 推广条目数量：首页不超过 6 条 */
@@ -1580,6 +3995,12 @@
       allText.forEach(function (html) {
         var plain = html.replace(/<script[\s\S]*?<\/script>/g, ' ')
           .replace(/<style[\s\S]*?<\/style>/g, ' ')
+          /* 2026-11-09：史低表 / 本周清单里是采集来的游戏名（几万个汉字都可能出现），
+             永远不可能预先塞进 1229 字的子集；这两块的数据行不参与缺字检查，
+             它们本来就指定用黑体渲染（.deal-table td / .week-row__name）。
+             文案缺字仍然照查 —— 这里剥掉的只是数据行。 */
+          .replace(/<table class="deal-table">[\s\S]*?<\/table>/g, ' ')
+          .replace(/<ol class="week-deals__rows">[\s\S]*?<\/ol>/g, ' ')
           .replace(/<[^>]+>/g, ' ');
         Array.from(plain).forEach(function (ch) {
           var cp = ch.codePointAt(0);
@@ -1647,7 +4068,7 @@
     return Buffer.from(str, 'binary').toString('base64');
   }
 
-  var API = { build: build, PAGES: PAGES, TOOLS: TOOLS };
+  var API = { build: build, versionOf: versionOf, PAGES: PAGES, TOOLS: TOOLS };
   if (isNode) module.exports = API;
   global.SiteBuild = API;
 })(typeof window !== 'undefined' ? window : globalThis);

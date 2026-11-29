@@ -1,9 +1,11 @@
-/* T3 电源功耗估算 */
+/* 装机向导 · 第 3 步：电源功耗估算
+   2026-11-09：功耗公式改走 hw-common.js 的 watt()，和配置单页共用一份，
+   两边不会再算出两个瓦数；地址栏只改 p 段。 */
 (function () {
   'use strict';
+  var C = window.HWCommon;
   var HW = window.HW_DATA || {};
   var cpus = HW.cpus || [], gpus = HW.gpus || [], psus = HW.psu || [];
-  var R = HW.psuRule || {};
   var form = document.getElementById('psu-form');
   if (!form) return;
   var el = function (id) { return document.getElementById(id); };
@@ -19,7 +21,7 @@
     });
   }
   fill(el('p-cpu'), cpus, '不选 CPU（按 0W）', function (x) { return x.tdp + 'W · ' + x.socket; });
-  fill(el('p-gpu'), gpus, '不选显卡（按 0W）', function (x) { return x.tdp + 'W'; });
+  fill(el('p-gpu'), gpus, '不选显卡（按 0W）', function (x) { return x.tdp + 'W' + (x.vram ? ' · ' + x.vram + 'GB' : ''); });
 
   function intval(id, max) {
     var n = Number(el(id) && el(id).value);
@@ -34,27 +36,16 @@
     var aio = !!(el('p-aio') && el('p-aio').checked);
     var ram = intval('p-ram', 8), ssd = intval('p-ssd', 8), hdd = intval('p-hdd', 8), fan = intval('p-fan', 12);
 
-    var boost = (R.cpuBoost || 1.25) * (oc ? 1.15 : 1);
-    var d = {
-      cpu: cpu ? Math.round(cpu.tdp * boost) : 0,
-      gpu: gpu ? Math.round(gpu.tdp * (R.gpuBoost || 1)) : 0,
-      mb: (cpu || gpu) ? (R.mbW || 40) : 0,
-      ram: ram * (R.ramW || 3),
-      ssd: ssd * (R.ssdW || 5),
-      hdd: hdd * (R.hddW || 9),
-      fan: fan * (R.fanW || 5),
-      aio: aio ? (R.aioW || 15) : 0
-    };
-    var total = d.cpu + d.gpu + d.mb + d.ram + d.ssd + d.hdd + d.fan + d.aio;
-    var step = R.step || 50;
-    var factor = (R.factor || 1.5) + (oc ? 0.1 : 0);
-    var rec = Math.ceil(total * factor / step) * step;
-    rec = Math.max(rec, R.minW || 400);
-    var vendor = gpu && gpu.psuRec ? gpu.psuRec : 0;
+    var w = C ? C.watt({
+      cpuTdp: cpu ? cpu.tdp : 0,
+      gpuTdp: gpu ? gpu.tdp : 0,
+      ramSticks: ram, ssd: ssd, hdd: hdd, fans: fan, aio: aio, oc: oc,
+      psuRec: (gpu && gpu.psuRec) || 0
+    }) : { d: {}, total: 0, rec: 0, formula: 0, vendor: 0, factor: 1.5, step: 50, boost: 1.25 };
     return {
-      d: d, total: total, rec: Math.max(rec, vendor), formula: rec,
-      vendor: vendor, cpu: cpu, gpu: gpu, factor: factor, step: step, oc: oc,
-      boost: boost, sticks: ram
+      d: w.d, total: w.total, rec: w.rec, formula: w.formula,
+      vendor: w.vendor, cpu: cpu, gpu: gpu, factor: w.factor, step: w.step, oc: oc,
+      boost: w.boost, sticks: ram
     };
   }
 
@@ -74,11 +65,18 @@
   }
 
   function ladder(r) {
-    var list = psus.slice().sort(function (a, b) { return a.watt - b.watt; });
-    if (!list.length) {
-      var std = [450, 550, 650, 750, 850, 1000];
-      list = std.map(function (w) { return { watt: w, name: w + 'W', level: '' }; });
-    }
+    /* 2026-11-05（MUSE 执行文件 3.1）：结论只给三档，不铺一整列瓦数。
+       真正决定买哪个的是「够不够 + 余量」，三档足够判断。 */
+    /* 2026-11-22：三档改成围着建议值取——比建议值小一档、刚好够、大一档。
+       以前写死 550 / 650 / 750，配 4090、5090 时三档全是「不够」，看不出该买多大。 */
+    var ws = [];
+    psus.forEach(function (x) { if (x.watt && ws.indexOf(x.watt) < 0) ws.push(x.watt); });
+    ws.sort(function (x, y) { return x - y; });
+    if (!ws.length) ws = [550, 650, 750];
+    var at = 0;
+    while (at < ws.length - 1 && ws[at] < r.rec) at++;
+    var from = Math.max(0, Math.min(at - 1, ws.length - 3));
+    var list = ws.slice(from, from + 3).map(function (w) { return { watt: w, name: w + 'W' }; });
     var h = '<table class="tool-table psu-ladder"><thead><tr><th>电源</th><th>余量</th><th>判断</th></tr></thead><tbody>';
     list.forEach(function (p) {
       var head = p.watt - r.total;
@@ -117,7 +115,7 @@
 
     h += '<li><span>算法</span><b>合计 × ' + r.factor.toFixed(2) + '，向上取 ' + r.step + ' 的整数倍</b></li>';
     if (r.vendor) {
-      h += '<li><span>显卡厂商建议整机电源</span><b>' + r.vendor + ' W</b></li>';
+      h += '<li><span>显卡厂商公开的整机电源要求</span><b>' + r.vendor + ' W</b></li>';
     }
     h += '</ul>';
     h += '<h3 class="psu-sub ui">换多大够用</h3>' + ladder(r);
@@ -131,10 +129,10 @@
     syncHash();
   }
 
-  /* 选中的东西写进地址栏：#p=cpu,gpu,内存,固态,机械,风扇,水冷0/1,超频0/1
-     空值用 - 占位，这样分享出去对方打开就是同一套。 */
+  /* 选中的东西写进地址栏：p=cpu,gpu,内存,固态,机械,风扇,水冷0/1,超频0/1
+     空值用 - 占位，这样分享出去对方打开就是同一套。只改 p 段。 */
   function syncHash() {
-    if (!window.history || !history.replaceState) return;
+    if (!C) return;
     var ids = ['p-cpu', 'p-gpu', 'p-ram', 'p-ssd', 'p-hdd', 'p-fan'];
     var parts = ids.map(function (id) {
       var n = el(id);
@@ -144,12 +142,13 @@
     });
     parts.push(el('p-aio') && el('p-aio').checked ? '1' : '0');
     parts.push(el('p-oc') && el('p-oc').checked ? '1' : '0');
-    history.replaceState(null, '', location.pathname + '#p=' + parts.join(','));
+    C.hashSet({ p: parts.join(',') });
   }
   function applyHash() {
-    var m = String(location.hash || '').match(/^#p=(.+)$/);
-    if (!m) return;
-    var p = m[1].split(',');
+    if (!C) return;
+    var raw = C.hashGet('p');
+    if (!raw) return;
+    var p = raw.split(',');
     function setVal(id, v) {
       var n = el(id);
       if (n && v != null && v !== '-') n.value = v;

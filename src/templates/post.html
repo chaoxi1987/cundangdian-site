@@ -1,24 +1,39 @@
-<main class="page-wrap" id="main" tabindex="-1">
+<main class="page-wrap page-wrap--post{{POST_LAYOUT_CLASS}}" id="main" tabindex="-1">
   <nav class="crumb ui" aria-label="位置导航">
     <a href="{{ROOT}}index.html">首页</a> <span aria-hidden="true">›</span>
     <a href="{{ROOT}}blog/">文章</a> <span aria-hidden="true">›</span>
-    <a href="{{ROOT}}blog/c/{{POST_CAT}}/">{{POST_CAT_NAME}}</a> <span aria-hidden="true">›</span>
-    <span aria-current="page">{{POST_TITLE}}</span>
+    <a href="{{ROOT}}blog/c/{{POST_CAT}}/">{{POST_CAT_NAME}}</a>
   </nav>
 
   <header class="page-hero">
-    <p class="page-hero__kicker ui">{{POST_CAT_NAME}}</p>
     <h1 class="page-hero__title">{{POST_TITLE}}</h1>
-    <p class="page-hero__meta ui"><time datetime="{{POST_DATE}}">{{POST_DATE}}</time><span class="dot" aria-hidden="true">·</span>约 {{POST_MINS}} 分钟读完<span class="dot" aria-hidden="true">·</span>{{POST_TAGS}}</p>
+    <p class="page-hero__meta ui">存档 {{POST_SLOT}}<span class="dot" aria-hidden="true">·</span><time datetime="{{POST_DATE}}">{{POST_DATE}}</time><span class="dot" aria-hidden="true">·</span>约 {{POST_MINS}} 分钟读完{{POST_TAGS}}<span class="dot" aria-hidden="true">·</span><button class="post-share" type="button" data-share="page">↗ 分享</button></p>
   </header>
 
   <figure class="post-cover px-frame">
     <img src="{{POST_COVER}}" alt="{{POST_TITLE}}" width="1200" height="675" loading="lazy" decoding="async">
   </figure>
 
-  <article class="prose px-frame panel">
+  <div class="post-layout" data-post-layout>
+    <aside class="post-rail" aria-label="文章阅读轨道">
+      <div class="post-rail__status ui">
+        <span>存档 {{POST_SLOT}}</span>
+        <span><b id="post-progress-num">0%</b> 已读</span>
+      </div>
+      <div class="post-rail__meter" id="post-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="post-progress-bar"></span></div>
+      <details class="post-toc" open>
+        <summary><span>文章目录</span><span class="ui">{{POST_TOC_COUNT}} 节</span></summary>
+        <nav class="post-toc__nav" aria-label="文章目录">
+{{POST_TOC}}
+        </nav>
+      </details>
+      <p class="post-rail__hint ui">按章节读，不用一路拖到底。</p>
+    </aside>
+
+    <article class="prose post-prose px-frame panel">
 {{POST_BODY}}
-  </article>
+    </article>
+  </div>
 
 {{POST_AD}}
 
@@ -27,14 +42,14 @@
   </nav>
 
   <section class="cat-rel" aria-labelledby="post-rel">
-    <h2 class="label-tab" id="post-rel">相关文章</h2>
+    <div class="label-tab" id="post-rel" role="presentation">相关文章</div>
     <div class="post-list post-list--compact">
 {{POST_RELATED}}
     </div>
   </section>
 
   <section class="cat-rel" aria-labelledby="post-rel2">
-    <h2 class="label-tab" id="post-rel2">相关分类与工具</h2>
+    <div class="label-tab" id="post-rel2" role="presentation">相关分类与工具</div>
     <div class="mini-grid">
 {{POST_LINKS}}
     </div>

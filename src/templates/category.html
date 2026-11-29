@@ -1,24 +1,30 @@
 <main class="page-wrap page-wrap--wide" id="main" tabindex="-1">
   <nav class="crumb ui" aria-label="位置导航">
-    <a href="{{ROOT}}index.html">首页</a> <span aria-hidden="true">›</span>
-    <span aria-current="page">{{CAT_NAME}}</span>
+    <a href="{{ROOT}}index.html">首页</a>
   </nav>
 
-  <header class="page-hero">
-    <p class="page-hero__kicker ui">分类</p>
-    <h1 class="page-hero__title">{{CAT_NAME}}导航</h1>
-    {{CAT_SCOPE}}
-        <p class="page-hero__intro">{{CAT_INTRO}}</p>
-  </header>
+  <header class="page-hero category-hero">
+    <div class="category-hero__head">
+      <h1 class="page-hero__title">{{CAT_NAME}}导航</h1>
+{{CAT_SHELF}}    </div>
+{{CAT_INTRO}}  </header>
+
+{{CAT_WEEK}}
 
 {{AD_CAT}}
 
 {{CAT_CONSOLE_TILES}}
 
-{{CAT_CHIPS}}
-
-  <h2 class="label-tab">本类全部站点 <span class="ui count-note" id="cat-count">共 {{CAT_SITE_COUNT}} 个</span></h2>
 {{CAT_SUBS}}
+  <div class="cat-search px-frame" data-cat-search role="search" aria-label="在本分类找站">
+    <label class="cat-search__label ui" for="cat-search-q">在本分类找站</label>
+    <div class="cat-search__row">
+      <input class="cat-search__q" id="cat-search-q" type="search" placeholder="站名、简介或网址" autocomplete="off" aria-describedby="cat-search-status">
+      <button class="cat-search__clear px-btn px-frame" type="button" data-cat-search-clear hidden>清空</button>
+    </div>
+    <p class="cat-search__status ui" id="cat-search-status" role="status" aria-live="polite"></p>
+    <noscript><p class="cat-search__noscript">当前浏览器未启用脚本，搜索不可用；下方分类和站点清单仍可正常浏览。</p></noscript>
+  </div>
   <div class="site-grid site-grid--wide" data-sub-scope="{{CAT_ID}}">
 {{CAT_SITES}}
   </div>

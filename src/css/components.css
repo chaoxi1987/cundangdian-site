@@ -32,14 +32,24 @@ body {
 a { color: var(--link); }
 img { max-width: 100%; }
 
-/* ---------- 字体层：UI 层像素字，正文层黑体 ---------- */
-.ui, h1, h2, h3, .px-btn, .px-tag, .px-badge, .nav-link, .num {
+/* ---------- 字体层（2026-11-12 站长选方案 B）----------
+   标题层留像素点阵，正文 / 表格 / 按钮 / 徽标 / 页脚小字换系统无衬线。
+   像素字一上到 12–13px 笔画就发虚、横竖挤在一起；系统字在这个字号才认得清。
+   「掌机味」留在招牌上：大标题、站名、顶栏页签、分组标题仍是点阵。 */
+h1, h2, h3 {
   font-family: var(--font-ui);
   -webkit-font-smoothing: none;
   font-smooth: never;
   letter-spacing: 0.02em;
   font-weight: normal;
 }
+.ui, .px-btn, .px-tag, .px-badge, .nav-link, .num {
+  font-family: var(--font-body);
+  letter-spacing: 0.01em;
+  font-weight: normal;
+}
+/* 小字层换成系统字后不能再禁锐化：那会把黑体笔画打成锯齿 */
+.ui, .px-btn, .px-tag, .px-badge, .nav-link, .num { -webkit-font-smoothing: auto; font-smooth: auto; }
 h1 { font-size: 36px; line-height: 1.33; margin: 0; }
 h2 { font-size: 24px; line-height: 1.5; margin: 0 0 var(--s4); }
 h3 { font-size: 24px; line-height: 1.5; margin: 0; }
@@ -159,7 +169,7 @@ h3 { font-size: 24px; line-height: 1.5; margin: 0; }
    输入框 / 搜索框
    ========================================================= */
 .px-field { display: block; }
-.px-field__label { display: block; font-family: var(--font-ui); font-size: 12px; margin-bottom: var(--s2); color: var(--muted); }
+.px-field__label { display: block; font-family: var(--font-body); font-size: 12px; margin-bottom: var(--s2); color: var(--muted); }
 .px-input-wrap { display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s3); }
 .px-input-wrap .prompt { font-family: var(--font-ui); font-size: 24px; color: var(--accent-text); }
 .px-input {
@@ -237,7 +247,7 @@ h3 { font-size: 24px; line-height: 1.5; margin: 0; }
   background:
     repeating-linear-gradient(90deg, var(--divider) 0 calc(var(--px) * 4), transparent calc(var(--px) * 4) calc(var(--px) * 8)) 0 0 / 100% var(--px) no-repeat,
     repeating-linear-gradient(90deg, transparent 0 calc(var(--px) * 4), var(--divider) calc(var(--px) * 4) calc(var(--px) * 8)) 0 100% / 100% var(--px) no-repeat; }
-.px-divider-label { display: flex; align-items: center; gap: var(--s3); margin: var(--s6) 0; font-family: var(--font-ui); font-size: 12px; color: var(--muted); }
+.px-divider-label { display: flex; align-items: center; gap: var(--s3); margin: var(--s6) 0; font-family: var(--font-body); font-size: 12px; color: var(--muted); }
 .px-divider-label::before, .px-divider-label::after { content: ""; flex: 1; height: var(--px);
   background: repeating-linear-gradient(90deg, var(--divider) 0 var(--px), transparent var(--px) calc(var(--px) * 2)); }
 
@@ -254,17 +264,17 @@ h3 { font-size: 24px; line-height: 1.5; margin: 0; }
 .nav-card__icon {
   width: 32px; height: 32px; flex: none;
   display: grid; place-items: center;
-  font-family: var(--font-ui); font-size: 12px;
+  font-family: var(--font-body); font-size: 12px;
   background: var(--accent2); color: var(--accent2-fg);
   box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line);
 }
-.nav-card__title { font-family: var(--font-ui); font-size: 12px; line-height: 1.5; }
+.nav-card__title { font-family: var(--font-body); font-size: 12px; line-height: 1.5; }
 .nav-card__desc { font-size: 14px; line-height: 1.7; color: var(--muted); margin: 0; flex: 1; }
 .nav-card__foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
-.nav-card__domain { font-family: var(--font-ui); font-size: 12px; color: var(--muted); }
+.nav-card__domain { font-family: var(--font-body); font-size: 12px; color: var(--muted); }
 .nav-card:active { transform: translate(var(--px), var(--px)); }
 .nav-card[hidden] { display: none; }
-.empty-state { padding: var(--s5); text-align: center; font-family: var(--font-ui); font-size: 12px; color: var(--muted); }
+.empty-state { padding: var(--s5); text-align: center; font-family: var(--font-body); font-size: 12px; color: var(--muted); }
 
 /* 工具入口块 */
 .tool-tile { padding: var(--s4); text-decoration: none; color: var(--fg); display: block; }
@@ -277,7 +287,7 @@ h3 { font-size: 24px; line-height: 1.5; margin: 0; }
 .ad-shell { padding: var(--s4); margin-top: var(--s5); }
 .ad-shell__mark {
   position: absolute; top: 0; right: 0;
-  font-family: var(--font-ui); font-size: 12px; line-height: 1;
+  font-family: var(--font-body); font-size: 12px; line-height: 1;
   padding: 4px 6px;
   background: var(--b-promo); color: var(--b-promo-fg);
 }
@@ -300,10 +310,10 @@ h3 { font-size: 24px; line-height: 1.5; margin: 0; }
 }
 .px-modal__box { padding: 0; }
 .px-modal__title { display: flex; justify-content: space-between; align-items: center; gap: var(--s3);
-  padding: var(--s2) var(--s4); background: var(--accent2); color: var(--accent2-fg); font-family: var(--font-ui); font-size: 12px; }
+  padding: var(--s2) var(--s4); background: var(--accent2); color: var(--accent2-fg); font-family: var(--font-body); font-size: 12px; }
 .px-modal__body { padding: var(--s4) var(--s5); }
 .px-modal__actions { display: flex; justify-content: flex-end; gap: var(--s4); padding: 0 var(--s5) var(--s5); flex-wrap: wrap; }
-.px-modal__close { appearance: none; border: 0; background: transparent; color: inherit; font-family: var(--font-ui); font-size: 12px; cursor: pointer; padding: 4px 6px; }
+.px-modal__close { appearance: none; border: 0; background: transparent; color: inherit; font-family: var(--font-body); font-size: 12px; cursor: pointer; padding: 4px 6px; }
 
 /* 静态展示用的弹窗（不遮挡页面，仅预览外观） */
 .modal-preview { max-width: 480px; }
@@ -330,7 +340,7 @@ h3 { font-size: 24px; line-height: 1.5; margin: 0; }
 
 .section { margin-top: var(--s7); }
 .section__head { display: flex; align-items: baseline; gap: var(--s3); margin-bottom: var(--s4); }
-.section__no { font-family: var(--font-ui); font-size: 12px; color: var(--accent-text); }
+.section__no { font-family: var(--font-body); font-size: 12px; color: var(--accent-text); }
 .section__head h2 { margin: 0; }
 .spec-note { font-size: 14px; color: var(--muted); }
 
@@ -342,19 +352,22 @@ h3 { font-size: 24px; line-height: 1.5; margin: 0; }
 /* 字体样张 */
 .type-sample .px-line { font-family: var(--font-ui); }
 .swatches { display: flex; flex-wrap: wrap; gap: var(--s3); }
-.swatch { width: 96px; font-family: var(--font-ui); font-size: 12px; }
+.swatch { width: 96px; font-family: var(--font-body); font-size: 12px; }
 .swatch i { display: block; height: 40px; margin-bottom: var(--s1);
   box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line); }
 
 /* =========================================================
    动效：载入扫描线淡入（克制，无炫光 / 弹跳 / 粒子）
+   2026-11-12（P1-8）：原来 700ms steps(7)，跳到第三格时整页只剩 ~43% 可见，
+   评审看到的就是「首屏半秒半透明」。现在压到 140ms / 3 格，只闪一下，
+   作用从「等它演完」变成「换页时不闪白」。
    ========================================================= */
 .boot-scan {
   position: fixed; inset: 0; z-index: 9999; pointer-events: none;
   background:
     repeating-linear-gradient(to bottom, var(--scan) 0 2px, transparent 2px 4px),
     var(--bg);
-  animation: boot-scan 700ms steps(7) forwards;
+  animation: boot-scan 140ms steps(3) forwards;
 }
 @keyframes boot-scan {
   0% { opacity: 1; }

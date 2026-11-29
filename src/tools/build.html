@@ -1,83 +1,405 @@
-<div class="tool-split tool-split--build">
-  <form class="tool-form" id="build-form" novalidate>
-    <div class="field">
-      <label for="k-name">配置名称</label>
-      <input class="px-input" id="k-name" type="text" maxlength="14" placeholder="例如：6000 元游戏机">
-    </div>
+<!-- 装机向导：挑件 → 装 → 调，三个阶段在同一页。
+     2026-11-25：在原有预算 / 配置 / 电源 / 档位工具之外，补装机顺序与首次开机检查；
+     顶部增加 DIY 玩家快捷入口，可直接跳到配置单。旧地址与旧 hash 继续兼容。
+     三个 details 都写 open：关掉 JS 时全部展开，表单、清单和链接照样在。 -->
+<section class="wz-quick" aria-label="选择装机方式">
+  <a class="wz-quick__item" href="#wz-1" data-wz-go="1">
+    <span class="wz-quick__flag">按预算配</span>
+    <strong>先分预算，再自己选件</strong>
+    <span class="wz-quick__desc">先看预算怎么分，再按当前成交价自行搭配</span>
+    <span class="wz-quick__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="wz-quick__item wz-quick__item--diy" href="#wz-2" data-wz-go="2">
+    <span class="wz-quick__flag">DIY 玩家入口</span>
+    <strong>自己攒机，直接出配置单</strong>
+    <span class="wz-quick__desc">跳过预算与装机清单，八件自己选，直接生成询价单</span>
+    <span class="wz-quick__arrow" aria-hidden="true">→</span>
+  </a>
+</section>
 
-    <div class="kit">
-      <div class="kit-head" aria-hidden="true"><span>配件</span><span>型号</span><span>价格</span></div>
+<nav class="wz-route" aria-label="装机三阶段">
+  <a class="wz-route__item is-on" href="#wz-phase-pick" data-wz-phase="pick" aria-current="step">
+    <span class="wz-route__no" aria-hidden="true">01</span>
+    <span><span class="wz-route__title">挑件</span><span class="wz-route__desc">分预算，配八件，查兼容</span></span>
+  </a>
+  <a class="wz-route__item" href="#wz-phase-build" data-wz-phase="build">
+    <span class="wz-route__no" aria-hidden="true">02</span>
+    <span><span class="wz-route__title">装</span><span class="wz-route__desc">按顺序安装，首次点亮</span></span>
+  </a>
+  <a class="wz-route__item" href="#wz-phase-tune" data-wz-phase="tune">
+    <span class="wz-route__no" aria-hidden="true">03</span>
+    <span><span class="wz-route__title">调</span><span class="wz-route__desc">核电源，查档位，做开机检查</span></span>
+  </a>
+</nav>
 
-      <div class="kit-row">
-        <label class="kit-row__label" for="k-cpu">CPU</label>
-        <select class="px-input" id="k-cpu"></select>
-        <input class="px-input" id="k-price-cpu" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+<div class="wz-steps" id="wz-steps">
+
+  <!-- ===== 阶段 1：挑件 ===== -->
+  <section class="wz-phase" id="wz-phase-pick" data-wz-phase-section="pick" aria-labelledby="wz-phase-title-pick">
+    <header class="wz-phase__head">
+      <span class="wz-phase__index" aria-hidden="true">01</span>
+      <div>
+        <h2 class="wz-phase__title" id="wz-phase-title-pick" tabindex="-1">挑件</h2>
+        <p class="wz-phase__desc">先分预算，再自己选八件。金额只出现在价格旁边当提示，不写入价格，也不自动挑型号。配完可导出询价单。</p>
       </div>
-      <div class="kit-row">
-        <label class="kit-row__label" for="k-gpu">显卡</label>
-        <select class="px-input" id="k-gpu"></select>
-        <input class="px-input" id="k-price-gpu" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+      <span class="wz-phase__flag">现有功能重组</span>
+    </header>
+
+    <!-- ===== 1.1：分预算 ===== -->
+    <details class="wz-step" data-wz-step="1" id="wz-1" open>
+      <summary class="wz-step__head">
+        <span class="wz-step__no">1.1</span>
+        <span class="wz-step__title">分预算</span>
+        <span class="wz-step__hint">主机按用途分开，另留显示器外设；千元档走二手件</span>
+        <span class="wz-step__mark" aria-hidden="true"></span>
+      </summary>
+      <div class="wz-step__body">
+        <form class="tool-form" id="budget-form" novalidate>
+          <div class="tool-row">
+            <div class="field">
+              <label for="b-budget">总预算（元）</label>
+              <input class="px-input" id="b-budget" type="number" inputmode="numeric" min="800" max="50000" step="100" value="6000">
+            </div>
+            <div class="field">
+              <label for="b-use">主要用途</label>
+              <select class="px-input" id="b-use"></select>
+            </div>
+            <div class="field">
+              <label for="b-monitor">显示器与外设</label>
+              <select class="px-input" id="b-monitor">
+                <option value="no">还没有，预算要留出来</option>
+                <option value="yes">已经有了，不用算</option>
+              </select>
+            </div>
+          </div>
+          <p class="tool-hint" id="b-hint">下面是 6000 元的预算分配示例（预算范围 800–50000 元），只分金额，不自动选型号或容量。CPU、显卡、内存行情变化快，请按当前实际成交价自行选型。</p>
+          <div class="tool-actions">
+            <button class="px-btn px-frame px-btn--primary" type="submit">开始分配</button>
+            <button class="px-btn px-frame" type="button" data-wz-go="2">直接去配配置单</button>
+            <button class="px-btn px-frame" type="button" id="b-copy">复制这组参数的链接</button>
+          </div>
+          <p class="tool-hint" id="b-copy-hint" hidden>链接已复制，对方打开看到的就是这一组数。</p>
+        </form>
+
+        <div class="tool-out" id="b-out" aria-live="polite">
+          <p class="spec-note">填好预算和用途，点「开始分配」。</p>
+        </div>
       </div>
-      <div class="kit-row">
-        <label class="kit-row__label" for="k-mb">主板</label>
-        <select class="px-input" id="k-mb"></select>
-        <input class="px-input" id="k-price-mb" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+    </details>
+
+    <!-- ===== 1.2：配一套 ===== -->
+    <details class="wz-step" data-wz-step="2" id="wz-2" open>
+      <summary class="wz-step__head">
+        <span class="wz-step__no">1.2</span>
+        <span class="wz-step__title">配一套</span>
+        <span class="wz-step__hint">八件配齐，导一张询价单</span>
+        <span class="wz-step__mark" aria-hidden="true"></span>
+      </summary>
+      <div class="wz-step__body">
+        <div class="tool-split tool-split--build">
+          <form class="tool-form" id="build-form" novalidate>
+            <div class="field">
+              <label for="k-name">配置名称</label>
+              <input class="px-input" id="k-name" type="text" maxlength="14" placeholder="例如：6000 元游戏机">
+            </div>
+
+            <div class="kit">
+              <div class="kit-head" aria-hidden="true"><span>配件</span><span>型号</span><span>价格</span></div>
+
+              <div class="kit-row">
+                <label class="kit-row__label" for="k-cpu">CPU</label>
+                <div class="kit-pick"><select class="px-input" id="k-cpu"></select></div>
+                <input class="px-input" id="k-price-cpu" type="number" inputmode="numeric" min="0" step="10" placeholder="元" aria-label="CPU 价格（元）">
+              </div>
+              <div class="kit-row">
+                <label class="kit-row__label" for="k-gpu">显卡</label>
+                <div class="kit-pick"><select class="px-input" id="k-gpu"></select></div>
+                <input class="px-input" id="k-price-gpu" type="number" inputmode="numeric" min="0" step="10" placeholder="元" aria-label="显卡 价格（元）">
+              </div>
+              <div class="kit-row">
+                <label class="kit-row__label" for="k-mb">主板</label>
+                <div class="kit-pick"><select class="px-input" id="k-mb"></select></div>
+                <input class="px-input" id="k-price-mb" type="number" inputmode="numeric" min="0" step="10" placeholder="元" aria-label="主板 价格（元）">
+              </div>
+              <div class="kit-row">
+                <label class="kit-row__label" for="k-mem">内存</label>
+                <div class="kit-pick"><select class="px-input" id="k-mem"></select></div>
+                <input class="px-input" id="k-price-mem" type="number" inputmode="numeric" min="0" step="10" placeholder="元" aria-label="内存 价格（元）">
+              </div>
+              <div class="kit-row">
+                <label class="kit-row__label" for="k-ssd">硬盘</label>
+                <div class="kit-pick"><select class="px-input" id="k-ssd"></select></div>
+                <input class="px-input" id="k-price-ssd" type="number" inputmode="numeric" min="0" step="10" placeholder="元" aria-label="硬盘 价格（元）">
+              </div>
+              <div class="kit-row">
+                <label class="kit-row__label" for="k-psu">电源</label>
+                <div class="kit-pick"><select class="px-input" id="k-psu"></select></div>
+                <input class="px-input" id="k-price-psu" type="number" inputmode="numeric" min="0" step="10" placeholder="元" aria-label="电源 价格（元）">
+              </div>
+              <div class="kit-row">
+                <label class="kit-row__label" for="k-cooler">散热</label>
+                <div class="kit-pick"><select class="px-input" id="k-cooler"></select></div>
+                <input class="px-input" id="k-price-cooler" type="number" inputmode="numeric" min="0" step="10" placeholder="元" aria-label="散热 价格（元）">
+              </div>
+              <div class="kit-row">
+                <label class="kit-row__label" for="k-case">机箱</label>
+                <div class="kit-pick"><select class="px-input" id="k-case"></select></div>
+                <input class="px-input" id="k-price-case" type="number" inputmode="numeric" min="0" step="10" placeholder="元" aria-label="机箱 价格（元）">
+              </div>
+            </div>
+            <p class="kit-status" id="k-pick-status" role="status" aria-live="polite"></p>
+            <section class="kit-physical" id="k-physical-pending" aria-labelledby="k-physical-title" aria-live="polite" hidden>
+              <strong class="kit-physical__title" id="k-physical-title">物理数据待核对</strong>
+              <ul class="kit-physical__list" id="k-physical-list"></ul>
+              <p class="kit-physical__tip">只对已按官方规格核对的具体厂商型号自动判断；通用型号或缺失字段，请按具体商品官方规格页核对。</p>
+            </section>
+
+            <p class="tool-hint">价格留空就不算进合计。站内不存价格，自己填当时看到的价就行。数量只表示通过现有检查的候选件，缺物理数据的项目会另标“待核对”，不等于已确认兼容。灰色选项表示与已选配件不兼容；已经选上的不兼容配件会保留并标出，可用“清除冲突选择”，不会自动替换。接口、内存类型、板型、散热、电源功率，以及已填写的显卡限长、散热限高、电源规格和显卡供电接口会随选择联动；缺失数据请按商品详情核对。</p>
+            <div class="tool-actions">
+              <button class="px-btn px-frame px-btn--primary" type="submit">生成配置单</button>
+              <button class="px-btn px-frame" type="button" data-wz-go="1">先分预算</button>
+              <button class="px-btn px-frame" type="button" data-wz-go="3" data-wz-sub="psu" data-wz-psu="1">单独算电源</button>
+            </div>
+          </form>
+
+          <div class="tool-preview">
+            <section class="k-summary" id="k-summary" aria-labelledby="k-summary-title">
+              <div class="k-summary__head">
+                <h3 class="k-summary__title" id="k-summary-title">配置结果摘要</h3>
+                <span class="k-summary__tag">随选件更新</span>
+              </div>
+              <div class="k-summary__grid">
+                <div class="k-summary__item">
+                  <span class="k-summary__label">已填价格合计</span>
+                  <strong class="k-summary__value" id="k-sum-price">—</strong>
+                  <span class="k-summary__detail" id="k-sum-price-note">还没有填价格</span>
+                </div>
+                <div class="k-summary__item">
+                  <span class="k-summary__label">主机预算差额</span>
+                  <strong class="k-summary__value" id="k-sum-delta">—</strong>
+                  <span class="k-summary__detail" id="k-sum-delta-note">先在上方填写总预算</span>
+                </div>
+                <div class="k-summary__item">
+                  <span class="k-summary__label">缺价项</span>
+                  <strong class="k-summary__value" id="k-sum-missing">0 项</strong>
+                  <span class="k-summary__detail" id="k-sum-missing-note">选好配件后再填价格</span>
+                </div>
+                <div class="k-summary__item">
+                  <span class="k-summary__label">硬冲突</span>
+                  <strong class="k-summary__value" id="k-sum-bad">0 处</strong>
+                  <span class="k-summary__detail" id="k-sum-bad-note">按当前已选件判断</span>
+                </div>
+              </div>
+              <p class="k-summary__note" id="k-summary-note">价格由你填写；缺价时合计与差额只按已填价格计算。</p>
+            </section>
+            <div class="tool-badges" id="k-badges" aria-live="polite"></div>
+            <button class="share-shot" id="k-zoom" type="button" aria-label="放大查看配置单图片">
+              <img class="share-preview" id="k-preview" alt="配置单分享图预览" width="1080" height="1440">
+              <span class="share-shot__hint ui">点一下看大图</span>
+            </button>
+            <p class="spec-note">竖版 1080×1440，微信、QQ、论坛都能直接发，图上不含任何厂商商标。</p>
+            <div class="tool-actions">
+              <button class="px-btn px-frame" type="button" id="k-download">下载图片</button>
+              <button class="px-btn px-frame" type="button" id="k-copyimg">复制图片</button>
+              <button class="px-btn px-frame" type="button" id="k-copy">复制文字版</button>
+              <button class="px-btn px-frame" type="button" id="k-share">复制分享链接</button>
+            </div>
+          </div>
+        </div>
+
+        <dialog class="lightbox" id="k-light" aria-label="配置单大图">
+          <button class="seg seg--btn lightbox__close" type="button" data-light-close aria-label="关闭大图">关闭</button>
+          <img id="k-light-img" alt="配置单大图" width="1080" height="1440" decoding="async">
+          <p class="lightbox__tip ui">点空白处或按 Esc 关闭</p>
+        </dialog>
+
+        <canvas id="k-canvas" width="1080" height="1440" hidden></canvas>
       </div>
-      <div class="kit-row">
-        <label class="kit-row__label" for="k-mem">内存</label>
-        <select class="px-input" id="k-mem"></select>
-        <input class="px-input" id="k-price-mem" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+    </details>
+  </section>
+
+  <!-- ===== 阶段 2：装 ===== -->
+  <section class="wz-phase" id="wz-phase-build" data-wz-phase-section="build" aria-labelledby="wz-phase-title-build">
+    <header class="wz-phase__head">
+      <span class="wz-phase__index" aria-hidden="true">02</span>
+      <div>
+        <h2 class="wz-phase__title" id="wz-phase-title-build" tabindex="-1">装</h2>
+        <p class="wz-phase__desc">从开箱到首次点亮，按顺序做。勾选自动保存在这台设备的浏览器里，下次打开接着做；可随时清空，不上传。</p>
       </div>
-      <div class="kit-row">
-        <label class="kit-row__label" for="k-ssd">硬盘</label>
-        <select class="px-input" id="k-ssd"></select>
-        <input class="px-input" id="k-price-ssd" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+      <span class="wz-phase__flag wz-phase__flag--new">新增清单</span>
+    </header>
+
+    <section class="wz-check-card" data-wz-check-card="assembly" aria-labelledby="wz-assembly-title">
+      <div class="wz-check-card__top">
+        <div>
+          <h3 class="wz-check-card__title" id="wz-assembly-title">装机顺序清单</h3>
+          <div class="wz-check-progress" aria-live="polite">0 / 8 已完成</div>
+        </div>
+        <button class="wz-check-reset" type="button" data-wz-check-reset hidden>清空本机进度</button>
       </div>
-      <div class="kit-row">
-        <label class="kit-row__label" for="k-psu">电源</label>
-        <select class="px-input" id="k-psu"></select>
-        <input class="px-input" id="k-price-psu" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+      <p class="wz-check-save" data-wz-check-save hidden>勾选后自动保存在本机，不上传。</p>
+      <div class="wz-checklist">
+        <label class="wz-check">
+          <input type="checkbox" data-wz-check-item="assembly">
+          <span><span class="wz-check__text">1. 断电与备件</span><span class="wz-check__detail">拔掉电源，准备十字螺丝刀与扎带；机箱垫软布，确认螺丝盒里有铜柱。</span></span>
+        </label>
+        <label class="wz-check">
+          <input type="checkbox" data-wz-check-item="assembly">
+          <span><span class="wz-check__text">2. 先装 CPU</span><span class="wz-check__detail">对齐三角标记，轻放后盖好压板；不触碰触点，散热器螺丝均匀分次拧紧。</span></span>
+        </label>
+        <label class="wz-check">
+          <input type="checkbox" data-wz-check-item="assembly">
+          <span><span class="wz-check__text">3. 插内存与硬盘</span><span class="wz-check__detail">内存对准缺口并压到卡扣闭合；M.2 插到底后用螺丝固定，记得揭掉散热贴。</span></span>
+        </label>
+        <label class="wz-check">
+          <input type="checkbox" data-wz-check-item="assembly">
+          <span><span class="wz-check__text">4. 主板装进机箱</span><span class="wz-check__detail">先对齐铜柱再轻拧螺丝，按对角顺序逐步收紧；装不进去时停止，不要硬压。</span></span>
+        </label>
+        <label class="wz-check">
+          <input type="checkbox" data-wz-check-item="assembly">
+          <span><span class="wz-check__text">5. 装散热与风扇</span><span class="wz-check__detail">确认散热器保护膜已撕，风扇插对接口；水冷按说明书安装，不自行拆冷排。</span></span>
+        </label>
+        <label class="wz-check">
+          <input type="checkbox" data-wz-check-item="assembly">
+          <span><span class="wz-check__text">6. 装显卡</span><span class="wz-check__detail">插到底并听到卡扣声，按显卡要求接供电；较重显卡使用支架，避免拉弯主板。</span></span>
+        </label>
+        <label class="wz-check">
+          <input type="checkbox" data-wz-check-item="assembly">
+          <span><span class="wz-check__text">7. 接电源与理线</span><span class="wz-check__detail">接好 24pin、CPU 与显卡供电，再整理线材；所有接头插紧，风扇先不要通电。</span></span>
+        </label>
+        <label class="wz-check">
+          <input type="checkbox" data-wz-check-item="assembly">
+          <span><span class="wz-check__text">8. 首次点亮</span><span class="wz-check__detail">先裸机或开放机箱短接 POWER；确认风扇、画面与启动提示，无画面立即断电排查。</span></span>
+        </label>
       </div>
-      <div class="kit-row">
-        <label class="kit-row__label" for="k-cooler">散热</label>
-        <select class="px-input" id="k-cooler"></select>
-        <input class="px-input" id="k-price-cooler" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+    </section>
+    <p class="wz-note"><strong>安全底线：</strong>不确定接口、螺丝孔位或铜柱位置时先查主板与机箱说明书；插不进去不要硬用力，装好后通电前再检查一遍供电接头。</p>
+  </section>
+
+  <!-- ===== 阶段 3：调 ===== -->
+  <section class="wz-phase" id="wz-phase-tune" data-wz-phase-section="tune" aria-labelledby="wz-phase-title-tune">
+    <header class="wz-phase__head">
+      <span class="wz-phase__index" aria-hidden="true">03</span>
+      <div>
+        <h2 class="wz-phase__title" id="wz-phase-title-tune" tabindex="-1">调</h2>
+        <p class="wz-phase__desc">先核电源与档位，再做首次开机检查。这里只保留稳定、通用的检查项，不展开超频教学。</p>
       </div>
-      <div class="kit-row">
-        <label class="kit-row__label" for="k-case">机箱</label>
-        <select class="px-input" id="k-case"></select>
-        <input class="px-input" id="k-price-case" type="number" inputmode="numeric" min="0" step="10" placeholder="元">
+      <span class="wz-phase__flag wz-phase__flag--new">现有工具 + 新增清单</span>
+    </header>
+
+    <div class="wz-tune-grid">
+      <!-- ===== 3.1：算电源 / 查档位 ===== -->
+      <details class="wz-step" data-wz-step="3" id="wz-3" open>
+        <summary class="wz-step__head">
+          <span class="wz-step__no">3.1</span>
+          <span class="wz-step__title">算电源 · 查档位</span>
+          <span class="wz-step__hint">核瓦数，看型号落在哪一档</span>
+          <span class="wz-step__mark" aria-hidden="true"></span>
+        </summary>
+        <div class="wz-step__body">
+          <div class="wz-subtabs">
+            <button type="button" class="seg seg--btn is-on" data-wz-sub="psu" aria-pressed="true">算电源</button>
+            <button type="button" class="seg seg--btn" data-wz-sub="tier" aria-pressed="false">查档位</button>
+          </div>
+
+          <div class="wz-sub" data-wz-panel="psu">
+            <form class="tool-form" id="psu-form" novalidate>
+              <div class="tool-row">
+                <div class="field"><label for="p-cpu">CPU</label><select class="px-input" id="p-cpu"></select></div>
+                <div class="field"><label for="p-gpu">显卡</label><select class="px-input" id="p-gpu"></select></div>
+              </div>
+              <div class="tool-row">
+                <div class="field"><label for="p-ram">内存条数</label><input class="px-input" id="p-ram" type="number" inputmode="numeric" min="0" max="8" step="1" value="2"></div>
+                <div class="field"><label for="p-ssd">固态硬盘数</label><input class="px-input" id="p-ssd" type="number" inputmode="numeric" min="0" max="8" step="1" value="1"></div>
+                <div class="field"><label for="p-hdd">机械硬盘数</label><input class="px-input" id="p-hdd" type="number" inputmode="numeric" min="0" max="8" step="1" value="0"></div>
+                <div class="field"><label for="p-fan">机箱风扇数</label><input class="px-input" id="p-fan" type="number" inputmode="numeric" min="0" max="12" step="1" value="3"></div>
+              </div>
+              <div class="field">
+                <label>额外情况</label>
+                <div class="check-row">
+                  <label class="check"><input type="checkbox" id="p-aio"> 一体水冷</label>
+                  <label class="check"><input type="checkbox" id="p-oc"> 超频或长时间满载</label>
+                </div>
+              </div>
+              <div class="tool-actions">
+                <button class="px-btn px-frame px-btn--primary" type="submit">估算功耗</button>
+                <button class="px-btn px-frame" type="button" data-wz-go="2">直接配一套</button>
+                <button class="px-btn px-frame" type="button" data-wz-sub="tier">看看档位</button>
+                <button class="px-btn px-frame" type="button" id="p-copy">复制这组参数的链接</button>
+              </div>
+              <p class="tool-hint" id="p-copy-hint" hidden>链接已复制，发给别人也能打开这一套。</p>
+            </form>
+
+            <div class="tool-result" id="p-out" aria-live="polite">
+              <p class="spec-note">选好 CPU 和显卡，点「估算功耗」。</p>
+            </div>
+          </div>
+
+          <div class="wz-sub" data-wz-panel="tier" id="wz-tier">
+            <p class="tool-hint">完整天梯请看：<a href="https://cpu.bmcx.com/" target="_blank" rel="noopener">CPU 天梯图</a>、<a href="https://www.mydrivers.com/zhuanti/tianti/gpu/" target="_blank" rel="noopener">显卡天梯图</a>、<a href="https://www.techpowerup.com/gpu-specs/" target="_blank" rel="noopener">TechPowerUp 规格库</a>。这里是精简版，只收主流型号，档位由本站人工划分。</p>
+
+            <p class="tool-hint">档位怎么读：<b>T1</b> 打网游、日常办公够用；<b>T5</b> 3A 大作开中画质；<b>T8</b> 3A 大作开高画质。档位只表示相对位置，不是跑分，也不是「能不能玩」的硬线。</p>
+
+            <div class="tier-tabs" role="tablist" aria-label="天梯类别">
+              <button class="seg seg--btn sel" type="button" data-tier="cpu" role="tab" aria-selected="true">CPU</button>
+              <button class="seg seg--btn sel" type="button" data-tier="gpu" role="tab" aria-selected="false">显卡</button>
+              <input class="px-input tier-search" id="tier-q" type="search" placeholder="搜型号：12400F / 4070…" aria-label="按型号筛选">
+            </div>
+
+            <div class="tier-wrap" id="tier-out" aria-live="polite"></div>
+
+            <p class="spec-note" id="tier-verified">资料来源：—</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="wz-tune-side">
+        <section class="wz-check-card" data-wz-check-card="tune" aria-labelledby="wz-tune-title">
+          <div class="wz-check-card__top">
+            <div>
+              <h3 class="wz-check-card__title" id="wz-tune-title">首次开机检查</h3>
+              <div class="wz-check-progress" aria-live="polite">0 / 6 已完成</div>
+            </div>
+            <button class="wz-check-reset" type="button" data-wz-check-reset hidden>清空本机进度</button>
+          </div>
+          <p class="wz-check-save" data-wz-check-save hidden>勾选后自动保存在本机，不上传。</p>
+          <div class="wz-checklist">
+            <label class="wz-check">
+              <input type="checkbox" data-wz-check-item="tune">
+              <span><span class="wz-check__text">1. 进 BIOS 看识别</span><span class="wz-check__detail">确认 CPU、内存和系统盘都被识别到；看不到硬件时先断电重插，再查手册。</span></span>
+            </label>
+            <label class="wz-check">
+              <input type="checkbox" data-wz-check-item="tune">
+              <span><span class="wz-check__text">2. 内存先跑默认</span><span class="wz-check__detail">先用默认频率开机；稳定后再按需开启 XMP / EXPO，不把“能点亮”当成已经稳定。</span></span>
+            </label>
+            <label class="wz-check">
+              <input type="checkbox" data-wz-check-item="tune">
+              <span><span class="wz-check__text">3. 确认启动盘</span><span class="wz-check__detail">安装系统前核对硬盘、引导模式与启动顺序；已有系统的机器不要随意改模式。</span></span>
+            </label>
+            <label class="wz-check">
+              <input type="checkbox" data-wz-check-item="tune">
+              <span><span class="wz-check__text">4. 装必要驱动</span><span class="wz-check__detail">优先主板芯片组、显卡、网卡与声卡驱动；不用一次安装来路不明的“全家桶”。</span></span>
+            </label>
+            <label class="wz-check">
+              <input type="checkbox" data-wz-check-item="tune">
+              <span><span class="wz-check__text">5. 看风扇与温度</span><span class="wz-check__detail">确认各风扇转动、散热器贴合，待机与负载下持续观察温度，异常升温就停机检查。</span></span>
+            </label>
+            <label class="wz-check">
+              <input type="checkbox" data-wz-check-item="tune">
+              <span><span class="wz-check__text">6. 保存与备份</span><span class="wz-check__detail">设置稳定后保存 BIOS，重要文件及时备份；保留一份硬件清单，后续维护更方便。</span></span>
+            </label>
+          </div>
+        </section>
+        <p class="wz-note"><strong>先稳定，再折腾：</strong>首次开机不急着超频。先把识别、散热、驱动与备份做好，出现问题更容易定位。</p>
       </div>
     </div>
-
-    <p class="tool-hint">价格留空就不计入合计。站内不存价格，自己填当时看到的价就行。选完会自动检查接口、内存类型、板型和散热。</p>
-    <div class="tool-actions">
-      <button class="px-btn px-frame px-btn--primary" type="submit">生成配置单</button>
-      <a class="px-btn px-frame" href="../budget/">先分预算</a>
-      <a class="px-btn px-frame" href="../psu/">单独算电源</a>
-    </div>
-  </form>
-
-  <div class="tool-preview">
-    <div class="tool-badges" id="k-badges" aria-live="polite"></div>
-    <button class="share-shot" id="k-zoom" type="button" aria-label="放大查看配置单图片">
-      <img class="share-preview" id="k-preview" alt="配置单分享图预览" width="1080" height="1440">
-      <span class="share-shot__hint ui">点一下看大图</span>
-    </button>
-    <p class="spec-note">竖版 1080×1440，微信、QQ、论坛都能直接发，图上不含任何厂商商标。</p>
-    <div class="tool-actions">
-      <button class="px-btn px-frame" type="button" id="k-download">下载图片</button>
-      <button class="px-btn px-frame" type="button" id="k-copyimg">复制图片</button>
-      <button class="px-btn px-frame" type="button" id="k-copy">复制文字版</button>
-      <button class="px-btn px-frame" type="button" id="k-share">复制分享链接</button>
-    </div>
-  </div>
+  </section>
 </div>
 
-<div class="lightbox" id="k-light" hidden role="dialog" aria-modal="true" aria-label="配置单大图">
-  <img id="k-light-img" alt="配置单大图" width="1080" height="1440" decoding="async">
-  <p class="lightbox__tip ui">点空白处关闭</p>
-</div>
-
-<canvas id="k-canvas" width="1080" height="1440" hidden></canvas>
+<script src="../../assets/js/tools/hw-common.js" defer></script>
+<script src="../../assets/js/tools/wizard.js" defer></script>
+<script src="../../assets/js/tools/checklist.js" defer></script>
+<script src="../../assets/js/tools/budget.js" defer></script>
 <script src="../../assets/js/tools/build.js" defer></script>
+<script src="../../assets/js/tools/psu.js" defer></script>
+<script src="../../assets/js/tools/tier.js" defer></script>

@@ -1,0 +1,30 @@
+<main class="page-wrap page-wrap--blog" id="main" tabindex="-1">
+  <section class="blog-hero px-frame" aria-labelledby="blog-title">
+    <div class="blog-hero__main">
+      <h1 class="blog-hero__title" id="blog-title">文章</h1>
+    </div>
+    <div class="blog-hero__side">
+      <label class="sr-only" for="blog-search">只搜文章</label>
+      <input class="blog-search px-frame" id="blog-search" type="search" placeholder="只搜文章：掌机、装机、屏幕…" autocomplete="off">
+      <div class="blog-tags" aria-label="热门标签">{{BLOG_TAGS}}</div>
+    </div>
+  </section>
+
+{{BLOG_FILTER}}
+
+{{BLOG_PICKS}}
+
+  <section class="blog-all sv px-frame" aria-labelledby="blog-all-title">
+    <div class="sv__head">
+      <h2 class="sv__title" id="blog-all-title">选择存档</h2>
+      <p class="sv__hint"><span class="blog-h__note">共 {{POST_COUNT}} 个存档</span> · 最新在前</p>
+    </div>
+    <div class="sv__list">
+{{POST_ITEMS}}
+    </div>
+    <p class="sv__foot">— 没有更早的存档了 —</p>
+  </section>
+
+  <p class="spec-note blog-empty" id="blog-cat-empty" hidden>这一类还没有文章，先看看别的。</p>
+  <p class="spec-note blog-empty" id="blog-empty" hidden>没有匹配的文章，换个词试试。</p>
+</main>

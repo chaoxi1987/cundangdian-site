@@ -24,21 +24,20 @@
     aioW: '水冷泵 W', factor: '总功耗冗余倍数', step: '向上取整步长 W', minW: '建议值下限 W',
     monitorShare: '显示器与外设占比', minTotal: '预算下限 元', maxTotal: '预算上限 元'
   };
-  var SPEC_LABEL = { mb: '主板', ram: '内存', ssd: '硬盘', psu: '电源', 'case': '机箱散热' };
 
   /* ---------------- 硬件 ---------------- */
   function renderHw() {
-    var box = $('#hwPane');
+    var box = $('#dataHw');
     if (!box) return;
     var d = hw();
     d.cpus = d.cpus || [];
     d.gpus = d.gpus || [];
 
     var h = '<h3 class="adm-sub">CPU（' + d.cpus.length + '）</h3>' +
-      '<p class="adm-hint">档位 T1–T8 是本站自己划的，只用来比高低。功耗填厂商标称的 TDP，单位 W。接口要和主板一致，工具靠它查兼容性。</p>' +
+      '<p class="adm-hint">档位 T1–T8 是本站自己划的，只用来比高低。标称功耗填厂商标称的 TDP，最大功耗只填官方给出的 PL2 / PPT，单位 W，查不到就留空。接口要和主板一致，工具靠它查兼容性；核显决定不装显卡能否开机。</p>' +
       chipTable('cpus', d.cpus) +
       '<h3 class="adm-sub">显卡（' + d.gpus.length + '）</h3>' +
-      '<p class="adm-hint">功耗填 TGP。厂商建议电源只在官方给过数字时填，没给就留空，工具会退回自己的估算。</p>' +
+      '<p class="adm-hint">功耗填厂商标称的 TGP / TBP，显存填 GB。厂商建议或最低整机电源只在官方给过数字时填，没给就留空，工具会退回自己的估算；显存也只在有依据时填写。</p>' +
       chipTable('gpus', d.gpus);
 
     SIMPLE.forEach(function (s) {
@@ -47,16 +46,12 @@
     });
 
     h += '<h3 class="adm-sub">预算分配比例</h3>' +
-      '<p class="adm-hint">每种用途 7 项，加起来应该是 1.00。改完看下面的合计，红了就是没对上。</p>' +
+      '<p class="adm-hint">每种用途 7 项，加起来应该是 1.00。这里只分配金额，不自动选型号或容量；CPU、显卡、内存价格变化快，以实际成交价为准。</p>' +
       budgetTable();
 
     h += '<h3 class="adm-sub">估算参数</h3>' +
       '<p class="adm-hint">功耗估算和预算页共用这几个数，改完三个工具一起变。</p>' +
       '<div class="adm-grid3">' + ruleFields() + '</div>';
-
-    h += '<h3 class="adm-sub">按单项预算推规格</h3>' +
-      '<p class="adm-hint">写成「金额=档位」，逗号分隔，最后一条金额写 999999 兜底。CPU 和显卡填 T 档，其余填文字。</p>' +
-      specFields();
 
     h += '<div class="adm-acts"><button type="button" class="px-btn px-frame" id="hwAddCpu">加一颗 CPU</button>' +
       '<button type="button" class="px-btn px-frame" id="hwAddGpu">加一张显卡</button></div>';
@@ -98,56 +93,13 @@
     return out;
   }
 
-  function specFields() {
-    var d = hw();
-    var o = d.specByAmount || (d.specByAmount = {});
-    return Object.keys(SPEC_LABEL).map(function (k) {
-      return '<label class="adm-field"><span>' + SPEC_LABEL[k] + '</span>' +
-        '<input class="inp mono" data-spec="' + k + '" value="' + esc(serializeSpec(o[k])) + '"></label>';
-    }).join('') +
-      '<label class="adm-field"><span>CPU 金额→档位</span>' +
-      '<input class="inp mono" data-tier="cpu" value="' + esc(serializeTier((d.tierByAmount || {}).cpu)) + '"></label>' +
-      '<label class="adm-field"><span>显卡金额→档位</span>' +
-      '<input class="inp mono" data-tier="gpu" value="' + esc(serializeTier((d.tierByAmount || {}).gpu)) + '"></label>';
-  }
-
-  function serializeSpec(arr) {
-    if (!arr || !arr.length) return '';
-    return arr.map(function (x) { return x[0] + '=' + x[1]; }).join(', ');
-  }
-  function parseSpec(s) {
-    return String(s || '').split(',').map(function (p) {
-      var i = p.indexOf('=');
-      if (i < 0) return null;
-      var n = Number(p.slice(0, i).trim());
-      var t = p.slice(i + 1).trim();
-      if (!n || !t) return null;
-      return [n, t];
-    }).filter(Boolean);
-  }
-
-  function serializeTier(arr) {
-    if (!arr || !arr.length) return '';
-    return arr.map(function (x) { return x[0] + '=' + x[1]; }).join(', ');
-  }
-  function parseTier(s) {
-    return String(s || '').split(',').map(function (p) {
-      var m = p.split('=');
-      if (m.length !== 2) return null;
-      var n = Number(m[0].trim());
-      var t = m[1].trim().toUpperCase();
-      if (!n || TIERS.indexOf(t) < 0) return null;
-      return [n, t];
-    }).filter(Boolean);
-  }
-
   function chipTable(key, list) {
     var isCpu = key === 'cpus';
     return '<table class="adm-table"><thead><tr>' +
       '<th style="width:150px">型号</th><th style="width:76px">品牌</th><th style="width:60px">档位</th>' +
-      '<th style="width:68px">功耗 W</th>' +
-      (isCpu ? '<th style="width:96px">接口</th>'
-        : '<th style="width:76px">建议电源</th>') +
+      '<th style="width:68px">标称功耗 W</th>' +
+      (isCpu ? '<th style="width:86px">最大功耗 W</th><th style="width:96px">接口</th><th style="width:52px">核显</th>'
+        : '<th style="width:76px">建议电源</th><th style="width:72px">显存 GB</th>') +
       '<th style="width:80px">价格</th><th>来源</th><th style="width:84px">核验</th><th style="width:36px"></th>' +
       '</tr></thead><tbody>' +
       list.map(function (x, i) {
@@ -159,8 +111,11 @@
           }).join('') + '</select></td>' +
           '<td><input class="inp mono" type="number" data-p="tdp" value="' + (x.tdp == null ? '' : x.tdp) + '"></td>' +
           (isCpu
-            ? '<td><input class="inp mono" data-p="socket" value="' + esc(x.socket || '') + '" placeholder="AM5"></td>'
-            : '<td><input class="inp mono" type="number" data-p="psuRec" value="' + (x.psuRec == null ? '' : x.psuRec) + '" placeholder="空"></td>') +
+            ? '<td><input class="inp mono" type="number" data-p="maxW" value="' + (x.maxW == null ? '' : x.maxW) + '" placeholder="空"></td>' +
+              '<td><input class="inp mono" data-p="socket" value="' + esc(x.socket || '') + '" placeholder="AM5"></td>' +
+              '<td><input type="checkbox" data-p="igpu" aria-label="核显"' + (x.igpu !== false ? ' checked' : '') + '></td>'
+            : '<td><input class="inp mono" type="number" data-p="psuRec" value="' + (x.psuRec == null ? '' : x.psuRec) + '" placeholder="空"></td>' +
+              '<td><input class="inp mono" type="number" data-p="vram" value="' + (x.vram == null ? '' : x.vram) + '" placeholder="空"></td>') +
           '<td><input class="inp mono" type="number" data-p="price" value="' + (x.price == null ? '' : x.price) + '" placeholder="空"></td>' +
           '<td><input class="inp mono" data-p="source" value="' + esc(x.source || '') + '"></td>' +
           '<td><input class="inp mono" data-p="verified" value="' + esc(x.verified || '') + '" placeholder="2026-11"></td>' +
@@ -188,7 +143,7 @@
   }
 
   function bindHw() {
-    var box = $('#hwPane');
+    var box = $('#dataHw');
     $$('[data-p]', box).forEach(function (inp) {
       inp.addEventListener('input', function () {
         var tr = inp.closest('tr');
@@ -196,8 +151,10 @@
         var item = list[Number(tr.dataset.i)];
         if (!item) return;
         ADM.dirty = true;
-        var v = inp.value;
-        if (inp.type === 'number') v = v === '' ? null : Number(v);
+        var v;
+        if (inp.type === 'checkbox') v = inp.checked;
+        else if (inp.type === 'number') v = inp.value === '' ? null : Number(inp.value);
+        else v = inp.value;
         item[inp.dataset.p] = v;
       });
       inp.addEventListener('change', function () { ADM.dirty = true; });
@@ -237,17 +194,6 @@
         var p = inp.dataset.rule.split('.');
         hw()[p[0]] = hw()[p[0]] || {};
         hw()[p[0]][p[1]] = Number(inp.value) || 0;
-      });
-    });
-
-    $$('[data-tier]', box).forEach(function (inp) {
-      inp.addEventListener('change', function () {
-        ADM.dirty = true;
-        var arr = parseTier(inp.value);
-        if (!arr.length) { ADM.toast('格式不对，写成 500=T1, 800=T2', 'bad'); return; }
-        hw().tierByAmount = hw().tierByAmount || {};
-        hw().tierByAmount[inp.dataset.tier] = arr;
-        ADM.toast('已更新区间');
       });
     });
 
@@ -298,34 +244,23 @@
       });
     });
 
-    $$('[data-spec]', box).forEach(function (inp) {
-      inp.addEventListener('change', function () {
-        ADM.dirty = true;
-        var arr = parseSpec(inp.value);
-        if (!arr.length) { ADM.toast('格式不对，写成 600=入门, 999999=顶配', 'bad'); return; }
-        hw().specByAmount = hw().specByAmount || {};
-        hw().specByAmount[inp.dataset.spec] = arr;
-        ADM.toast('已更新规格区间');
-      });
-    });
-
     var ac = $('#hwAddCpu');
     if (ac) ac.addEventListener('click', function () {
       ADM.snapshot('新增 CPU');
-      hw().cpus.push({ id: 'cpu-' + Date.now(), name: '新型号', brand: '', tier: 'T1', tdp: 65, socket: '', price: null, source: '', verified: '' });
+      hw().cpus.push({ id: 'cpu-' + Date.now(), name: '新型号', brand: '', tier: 'T1', tdp: 65, maxW: null, igpu: true, socket: '', price: null, source: '', verified: '' });
       renderHw();
     });
     var ag = $('#hwAddGpu');
     if (ag) ag.addEventListener('click', function () {
       ADM.snapshot('新增显卡');
-      hw().gpus.push({ id: 'gpu-' + Date.now(), name: '新型号', brand: '', tier: 'T1', tdp: 150, psuRec: null, price: null, source: '', verified: '' });
+      hw().gpus.push({ id: 'gpu-' + Date.now(), name: '新型号', brand: '', tier: 'T1', tdp: 150, psuRec: null, vram: null, price: null, source: '', verified: '' });
       renderHw();
     });
   }
 
   /* ---------------- 掌机 ---------------- */
   function renderHh() {
-    var box = $('#hhPane');
+    var box = $('#dataHh');
     if (!box) return;
     var h = ADM.data.handhelds || {};
     var list = h.handhelds || (h.handhelds = []);
@@ -333,7 +268,11 @@
       ['name', '型号', 130], ['vendor', '厂商', 110], ['soc', 'SoC', 150],
       ['ram', '内存', 110], ['screen', '屏幕', 90], ['resolution', '分辨率', 100],
       ['battery', '电池', 90], ['os', '系统', 200], ['price', '价格', 80],
-      ['released', '上市', 80], ['url', '官网', 200], ['verified', '核验', 80]
+      ['released', '上市', 80], ['url', '官网', 200], ['verified', '核验', 80],
+      /* 2026-11-05（MUSE 执行文件第 4 节）：官网查不到的写「未标」 */
+      ['weight', '重量', 90], ['dimensions', '尺寸', 110], ['panel', '面板类型', 90],
+      ['refresh', '刷新率', 80], ['storage', '存储', 100], ['hall', '霍尔摇杆', 90],
+      ['wifi', 'WiFi', 90], ['frozen', '数据状态', 110]
     ];
 
     box.innerHTML =
@@ -419,6 +358,202 @@
     });
   }
 
-  ADM.onTab('hw', renderHw);
-  ADM.onTab('hh', renderHh);
+  /* ---------------- 工具数据（data/tools.json） ---------------- */
+  /* 2026-11-05（MUSE 执行文件第 0 节 / 第 3 节）：工具定义从 build.js 挪进数据文件，
+     这里能直接改。id 必须和 tools/build.js 里的 PAGES / 工具页路由对得上，别乱改。 */
+  function toolsData() { return ADM.data.tools || (ADM.data.tools = { tools: [], pro: [] }); }
+
+  function renderTools() {
+    var box = $('#dataTools');
+    if (!box) return;
+    var d = toolsData();
+    d.tools = d.tools || [];
+    d.pro = d.pro || [];
+
+    var toolRows = d.tools.map(function (t, i) {
+      return '<tr data-ti="' + i + '">' +
+        '<td><input class="inp mono" data-tf="id" value="' + esc(t.id || '') + '"></td>' +
+        '<td><input class="inp" data-tf="name" value="' + esc(t.name || '') + '"></td>' +
+        '<td><input class="inp" data-tf="short" value="' + esc(t.short || '') + '"></td>' +
+        '<td><input class="inp" data-tf="desc" value="' + esc(t.desc || '') + '"></td>' +
+        '<td><select class="inp" data-tf="kind">' +
+          ['main', 'side'].map(function (k) {
+            return '<option value="' + k + '"' + (t.kind === k ? ' selected' : '') + '>' +
+              (k === 'main' ? '主推' : '顺手') + '</option>';
+          }).join('') + '</select></td>' +
+        '<td><button type="button" class="mini mini--danger" data-tdel>×</button></td></tr>';
+    }).join('');
+
+    var proRows = d.pro.map(function (p, i) {
+      return '<tr data-pi="' + i + '">' +
+        '<td><input class="inp" data-pf="name" value="' + esc(p.name || '') + '"></td>' +
+        '<td><input class="inp mono" data-pf="url" value="' + esc(p.url || '') + '"></td>' +
+        '<td><input class="inp" data-pf="desc" value="' + esc(p.desc || '') + '"></td>' +
+        '<td><button type="button" class="mini mini--danger" data-pdel>×</button></td></tr>';
+    }).join('');
+
+    box.innerHTML =
+      '<h3 class="adm-sub">站内工具（' + d.tools.length + '）</h3>' +
+      '<p class="adm-hint">「主推」五个排前面，「顺手」三个排后面。名字和短名会显示在工具页上。' +
+      '<code>id</code> 不能改（生成器靠它找页面文件），改了就生成不出来。</p>' +
+      '<table class="adm-table"><thead><tr>' +
+      '<th style="width:120px">id</th><th style="width:150px">名字</th><th style="width:110px">短名</th>' +
+      '<th>说明</th><th style="width:80px">类型</th><th style="width:36px"></th>' +
+      '</tr></thead><tbody>' + toolRows + '</tbody></table>' +
+      '<div class="adm-acts"><button type="button" class="px-btn px-frame" id="toolAdd">加工具</button></div>' +
+
+      '<h3 class="adm-sub">外链专业工具（' + d.pro.length + '）</h3>' +
+      '<p class="adm-hint">这些是别人的专业工具，本站只做链接，工具页底部「这些事交给更专业的人」那一段。</p>' +
+      '<table class="adm-table"><thead><tr>' +
+      '<th style="width:180px">名字</th><th style="width:260px">网址</th><th>说明</th><th style="width:36px"></th>' +
+      '</tr></thead><tbody>' + proRows + '</tbody></table>' +
+      '<div class="adm-acts"><button type="button" class="px-btn px-frame" id="proAdd">加一条外链</button></div>';
+
+    $$('[data-tf]', box).forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        var tr = inp.closest('tr');
+        var item = d.tools[Number(tr.dataset.ti)];
+        if (!item) return;
+        ADM.dirty = true;
+        item[inp.dataset.tf] = inp.value;
+      });
+    });
+    $$('[data-pf]', box).forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        var tr = inp.closest('tr');
+        var item = d.pro[Number(tr.dataset.pi)];
+        if (!item) return;
+        ADM.dirty = true;
+        item[inp.dataset.pf] = inp.value;
+      });
+    });
+    $$('[data-tdel]', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var tr = b.closest('tr');
+        var item = d.tools[Number(tr.dataset.ti)];
+        if (!item) return;
+        if (!confirm('删掉工具「' + (item.name || item.id) + '」？')) return;
+        ADM.snapshot('删除工具：' + item.name);
+        d.tools.splice(Number(tr.dataset.ti), 1);
+        renderTools();
+      });
+    });
+    $$('[data-pdel]', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var tr = b.closest('tr');
+        var item = d.pro[Number(tr.dataset.pi)];
+        if (!item) return;
+        if (!confirm('删掉外链「' + (item.name || item.url) + '」？')) return;
+        ADM.snapshot('删除外链：' + item.name);
+        d.pro.splice(Number(tr.dataset.pi), 1);
+        renderTools();
+      });
+    });
+    var ta = $('#toolAdd');
+    if (ta) ta.addEventListener('click', function () {
+      ADM.snapshot('新增工具');
+      d.tools.push({ id: 'tool-' + Date.now(), name: '新工具', short: '新工具', desc: '', kind: 'side' });
+      renderTools();
+    });
+    var pa = $('#proAdd');
+    if (pa) pa.addEventListener('click', function () {
+      ADM.snapshot('新增外链');
+      d.pro.push({ name: '新外链', url: 'https://', desc: '' });
+      renderTools();
+    });
+  }
+
+  /* ---------------- 机种表（consoles.json） ---------------- */
+  /* 2026-11-05（MUSE 执行文件第 0 节）：机种格以前只能手改 JSON，现在进后台。
+     id 被生成器用来找机种页和掌机筛选，别乱改。 */
+  function consolesData() { return ADM.data.consoles || (ADM.data.consoles = { consoles: [] }); }
+
+  function renderConsoles() {
+    var box = $('#dataConsoles');
+    if (!box) return;
+    var d = consolesData();
+    d.consoles = d.consoles || [];
+
+    var rows = d.consoles.map(function (c, i) {
+      return '<tr data-ci="' + i + '">' +
+        '<td><input class="inp mono" data-cf="id" value="' + esc(c.id || '') + '"></td>' +
+        '<td><input class="inp" data-cf="name" value="' + esc(c.name || '') + '"></td>' +
+        '<td><input class="inp mono" data-cf="years" value="' + esc(c.years || '') + '" placeholder="1983–2003"></td>' +
+        '<td><select class="inp" data-cf="emoji_orb">' +
+          ['yellow', 'coral', 'mint', 'sky', 'violet', 'sand', 'rose', 'lime'].map(function (o) {
+            return '<option value="' + o + '"' + (c.emoji_orb === o ? ' selected' : '') + '>' + o + '</option>';
+          }).join('') + '</select></td>' +
+        '<td><input class="inp mono" data-cf="emulators" value="' + esc((c.emulators || []).join(', ')) + '" placeholder="mesen, retroarch"></td>' +
+        '<td><input class="inp mono" data-cf="guide" value="' + esc(c.guide || '') + '"></td>' +
+        '<td><input class="inp mono" data-cf="handheldFilter" value="' + esc(c.handheldFilter || '') + '"></td>' +
+        '<td><button type="button" class="mini mini--danger" data-cdel>×</button></td></tr>' +
+        '<tr><td colspan="8"><textarea class="inp" rows="2" data-cf="intro" placeholder="一句话介绍这个机种">' +
+          esc(c.intro || '') + '</textarea></td></tr>';
+    }).join('');
+
+    box.innerHTML =
+      '<h3 class="adm-sub">机种表（' + d.consoles.length + '）</h3>' +
+      '<p class="adm-hint">首页和分类页顶上那排机种格就是这份数据。<code>id</code> 不能改（生成器靠它找页面），' +
+      '<code>handheldFilter</code> 要和掌机数据里的字段对得上。模拟器填 id，逗号分隔。</p>' +
+      '<table class="adm-table adm-table--wrap"><thead><tr>' +
+      '<th style="width:80px">id</th><th style="width:110px">名字</th><th style="width:100px">年份</th>' +
+      '<th style="width:90px">底色</th><th style="width:150px">模拟器</th><th style="width:170px">教程搜索词</th>' +
+      '<th style="width:110px">掌机筛选</th><th style="width:36px"></th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="adm-acts"><button type="button" class="px-btn px-frame" id="consoleAdd">加一个机种</button></div>';
+
+    $$('[data-cf]', box).forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        var tr = inp.closest('tr');
+        var item = d.consoles[Number(tr.dataset.ci)];
+        if (!item) return;
+        ADM.dirty = true;
+        var k = inp.dataset.cf;
+        item[k] = k === 'emulators'
+          ? inp.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+          : inp.value;
+      });
+    });
+    $$('[data-cdel]', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var tr = b.closest('tr');
+        var item = d.consoles[Number(tr.dataset.ci)];
+        if (!item) return;
+        if (!confirm('删掉机种「' + (item.name || item.id) + '」？')) return;
+        ADM.snapshot('删除机种：' + item.name);
+        d.consoles.splice(Number(tr.dataset.ci), 1);
+        renderConsoles();
+      });
+    });
+    var add = $('#consoleAdd');
+    if (add) add.addEventListener('click', function () {
+      ADM.snapshot('新增机种');
+      d.consoles.push({ id: 'new-' + Date.now(), name: '新机种', years: '', emoji_orb: 'yellow', emulators: [], guide: '', handheldFilter: '', intro: '' });
+      renderConsoles();
+    });
+  }
+
+  /* 一个页签里放四段：硬件、掌机、工具、机种。中间给个跳转条，省得从头滚。 */
+  function renderData() {
+    var box = $('#dataPane');
+    if (!box) return;
+    box.innerHTML =
+      '<div class="adm-anchor">' +
+        '<span class="ui">跳到：</span>' +
+        '<a class="mini" href="#dataHw">硬件数据</a>' +
+        '<a class="mini" href="#dataHh">掌机数据</a>' +
+        '<a class="mini" href="#dataTools">工具数据</a>' +
+        '<a class="mini" href="#dataConsoles">机种表</a>' +
+      '</div>' +
+      '<div id="dataHw"></div>' +
+      '<div id="dataHh"></div>' +
+      '<div id="dataTools"></div>' +
+      '<div id="dataConsoles"></div>';
+    renderHw();
+    renderHh();
+    renderTools();
+    renderConsoles();
+  }
+
+  ADM.onTab('data', renderData);
 })(window);

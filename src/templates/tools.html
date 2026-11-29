@@ -1,18 +1,24 @@
 <main class="page-wrap" id="main" tabindex="-1">
   <nav class="crumb ui" aria-label="位置导航">
-    <a href="{{ROOT}}index.html">首页</a> <span aria-hidden="true">›</span>
-    <span aria-current="page">工具</span>
+    <a href="{{ROOT}}index.html">首页</a>
   </nav>
 
-  <header class="page-hero">
-    <p class="page-hero__kicker ui">工具</p>
+  <header class="page-hero page-hero--tools">
     <h1 class="page-hero__title">站内工具</h1>
-    <p class="page-hero__intro">六个算的、两个测的，全在本机浏览器里跑：打开就能用，不用注册，不收集数据。算出来的结果仅供参考，实际以厂商规格为准。</p>
+    <p class="page-hero__intro">常用的放前面，测试类的放后面，全在本机浏览器里跑：打开就能用，不用注册，不收集数据。算出来的结果仅供参考，实际以厂商规格为准。</p>
   </header>
 
   <div class="tool-grid">
 {{TOOL_CARDS}}
   </div>
+
+  <section class="picks-qa" aria-labelledby="tools-pro-title">
+    <h2 class="label-tab" id="tools-pro-title">这些事交给更专业的人</h2>
+    <p class="page-hero__intro">下面这些是别人的专业工具，本站不重做，点过去直接用。装机搭配、电源估算、显示器测试、折扣信息，各家的看家本领。</p>
+    <div class="tool-grid tool-grid--pro">
+{{PRO_CARDS}}
+    </div>
+  </section>
 
   <section class="picks-qa" aria-labelledby="tools-note-title">
     <h2 class="label-tab" id="tools-note-title">这些数是怎么来的</h2>
@@ -22,8 +28,8 @@
         <p class="picks-qa__a">CPU 和显卡的功耗取厂商标称值，主板按接口和内存代际分类，显卡的「建议电源」用厂商自己公布的整机建议。档位是相对的，只用来比「谁比谁强一点」，不是跑分。</p>
       </div>
       <div class="px-frame picks-qa__item">
-        <h3 class="picks-qa__q">为什么不标价格</h3>
-        <p class="picks-qa__a">行情一周一变，站里存的价格过两天就是错的。所以价格留空，你自己填当时看到的价，工具只做加总。</p>
+        <h3 class="picks-qa__q">价格以哪里为准</h3>
+        <p class="picks-qa__a">价格每天在变，以商店页当时显示的为准。这里不替你记价格，只帮你把各项加总。</p>
       </div>
       <div class="px-frame picks-qa__item">
         <h3 class="picks-qa__q">算完能不能直接抄</h3>

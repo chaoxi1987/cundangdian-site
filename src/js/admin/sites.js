@@ -8,8 +8,20 @@
 
   var TAG_LABEL = { external: '外链', bilibili: 'B站', sponsor: '广告', friend: '友链' };
 
-  function cats() { return (ADM.data.sites.categories || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); }
+  function cats() { return (ADM.data.categories && ADM.data.categories.categories || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); }
   function sites() { return ADM.data.sites.sites || []; }
+
+  /* 2026-11-05 第二轮第 16 条：卡片标签的四个底层字段 */
+  function cardTags(x) {
+    var out = [];
+    if ((x.tags || []).indexOf('hot') > -1) out.push('hot');
+    if (x.pin) out.push('pick');
+    if (x.lang === 'en') out.push('en');
+    if (x.owner_pick) out.push('third');
+    return out;
+  }
+  function hotCount() { return sites().filter(function (x) { return (x.tags || []).indexOf('hot') > -1; }).length; }
+  function pickCount() { return sites().filter(function (x) { return x.pin === true; }).length; }
   function catName(id) {
     var c = cats().filter(function (x) { return x.id === id; })[0];
     return c ? c.name : id;
@@ -96,6 +108,18 @@
             return '<option value="' + t + '"' + (st.tag === t ? ' selected' : '') + '>' + TAG_LABEL[t] + '</option>';
           }).join('') + '</select>' +
         '<input class="inp grow" id="sQ" value="' + esc(st.q) + '" placeholder="搜名字、网址、描述…">' +
+        '<select class="inp" id="sBulkStatus" style="max-width:180px" title="把当前筛选出来的站点整批改核验状态">' +
+          '<option value="">把筛选出的 ' + list.length + ' 条标成…</option>' +
+          '<option value="seed">seed · 还没人工核过</option>' +
+          '<option value="review">review · 看过一遍</option>' +
+          '<option value="live">live · 已核验</option>' +
+        '</select>' +
+        '<select class="inp" id="sBulkAccess" style="max-width:180px" title="把当前筛选出来的站点整批改国内访问标记">' +
+          '<option value="">把筛选出的 ' + list.length + ' 条标成…</option>' +
+          '<option value="direct">直连 · 国内直接能开</option>' +
+          '<option value="proxy">需加速 · 国内打不开</option>' +
+          '<option value="unknown">没标 · 还没查过</option>' +
+        '</select>' +
         '<button type="button" class="px-btn px-frame" id="sAdd">新增站点</button>' +
       '</div>' +
       bulkBarHtml(list.length, pickedN) +
@@ -132,6 +156,9 @@
           (s.owner_pick ? '<span class="pill pill--pick">自选</span>' : '') +
           (s.pin ? '<span class="pill pill--card">置顶</span>' : '') +
           (s.pinPromo ? '<span class="pill pill--promo">推广</span>' : '') +
+          (s.status && s.status !== 'seed' ? '<span class="pill pill--status">核验:' + esc(s.status) + '</span>' : '') +
+          (s.access === 'proxy' ? '<span class="pill pill--warn">需加速</span>' : '') +
+          (s.access === 'unknown' ? '<span class="pill pill--muted">没标</span>' : '') +
         '</span>' +
         '<span class="srow__acts">' +
         '<button type="button" class="mini" data-act="open" title="展开编辑">' + (isOpen ? '收起' : '编辑') + '</button>' +
@@ -148,21 +175,42 @@
             V.TAGS.map(function (t) {
               return '<label class="ck"><input type="checkbox" data-tag="' + t + '"' + (tags.indexOf(t) > -1 ? ' checked' : '') + '> ' + TAG_LABEL[t] + '</label>';
             }).join('') + '</div></div>' +
+          '<div class="adm-field"><span>卡片标签（最多选两个；顺序固定：火热 › 推荐 › 英文 › 第三方）</span>' +
+            '<div class="tagpick" id="sCardTags">' +
+              [['hot', '火热'], ['pick', '推荐'], ['en', '英文'], ['third', '第三方']].map(function (p) {
+                var on = cardTags(s).indexOf(p[0]) > -1;
+                return '<button type="button" class="tagpick__b" data-ctag="' + p[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + p[1] + '</button>';
+              }).join('') +
+            '</div>' +
+            '<p class="adm-muted">现在全站：火热 ' + hotCount() + ' 个（建议 3–5）· 推荐 ' + pickCount() + ' 个（建议 5–8）</p></div>' +
           '<div class="adm-field"><span>其他</span><div class="ck-grid ck-grid--row">' +
             '<label class="ck"><input type="checkbox" data-f="home"' + (s.home ? ' checked' : '') + '> 上首页</label>' +
             '<label class="ck"><input type="checkbox" data-f="owner_pick"' + (s.owner_pick ? ' checked' : '') + '> 站长自选</label>' +
-            '<label class="ck"><input type="checkbox" data-f="pin"' + (s.pin ? ' checked' : '') + '> 置顶（首页那一排）</label>' +
-            '<label class="ck"><input type="checkbox" data-f="pinPromo"' + (s.pinPromo ? ' checked' : '') + '> 推广标（置顶位挂「推广」）</label>' +
+            '<label class="ck"><input type="checkbox" data-f="pin"' + (s.pin ? ' checked' : '') + '> 推荐标（只出在卡片上）</label>' +
+            '<label class="ck"><input type="checkbox" data-f="pinPromo"' + (s.pinPromo ? ' checked' : '') + '> 推广标（不占首页那 4 格）</label>' +
           '</div></div>' +
         '</div>' +
         '<div class="adm-grid3">' +
-          '<label class="adm-field"><span>语言（非中文才出角标：英 / 日）</span><select class="inp" data-f="lang">' +
+          '<label class="adm-field"><span>语言（非中文才出角标：英 / 日 / 西）</span><select class="inp" data-f="lang">' +
             '<option value="zh"' + (!s.lang || s.lang === 'zh' ? ' selected' : '') + '>中文</option>' +
             '<option value="zh-partial"' + (s.lang === 'zh-partial' ? ' selected' : '') + '>中文(部分)</option>' +
             '<option value="en"' + (s.lang === 'en' ? ' selected' : '') + '>英文</option>' +
-            '<option value="ja"' + (s.lang === 'ja' ? ' selected' : '') + '>日文</option></select></label>' +
+            '<option value="ja"' + (s.lang === 'ja' ? ' selected' : '') + '>日文</option>' +
+            '<option value="es"' + (s.lang === 'es' ? ' selected' : '') + '>西语</option></select></label>' +
+          /* 2026-11-05：access 以前只能手改 JSON，现在后台能改。
+             proxy = 国内要加速；unknown = 没查过；留空 = 直连。它决定「需加速」角标和同组排序。 */
+          '<label class="adm-field"><span>国内访问（决定「需加速」角标和同组排序）</span><select class="inp" data-f="access">' +
+            '<option value=""' + (!s.access ? ' selected' : '') + '>直连 · 国内直接能开</option>' +
+            '<option value="proxy"' + (s.access === 'proxy' ? ' selected' : '') + '>需加速 · 国内打不开</option>' +
+            '<option value="unknown"' + (s.access === 'unknown' ? ' selected' : '') + '>没标 · 还没查过</option>' +
+          '</select></label>' +
           '<label class="adm-field"><span>核验月份（YYYY-MM，留空显示待核验）</span>' +
             '<input class="inp mono" data-f="verified" value="' + esc(s.verified || '') + '" placeholder="2026-11" maxlength="7"></label>' +
+          '<label class="adm-field"><span>核验状态（上线开关打开时不许还有 seed）</span><select class="inp" data-f="status">' +
+            '<option value="seed"' + (!s.status || s.status === 'seed' ? ' selected' : '') + '>seed · 还没人工核过</option>' +
+            '<option value="review"' + (s.status === 'review' ? ' selected' : '') + '>review · 看过一遍、还没上线</option>' +
+            '<option value="live"' + (s.status === 'live' ? ' selected' : '') + '>live · 已核验、可以对外</option>' +
+          '</select></label>' +
           '<label class="adm-field"><span>购买链接 buyUrl（可选，仅推广位用）</span>' +
             '<input class="inp mono" data-f="buyUrl" value="' + esc(s.buyUrl || '') + '" placeholder="留空就行"></label>' +
           '<label class="adm-field"><span>收录日期（YYYY-MM-DD，首页「本周新增」按它算）</span>' +
@@ -213,6 +261,39 @@
     }
     var add = $('#sAdd');
     if (add) add.addEventListener('click', addSite);
+
+    /* 整批改核验状态：上线开关打开时不许还有 seed，一条条点太慢，所以给个批量的 */
+    var sBulk = $('#sBulkStatus');
+    if (sBulk) sBulk.addEventListener('change', function () {
+      var v = this.value;
+      if (!v) return;
+      var list = filtered();
+      if (!list.length) { ADM.toast('当前筛选下没有站点', 'warn'); this.value = ''; return; }
+      if (!confirm('把当前筛选出的 ' + list.length + ' 个站点标成「' + v + '」？')) { this.value = ''; return; }
+      ADM.snapshot('批量核验状态：' + v);
+      list.forEach(function (s) { s.status = v; });
+      ADM.dirty = true;
+      this.value = '';
+      render();
+      ADM.toast('已把 ' + list.length + ' 个站点标成 ' + v + '（保存后写进 sites.json）');
+    });
+
+    /* 整批改国内访问标记：一次抓回来发现一批站要加速，一条条点太慢 */
+    var sBulkAccess = $('#sBulkAccess');
+    if (sBulkAccess) sBulkAccess.addEventListener('change', function () {
+      var v = this.value;
+      if (!v) return;
+      var list = filtered();
+      if (!list.length) { ADM.toast('当前筛选下没有站点', 'warn'); this.value = ''; return; }
+      var label = v === 'direct' ? '直连' : (v === 'proxy' ? '需加速' : '没标');
+      if (!confirm('把当前筛选出的 ' + list.length + ' 个站点标成「' + label + '」？')) { this.value = ''; return; }
+      ADM.snapshot('批量国内访问：' + label);
+      list.forEach(function (s) { s.access = v === 'direct' ? '' : v; });
+      ADM.dirty = true;
+      this.value = '';
+      render();
+      ADM.toast('已把 ' + list.length + ' 个站点标成 ' + label);
+    });
 
     $$('[data-pg]', box).forEach(function (b) {
       b.addEventListener('click', function () { st.page += Number(b.dataset.pg); render(); });
@@ -301,7 +382,32 @@
         });
       });
 
-      $$('[data-f]', row).forEach(function (inp) {
+      $('[data-ctag]', row).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var k = btn.dataset.ctag;
+          var cur = cardTags(s);
+          var on = cur.indexOf(k) > -1;
+          if (!on && cur.length >= 2) { ADM.toast('一张卡最多挂两个标签', 'bad'); return; }
+          ADM.snapshot('改卡片标签：' + s.name);
+          ADM.dirty = true;
+          if (k === 'hot') {
+            var tg = (s.tags || []).filter(function (t) { return t !== 'hot'; });
+            if (!on) tg.push('hot');
+            s.tags = tg;
+          }
+          if (k === 'pick') s.pin = !on;
+          if (k === 'en') s.lang = on ? 'zh' : 'en';
+          if (k === 'third') {
+            s.owner_pick = !on;
+            if (!on && String(s.sub || '') !== '第三方资源') {
+              ADM.toast('第三方资源站要放在「单机游戏 / 第三方资源」里，否则生成时会报错', 'bad');
+            }
+          }
+          render();
+        });
+      });
+
+      $('[data-f]', row).forEach(function (inp) {
         var f = inp.dataset.f;
         if (inp.type === 'checkbox') {
           inp.addEventListener('change', function () {

@@ -1,17 +1,153 @@
-<form class="tool-form" id="hh-form" novalidate>
-  <div class="tool-row">
-    <div class="field"><label for="h-1">第一台</label><select class="px-input" id="h-1"></select></div>
-    <div class="field"><label for="h-2">第二台</label><select class="px-input" id="h-2"></select></div>
-    <div class="field"><label for="h-3">第三台（可以不选）</label><select class="px-input" id="h-3"></select></div>
+
+<div class="hh-search" id="hh-search">
+  <div class="hh-search__row">
+    <div class="field hh-search__field"><label for="hh-q">搜索机型</label><input class="px-input" id="hh-q" type="search" placeholder="机型 / 厂商 / 芯片 / 分辨率" autocomplete="off" spellcheck="false"></div>
+    <span class="spec-note hh-search__count" id="hh-count" aria-live="polite"></span>
+    <button type="button" class="seg seg--btn hh-search__clear" id="hh-clear">清除条件</button>
   </div>
+  <section class="hh-guides" id="hh-guides" aria-label="按选机条件找掌机">
+    <article class="hh-guide" data-guide-card="aspect">
+      <button type="button" class="hh-guide__toggle" data-guide-toggle="aspect" aria-expanded="false" aria-controls="hh-guide-aspect-options">
+        <span class="hh-guide__label">屏幕什么比例</span><span class="hh-guide__badge" id="hh-guide-aspect-badge">—</span>
+        <span class="hh-guide__value" id="hh-guide-aspect-value">点开选比例</span><span class="hh-guide__more" aria-hidden="true">+</span>
+      </button>
+      <div class="hh-guide__options" id="hh-guide-aspect-options" hidden>
+        <div class="hh-guide__opts" role="group" aria-label="屏幕比例选项"></div>
+        <button type="button" class="seg seg--btn hh-guide__clear" data-guide-clear="aspect" hidden>清除比例</button>
+        <p class="hh-guide__note">双屏机可同时命中多个比例；「其他」含生僻比值与无分辨率资料。</p>
+      </div>
+    </article>
+    <article class="hh-guide" data-guide-card="os">
+      <button type="button" class="hh-guide__toggle" data-guide-toggle="os" aria-expanded="false" aria-controls="hh-guide-os-options">
+        <span class="hh-guide__label">玩什么平台</span><span class="hh-guide__badge" id="hh-guide-os-badge">—</span>
+        <span class="hh-guide__value" id="hh-guide-os-value">点开选平台</span><span class="hh-guide__more" aria-hidden="true">+</span>
+      </button>
+      <div class="hh-guide__options" id="hh-guide-os-options" hidden>
+        <div class="hh-guide__opts" role="group" aria-label="平台选项"></div>
+        <button type="button" class="seg seg--btn hh-guide__clear" data-guide-clear="os" hidden>清除平台</button>
+        <p class="hh-guide__note">平台按系统字段归类；没有平台资料的机型仍保留在「不限」结果里。</p>
+      </div>
+    </article>
+    <article class="hh-guide" data-guide-card="form">
+      <button type="button" class="hh-guide__toggle" data-guide-toggle="form" aria-expanded="false" aria-controls="hh-guide-form-options">
+        <span class="hh-guide__label">横屏还是竖屏</span><span class="hh-guide__badge" id="hh-guide-form-badge">—</span>
+        <span class="hh-guide__value" id="hh-guide-form-value">点开选方向</span><span class="hh-guide__more" aria-hidden="true">+</span>
+      </button>
+      <div class="hh-guide__options" id="hh-guide-form-options" hidden>
+        <div class="hh-guide__opts" role="group" aria-label="屏幕方向选项"></div>
+        <button type="button" class="seg seg--btn hh-guide__clear" data-guide-clear="form" hidden>清除方向</button>
+        <p class="hh-guide__note">方向来自机身形态字段，不是按屏幕边长猜的。</p>
+      </div>
+    </article>
+    <article class="hh-guide" data-guide-card="fw">
+      <button type="button" class="hh-guide__toggle" data-guide-toggle="fw" aria-expanded="false" aria-controls="hh-guide-fw-options">
+        <span class="hh-guide__label">要刷什么固件</span><span class="hh-guide__badge" id="hh-guide-fw-badge">—</span>
+        <span class="hh-guide__value" id="hh-guide-fw-value">点开选固件</span><span class="hh-guide__more" aria-hidden="true">+</span>
+      </button>
+      <div class="hh-guide__options" id="hh-guide-fw-options" hidden>
+        <div class="hh-guide__opts" role="group" aria-label="固件选项"></div>
+        <button type="button" class="seg seg--btn hh-guide__clear" data-guide-clear="fw" hidden>清除固件</button>
+        <p class="hh-guide__note">按已核对的固件名单筛选；一台机支持多种固件时可同时命中。</p>
+      </div>
+    </article>
+  </section>
+  <div class="hh-state" id="hh-state" role="group" aria-label="按数据状态查看">
+    <span class="hh-state__label">数据状态</span>
+    <div class="hh-state__tabs">
+      <button type="button" class="seg seg--btn is-on" data-state="current" aria-pressed="true">当前维护 <span class="num" id="hh-state-current-count">—</span></button>
+      <button type="button" class="seg seg--btn" data-state="old" aria-pressed="false">老型号 <span class="num" id="hh-state-old-count">—</span></button>
+    </div>
+    <span class="hh-state__note">只表示资料是否继续维护，不代表是否在售。</span>
+  </div>
+  <p class="spec-note hh-status-note">上市状态单独标注：「已发售」不表示实时有货；「预售」「已官宣」「观察」不代表已开卖。状态按官方信息每月复核，未知规格不猜。</p>
+  <details class="hh-filter-disclosure" id="hh-filter-disclosure">
+    <summary class="hh-filter-disclosure__summary">筛选与排序<span id="hh-filter-summary"></span></summary>
+    <div class="hh-filters" id="hh-filters">
+      <div class="hh-filter-select hh-pick" data-filter="fv">
+        <label class="hh-filter-select__label" for="hh-vendor-q">品牌</label>
+        <div class="hh-pick__box">
+          <input class="px-input hh-pick__input" id="hh-vendor-q" type="text" role="combobox"
+                 aria-expanded="false" aria-controls="hh-vendor-list" aria-autocomplete="list"
+                 autocomplete="off" spellcheck="false" placeholder="全部品牌">
+          <button type="button" class="hh-pick__x" data-filter-clear="fv" aria-label="清空品牌筛选" hidden>&times;</button>
+        </div>
+        <div class="hh-pick__list" id="hh-vendor-list" role="listbox" aria-label="品牌候选" hidden></div>
+      </div>
+      <div class="hh-filter-select hh-pick" data-filter="fc">
+        <label class="hh-filter-select__label" for="hh-chip-q">芯片</label>
+        <div class="hh-pick__box">
+          <input class="px-input hh-pick__input" id="hh-chip-q" type="text" role="combobox"
+                 aria-expanded="false" aria-controls="hh-chip-list" aria-autocomplete="list"
+                 autocomplete="off" spellcheck="false" placeholder="全部芯片">
+          <button type="button" class="hh-pick__x" data-filter-clear="fc" aria-label="清空芯片筛选" hidden>&times;</button>
+        </div>
+        <div class="hh-pick__list" id="hh-chip-list" role="listbox" aria-label="芯片候选" hidden></div>
+      </div>
+      <div class="hh-filter-chips" id="hh-filter-chips"></div>
+    </div>
+  </details>
+</div>
+
+<!-- 手机已选条：不占列表位置，关掉资料面板后继续翻页选机 -->
+<div class="hh-selection" id="hh-selection" aria-label="已选机型" hidden>
+  <div class="hh-selection__slots">
+    <div class="hh-selection__slot" data-tray-slot="h-1"><span>A</span><button type="button" data-tray-view="h-1"></button><button type="button" class="hh-selection__x" data-tray-clear="h-1" aria-label="清空机型 A">&times;</button></div>
+    <div class="hh-selection__slot" data-tray-slot="h-2"><span>B</span><button type="button" data-tray-view="h-2"></button><button type="button" class="hh-selection__x" data-tray-clear="h-2" aria-label="清空机型 B">&times;</button></div>
+  </div>
+  <button type="button" class="seg seg--btn hh-selection__compare" data-tray-compare>开始对比</button>
+</div>
+
+<!-- 桌面单选详情：静态容器；手机改用下面的底部面板 -->
+<div class="hh-detail" id="hh-detail" aria-live="polite"></div>
+
+<!-- 手机详情 / 对比面板：原生 dialog 负责焦点约束与 Esc 关闭 -->
+<dialog class="hh-panel" id="hh-panel" aria-labelledby="hh-panel-title">
+  <div class="hh-panel__bar">
+    <h2 class="hh-panel__title" id="hh-panel-title">机型资料</h2>
+    <button type="button" class="seg seg--btn hh-panel__close" data-panel-close>关闭</button>
+  </div>
+  <div class="hh-panel__body" id="hh-panel-body"></div>
+</dialog>
+
+<div class="tool-out" id="h-out" aria-live="polite">
+  <noscript><p class="spec-note">这个工具靠 JavaScript 排序和并排对比。关掉 JS 时请走 <a href="../../c/handheld/">掌机导航</a>。</p></noscript>
+</div>
+<div class="hh-load" id="hh-load" hidden>
+  <p class="spec-note hh-load__status" id="hh-load-status" aria-live="polite"></p>
+  <button type="button" class="seg seg--btn hh-load__btn" id="hh-load-more" data-load-more>加载更多</button>
+</div>
+<div class="hh-load-sentinel" id="hh-load-sentinel" aria-hidden="true" hidden></div>
+
+<form class="tool-form hh-form--tail" id="hh-form" novalidate>
+  <details class="hh-namepick">
+    <summary class="hh-namepick__summary">按名字精确选</summary>
+    <p class="spec-note hh-form__hint">也可以在这里按名字挑两台。直接点上面表格或卡片里的机型，一样能看参数、能凑成一对。</p>
+    <div class="tool-row">
+    <div class="field hh-pick" data-slot="h-1">
+      <label for="h-1">选择机型 A</label>
+      <div class="hh-pick__box">
+        <input class="px-input hh-pick__input" id="h-1" type="text" role="combobox"
+               aria-expanded="false" aria-controls="h-1-list" aria-autocomplete="list"
+               autocomplete="off" spellcheck="false" placeholder="输入型号或厂商，如 anb">
+        <button type="button" class="hh-pick__x" data-clear="h-1" aria-label="清空机型 A" hidden>&times;</button>
+      </div>
+      <div class="hh-pick__list" id="h-1-list" role="listbox" aria-label="机型 A 候选" hidden></div>
+    </div>
+    <div class="field hh-pick" data-slot="h-2">
+      <label for="h-2">选择机型 B</label>
+      <div class="hh-pick__box">
+        <input class="px-input hh-pick__input" id="h-2" type="text" role="combobox"
+               aria-expanded="false" aria-controls="h-2-list" aria-autocomplete="list"
+               autocomplete="off" spellcheck="false" placeholder="输入型号或厂商，如 anb">
+        <button type="button" class="hh-pick__x" data-clear="h-2" aria-label="清空机型 B" hidden>&times;</button>
+      </div>
+      <div class="hh-pick__list" id="h-2-list" role="listbox" aria-label="机型 B 候选" hidden></div>
+    </div>
+  </div>
+  </details>
   <div class="tool-actions">
-    <button class="px-btn px-frame px-btn--primary" type="submit">并排对比</button>
     <a class="px-btn px-frame" href="../../c/handheld/">掌机导航</a>
   </div>
 </form>
-
-<div class="tool-out" id="h-out" aria-live="polite">
-  <p class="spec-note">选两台以上，点「并排对比」。参数只比较数值，不下结论。</p>
-</div>
 
 <script src="../../assets/js/tools/handheld.js" defer></script>

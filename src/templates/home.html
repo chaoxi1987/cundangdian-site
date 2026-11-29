@@ -1,21 +1,49 @@
 <div class="layout">
+  {{ANNOUNCE}}
   <main id="main" class="main" tabindex="-1">
     <section class="home-hero px-frame" aria-labelledby="hero-title">
-      <h1 class="home-hero__title" id="hero-title">{{TAGLINE}}</h1>
-      <p class="home-hero__sub">{{SUBLINE}}</p>
-      {{NEW_LINE}}
+      <div class="home-hero__main">
+        <p class="home-hero__kicker"><span class="boot-led" aria-hidden="true"></span>{{HERO_KICKER}}<span class="boot-ready ui">READY</span></p>
 
-      <div class="searchbar">
-        <label class="sr-only" for="site-search">站内搜索</label>
-        <span class="px-input-wrap px-frame px-frame--inset">
-          <span class="prompt" aria-hidden="true">&gt;</span>
-          <input class="px-input" id="site-search" type="search" placeholder="搜索分类、站点、文章：Steam、红警、装机…" autocomplete="off">
-        </span>
-        <span class="searchbar__count ui" aria-live="polite" hidden><span class="num" id="result-count">0</span> <span id="result-unit">个结果</span></span>
+        <div class="hero-search">
+          <!-- 第六轮再修订：标题挪到模式键那一行、卡片正中；搜索框保持原样 -->
+          <div class="hero-topline">
+            <h1 class="home-hero__title" id="hero-title">{{TAGLINE}}</h1>
+            <div class="searchbar__modes" role="group" aria-label="搜索范围">
+              <button class="mode sel" type="button" data-mode="site" aria-pressed="true">本站</button>
+              <button class="mode sel" type="button" data-mode="baidu" aria-pressed="false">百度</button>
+              <button class="mode sel" type="button" data-mode="bing" aria-pressed="false">Bing</button>
+              <button class="mode sel" type="button" data-mode="bili" aria-pressed="false">B站</button>
+            </div>
+          </div>
+
+          <div class="searchbar">
+            <label class="sr-only" for="site-search">站内搜索</label>
+            <span class="px-input-wrap px-frame px-frame--inset">
+              <span class="prompt" aria-hidden="true">&gt;</span>
+              <input class="px-input" id="site-search" type="search" placeholder="搜站点、文章、工具" autocomplete="off">
+              <button class="search-clear" type="button" id="search-clear" hidden aria-label="清空搜索">×</button>
+            </span>
+            <span class="searchbar__count ui" hidden><span class="num" id="result-count">0</span> <span id="result-unit">个结果</span></span>
+          </div>
+        </div>
+
+        <noscript><p class="spec-note">筛选需要 JavaScript。不搜索也能用：下面的分类、站点清单和侧栏都是排好的，直接点就行。</p></noscript>
       </div>
-      <noscript><p class="spec-note">筛选需要 JavaScript。不搜索也能用：下面的分类、站点清单和侧栏都是排好的，直接点就行。</p></noscript>
 
-      {{REC_SLOTS}}
+      <aside class="home-hero__side" aria-label="现在的日期和时间">
+        <div class="clockbox px-frame">
+          <span class="clockbox__label ui">SYSTEM / 本机时间</span>
+          <span class="clockbox__date" id="clock-date">—</span>
+          <span class="clockbox__week" id="clock-week">—</span>
+          <span class="clockbox__time" id="clock-time">--:--:--</span>
+        </div>
+        <div class="weatherbox px-frame px-frame--inset" id="weatherbox" title="按 IP 推断所在城市的天气；天气数据来自 Open-Meteo（CC BY 4.0），定位由 ipwho.is / ipinfo.io 提供">
+          <span class="weatherbox__label ui">温度</span>
+          <span class="weatherbox__hint" id="weather-value">--°</span>
+          <span class="weatherbox__src">Open-Meteo</span>
+        </div>
+      </aside>
     </section>
 
     <section id="recent" class="recent" hidden aria-labelledby="recent-h">
@@ -24,32 +52,28 @@
       <button class="px-btn px-frame recent__clear" type="button" data-recent-clear>清空</button>
     </section>
 
-    <nav class="cat-pills" id="cat-grid" aria-label="分类">
-      <a class="cat-pill cat-pill--start px-frame sel" href="start/" data-start="1">
-        <span class="px-orb px-orb--sm orb--mint" aria-hidden="true"><b>新</b></span>
-        <span class="cat-pill__name">新手入口</span>
-      </a>
-{{CAT_PILLS}}
-    </nav>
-    <p class="empty-state px-frame px-frame--inset" id="empty-state" hidden>没有找到匹配的分类或站点 · 换个关键词试试</p>
+    <p class="empty-state px-frame px-frame--inset" id="empty-state" hidden>没有找到匹配的站点、文章或工具 · 换个关键词试试</p>
+    <p class="sr-only" id="search-live" role="status" aria-live="polite" aria-atomic="true"></p>
 
     <div id="search-extra" class="search-extra" hidden>
       <h2 class="label-tab">搜索结果</h2>
+      <p class="spec-note" id="search-status"></p>
       <div class="search-extra__group"><h3 class="search-extra__title">文章</h3><div class="search-extra__list" id="search-posts"></div></div>
       <div class="search-extra__group"><h3 class="search-extra__title">工具</h3><div class="search-extra__list" id="search-tools"></div></div>
+      <div class="search-extra__group"><h3 class="search-extra__title">全站站点</h3><div class="search-extra__list" id="search-sites"></div></div>
     </div>
 
-    <div class="site-list-head">
-      <h2 class="label-tab" id="site-list-title">站点导航</h2>
-      <p class="site-list-head__meta">{{CAT_TOTAL}} 个分类 · {{SITE_COUNT}} 个站</p>
-    </div>
-    <div class="site-legend" aria-label="标记说明">
-{{LEGEND_BADGES}}
-      <span class="site-legend__note">全部为第三方网站，本站不提供游戏文件</span>
-    </div>
-    <div class="site-list" aria-labelledby="site-list-title">
+    {{WEEK_CARDS}}
+
+    {{TOOL_BANNERS}}
+
+    {{REC_SLOTS}}
+
+    <div class="site-list" id="site-list-title">
 {{SITE_SECTIONS}}
     </div>
+
+{{LEISURE}}
 
 {{QUICK_LINKS}}
 
@@ -58,12 +82,17 @@
 
   <aside class="side" aria-label="侧栏">
     <details class="side-details" id="side" open>
-      <summary class="side-details__summary"><span class="side-details__label">今日小工具</span><span class="side-details__hint">展开 / 收起</span></summary>
+      <summary class="side-details__summary"><span class="side-details__label">站内工具</span><span class="side-details__hint">展开 / 收起</span></summary>
       <div class="side-inner">
         <section class="side-block px-frame" aria-labelledby="side-tools">
-          <h2 class="label-tab" id="side-tools">今日小工具</h2>
+          <h2 class="label-tab" id="side-tools">站内工具</h2>
 {{SIDE_TOOLS}}
 {{SIDE_NOTICE}}
+        </section>
+
+        <section class="side-block px-frame" aria-labelledby="side-tags">
+          <h2 class="label-tab" id="side-tags">热门标签</h2>
+{{SIDE_TAGS}}
         </section>
 
         <section class="side-block px-frame" aria-labelledby="side-posts">

@@ -115,6 +115,14 @@
     /* 带 Ctrl / Cmd / Alt 的组合键放过去：刷新、开发者工具、系统快捷键还要能用 */
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'F5' || e.key === 'F12') return;
+    /* Tab 必须始终放行，否则键盘用户会被困在本页；聚焦到按钮、链接等控件后，
+       Enter / 空格也交还浏览器，保留它们原本的激活行为（例如「清零」）。 */
+    var target = e.target;
+    var interactive = target && target.closest && target.closest(
+      'button, a, input, select, textarea, summary, [contenteditable="true"], [role="button"], [tabindex]'
+    );
+    if (e.key === 'Tab' || e.key === 'Escape' ||
+        ((e.key === 'Enter' || e.key === ' ') && interactive)) return;
     e.preventDefault();
     if (!down[e.code]) {
       down[e.code] = true;

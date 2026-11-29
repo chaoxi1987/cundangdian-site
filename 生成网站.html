@@ -42,6 +42,8 @@
   .status.ok { color: var(--accent-text); }
   .warn { display: block; margin: 10px 0 0; padding: 10px 14px; font-size: 14px;
     background: var(--hit-card); box-shadow: 0 0 0 2px var(--hit-ring); }
+  .info { display: block; margin: 10px 0 0; padding: 10px 14px; font-size: 14px;
+    background: var(--inset); box-shadow: 0 0 0 2px var(--line); }
   .err { display: block; margin: 10px 0 0; padding: 10px 14px; font-size: 14px;
     background: var(--card); box-shadow: 0 0 0 2px var(--b-bili); }
   .report { margin-top: 20px; }
@@ -79,7 +81,7 @@
   <div class="grid">
     <section class="card px-frame">
       <h2>1 · 选择项目文件夹</h2>
-      <p class="sub">选中包含 <span class="kb">config.json</span> 的那个文件夹（本文件所在的文件夹）。第一次会问「是否允许编辑」，点允许。</p>
+      <p class="sub">选中包含 <span class="kb">data/config.json</span> 的那个文件夹（本文件所在的文件夹）。第一次会问「是否允许编辑」，点允许。</p>
       <div class="row">
         <button class="px-btn px-frame px-btn--primary px-btn--lg" id="pick" type="button">选择项目文件夹</button>
       </div>
@@ -89,7 +91,7 @@
 
     <section class="card px-frame">
       <h2>2 · 生成</h2>
-      <p class="sub">读取 sites.json、文章和模板生成 <span class="kb">dist</span>。只写入内容变了的页面，改一个链接通常一两秒就好。</p>
+      <p class="sub">读取 data/sites.json、data/categories.json、文章和模板生成 <span class="kb">dist</span>。只写入内容变了的页面，改一个链接通常一两秒就好。</p>
       <div class="row">
         <button class="px-btn px-frame px-btn--primary px-btn--lg" id="gen" type="button" disabled>生成网站</button>
         <button class="px-btn px-frame px-btn--lg" id="genfull" type="button" disabled title="清空 dist 后从头重写全部文件">全部重写</button>
@@ -108,7 +110,7 @@
 
   <section class="card px-frame report">
     <h2>检查链接</h2>
-    <p class="sub">逐个打开 sites.json 里的网址，把打不开的列出来。浏览器只能发现「连不上」的网站，查不出返回 404 的页面，列出来的请自己点开确认。</p>
+    <p class="sub">逐个打开 data/sites.json 里的网址，把打不开的列出来。浏览器只能发现「连不上」的网站，查不出返回 404 的页面，列出来的请自己点开确认。</p>
     <div class="row">
       <button class="px-btn px-frame" id="check" type="button" disabled>开始检查</button>
       <button class="px-btn px-frame" id="export" type="button" hidden>导出清单（txt）</button>
@@ -119,7 +121,7 @@
 
   <p class="foot">
     生成器只在本机运行：读你选的文件夹、写里面的 <b>dist/</b>，不上传任何东西。<br>
-    改站点用 <b>admin.html</b>；写文章复制 <b>posts/模板.md</b>；上线流程见 <b>使用说明.md</b>。
+    改站点用 <b>admin.html</b>；写文章复制 <b>content/blog/模板.md</b>；上线流程见 <b>使用说明.md</b>。
   </p>
 </div>
 
@@ -132,7 +134,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var dirHandle = null;   // 项目根目录
-  var lastSource = null;  // 上次生成用的源文件（死链检测要读 sites.json）
+  var lastSource = null;  // 上次生成用的源文件（死链检测要读 data/sites.json）
   var lastReport = null;
   var deadLinks = [];
 
@@ -430,7 +432,10 @@
 
       var res = window.SiteBuild.build(src);
       lastReport = res.report;
-      if (iconNote) res.report.warnings.unshift(iconNote);
+      if (iconNote) {
+        var iconHasProblem = /出错|失败\s+[1-9]/.test(iconNote);
+        res.report[iconHasProblem ? 'warnings' : 'infos'].unshift(iconNote);
+      }
 
       if (res.report.errors.length) {
         $('genState').className = 'status';
@@ -490,6 +495,11 @@
       rep.warnings.forEach(function (w) { html += '<li class="w">' + w + '</li>'; });
       html += '</ul>';
     }
+    if (rep.infos && rep.infos.length) {
+      html += '<p class="info"><b>预期信息（无需处理）</b></p><ul>';
+      rep.infos.forEach(function (n) { html += '<li class="w">' + n + '</li>'; });
+      html += '</ul>';
+    }
     if (!rep.errors.length && !rep.warnings.length) {
       html += '<p class="status ok">没有发现问题。接下来双击项目文件夹里的 <b>打包上传.bat</b>，' +
         '得到带日期的 zip，再传服务器（步骤见 docs\\上线操作手册-小白版.md）。</p>';
@@ -519,13 +529,13 @@
   }
 
   $('check').addEventListener('click', async function () {
-    if (!lastSource || !lastSource['sites.json']) {
+    if (!lastSource || !lastSource['data/sites.json']) {
       $('checkState').textContent = '先点一次「生成网站」，再检查链接。';
       return;
     }
     var data;
-    try { data = JSON.parse(lastSource['sites.json']); } catch (e) {
-      $('checkState').textContent = 'sites.json 读不出来，先把生成报告里的错误改掉。';
+    try { data = JSON.parse(lastSource['data/sites.json']); } catch (e) {
+      $('checkState').textContent = 'data/sites.json 读不出来，先把生成报告里的错误改掉。';
       return;
     }
     var list = (data.sites || []).filter(function (s) { return s && /^https?:/i.test(s.url || ''); });

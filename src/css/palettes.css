@@ -1,4 +1,4 @@
-/* 由 tools/palettes-e.py 生成，勿手改。3 套配色 × 日间(light) / 夜间(dark)。 */
+/* 由 tools/palettes-e.py 生成，勿手改。4 套配色 × 日间(light) / 夜间(dark)。 */
 
 /* 青绿经典 · 日间 */
 :root, html[data-theme="light"], html[data-palette="teal"][data-theme="light"] {
@@ -195,6 +195,7 @@ html[data-palette="indigo"][data-theme="dark"] {
   --accent-fg: #130d38;
   --accent-hi: #d2caff;
   --accent-lo: #6c5ad6;
+  --accent-lo-fg: #ffffff;
   --accent-text: #b9adff;
   --accent2: #ffd166;
   --accent2-fg: #2a1d00;
@@ -347,6 +348,123 @@ html[data-palette="candy"][data-theme="dark"] {
   --c-coral: #ff6b98;
   --c-grape: #b48cff;
   --icon-ink: #0c0620;
+  --icon-hi: #ffffff;
+  --icon-main: #fffbea;
+}
+
+/* 芥末黄 · 日间 */
+html[data-palette="mustard"][data-theme="light"] {
+  --bezel: #d9a417;
+  --bg: #f6e4ac;
+  --grid: rgba(22,19,10,.06);
+  --panel: #fffaf0;
+  --card: #fffdf4;
+  --inset: #e5bd52;
+  --bar: #fbe08a;
+  --fg: #16130a;
+  --muted: #4d3f10;
+  --link: #7a4e00;
+  --line: #16130a;
+  --fg-on-line: #fff6da;
+  --hi: #ffffff;
+  --lo: #dcae1e;
+  --accent: #f0bd1f;
+  --accent-fg: #16130a;
+  --accent-hi: #ffd94d;
+  --accent-lo: #c99a12;
+  --accent-text: #7a4e00;
+  --accent2: #3ea6ff;
+  --accent2-fg: #10233a;
+  --accent2-hi: #9ed3ff;
+  --accent2-lo: #1d78c8;
+  --sel: #16130a;
+  --focus: #16130a;
+  --divider: #b8901a;
+  --hatch: rgba(22,19,10,.10);
+  --label: #f0bd1f;
+  --label-fg: #16130a;
+  --hit-ring: #e0552b;
+  --hit-card: #fff3c4;
+  --chip-teal: #6fd6cc;
+  --chip-yellow: #f5c518;
+  --chip-fg: #16130a;
+  --b-link: #74d1cb;
+  --b-link-fg: #16130a;
+  --b-bili: #f3b29a;
+  --b-bili-fg: #16130a;
+  --b-promo: #f5c518;
+  --b-promo-fg: #16130a;
+  --b-friend: #9fdcb8;
+  --b-friend-fg: #16130a;
+  --backdrop: rgba(22,19,10,.35);
+  --backdrop-solid: rgba(22,19,10,.28);
+  --scan: rgba(22,19,10,.10);
+  --drop: 4px 4px 0 0 rgba(22,19,10,.85);
+  --c-teal: #74d1cb;
+  --c-yellow: #f5c518;
+  --c-mint: #9fdcb8;
+  --c-sky: #9ccbe8;
+  --c-coral: #f3b29a;
+  --c-grape: #c3b4ec;
+  --icon-ink: #16130a;
+  --icon-hi: #ffffff;
+  --icon-main: #fffbea;
+}
+/* 芥末黄 · 夜间 */
+html[data-palette="mustard"][data-theme="dark"] {
+  --bezel: #0a0805;
+  --bg: #16130c;
+  --grid: rgba(255,210,70,.06);
+  --panel: #221d12;
+  --card: #2a2417;
+  --inset: #100e08;
+  --bar: #1d1810;
+  --fg: #ffe07a;
+  --muted: #bfae7e;
+  --link: #ffd24d;
+  --line: #ffcf3f;
+  --fg-on-line: #16130c;
+  --hi: #3b3421;
+  --lo: #100e08;
+  --accent: #ffd24d;
+  --accent-fg: #16130c;
+  --accent-hi: #ffe98a;
+  --accent-lo: #c99a12;
+  --accent-text: #ffd24d;
+  --accent2: #6fc4ff;
+  --accent2-fg: #12213a;
+  --accent2-hi: #a8dcff;
+  --accent2-lo: #1d78c8;
+  --sel: #ffd24d;
+  --focus: #ffd24d;
+  --divider: #5a4d28;
+  --hatch: rgba(255,210,70,.06);
+  --label: #ffd24d;
+  --label-fg: #16130c;
+  --hit-ring: #ffd24d;
+  --hit-card: #332b18;
+  --chip-teal: #5ad6c8;
+  --chip-yellow: #ffd24d;
+  --chip-fg: #16130c;
+  --b-link: #5ad6c8;
+  --b-link-fg: #16130c;
+  --b-bili: #ff9db8;
+  --b-bili-fg: #16130c;
+  --b-promo: #ffd24d;
+  --b-promo-fg: #16130c;
+  --b-friend: #7fdca8;
+  --b-friend-fg: #16130c;
+  --backdrop: rgba(0,0,0,.6);
+  --backdrop-solid: rgba(0,0,0,.5);
+  --scan: rgba(255,210,77,.10);
+  --drop: 4px 4px 0 0 rgba(0,0,0,.85);
+  --c-teal: #5ad6c8;
+  --c-yellow: #ffd24d;
+  --c-mint: #7fdca8;
+  --c-sky: #7fbfe6;
+  --c-coral: #ff9db8;
+  --c-grape: #a99cf5;
+  --icon-ink: #16130c;
   --icon-hi: #ffffff;
   --icon-main: #fffbea;
 }

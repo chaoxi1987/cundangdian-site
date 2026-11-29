@@ -1,37 +1,43 @@
 <main class="page-wrap" id="main" tabindex="-1">
   <nav class="crumb ui" aria-label="位置导航">
-    <a href="{{ROOT}}index.html">首页</a> <span aria-hidden="true">›</span>
-    <span aria-current="page">新手从这里开始</span>
+    <a href="{{ROOT}}index.html">首页</a>
   </nav>
 
   <header class="page-hero">
-    <p class="page-hero__kicker ui">新手</p>
     <h1 class="page-hero__title">新手从这里开始</h1>
-    <p class="page-hero__meta ui">三条路：玩老游戏、买掌机、省钱买正版。每一步都链到站里已经收好的站点，不兜圈。</p>
+    <p class="page-hero__meta ui">三条主线：买掌机玩老游戏、装一台电脑、省钱买正版。每一步都链到站里已经收好的站点和工具，不兜圈。</p>
   </header>
 
   <nav class="start-routes" aria-label="三条路线">
 {{START_ROUTES}}
   </nav>
 
-  <section class="px-frame panel start-block" id="retro" aria-labelledby="retro-h">
-    <h2 class="label-tab" id="retro-h">一、玩老游戏：按机种选模拟器</h2>
-    <p class="body-text">模拟器只提供运行环境，游戏本体要自己从正版卡带或光盘提取，本站不提供任何游戏文件。下面每个机种给两个入口：模拟器官网，和 B 站的中文教程。先看教程再装，能省很多事。</p>
-    <div class="console-list">
+  <section class="px-frame panel start-block" id="handheld" aria-labelledby="handheld-h">
+    <h2 class="label-tab" id="handheld-h">一、掌机：六步走完</h2>
+    <p class="body-text">本站只整理公开规格，不做推荐排序；参数以厂商官网为准。</p>
+    <ol class="step-list">
+      <li><strong>先想清楚玩什么。</strong>只玩到 PS1 这一代，两百多块的机器就够；要跑 PSP 和 NDS，得看芯片；想跑 PS2，基本只能串流。拿不准就用 <a href="{{ROOT}}tools/handheld/">掌机数据库</a>，按屏幕和芯片筛一遍就能缩小到几台。</li>
+      <li><strong>到手先做检查。</strong>开机先看屏幕有没有坏点、按键有没有卡键、摇杆推到四个方向能不能回中、电池能不能充满。有问题尽早处理，别拖过退换期。</li>
+      <li><strong>再定固件。</strong>常见的是 muOS、ROCKNIX、Knulli、Onion 这几套，各有差别，刷之前先备份原卡。看 <a href="{{ROOT}}c/retro/">掌机复古 · 工具</a>。</li>
+      <li><strong>装哪个模拟器。</strong>看 <a href="{{ROOT}}emulators/">掌机模拟器总表</a>，每个机种对应哪个模拟器、官方链接在哪，一页看完。</li>
+      <li><strong>确认游戏能不能跑。</strong>模拟器跑不跑得动，跟机种和配置都有关系；同一台机器换固件也可能不一样。卡在哪一步回 <a href="{{ROOT}}c/retro/">掌机复古 · 游戏工具</a>。</li>
+      <li><strong>进阶再折腾。</strong>改主题、超频、接电视、串流到电脑——这些不影响能不能玩，先把上面的走完。</li>
+    </ol>
+    {{HANDHELD_LINKS}}
+    <details class="start-more">
+      <summary>各机种对应的模拟器（点开看）</summary>
+      <div class="console-list">
 {{CONSOLE_SECTIONS}}
-    </div>
+      </div>
+      <p class="spec-note">模拟器只提供运行环境，游戏本体要自己从正版卡带或光盘提取，本站不提供任何游戏文件。</p>
+    </details>
   </section>
 
-  <section class="px-frame panel start-block" id="handheld" aria-labelledby="handheld-h">
-    <h2 class="label-tab" id="handheld-h">二、买掌机：先定用途再挑机器</h2>
+  <section class="px-frame panel start-block" id="pc" aria-labelledby="pc-h">
+    <h2 class="label-tab" id="pc-h">二、装机：三步走完</h2>
     <ol class="step-list">
-      <li><strong>先想清楚玩什么。</strong>只玩到 PS1 这一代，两百多块的机器就够；要跑 PSP 和 NDS，得看芯片；想跑 PS2，基本只能串流。</li>
-      <li><strong>再定屏幕。</strong>4:3 的机器适合老主机，16:9 更适合 PSP 和串流。屏幕尺寸和分辨率直接影响观感，别只看参数表。</li>
-      <li><strong>然后看系统和固件。</strong>常见的是 muOS、ROCKNIX、Knulli、ArkOS 这几套，各有差别，刷之前先备份原卡。</li>
-      <li><strong>最后比价格。</strong>同一台机器在不同渠道差价不小，买之前查一下近期价格。</li>
+      <li><strong>分预算、配一套、核电源。</strong>预算只分金额，八件自己选，查完接口和板型后导出询价单，价格留给店家填。用 <a href="{{ROOT}}tools/build/">装机向导</a> 一页做完，只想算瓦数的人可以直接跳到第 3 步。</li>
     </ol>
-    <p class="spec-note">本站只整理公开规格，不做推荐排序；参数以厂商官网为准。</p>
-    {{HANDHELD_LINKS}}
   </section>
 
   <section class="px-frame panel start-block" id="deals" aria-labelledby="deals-h">

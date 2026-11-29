@@ -10,31 +10,28 @@
     'bag', 'coin', 'tv', 'stick', 'book', 'pc', 'chip', 'chart', 'calc', 'cup'];
   var TAGS = ['external', 'bilibili', 'sponsor', 'friend'];
   /* v1.3 第九节：zh-partial = 有中文界面但不全（游戏库、文档、社区仍是英文）；
-     ja = 日文站（4Gamer 这类），同样会挂「日文」角标并排在中文之后 */
-  var LANGS = ['zh', 'zh-partial', 'en', 'ja'];
+     ja = 日文站（4Gamer 这类），es = 西语站（PokeSurvivor 官网），
+     非中文站同样挂语言角标并排在中文之后。 */
+  var LANGS = ['zh', 'zh-partial', 'en', 'ja', 'es'];
   /* cn-ok = 国内可直连；proxy = 需要加速；unknown = 海外站、还没实测 */
   var ACCESS = ['cn-ok', 'proxy', 'unknown'];
-  var POST_CATS = ['guide', 'news', 'games', 'site'];
-  /* 工具 id：和 tools/build.js 的 TOOLS 一一对应，改那边记得同步这里 */
-  var TOOL_IDS = ['budget', 'build', 'psu', 'handheld', 'tier', 'screen', 'pad', 'key'];
-  /* 2026-11-03（v1.3 决策 2）：第三方资源站不再单独成类，只允许挂在下面两类末尾的「更多资源」 */
-  var OWNER_PICK_CATS = ['games', 'retro'];
-  var MORE_SUB = '更多资源';
+  /* 2026-11-15（V2 第 2 档 / 站长「铁律不对就删除」）：文章分类由后台自由增删，
+     不再写死 3 个 id。这里只管 id 格式与唯一性，新增的分类会原样透传给生成器。 */
+  /* 工具 id：和 tools/build.js 的 TOOLS 一一对应，改那边记得同步这里。
+     2026-11-09：budget / psu / tier 并进 build「装机向导」，旧地址由跳转页保留。
+     2026-11-15（站长拍板）：宝可梦图鉴算第 6 个工具，注册进 data/tools.json；
+     它带 standalone 标记、页面在 /dex/，不生成 /tools/dex/。 */
+  var TOOL_IDS = ['build', 'handheld', 'screen', 'pad', 'key', 'dex'];
+  /* 2026-11-15（V2 第 1 档）：第三方资源 3 张卡改成每站一句功能介绍，
+     不再要求三张卡共用同一句 desc。sub 必须是「第三方资源」、不能带 sponsor 仍照旧。 */
+  var OWNER_PICK_DESC_MIN = 8;
   /* 2026-11-03（5.16 A2）：站点核验状态三档。
      seed = 种子条目、还没人工核过（默认，新收的站一律从 seed 起步）；
      review = 看过一遍、还没上线；live = 已核验、可以对外。
      上线开关 config.live 打开时，不能还有 seed 留着（check.cjs 会红）。 */
   var SITE_STATUS = ['seed', 'review', 'live'];
-  /* 排头小格的类型（2026-11-03 5.14）：演示 / 推荐 / 推广。
-     演示和推荐外观一样，只是后台备注不同；只有推广显示「推广」两个字并加 nofollow。 */
-  var CHIP_TYPES = ['demo', 'rec', 'promo'];
-  var CHIP_TYPE_CN = { demo: '演示', rec: '推荐', promo: '推广' };
-  /* 排头文字：卡里那一格比站点表宽松，但仍是有限的。
-     中文最多 7 个汉字（“腾讯先锋云游戏”这种必须能显示全）；
-     英文最多 16 个字符（“Mod Organizer 2” 这类品牌名放得下）。
-     引用了站点的排头，名字跟着站点走，这里量的是站名。 */
-  var CHIP_LABEL_CJK = 7;
-  var CHIP_LABEL_EN = 16;
+  /* 2026-11-05：排头小格（chips）整套代码已删——生成器不再读它，后台也不再编辑它。
+     历史数据还留在 sites.json 里不碍事，只是不再读。 */
 
   function isStr(v) { return typeof v === 'string'; }
   function trim(v) { return isStr(v) ? v.trim() : ''; }
@@ -85,7 +82,7 @@
     v.siteNameCN = trim(raw.siteNameCN);
     v.domain = trim(raw.domain).replace(/\/+$/, '');
     v.description = trim(raw.description);
-    v.defaultPalette = /^(teal|indigo|candy)$/.test(raw.defaultPalette) ? raw.defaultPalette : 'indigo';
+    v.defaultPalette = /^(teal|indigo|candy|mustard)$/.test(raw.defaultPalette) ? raw.defaultPalette : 'indigo';
     v.defaultTheme = raw.defaultTheme === 'dark' ? 'dark' : 'light';
     v.ogImage = trim(raw.ogImage) || '/assets/img/og-default.png';
     v.icp = trim(raw.icp);
@@ -102,6 +99,8 @@
     /* 2026-11-03：首页类目区改回平权栅格，所有类目同一张卡，不再有「主推 / 次推」之分。
        原来这里校验 primaryCategories 必须有 4 个，配置项已删。 */
     v.notice = trim(raw.notice);
+    v.announce = trim(raw.announce);
+    v.promoSlots = Number(raw.promoSlots) || 0;
     v.navTagline = trim(raw.navTagline);
     /* 2026-11-03（v1.3 第六节）：首屏一句话定位。措辞归站长，模板只读这两项，不写死。
        留空时给个兜底，免得首页 h1 变成空的。 */
@@ -137,14 +136,90 @@
       warnings.push('快捷入口有 ' + v.quickLinks.length + ' 个，超过 12 个会排到三行，建议只留最常用的 6–10 个。');
     }
 
+    /* 2026-11-05：首页推荐位（4 格）。站长自己的推广网址优先占格，可以填任意网址。
+       每条只要 name + url；desc / orb / icon 可选。最多留 4 条。 */
+    var pm = Array.isArray(raw.promos) ? raw.promos : [];
+    v.promos = [];
+    pm.forEach(function (p, i) {
+      if (!p || typeof p !== 'object') return;
+      var pn = trim(p.name);
+      var pu = trim(p.url);
+      if (!pn && !pu) return;   /* 整条空的跳过（后台里没填完的行） */
+      var ue = pu ? siteUrlError(pu) : '';
+      if (ue) { errors.push('推荐位第 ' + (i + 1) + ' 条（' + (pn || pu) + '）的网址：' + ue + '。'); return; }
+      v.promos.push({
+        name: pn || pu,
+        url: pu,
+        desc: trim(p.desc),
+        promo: p.promo === true,
+        orb: ORBS.indexOf(p.orb) > -1 ? p.orb : ORBS[i % ORBS.length],
+        icon: trim(p.icon)
+      });
+    });
+    if (v.promos.length > 4) {
+      warnings.push('推荐位最多 4 格，config.json 里填了 ' + v.promos.length + ' 条，多出来的不会显示。');
+      v.promos = v.promos.slice(0, 4);
+    }
+    /* 没填网址的不算一格，首页那个位置继续显示「预留」。 */
+    v.promos = v.promos.filter(function (p) { return p.url; });
+
+    /* 2026-11-05（修正文件第 8 条）：搜索框下面那排「大家常找」。
+       站长在 config.json 里改词、重新生成就行，不用动代码。
+       这个函数是白名单式的（var v = {} 之后逐个字段赋值），
+       忘了在这里接一下，build.js 拿到的就是 undefined——跟 promos 当初一样。 */
+    var hw = Array.isArray(raw.hotWords) ? raw.hotWords : [];
+    v.hotWords = hw.map(function (w) { return trim(w); }).filter(Boolean).slice(0, 8);
+    if (!v.hotWords.length) {
+      v.hotWords = ['Steam 史低', '掌机对比', 'GBA 在线玩', '免费领游戏', '装机预算', '红警'];
+    }
+
+    /* 2026-11-05 第二轮第 2 / 10 / 18 条：三块新内容。
+       友情链接（8 个空位）、日常休闲（两组，填了才变卡片）、文章区主推哪一篇。
+       同样是白名单，不在这里接一下 build.js 就拿不到。 */
+    var fl = Array.isArray(raw.friendLinks) ? raw.friendLinks : [];
+    v.friendLinks = fl.filter(function (x) { return x && trim(x.name) && trim(x.url); })
+      .map(function (x) { return { name: trim(x.name), url: trim(x.url) }; })
+      .slice(0, 8);
+    if (fl.length > 8) warnings.push('友情链接最多 8 个位置，config.json 里填了 ' + fl.length + ' 条，多出来的不会显示。');
+
+    var le = raw.leisure && typeof raw.leisure === 'object' ? raw.leisure : {};
+    v.leisure = {};
+    ['film', 'music'].forEach(function (k) {
+      var arr = Array.isArray(le[k]) ? le[k] : [];
+      v.leisure[k] = arr.filter(function (x) { return x && trim(x.name) && trim(x.url); })
+        .map(function (x) {
+          return {
+            name: trim(x.name), url: trim(x.url), desc: trim(x.desc),
+            orb: trim(x.orb) || 'mint', icon: trim(x.icon) || 'star'
+          };
+        }).slice(0, 6);   /* 2026-11-21：影视加到 6 条（站长要求收两个影视站） */
+    });
+
+    v.featurePost = trim(raw.featurePost) || '';
+
+    /* 2026-11-05：首页天气框。白名单式，忘了在这里接一下，build.js 拿到的是 undefined。
+       fallback 是「IP 定位失败时」用的坐标与城市名，不是写死给所有访客看的。 */
+    var wh = (raw.weather && typeof raw.weather === 'object') ? raw.weather : {};
+    v.weather = {
+      enabled: wh.enabled !== false,
+      fallbackCity: trim(wh.fallbackCity) || '本地',
+      fallbackLat: Number(wh.fallbackLat) || 39.9042,
+      fallbackLon: Number(wh.fallbackLon) || 116.4074,
+      cacheMinutes: Math.max(5, Math.min(1440, Number(wh.cacheMinutes) || 30))
+    };
+
+    /* 白名单已撤：后台加的第 4 类、第 5 类都要能保存到产物里。
+       id 只允许小写字母 / 数字 / 连字符，且不能重名；名字不能空。 */
     var pcs = Array.isArray(raw.postCategories) ? raw.postCategories : [];
-    v.postCategories = pcs.filter(function (c) { return c && POST_CATS.indexOf(c.id) > -1 && c.name; })
-      .map(function (c) { return { id: c.id, name: String(c.name) }; });
+    var seenPc = {};
+    v.postCategories = pcs.filter(function (c) {
+      if (!c || !isStr(c.id) || !/^[a-z0-9][a-z0-9-]*$/.test(c.id)) return false;
+      if (seenPc[c.id] || !trim(c.name)) return false;
+      seenPc[c.id] = 1;
+      return true;
+    }).map(function (c) { return { id: c.id, name: String(c.name).trim() }; });
     if (!v.postCategories.length) {
-      v.postCategories = [
-        { id: 'guide', name: '装机指南' }, { id: 'news', name: '新机资讯' },
-        { id: 'games', name: '游戏推荐' }, { id: 'site', name: '站务' }
-      ];
+      v.postCategories = [{ id: 'guide', name: '文章' }];
     }
     var pt = raw.postTags && typeof raw.postTags === 'object' ? raw.postTags : {};
     v.postTags = {};
@@ -162,35 +237,34 @@
     if (!v.contactEmail) warnings.push('还没填联系邮箱（config.json 的 contactEmail）。免责声明、收录规则、关于页都需要它，上线前必须填。');
     else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.contactEmail)) errors.push('config.json 的 contactEmail 不是有效的邮箱地址：「' + v.contactEmail + '」。');
     if (v.ads.enabled && !Object.keys(v.ads.snippets).length) warnings.push('ads.enabled 打开了，但 ads.snippets 里没有任何广告片段，页面不会显示广告位。');
-    if (v.analytics.provider && !/^(baidu|umami)$/.test(v.analytics.provider)) errors.push('analytics.provider 只能填 baidu 或 umami，现在是「' + v.analytics.provider + '」。');
+    /* 2026-11-22：加 51la（站长注册的 51LA 统计）。 */
+    if (v.analytics.provider && !/^(baidu|umami|51la)$/.test(v.analytics.provider)) errors.push('analytics.provider 只能填 baidu、umami 或 51la，现在是「' + v.analytics.provider + '」。');
     if (v.analytics.provider && !v.analytics.id) errors.push('已经选了统计服务商，但 analytics.id 是空的。');
 
     return { value: v, errors: errors, warnings: warnings };
   }
 
-  /* ---------------- sites.json ---------------- */
-  function sites(data, cfg) {
+  /* 2026-11-28（P1-3）：站数不再设置旧标准，也不把正常增减当警告。
+     实际数量由构建报告和首页显示；这里只保留真正异常的数据警告。 */
+
+  /* ---------------- sites.json + categories.json ----------------
+     2026-11-05：分类从 sites.json 里拆出来单独放 data/categories.json。
+     分类结构（id / name / subs / 顺序）跟站点数据没关系，分开更好维护，
+     也避免改分类时误碰 190 条站点。catsData 可以是 {categories:[…]} 或直接是数组。 */
+  function sites(data, cfg, catsData) {
     var errors = [], warnings = [];
     if (!data || typeof data !== 'object') {
-      errors.push('sites.json 读不出来，请检查文件是不是合法的 JSON（括号、逗号、引号）。');
+      errors.push('data/sites.json 读不出来，请检查文件是不是合法的 JSON（括号、逗号、引号）。');
       return { value: { categories: [], sites: [] }, errors: errors, warnings: warnings };
     }
-    var catsIn = Array.isArray(data.categories) ? data.categories : [];
-    var sitesIn = Array.isArray(data.sites) ? data.sites : [];
-    if (!catsIn.length) errors.push('sites.json 里 categories 是空的，至少要有一个分类。');
-    if (!sitesIn.length) warnings.push('sites.json 里一个站点都没有，首页会是空的。');
+    var catsIn = Array.isArray(catsData) ? catsData
+      : (catsData && Array.isArray(catsData.categories) ? catsData.categories : []);
+    var sitesIn = Array.isArray(data) ? data : (Array.isArray(data.sites) ? data.sites : []);
+    if (!catsIn.length) errors.push('data/categories.json 里 categories 是空的，至少要有一个分类。');
+    if (!sitesIn.length) warnings.push('data/sites.json 里一个站点都没有，首页会是空的。');
 
     var catIds = {};
     var cats = [];
-    /* 排头（chips）要引用站点 id，而站点在下面才逐条校验。
-       这里先扫一遍建立索引，只取 id / name / cat 三个字段，够校验用了。 */
-    var siteById = {}, catByIdIn = {};
-    catsIn.forEach(function (c) { if (c && c.id) catByIdIn[c.id] = c; });
-    sitesIn.forEach(function (s) {
-      if (s && s.id && !siteById[s.id]) {
-        siteById[s.id] = { id: s.id, name: trim(s.name), cat: s.cat, url: trim(s.url), owner_pick: s.owner_pick === true };
-      }
-    });
     catsIn.forEach(function (c, i) {
       var at = '第 ' + (i + 1) + ' 个分类';
       if (!c || typeof c !== 'object') { errors.push(at + '不是对象，检查有没有写错括号。'); return; }
@@ -209,51 +283,6 @@
       if (c.page) errors.push('分类「' + name + '」写了 page「' + c.page + '」，但独立页（站长自选）已在 v1.3 取消，请删掉 page 字段。');
       var isCard = c.homeCard !== false;
       if (isCard && !trim(c.tab)) warnings.push('分类「' + name + '」没有填 tab（顶栏页签用的短名），会用分类名代替，可能太长。');
-      if (isCard) {
-        /* 2026-11-03（5.14）：四格改成「排头」——后台从本类站点里挑，排在最前 4 个进首页。
-           数量不再要求正好 4：可以少于 4（类目站点少），也可以多于 4（多出来的排在后面，
-           前面挪走才露出来）。每条带一个类型：demo 演示 / rec 推荐 / promo 推广。
-           只有推广会显示「推广」两个字并加 nofollow。
-
-           每条排头两种写法：
-           ① 带 siteId —— 引用本类某个已收录站点。名字和网址跟着站点走，改站点名两边一起变，
-              「卡片上的名字」和「下面列表里的名字」永远对得上（5.8 验收表第 3 条）。
-           ② 只写 label + url —— 站内工具页（tools/handheld/）或同站不同页面用这种。 */
-        var chips = Array.isArray(c.chips) ? c.chips : [];
-        if (!chips.length) {
-          errors.push('分类「' + name + '」一条排头都没有，首页这张卡会空着。至少放 1 条。');
-        } else if (chips.length > 12) {
-          errors.push('分类「' + name + '」的排头有 ' + chips.length + ' 条，太多了，最多 12 条。');
-        }
-        chips.forEach(function (ch, k) {
-          var where = '分类「' + name + '」第 ' + (k + 1) + ' 格';
-          if (!ch || typeof ch !== 'object') { errors.push(where + '不是对象。'); return; }
-          if (ch.siteId) {
-            var ref = siteById[trim(ch.siteId)];
-            if (!ref) {
-              errors.push(where + '引用的站点 id「' + trim(ch.siteId) + '」不存在。');
-            } else if (ref.cat !== c.id) {
-              errors.push(where + '引用的「' + ref.name + '」不在「' + name + '」这一类里（它在「' +
-                (catByIdIn[ref.cat] ? catByIdIn[ref.cat].name : ref.cat) + '」）。排头只能放本类的站。');
-            }
-            /* 名字用站点的，除非单独写了一个更短的 */
-            var shown = trim(ch.label) || ref.name;
-            var le = labelError(shown, CHIP_LABEL_CJK, CHIP_LABEL_EN);
-            if (le) errors.push(where + '的文字（' + shown + '）：' + le + '。');
-            if (!trim(ch.url) && !/^https?:/i.test(ref.url || '')) {
-              errors.push(where + '的链接不能为空。');
-            }
-          } else {
-            var le2 = labelError(ch.label, CHIP_LABEL_CJK, CHIP_LABEL_EN);
-            if (le2) errors.push(where + '的文字：' + le2 + '。');
-            var ue = urlError(ch.url);
-            if (ue) errors.push(where + '的链接：' + ue + '。');
-          }
-          if (ch.type && CHIP_TYPES.indexOf(ch.type) < 0) {
-            errors.push(where + '的类型只能是 ' + CHIP_TYPES.join(' / ') + '，现在是「' + ch.type + '」。');
-          }
-        });
-      }
       if (c.intro && trim(c.intro).length > 220) warnings.push('分类「' + name + '」的 intro 超过 220 字，建议压到 80–200 字。');
       if (c.tools && !Array.isArray(c.tools)) errors.push('分类「' + name + '」的 tools 必须是数组（工具 id 列表）。');
       if (Array.isArray(c.tools)) {
@@ -265,15 +294,10 @@
         if (c.tools.length > 2) errors.push('分类「' + name + '」的相关工具最多 2 个，现在有 ' + c.tools.length + ' 个。');
       }
       if (c.postCats && !Array.isArray(c.postCats)) errors.push('分类「' + name + '」的 postCats 必须是数组（文章分类 id 列表）。');
-      /* 2026-11-03 R1：「更多资源」必须是最后一个二级标题，后面不能再接别的段 */
-      if (Array.isArray(c.subs)) {
-        var subsClean = c.subs.map(trim).filter(Boolean);
-        var mi = subsClean.indexOf(MORE_SUB);
-        if (mi > -1 && mi !== subsClean.length - 1) {
-          errors.push('分类「' + name + '」的 subs 里「' + MORE_SUB + '」必须是最后一个，现在它后面还有：' +
-            subsClean.slice(mi + 1).join(' / ') + '。');
-        }
-      }
+      /* 2026-11-03 R1：原「更多资源」必须是最后一个二级标题。
+         2026-11-05：新分类里已经没有「更多资源」这一段了（第三方资源站并进「资讯厂商」末尾），
+         这条断言随之删除。subs 里除了字符串，还可以写 { name, links:[站点id…] }
+         （「社区」那种链过去、不重复计数的分组）。 */
       cats.push({
         id: c.id,
         name: trim(c.name),
@@ -286,25 +310,44 @@
         scope: trim(c.scope || ''),
         showTab: c.showTab === true || isCard,
         dataCat: trim(c.dataCat) || c.id,
-        /* 排头小格：siteId 指向本类某个站点，type 是 demo / rec / promo。
-           带了 siteId 时，名字和网址以站点数据为准——站长改站名，两边一起变，
-           不会出现「卡片上叫 Epic 周免、列表里叫 Epic 免费游戏」这种对不上。 */
-        chips: (Array.isArray(c.chips) ? c.chips : []).map(function (ch) {
-          if (!ch || typeof ch !== 'object') return { label: '', url: '', siteId: '', type: 'demo' };
-          var sid = trim(ch.siteId);
-          var ref = sid ? siteById[sid] : null;
-          return {
-            label: trim(ch.label) || (ref ? ref.name : ''),
-            url: trim(ch.url) || (ref ? trim(ref.url) : ''),
-            siteId: sid,
-            type: CHIP_TYPES.indexOf(ch.type) > -1 ? ch.type : 'demo'
-          };
-        }),
         intro: trim(c.intro),
         tools: Array.isArray(c.tools) ? c.tools : [],
         postCats: Array.isArray(c.postCats) ? c.postCats : [],
-        /* 二级标题：类目内允许的子分组名（有序）。空数组 = 这一类不分组 */
-        subs: Array.isArray(c.subs) ? c.subs.map(trim).filter(Boolean) : []
+        /* 2026-11-05（修正文件第 15 / 16 条）：首页组内的强制置顶 / 垫底名单。
+           这个函数是白名单式的，没在这里接一下，build.js 拿到的就是 undefined，
+           排序会悄悄退回「按 order」——4399 那批就又跑到中间去了。 */
+        homeLead: Array.isArray(c.homeLead) ? c.homeLead.map(trim).filter(Boolean) : [],
+        homeLast: Array.isArray(c.homeLast) ? c.homeLast.map(trim).filter(Boolean) : [],
+        /* 2026-11-12（P0-7）：分类页顶部「常用先看」名单 + 副标题。
+           这一层也是白名单，不接一手 build.js 读到的是 undefined，
+           那一行会悄悄不出现（跟 homeLead 同一个坑）。 */
+        lead: Array.isArray(c.lead) ? c.lead.map(trim).filter(Boolean) : [],
+        leadNote: trim(c.leadNote || ''),
+        /* 二级标题：类目内允许的子分组名（有序）。空数组 = 这一类不分组。
+           2026-11-05：也可以写 { name, links:[站点id…] }——自己没有站点、
+           只放几个指向别类目的入口（掌机复古的「社区」）。 */
+        subs: Array.isArray(c.subs) ? c.subs.map(function (x) {
+          if (typeof x === 'string') return trim(x);
+          if (x && typeof x === 'object') {
+            var o = { name: trim(x.name) };
+            if (Array.isArray(x.links)) o.links = x.links.map(trim).filter(Boolean);
+            /* 2026-11-05（修正文件第 3 条）：附录那种「只在页尾单独一块、不当筛选标签」
+               的二级，靠 noFilter 标出来。丢了它，附录就又变回一个筛选项。 */
+            if (x.noFilter === true) o.noFilter = true;
+            /* 2026-11-05（MUSE 执行文件 3.5）：二级标题可以挂一个延伸页链接 */
+            if (x.link && typeof x.link === 'object') o.link = { href: trim(x.link.href), label: trim(x.link.label) };
+            /* 2026-11-26：个别二级可以只露前 N 张，其余收进原生 details。
+               只接受正整数；默认仍是全局 16，避免误写 0 把整组藏掉。 */
+            if (typeof x.preview === 'number' && isFinite(x.preview) && x.preview >= 1) {
+              o.preview = Math.floor(x.preview);
+            }
+            if (x.previewLabel) o.previewLabel = trim(x.previewLabel);
+            /* 第三方资源可以按内容拆到不同大类；这类二级仍用统一面板与组级提醒。 */
+            if (x.thirdParty === true) o.thirdParty = true;
+            return o;
+          }
+          return '';
+        }).filter(function (x) { return typeof x === 'string' ? x : x.name; }) : []
       });
     });
 
@@ -335,7 +378,9 @@
         if (TAGS.indexOf(t) < 0) errors.push(at + '的 tags 里出现了「' + t + '」，只能填 ' + TAGS.join(' / ') + '。');
       });
       if (typeof s.order !== 'number' || isNaN(s.order)) errors.push(at + '的 order 必须是数字（越小越靠前）。');
-      var catSubs = catById[s.cat].subs || [];
+      var catSubs = (catById[s.cat].subs || []).map(function (x) {
+        return typeof x === 'string' ? x : ((x && x.name) || '');
+      }).filter(Boolean);
       if (catSubs.length) {
         /* 只有一段（如 platform / retro 的「更多资源」）时不提醒：绝大多数站点本来就不属于这一段，
            sub 留空、排在页面前面即可，逐条警告只会刷屏。 */
@@ -354,13 +399,17 @@
          不报错——老数据没这个字段是常态；但写错档位要拦下来，
          不然「上线前必须清空 seed」这条就形同虚设。 */
       if (s.status && SITE_STATUS.indexOf(s.status) < 0) errors.push(at + '的 status 只能是 ' + SITE_STATUS.join(' / ') + '，现在是「' + trim(s.status) + '」。');
-      /* 2026-11-03 R1：资源站不再单独成类，只能作为 platform / retro 末尾的「更多资源」 */
+      /* 2026-11-05 第二轮第 7 条：3 个资源站从「掌机复古 / 资讯厂商」挪到
+         「单机游戏 / 第三方资源」，单独成组、放在这一组最末尾。
+         2026-11-15：每站写一句自己的功能介绍，组级说明仍由生成器统一给。 */
       if (s.owner_pick) {
-        if (OWNER_PICK_CATS.indexOf(s.cat) < 0) {
-          errors.push(at + '标了 owner_pick（站长自选），只能放在「单机游戏」和「复古与掌机」的「更多资源」里，现在是「' +
-            (catById[s.cat] ? catById[s.cat].name : s.cat) + '」。');
-        } else if (trim(s.sub) !== MORE_SUB) {
-          errors.push(at + '标了 owner_pick，sub 必须写成「' + MORE_SUB + '」，现在是「' + (trim(s.sub) || '空') + '」。');
+        /* 2026-11-21：位置限制放开——站长要求这些站按内容归类（有的进复古合集、
+           有的进复古资讯），所以不再强制二级名必须是「第三方资源」。
+           但「简介要写清楚是干什么的」这条保留，徽标 / nofollow / 排组末
+           由 build.js 按 owner_pick 自动给，不受位置影响。 */
+        if (Array.from(trim(s.desc)).length < OWNER_PICK_DESC_MIN) {
+          errors.push(at + '是第三方资源站，desc 要写一句能说明它是干什么的介绍（至少 ' +
+            OWNER_PICK_DESC_MIN + ' 字），现在是「' + trim(s.desc) + '」。');
         }
         if ((Array.isArray(s.tags) ? s.tags : []).indexOf('sponsor') > -1) {
           errors.push(at + '是第三方资源站，不能标 sponsor（推广位）。');
@@ -412,6 +461,8 @@
            留空就是「早于这个机制上线」，不参与统计 */
         added: /^\d{4}-\d{2}-\d{2}$/.test(String(s.added || '')) ? trim(s.added) : '',
         owner_pick: s.owner_pick === true,
+        /* 2026-11-05 第二轮第 7 条：资源站卡片右上角那行短标签，后台可改，缺省用统一文案 */
+        badge: trim(s.badge),
         /* 2026-11-03（5.15）：置顶位。首页 hero 区那一排小格子就是这里来的，
            网址用站内收录的网址；pinPromo 只在 pin 为真时生效，由站长自己决定加不加。 */
         pin: s.pin === true,
@@ -426,7 +477,9 @@
       return String(a.name).localeCompare(String(b.name), 'zh-CN');
     });
 
-    /* 2026-11-03 R1：第三方资源站不能排在任何组的第一位，也不能进四格 chips */
+    /* 2026-11-03 R1 / 2026-11-05：第三方资源站不能排在本组的第一位，
+       而且必须全部待在本组最末尾（2026-11-05 起固定放「掌机复古 / 资讯厂商」）
+       （2026-11-05：原来还查「不能进四格 chips」，排头删了，这条也删了） */
     var byCatSites = {};
     outSites.forEach(function (s) { (byCatSites[s.cat] = byCatSites[s.cat] || []).push(s); });
     Object.keys(byCatSites).forEach(function (cid) {
@@ -437,37 +490,47 @@
         errors.push('「' + catById[cid].name + '」的第一条是第三方资源站「' + list[0].name +
           '」，资源站不能排在任何组的第一位（把它的 order 调大）。');
       }
-    });
-    cats.forEach(function (c) {
-      (c.chips || []).forEach(function (ch, k) {
-        /* 资源站既不能靠网址混进来，也不能靠 siteId 混进来 */
-        if (ch.siteId) {
-          var ref = outSites.filter(function (s) { return s.id === ch.siteId; })[0];
-          if (ref && ref.owner_pick) {
-            errors.push('分类「' + c.name + '」第 ' + (k + 1) + ' 格是第三方资源站「' + ref.name + '」，资源站不能进排头。');
-          }
-          return;
-        }
-        var u = trim(ch && ch.url).replace(/\/+$/, '').toLowerCase();
-        if (!u) return;
-        outSites.forEach(function (s) {
-          if (!s.owner_pick) return;
-          if (trim(s.url).replace(/\/+$/, '').toLowerCase() !== u) return;
-          errors.push('分类「' + c.name + '」第 ' + (k + 1) + ' 格是第三方资源站「' + s.name + '」，资源站不能进排头。');
+      /* 资源站之后不许再出现别的站 —— 按「二级分组」分别看，因为它们各自成段。
+         2026-11-05：资源站固定放「掌机复古 / 资讯厂商」末尾，后面还有
+         「老游戏 / 游戏工具 / 系统与固件」三段，不能算它后面有站。 */
+      var bySub = {};
+      list.forEach(function (s) { (bySub[s.sub || ''] = bySub[s.sub || ''] || []).push(s); });
+      Object.keys(bySub).forEach(function (sub) {
+        var g = bySub[sub];
+        var tailPick = false, tailBad = false;
+        g.forEach(function (s) {
+          if (s.owner_pick) tailPick = true;
+          else if (tailPick) tailBad = true;
         });
+        if (tailBad) errors.push('第三方资源站必须排在「' + catById[cid].name + ' / ' + sub + '」这一组的最末尾。');
       });
     });
-
     cats.forEach(function (c) {
       var n = outSites.filter(function (s) { return s.cat === c.id; }).length;
       if (!n) warnings.push('分类「' + c.name + '」下面一个站点都没有，首页不会显示这一组。');
+      var seenLead = {};
+      c.homeLead = (c.homeLead || []).filter(function (id) {
+        if (seenLead[id]) return false;
+        seenLead[id] = true;
+        var s = null;
+        for (var i = 0; i < outSites.length; i++) if (outSites[i].id === id) { s = outSites[i]; break; }
+        if (!s) { warnings.push('分类「' + c.name + '」的排头「' + id + '」在站点里找不到，已忽略。'); return false; }
+        if (s.cat !== c.id) { warnings.push('「' + s.name + '」不在「' + c.name + '」里，不能当这一类的排头。'); return false; }
+        if (s.owner_pick) { warnings.push('「' + s.name + '」是第三方资源站，不能进排头。'); return false; }
+        return true;
+      });
+      if (c.homeLead.length > 4) {
+        warnings.push('分类「' + c.name + '」的排头超过 4 个，多出来的不排到最前。');
+        c.homeLead = c.homeLead.slice(0, 4);
+      }
     });
 
-    /* P1-1：简介撞车会让「搜索结果」和分类页看起来像坏了，这里点名 */
+    /* P1-1：简介撞车会让「搜索结果」和分类页看起来像坏了，这里点名。
+       第三方资源站按设计用同一句话（MUSE 执行文件第 1 节），不参与撞车检查。 */
     var descSeen = {}, descDup = [];
     outSites.forEach(function (s) {
       var d = trim(s.desc);
-      if (!d) return;
+      if (!d || s.owner_pick) return;
       if (descSeen[d]) { if (descDup.indexOf(d) < 0) descDup.push(d); }
       else descSeen[d] = true;
     });
@@ -478,7 +541,8 @@
     }
 
     var cards = cats.filter(function (c) { return c.homeCard; });
-    if (cards.length > 12) errors.push('首页卡片最多 12 张，现在有 ' + cards.length + ' 张。');
+    /* 2026-11-05：首页不再渲染类目卡/胶囊（跟顶栏页签重复，已整排撤掉），
+       原先「首页最多 12 张」和「4 列栅格末行差几格」两条检查没有对象了，一并去掉。 */
 
     /* 2026-11-03（5.16 A2）：上线闸门。config.live 打开 = 这个站要对外了，
        那就不能还有 status 为 seed 的条目留着——seed 的意思是「还没人工核过」，
@@ -494,19 +558,15 @@
       }
     }
 
-    /* 首页是 4 列栅格（≤1000px 改 3 列、≤640px 改 2 列），除 12 / 8 张外，
-       末行多少会差一两格。11 类时末行 3/4，是四种列数里最满的，所以只提示不拦。 */
-    if (cards.length % 4 !== 0 && cards.length % 2 !== 0 && cards.length % 3 !== 0) {
-      warnings.push('首页分类卡有 ' + cards.length + ' 张，4 列时末行会差 ' + (4 - cards.length % 4) + ' 格（不是错误，提示一下排布）。');
-    }
+    /* 2026-11-05：首页那排类目卡/胶囊已撤，原先按 4 列栅格算「末行差几格」的
+       排布提示没有对象了，去掉。 */
 
     return { value: { categories: cats, sites: outSites, catById: catById, cards: cards }, errors: errors, warnings: warnings };
   }
 
   var API = {
     config: config, sites: sites,
-    ORBS: ORBS, ICONS: ICONS, TAGS: TAGS, LANGS: LANGS, POST_CATS: POST_CATS, TOOL_IDS: TOOL_IDS,
-    CHIP_TYPES: CHIP_TYPES, CHIP_TYPE_CN: CHIP_TYPE_CN,
+    ORBS: ORBS, ICONS: ICONS, TAGS: TAGS, LANGS: LANGS, TOOL_IDS: TOOL_IDS,
     urlError: urlError, siteUrlError: siteUrlError, labelError: labelError
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;

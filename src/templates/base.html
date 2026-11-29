@@ -27,14 +27,15 @@
 (function(){var d=document.documentElement,t,p,m;
 try{t=localStorage.getItem('gba-theme');p=localStorage.getItem('gba-palette');m=localStorage.getItem('gba-motion');}catch(e){}
 d.setAttribute('data-theme',t==='dark'?'dark':(t==='light'?'light':'{{DEFAULT_THEME}}'));
-d.setAttribute('data-palette',/^(teal|indigo|candy)$/.test(p)?p:'{{DEFAULT_PALETTE}}');
+d.setAttribute('data-palette',/^(teal|indigo|candy|mustard)$/.test(p)?p:'{{DEFAULT_PALETTE}}');
 var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var mo=r?'off':(m==='off'?'off':'on');
 d.setAttribute('data-motion',mo);
 if(mo==='on'){d.classList.add('is-booting');
-/* 兜底：site.js 挂了也要把载入遮罩撤掉，否则整页被盖住 */
-setTimeout(function(){d.classList.remove('is-booting')},2500);}})();
+/* 兜底：site.js 挂了也要把载入遮罩撤掉，否则整页被盖住（P1-8 后动画只有 140ms，兜底同步收紧） */
+setTimeout(function(){d.classList.remove('is-booting')},400);}})();
 </script>
+<link rel="preload" href="{{ROOT}}assets/fonts/fusion-pixel.woff2?v={{VERSION}}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ROOT}}assets/css/font-face.css?v={{VERSION}}">
 <link rel="stylesheet" href="{{ROOT}}assets/css/components.css?v={{VERSION}}">
 <link rel="stylesheet" href="{{ROOT}}assets/css/palettes.css?v={{VERSION}}">
@@ -55,13 +56,25 @@ setTimeout(function(){d.classList.remove('is-booting')},2500);}})();
         data-src-dark="{{ROOT}}assets/img/logo-header-dark.png">
       <script>(function(){var i=document.currentScript.previousElementSibling;if(i&&document.documentElement.getAttribute('data-theme')==='dark'){i.src=i.getAttribute('data-src-dark')||i.src;}})();</script>
     </a>
+    {{BACK_HOME}}
     {{TABS}}
     <div class="topbar__links">
-      <form class="mini-search" action="{{ROOT}}index.html" method="get">
-        <label class="sr-only" for="top-search">站内搜索</label>
-        <input id="top-search" class="mini-search__input" type="search" name="q" placeholder="搜索" autocomplete="off">
-        <button class="sr-only" type="submit">搜索</button>
-      </form>
+      <!-- 2026-11-05 第三轮第 3 条：配色 / 日夜 / 设置从底栏挪到顶栏，紧挨新手入口 -->
+      <div class="topbar__tools" role="group" aria-label="配色切换">
+        <button class="tool-dot sel" type="button" data-palette-btn="teal" aria-pressed="false" title="青绿配色" aria-label="青绿配色"><span class="pal-dot pal-dot--teal" aria-hidden="true"></span></button>
+        <button class="tool-dot sel" type="button" data-palette-btn="indigo" aria-pressed="true" title="靛紫配色" aria-label="靛紫配色"><span class="pal-dot pal-dot--indigo" aria-hidden="true"></span></button>
+        <button class="tool-dot sel" type="button" data-palette-btn="candy" aria-pressed="false" title="糖果配色" aria-label="糖果配色"><span class="pal-dot pal-dot--candy" aria-hidden="true"></span></button>
+        <button class="tool-dot sel" type="button" data-palette-btn="mustard" aria-pressed="false" title="芥末黄配色" aria-label="芥末黄配色"><span class="pal-dot pal-dot--mustard" aria-hidden="true"></span></button>
+      </div>
+      <div class="topbar__tools" role="group" aria-label="日夜切换">
+        <button class="tool-btn sel" type="button" data-theme-btn="light" aria-pressed="true" title="白天" aria-label="白天">☀</button>
+        <button class="tool-btn sel" type="button" data-theme-btn="dark" aria-pressed="false" title="晚上" aria-label="晚上">☾</button>
+      </div>
+      <button class="tool-btn tool-btn--set sel" type="button" data-sheet="theme" title="设置" aria-label="设置">设置</button>
+      <a class="topbar__link topbar__link--start sel" href="{{ROOT}}start/">新手入口</a>
+      <!-- 2026-11-05（修正文件第 11 条）：文章原来在顶栏出现两次（页签 + 这里的链接）。
+           现在页签那一份只在 ≥1600px 显示，这一份在 1001–1599px 显示（见 site.css 的
+           .topbar__link--blog 断点），任何宽度下都只出现一次。 -->
       <a class="topbar__link topbar__link--blog sel" href="{{ROOT}}blog/">文章</a>
       <a class="topbar__link sel" href="{{ROOT}}tools/">工具</a>
     </div>
@@ -69,25 +82,9 @@ setTimeout(function(){d.classList.remove('is-booting')},2500);}})();
 
   {{CONTENT}}
 
-  <footer class="statusbar">
-    <span class="seg seg--on">Link Start</span>
-    <span class="seg seg--hide-sm">Tools Ready</span>
-    <span class="seg seg--hide-sm">Navi On</span>
-    <div class="switcher" role="group" aria-label="配色切换">
-      <span class="switcher__label">配色</span>
-      <button class="seg seg--btn sel" type="button" data-palette-btn="teal" aria-pressed="false"><span class="pal-dot pal-dot--teal" aria-hidden="true"></span>青绿</button>
-      <button class="seg seg--btn sel" type="button" data-palette-btn="indigo" aria-pressed="true"><span class="pal-dot pal-dot--indigo" aria-hidden="true"></span>靛紫</button>
-      <button class="seg seg--btn sel" type="button" data-palette-btn="candy" aria-pressed="false"><span class="pal-dot pal-dot--candy" aria-hidden="true"></span>糖果</button>
-    </div>
-    <div class="switcher" role="group" aria-label="日夜切换">
-      <button class="seg seg--btn sel" type="button" data-theme-btn="light" aria-pressed="true">☀ 日间</button>
-      <button class="seg seg--btn sel" type="button" data-theme-btn="dark" aria-pressed="false">☾ 夜间</button>
-    </div>
-    <!-- 2026-11-03：动画 / 音效 / 新标签这三个开关挪进「设置」面板，
-         底栏只留一个入口。底栏原来 11 个控件，压到 9 个，且三个开关
-         不再是每页都占位置的常驻按钮。 -->
-    <button class="seg seg--btn sel" type="button" data-sheet="theme">设置</button>
-  </footer>
+  <!-- 2026-11-05 第三轮第 3 条：配色 / 日夜 / 设置挪到顶栏。
+       2026-11-07 第五轮追加：页脚不再放更新日志 / 文章 / 工具三个入口。
+       友情链接数据在 data/config.json 的 friendLinks 里；没有数据时整块不输出（连标签一起），不画空框。 -->
 
   <div class="pagefoot">
     <p class="pagefoot__line">本站仅提供导航与工具服务，不提供、不存储任何游戏文件。</p>
@@ -97,19 +94,19 @@ setTimeout(function(){d.classList.remove('is-booting')},2500);}})();
       <a href="{{ROOT}}disclaimer/">免责声明</a>
       <a href="{{ROOT}}privacy/">隐私说明</a>
       <a href="{{ROOT}}rules/">收录规则</a>
-      <a href="{{ROOT}}changelog/">更新日志</a>
-      <a href="{{ROOT}}blog/">文章</a>
-      <a href="{{ROOT}}tools/">工具</a>
+      <a href="{{ROOT}}favs/">好站收藏</a>
+      <button class="pagefoot__share" type="button" data-share="home">分享本站</button>{{FRIEND_LINKS}}
+      {{FOOT_EXTRA}}
       {{PICKS_LINK}}
     </nav>
-    <p class="pagefoot__meta">{{ICP}}{{PSB}}{{FOOT_MAIL}}<span class="pagefoot__copy">© {{YEAR}} {{SITE_NAME}}</span></p>
+    <p class="pagefoot__meta">{{ICP}}{{PSB}}{{FOOT_MAIL}}<span class="pagefoot__stat">{{SITE_STAT}}</span><span class="pagefoot__copy">© {{YEAR}} {{SITE_NAME}}</span>{{UPDATED}}</p>
   </div>
 </div>
 
 <!-- 手机端底部栏 -->
 <nav class="bottombar" aria-label="快捷导航">
-  <a class="bottombar__btn sel" href="{{ROOT}}index.html#cat-grid" data-sheet="cats"><span class="bottombar__ico" aria-hidden="true">▦</span><span>分类</span></a>
-  <a class="bottombar__btn sel" href="{{ROOT}}index.html#site-search" data-focus-search><span class="bottombar__ico" aria-hidden="true">⌕</span><span>搜索</span></a>
+  <a class="bottombar__btn sel" href="{{ROOT}}index.html#site-list-title" data-sheet="cats"><span class="bottombar__ico" aria-hidden="true">▦</span><span>分类</span></a>
+  <a class="bottombar__btn sel" href="{{DEX_SEARCH_HREF}}" data-focus-search><span class="bottombar__ico" aria-hidden="true">⌕</span><span>搜索</span></a>
   <a class="bottombar__btn sel" href="{{ROOT}}tools/"><span class="bottombar__ico" aria-hidden="true">★</span><span>工具</span></a>
   <a class="bottombar__btn sel" href="{{ROOT}}blog/"><span class="bottombar__ico" aria-hidden="true">▤</span><span>文章</span></a>
   <a class="bottombar__btn sel" href="#theme-sheet" data-sheet="theme"><span class="bottombar__ico" aria-hidden="true">◐</span><span>主题</span></a>
@@ -135,6 +132,7 @@ setTimeout(function(){d.classList.remove('is-booting')},2500);}})();
         <button class="seg seg--btn sel" type="button" data-palette-btn="teal" aria-pressed="false"><span class="pal-dot pal-dot--teal" aria-hidden="true"></span>青绿</button>
         <button class="seg seg--btn sel" type="button" data-palette-btn="indigo" aria-pressed="true"><span class="pal-dot pal-dot--indigo" aria-hidden="true"></span>靛紫</button>
         <button class="seg seg--btn sel" type="button" data-palette-btn="candy" aria-pressed="false"><span class="pal-dot pal-dot--candy" aria-hidden="true"></span>糖果</button>
+        <button class="seg seg--btn sel" type="button" data-palette-btn="mustard" aria-pressed="false"><span class="pal-dot pal-dot--mustard" aria-hidden="true"></span>芥末黄</button>
       </div>
       <div class="switcher switcher--sheet" role="group" aria-label="日夜切换">
         <button class="seg seg--btn sel" type="button" data-theme-btn="light" aria-pressed="true">☀ 日间</button>
@@ -154,7 +152,39 @@ setTimeout(function(){d.classList.remove('is-booting')},2500);}})();
   </div>
 </dialog>
 
+<!-- 2026-11-22：分享弹窗（页脚「分享本站」、文章页「↗ 分享」共用）。
+     手机上从底部弹出，沿用 .sheet 样式；电脑上居中。内容由 site.js 打开时填写。
+     17:59 站长：加 Logo 和预览卡；小红书、抖音没有网页分享入口，改成「保存分享图」发图片。 -->
+<dialog class="sheet share-sheet" id="share-sheet" aria-labelledby="share-sheet-title">
+  <div class="sheet__box">
+    <div class="sheet__head"><span id="share-sheet-title">分享</span><button class="px-btn px-frame" type="button" data-sheet-close>关闭</button></div>
+    <div class="sheet__body">
+      <div class="share-sheet__brand"><img class="share-sheet__logo" alt="{{SITE_NAME}}" width="524" height="120" loading="lazy" decoding="async"
+        src="{{ROOT}}assets/img/logo-header.png" data-src-light="{{ROOT}}assets/img/logo-header.png" data-src-dark="{{ROOT}}assets/img/logo-header-dark.png" data-share-logo></div>
+      <div class="share-card px-frame">
+        <img class="share-card__img" alt="" width="1200" height="675" decoding="async" data-share-img>
+        <div class="share-card__body"><p class="share-card__title" data-share-title></p><p class="share-card__host ui" data-share-host></p></div>
+      </div>
+      <div class="share-sheet__list">
+        <button class="share-sheet__row px-frame sel" type="button" data-share-native hidden><span>用手机自带的分享</span><span class="share-sheet__go ui">微信、QQ 等 ›</span></button>
+        <button class="share-sheet__row px-frame sel" type="button" data-share-poster><span>保存分享图</span><span class="share-sheet__go ui" data-share-poster-state>发小红书、抖音 ›</span></button>
+        <a class="share-sheet__row px-frame sel" href="#" target="_blank" rel="noopener nofollow" data-share-weibo><span>分享到微博</span><span class="share-sheet__go ui">打开 ↗</span></a>
+        <button class="share-sheet__row px-frame sel" type="button" data-share-copy><span>复制链接</span><span class="share-sheet__go ui" data-share-copy-state>按一下复制</span></button>
+      </div>
+      <div class="share-poster" data-share-poster-box hidden>
+        <img class="share-poster__img" alt="分享图" width="1080" height="1440" data-share-poster-img>
+        <p class="share-sheet__tip">手机上长按图片保存到相册；电脑上点「下载图片」。</p>
+        <a class="px-btn px-frame" href="#" download data-share-poster-dl>下载图片</a>
+      </div>
+      <p class="share-sheet__tip">小红书、抖音没有网页分享入口：先「保存分享图」，再到 App 里发图片。在微信里打开时，点右上角「···」也能直接转发。</p>
+    </div>
+  </div>
+</dialog>
+
 {{PROMO_MODAL}}
+
+<!-- 2026-11-05 第二轮第 9 条：往下滑一段才出现的「回到顶部」，电脑和手机都有 -->
+<button class="totop px-frame sel" type="button" data-to-top aria-label="回到顶部">↑ 回顶部</button>
 
 {{EXTRA_BODY}}
 {{ANALYTICS}}
