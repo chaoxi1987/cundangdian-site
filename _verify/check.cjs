@@ -3654,6 +3654,24 @@ function nameNoindex(p){
   const grouped = jidi && jidi.sub === '第三方资源' && thirdAt >= 0 && jidiAt > thirdAt
     && singleSection.length > 0 && !singleSection.includes('jidiyouxi.com');
   console.log('机地归入第三方资源:', grouped ? '通过（分组与页面位置一致）' : '失败：机地仍在单机大站或页面位置不对');
+
+  /* 2026-11-30（优化计划 B1）：首页要有 Organization（含 logo）且 WebSite 带 SearchAction；
+     博客列表要有 ItemList，条数与文章数一致、位置连续、地址都是正式文章地址。 */
+  const ldsOf = (p) => ((out[p] || '').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || [])
+    .map(s => { try { return JSON.parse(s.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, '')); } catch (_) { return null; } })
+    .filter(Boolean);
+  const homeLd = ldsOf('index.html');
+  const org = homeLd.find(d => d['@type'] === 'Organization');
+  const site = homeLd.find(d => d['@type'] === 'WebSite');
+  const orgOk = !!org && /^https?:\/\/.+logo-header\.png$/.test(org.logo || '') && !!site
+    && !!(site.potentialAction && site.potentialAction['@type'] === 'SearchAction');
+  console.log('首页 Organization 与 WebSite 搜索框:', orgOk ? '通过（Organization 带 logo，SearchAction 在）' : '失败：缺 Organization/logo 或 WebSite SearchAction');
+
+  const list = ldsOf('blog/index.html').find(d => d['@type'] === 'ItemList');
+  const n = list && Array.isArray(list.itemListElement) ? list.itemListElement.length : 0;
+  const urlsOk = n > 0 && list.itemListElement.every((it, i) => it['@type'] === 'ListItem' && it.position === i + 1
+    && /^https:\/\/www\.cundangdian\.com\/blog\/[^/]+\/$/.test(it.url || ''));
+  console.log('博客列表 ItemList:', (n === postPages.length && urlsOk) ? ('通过（' + n + ' 条，顺序与正式地址正确）') : ('失败：' + n + ' 条 / 文章 ' + postPages.length + ' 篇 / 顺序或地址异常'));
 }
 console.log=__rawLog;
 console.log('验收汇总: 通过 '+__tally.ok+' 条 / 失败 '+__tally.fail+' 条 / 信息 '+__tally.info+' 条');

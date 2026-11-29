@@ -1472,6 +1472,20 @@
       return '<script type="application/ld+json">' + JSON.stringify(o) + '</script>';
     }
 
+    /* 2026-11-30（优化计划 B1）：首页补 Organization 品牌实体。
+       logo 用站点头图 logo-header.png 的完整地址；域名没配就不输出 logo，
+       缺数据不填假值。WebSite 里的 SearchAction 本来就有一行，这里不重复。 */
+    function orgJsonLd() {
+      var home = C.domain ? C.domain + '/' : '';
+      var o = {
+        '@context': 'https://schema.org', '@type': 'Organization',
+        name: C.siteName,
+        url: home || undefined
+      };
+      if (C.domain) o.logo = C.domain + '/assets/img/logo-header.png';
+      return '<script type="application/ld+json">' + JSON.stringify(o) + '</script>';
+    }
+
     var allText = [];
     function page(tplName, vars, path, meta) {
       meta = meta || {};
@@ -2435,6 +2449,19 @@
         return posts.filter(function (p) { return p.cat === c.id; }).length > 0;
       }).map(function (c) { return c.name; }).join('、') || '各分类';
 
+      /* 2026-11-30（优化计划 B1）：博客列表补 ItemList，按页面展示顺序（日期倒序）
+         给每篇文章的正式地址，方便搜索引擎理解这是文章清单页。 */
+      var listLd = {
+        '@context': 'https://schema.org', '@type': 'ItemList',
+        itemListElement: posts.map(function (p, i) {
+          return {
+            '@type': 'ListItem', position: i + 1,
+            url: C.domain + '/blog/' + p.slug + '/',
+            name: p.title
+          };
+        })
+      };
+
       page('blogindex', {
         POST_COUNT: posts.length,
         POST_CATS: catNamesText,
@@ -2444,6 +2471,7 @@
         POST_ITEMS: items
       }, 'blog/index.html', {
         cat: 'blog',
+        extraHead: '<script type="application/ld+json">' + JSON.stringify(listLd) + '</script>',
         title: '文章列表 - 装机、掌机与老游戏长文 · ' + C.siteName,
         desc: '存档点的 ' + posts.length + ' 篇文章：装机配置与硬件、掌机与模拟器、装系统教程、史低与好价、'
           + '卡带时代的老游戏' + (posts[0] ? '，最新一篇是「' + posts[0].title + '」' : '') + '。',
@@ -2493,7 +2521,7 @@
          其它页各有自己的 title，不动。 */
       title: SEO_META.home.title,
       desc: C.description,
-      extraHead: websiteJsonLd(),
+      extraHead: websiteJsonLd() + orgJsonLd(),
       /* 最近访问要滤掉已下架的站，这里内联一份在架 id（约 2KB，只放 id） */
       extraBody: '<script>window.SITE_IDS=' + JSON.stringify(V.sites.map(function (s) { return s.id; })) +
         ';window.SP_WEATHER=' + JSON.stringify(C.weather).replace(/</g, '\\u003c') + ';</script>'
