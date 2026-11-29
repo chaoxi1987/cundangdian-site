@@ -1,0 +1,317 @@
+{
+  "updated": "2026-11-09 21:50",
+  "sources": "Epic 官方接口 / Steam 特惠页 / GOG 官方目录 / 任天堂官方搜索与价格接口（Scrapling）",
+  "sections": {
+    "free": [
+      {
+        "name": "LISA: Definitive Edition",
+        "orig": "¥108.00",
+        "price": "¥64.80",
+        "off": "-40%",
+        "until": "11-10 14:59",
+        "low": "—",
+        "url": "https://store.epicgames.com/zh-CN/p/lisa-the-definitive-edition",
+        "src": "Epic"
+      },
+      {
+        "name": "浮游世界",
+        "orig": "¥75.00",
+        "price": "¥0.00",
+        "off": "-100%",
+        "until": "11-13 00:00",
+        "low": "是",
+        "url": "https://store.epicgames.com/zh-CN/p/flotsam-266287",
+        "src": "Epic"
+      }
+    ],
+    "steam": [
+      {
+        "name": "深空当铺：可能是偷的",
+        "orig": "¥55.00",
+        "price": "¥49.50",
+        "off": "-10%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store.steampowered.com/app/4348910/深空当铺可能是偷的/",
+        "src": "Steam"
+      },
+      {
+        "name": "隔离区-丧尸末日生存",
+        "orig": "¥48.00",
+        "price": "¥28.80",
+        "off": "-40%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store.steampowered.com/app/1211600/隔离区丧尸末日生存/",
+        "src": "Steam"
+      },
+      {
+        "name": "NBA 2K27",
+        "orig": "¥460.00",
+        "price": "¥207.00",
+        "off": "-55%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store.steampowered.com/app/4356430/NBA_2K27/",
+        "src": "Steam"
+      },
+      {
+        "name": "R.E.P.O.",
+        "orig": "¥35.00",
+        "price": "¥22.75",
+        "off": "-35%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store.steampowered.com/app/3241660/REPO/",
+        "src": "Steam"
+      },
+      {
+        "name": "足球经理27",
+        "orig": "¥268.00",
+        "price": "¥241.20",
+        "off": "-10%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store.steampowered.com/app/4530370/足球经理27/",
+        "src": "Steam"
+      },
+      {
+        "name": "土豆兄弟(Brotato)",
+        "orig": "¥22.00",
+        "price": "¥11.00",
+        "off": "-50%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store.steampowered.com/app/1942280/土豆兄弟Brotato/",
+        "src": "Steam"
+      },
+      {
+        "name": "泡泡镇餐厅物语",
+        "orig": "¥48.00",
+        "price": "¥28.80",
+        "off": "-40%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store.steampowered.com/app/3024130/泡泡镇餐厅物语/",
+        "src": "Steam"
+      },
+      {
+        "name": "Dying Light",
+        "orig": "¥98.00",
+        "price": "¥9.80",
+        "off": "-90%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store.steampowered.com/app/239140/Dying_Light/",
+        "src": "Steam"
+      },
+      {
+        "name": "渊舟蚀影 | DREADMOOR",
+        "orig": "¥77.00",
+        "price": "¥69.30",
+        "off": "-10%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store.steampowered.com/app/3629430/渊舟蚀影_DREADMOOR/",
+        "src": "Steam"
+      },
+      {
+        "name": "Nomad Drive",
+        "orig": "¥54.00",
+        "price": "¥48.60",
+        "off": "-10%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store.steampowered.com/app/2223980/Nomad_Drive/",
+        "src": "Steam"
+      }
+    ],
+    "third": [
+      {
+        "name": "Road Rash™: 30th Anniversary Edition",
+        "orig": "¥58.00",
+        "price": "¥29.00",
+        "off": "-50%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://www.gog.com/zh/game/road_rash_30th_anniversary_edition",
+        "src": "GOG"
+      },
+      {
+        "name": "Underkeep",
+        "orig": "¥90.00",
+        "price": "¥76.00",
+        "off": "-16%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://www.gog.com/zh/game/underkeep",
+        "src": "GOG"
+      },
+      {
+        "name": "Wing Commander™: Privateer",
+        "orig": "¥28.00",
+        "price": "¥15.00",
+        "off": "-46%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://www.gog.com/zh/game/wing_commander_privateer",
+        "src": "GOG"
+      },
+      {
+        "name": "Theme Hospital™",
+        "orig": "¥28.00",
+        "price": "¥15.00",
+        "off": "-46%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://www.gog.com/zh/game/theme_hospital",
+        "src": "GOG"
+      },
+      {
+        "name": "METRO Last Light Redux",
+        "orig": "¥98.00",
+        "price": "¥9.00",
+        "off": "-91%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://www.gog.com/zh/game/metro_last_light_redux",
+        "src": "GOG"
+      },
+      {
+        "name": "心灵杀手",
+        "orig": "¥50.00",
+        "price": "¥5.00",
+        "off": "-90%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://www.gog.com/zh/game/alan_wake",
+        "src": "GOG"
+      },
+      {
+        "name": "The Saboteur™",
+        "orig": "¥141.00",
+        "price": "¥15.00",
+        "off": "-89%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://www.gog.com/zh/game/saboteur",
+        "src": "GOG"
+      },
+      {
+        "name": "Wing Commander™: Armada",
+        "orig": "¥28.00",
+        "price": "¥15.00",
+        "off": "-46%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://www.gog.com/zh/game/wing_commander_armada",
+        "src": "GOG"
+      }
+    ],
+    "eshop": [
+      {
+        "name": "ドラゴンクエストモンスターズ３ 魔族の王子とエルフの旅",
+        "orig": "7,678 円",
+        "price": "996 円",
+        "off": "-87%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000056315",
+        "src": "日服 eShop"
+      },
+      {
+        "name": "FINAL FANTASY VII REBIRTH",
+        "orig": "6,578 円",
+        "price": "986 円",
+        "off": "-85%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000112479",
+        "src": "日服 eShop"
+      },
+      {
+        "name": "モンスターハンターライズ：サンブレイク",
+        "orig": "3,990 円",
+        "price": "598 円",
+        "off": "-85%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store-jp.nintendo.com/item/software/D70050000031641",
+        "src": "日服 eShop"
+      },
+      {
+        "name": "ストリートファイター30th アニバーサリーコレクション インターナショナル",
+        "orig": "2,990 円",
+        "price": "448 円",
+        "off": "-85%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000010675",
+        "src": "日服 eShop"
+      },
+      {
+        "name": "モンスターハンターライズ ＋ サンブレイク セット",
+        "orig": "5,990 円",
+        "price": "958 円",
+        "off": "-84%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store-jp.nintendo.com/item/software/D70070000013655",
+        "src": "日服 eShop"
+      },
+      {
+        "name": "FINAL FANTASY VII REMAKE INTERGRADE",
+        "orig": "5,478 円",
+        "price": "986 円",
+        "off": "-82%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000096733",
+        "src": "日服 eShop"
+      },
+      {
+        "name": "アサシン クリード エツィオ コレクション",
+        "orig": "6,600 円",
+        "price": "1,980 円",
+        "off": "-70%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000038690",
+        "src": "日服 eShop"
+      },
+      {
+        "name": "Overcooked!® - オーバークック 王国のフルコース",
+        "orig": "4,100 円",
+        "price": "1,230 円",
+        "off": "-70%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000038868",
+        "src": "日服 eShop"
+      },
+      {
+        "name": "ロックマンエグゼ アドバンスドコレクション Vol.2",
+        "orig": "3,990 円",
+        "price": "1,276 円",
+        "off": "-68%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000045615",
+        "src": "日服 eShop"
+      },
+      {
+        "name": "ロックマン ゼロ&ゼクス ダブルヒーローコレクション",
+        "orig": "2,990 円",
+        "price": "986 円",
+        "off": "-67%",
+        "until": "见商店页",
+        "low": "—",
+        "url": "https://store-jp.nintendo.com/item/software/D70010000016863",
+        "src": "日服 eShop"
+      }
+    ],
+    "cartridge": [],
+    "ps": [],
+    "xbox": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "zip": "F:\\AI\\网站\\网站项目\\网站版本\\dist-主站-20261125-1950.zip",
+  "bytes": 18157194,
+  "sha256": "b6ec8a11b320966abbb332feeec6697baf690ed54f8d7eeec3903c19cdd8a757",
+  "zip_files": 2742,
+  "dist_files": 2742,
+  "ai_entries": 0,
+  "duplicate_entries": 0,
+  "bad_crc_entry": null,
+  "content_mismatches": [],
+  "missing_from_zip": [],
+  "zip_modes": [
+    "0o666"
+  ]
+}

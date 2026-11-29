@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "name": "浮游世界",
+      "price": "¥0.00 -100%",
+      "url": "https://store.epicgames.com/zh-CN/p/flotsam-266287"
+    },
+    {
+      "name": "METRO Last Light Redux",
+      "price": "¥9.00 -91%",
+      "url": "https://www.gog.com/zh/game/metro_last_light_redux"
+    },
+    {
+      "name": "Dying Light",
+      "price": "¥9.80 -90%",
+      "url": "https://store.steampowered.com/app/239140/Dying_Light/"
+    },
+    {
+      "name": "心灵杀手",
+      "price": "¥5.00 -90%",
+      "url": "https://www.gog.com/zh/game/alan_wake"
+    },
+    {
+      "name": "The Saboteur™",
+      "price": "¥15.00 -89%",
+      "url": "https://www.gog.com/zh/game/saboteur"
+    },
+    {
+      "name": "NBA 2K27",
+      "price": "¥207.00 -55%",
+      "url": "https://store.steampowered.com/app/4356430/NBA_2K27/"
+    },
+    {
+      "name": "土豆兄弟(Brotato)",
+      "price": "¥11.00 -50%",
+      "url": "https://store.steampowered.com/app/1942280/土豆兄弟Brotato/"
+    },
+    {
+      "name": "Road Rash™: 30th Anniversary Edition",
+      "price": "¥29.00 -50%",
+      "url": "https://www.gog.com/zh/game/road_rash_30th_anniversary_edition"
+    }
+  ]
+}

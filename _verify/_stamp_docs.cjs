@@ -4,7 +4,7 @@ const path = require('path');
 const DIR = 'F:/AI/网站/网站项目/docs';
 
 const BANNER = `> ⚠️ **历史文档（2026-11-04 归档）**：写的是 12 类目 / 6 工具时期的状态，结论大多已过时，**不要当现状读**。
-> 现状见 [交接文档.md](./交接文档.md) 末尾「2026-11-04 之后」或 [开发日志.md](./开发日志.md) 对应章节；目录见 [README.md](./README.md)。
+> 现状见 [交接-当前.md](../交接-当前.md)；目录见 [README.md](../README.md)。
 
 `;
 

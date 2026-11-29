@@ -1,3 +1,4 @@
+/* 【2026-11-22 站长提醒】一次性脚本，早就跑过了，不要再运行：它会把已经删掉的站重新写回 data/sites.json。 */
 /* 一次性：补 3 条折扣/商城站点到 sites.json（id 不与现有冲突，order 接在 deals 末尾） */
 const fs = require('fs');
 const path = 'F:/AI/网站/网站项目/sites.json';

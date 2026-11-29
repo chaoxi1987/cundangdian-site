@@ -1,0 +1,614 @@
+{
+  "desktopTop": {
+    "label": "desktop-top",
+    "path": "/blog/2026-11-25-switch-deals/",
+    "viewport": [
+      1440,
+      1000
+    ],
+    "docWidth": 1430,
+    "cover": {
+      "natural": [
+        1200,
+        675
+      ],
+      "ratio": 1.778,
+      "loaded": true
+    },
+    "titleFont": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "h2Font": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "proseSize": "16px",
+    "proseLine": "29.6px",
+    "tables": [
+      {
+        "rows": 16,
+        "tags": 16,
+        "expired": 0,
+        "ending": 0,
+        "wrap": {
+          "client": 1150,
+          "scroll": 1150,
+          "left": 139,
+          "right": 1291
+        },
+        "price": {
+          "left": 539,
+          "right": 665,
+          "text": "121"
+        },
+        "priceFullyVisible": true
+      },
+      {
+        "rows": 16,
+        "tags": 8,
+        "expired": 5,
+        "ending": 3,
+        "wrap": {
+          "client": 1150,
+          "scroll": 1463,
+          "left": 139,
+          "right": 1291
+        },
+        "price": {
+          "left": 745,
+          "right": 917,
+          "text": "198 / 158；232 / 179"
+        },
+        "priceFullyVisible": true
+      },
+      {
+        "rows": 18,
+        "tags": 19,
+        "expired": 0,
+        "ending": 0,
+        "wrap": {
+          "client": 1150,
+          "scroll": 1263,
+          "left": 139,
+          "right": 1291
+        },
+        "price": {
+          "left": 713,
+          "right": 817,
+          "text": "18"
+        },
+        "priceFullyVisible": true
+      }
+    ],
+    "mobileSubline": 41,
+    "tableScroll": {
+      "client": 1150,
+      "scroll": 1150
+    },
+    "sticky": {
+      "index": "static",
+      "indexLeft": "auto",
+      "name": "static",
+      "nameLeft": "auto"
+    },
+    "priceRect": {
+      "left": 539,
+      "right": 665,
+      "text": "121"
+    },
+    "broken": [],
+    "contrast": {
+      "title": 12.91,
+      "body": 15.06,
+      "price": 7.73,
+      "tagNew": 6.81,
+      "tagEnding": 12.75,
+      "note": 8.24
+    }
+  },
+  "desktopTable": {
+    "label": "desktop-table",
+    "path": "/blog/2026-11-25-switch-deals/",
+    "viewport": [
+      1440,
+      1000
+    ],
+    "docWidth": 1430,
+    "cover": {
+      "natural": [
+        1200,
+        675
+      ],
+      "ratio": 1.778,
+      "loaded": true
+    },
+    "titleFont": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "h2Font": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "proseSize": "16px",
+    "proseLine": "29.6px",
+    "tables": [
+      {
+        "rows": 16,
+        "tags": 16,
+        "expired": 0,
+        "ending": 0,
+        "wrap": {
+          "client": 1150,
+          "scroll": 1150,
+          "left": 139,
+          "right": 1291
+        },
+        "price": {
+          "left": 539,
+          "right": 665,
+          "text": "121"
+        },
+        "priceFullyVisible": true
+      },
+      {
+        "rows": 16,
+        "tags": 8,
+        "expired": 5,
+        "ending": 3,
+        "wrap": {
+          "client": 1150,
+          "scroll": 1463,
+          "left": 139,
+          "right": 1291
+        },
+        "price": {
+          "left": 745,
+          "right": 917,
+          "text": "198 / 158；232 / 179"
+        },
+        "priceFullyVisible": true
+      },
+      {
+        "rows": 18,
+        "tags": 19,
+        "expired": 0,
+        "ending": 0,
+        "wrap": {
+          "client": 1150,
+          "scroll": 1263,
+          "left": 139,
+          "right": 1291
+        },
+        "price": {
+          "left": 713,
+          "right": 817,
+          "text": "18"
+        },
+        "priceFullyVisible": true
+      }
+    ],
+    "mobileSubline": 41,
+    "tableScroll": {
+      "client": 1150,
+      "scroll": 1150
+    },
+    "sticky": {
+      "index": "static",
+      "indexLeft": "auto",
+      "name": "static",
+      "nameLeft": "auto"
+    },
+    "priceRect": {
+      "left": 539,
+      "right": 665,
+      "text": "121"
+    },
+    "broken": [],
+    "contrast": {
+      "title": 12.91,
+      "body": 15.06,
+      "price": 7.73,
+      "tagNew": 6.81,
+      "tagEnding": 12.75,
+      "note": 8.24
+    }
+  },
+  "desktopDark": {
+    "label": "desktop-dark-table",
+    "path": "/blog/2026-11-25-switch-deals/",
+    "viewport": [
+      1440,
+      1000
+    ],
+    "docWidth": 1430,
+    "cover": {
+      "natural": [
+        1200,
+        675
+      ],
+      "ratio": 1.778,
+      "loaded": true
+    },
+    "titleFont": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "h2Font": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "proseSize": "16px",
+    "proseLine": "29.6px",
+    "tables": [
+      {
+        "rows": 16,
+        "tags": 16,
+        "expired": 0,
+        "ending": 0,
+        "wrap": {
+          "client": 1150,
+          "scroll": 1150,
+          "left": 139,
+          "right": 1291
+        },
+        "price": {
+          "left": 539,
+          "right": 665,
+          "text": "121"
+        },
+        "priceFullyVisible": true
+      },
+      {
+        "rows": 16,
+        "tags": 8,
+        "expired": 5,
+        "ending": 3,
+        "wrap": {
+          "client": 1150,
+          "scroll": 1463,
+          "left": 139,
+          "right": 1291
+        },
+        "price": {
+          "left": 745,
+          "right": 917,
+          "text": "198 / 158；232 / 179"
+        },
+        "priceFullyVisible": true
+      },
+      {
+        "rows": 18,
+        "tags": 19,
+        "expired": 0,
+        "ending": 0,
+        "wrap": {
+          "client": 1150,
+          "scroll": 1263,
+          "left": 139,
+          "right": 1291
+        },
+        "price": {
+          "left": 713,
+          "right": 817,
+          "text": "18"
+        },
+        "priceFullyVisible": true
+      }
+    ],
+    "mobileSubline": 41,
+    "tableScroll": {
+      "client": 1150,
+      "scroll": 1150
+    },
+    "sticky": {
+      "index": "static",
+      "indexLeft": "auto",
+      "name": "static",
+      "nameLeft": "auto"
+    },
+    "priceRect": {
+      "left": 539,
+      "right": 665,
+      "text": "121"
+    },
+    "broken": [],
+    "contrast": {
+      "title": 15.85,
+      "body": 13.86,
+      "price": 7.52,
+      "tagNew": 8.51,
+      "tagEnding": 11.43,
+      "note": 7.68
+    }
+  },
+  "mobileTop": {
+    "label": "mobile-top",
+    "path": "/blog/2026-11-25-switch-deals/",
+    "viewport": [
+      390,
+      844
+    ],
+    "docWidth": 390,
+    "cover": {
+      "natural": [
+        1200,
+        675
+      ],
+      "ratio": 1.778,
+      "loaded": true
+    },
+    "titleFont": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "h2Font": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "proseSize": "15.5px",
+    "proseLine": "28.21px",
+    "tables": [
+      {
+        "rows": 16,
+        "tags": 16,
+        "expired": 0,
+        "ending": 0,
+        "wrap": {
+          "client": 324,
+          "scroll": 700,
+          "left": 32,
+          "right": 358
+        },
+        "price": {
+          "left": 235,
+          "right": 347,
+          "text": "121"
+        },
+        "priceFullyVisible": true
+      },
+      {
+        "rows": 16,
+        "tags": 8,
+        "expired": 5,
+        "ending": 3,
+        "wrap": {
+          "client": 324,
+          "scroll": 700,
+          "left": 32,
+          "right": 358
+        },
+        "price": {
+          "left": 235,
+          "right": 347,
+          "text": "198 / 158；232 / 179"
+        },
+        "priceFullyVisible": true
+      },
+      {
+        "rows": 18,
+        "tags": 19,
+        "expired": 0,
+        "ending": 0,
+        "wrap": {
+          "client": 324,
+          "scroll": 700,
+          "left": 32,
+          "right": 358
+        },
+        "price": {
+          "left": 235,
+          "right": 347,
+          "text": "18"
+        },
+        "priceFullyVisible": true
+      }
+    ],
+    "mobileSubline": 41,
+    "tableScroll": {
+      "client": 324,
+      "scroll": 700
+    },
+    "sticky": {
+      "index": "sticky",
+      "indexLeft": "0px",
+      "name": "sticky",
+      "nameLeft": "32px"
+    },
+    "priceRect": {
+      "left": 235,
+      "right": 347,
+      "text": "121"
+    },
+    "broken": [],
+    "contrast": {
+      "title": 12.91,
+      "body": 15.06,
+      "price": 7.73,
+      "tagNew": 6.81,
+      "tagEnding": 12.75,
+      "note": 8.24
+    }
+  },
+  "mobileTableInitial": {
+    "label": "mobile-table-initial",
+    "path": "/blog/2026-11-25-switch-deals/",
+    "viewport": [
+      390,
+      844
+    ],
+    "docWidth": 390,
+    "cover": {
+      "natural": [
+        1200,
+        675
+      ],
+      "ratio": 1.778,
+      "loaded": true
+    },
+    "titleFont": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "h2Font": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "proseSize": "15.5px",
+    "proseLine": "28.21px",
+    "tables": [
+      {
+        "rows": 16,
+        "tags": 16,
+        "expired": 0,
+        "ending": 0,
+        "wrap": {
+          "client": 324,
+          "scroll": 700,
+          "left": 32,
+          "right": 358
+        },
+        "price": {
+          "left": 235,
+          "right": 347,
+          "text": "121"
+        },
+        "priceFullyVisible": true
+      },
+      {
+        "rows": 16,
+        "tags": 8,
+        "expired": 5,
+        "ending": 3,
+        "wrap": {
+          "client": 324,
+          "scroll": 700,
+          "left": 32,
+          "right": 358
+        },
+        "price": {
+          "left": 235,
+          "right": 347,
+          "text": "198 / 158；232 / 179"
+        },
+        "priceFullyVisible": true
+      },
+      {
+        "rows": 18,
+        "tags": 19,
+        "expired": 0,
+        "ending": 0,
+        "wrap": {
+          "client": 324,
+          "scroll": 700,
+          "left": 32,
+          "right": 358
+        },
+        "price": {
+          "left": 235,
+          "right": 347,
+          "text": "18"
+        },
+        "priceFullyVisible": true
+      }
+    ],
+    "mobileSubline": 41,
+    "tableScroll": {
+      "client": 324,
+      "scroll": 700
+    },
+    "sticky": {
+      "index": "sticky",
+      "indexLeft": "0px",
+      "name": "sticky",
+      "nameLeft": "32px"
+    },
+    "priceRect": {
+      "left": 235,
+      "right": 347,
+      "text": "121"
+    },
+    "broken": [],
+    "contrast": {
+      "title": 12.91,
+      "body": 15.06,
+      "price": 7.73,
+      "tagNew": 6.81,
+      "tagEnding": 12.75,
+      "note": 8.24
+    }
+  },
+  "mobileTable": {
+    "label": "mobile-table",
+    "path": "/blog/2026-11-25-switch-deals/",
+    "viewport": [
+      390,
+      844
+    ],
+    "docWidth": 390,
+    "cover": {
+      "natural": [
+        1200,
+        675
+      ],
+      "ratio": 1.778,
+      "loaded": true
+    },
+    "titleFont": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "h2Font": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "proseSize": "15.5px",
+    "proseLine": "28.21px",
+    "tables": [
+      {
+        "rows": 16,
+        "tags": 16,
+        "expired": 0,
+        "ending": 0,
+        "wrap": {
+          "client": 324,
+          "scroll": 700,
+          "left": 32,
+          "right": 358
+        },
+        "price": {
+          "left": 55,
+          "right": 167,
+          "text": "121"
+        },
+        "priceFullyVisible": true
+      },
+      {
+        "rows": 16,
+        "tags": 8,
+        "expired": 5,
+        "ending": 3,
+        "wrap": {
+          "client": 324,
+          "scroll": 700,
+          "left": 32,
+          "right": 358
+        },
+        "price": {
+          "left": 235,
+          "right": 347,
+          "text": "198 / 158；232 / 179"
+        },
+        "priceFullyVisible": true
+      },
+      {
+        "rows": 18,
+        "tags": 19,
+        "expired": 0,
+        "ending": 0,
+        "wrap": {
+          "client": 324,
+          "scroll": 700,
+          "left": 32,
+          "right": 358
+        },
+        "price": {
+          "left": 235,
+          "right": 347,
+          "text": "18"
+        },
+        "priceFullyVisible": true
+      }
+    ],
+    "mobileSubline": 41,
+    "tableScroll": {
+      "client": 324,
+      "scroll": 700
+    },
+    "sticky": {
+      "index": "sticky",
+      "indexLeft": "0px",
+      "name": "sticky",
+      "nameLeft": "32px"
+    },
+    "priceRect": {
+      "left": 55,
+      "right": 167,
+      "text": "121"
+    },
+    "broken": [],
+    "contrast": {
+      "title": 12.91,
+      "body": 15.06,
+      "price": 7.73,
+      "tagNew": 6.81,
+      "tagEnding": 12.75,
+      "note": 8.24
+    }
+  }
+}

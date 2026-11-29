@@ -1,0 +1,143 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: #e9e9f3;
+  color: #202033;
+}
+
+* { box-sizing: border-box; }
+
+html, body { width: 100%; height: 100%; margin: 0; }
+
+body {
+  display: grid;
+  grid-template-rows: 56px minmax(0, 1fr);
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 35%) 1px, transparent 1px),
+    linear-gradient(rgb(255 255 255 / 35%) 1px, transparent 1px),
+    #e9e9f3;
+  background-size: 20px 20px;
+}
+
+.preview-bar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 18px;
+  border-bottom: 1px solid #c9c9db;
+  background: #f7f7fc;
+  box-shadow: 0 2px 12px rgb(31 31 55 / 8%);
+}
+
+.preview-bar__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.preview-bar__title strong { white-space: nowrap; }
+
+.preview-bar__badge {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 1px solid #6d56c9;
+  border-radius: 4px;
+  background: #ece7ff;
+  color: #513a9f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+#preview-status {
+  overflow: hidden;
+  color: #6d6d80;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-bar__actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid #d4d4e2;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.preview-device {
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #555567;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.preview-device.is-on {
+  background: #5b46b5;
+  color: #fff;
+  font-weight: 700;
+}
+
+.preview-device:focus-visible {
+  outline: 3px solid #9a86ec;
+  outline-offset: 2px;
+}
+
+.preview-stage {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.preview-stage.is-mobile { padding: 12px; }
+
+#preview-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.preview-stage.is-mobile #preview-frame {
+  width: 390px;
+  max-width: 100%;
+  height: 100%;
+  border: 1px solid #b9b9cc;
+  border-radius: 12px;
+  box-shadow: 0 12px 36px rgb(31 31 55 / 18%);
+  overflow: hidden;
+}
+
+@media (max-width: 720px) {
+  .preview-bar { padding: 0 10px; }
+  .preview-bar__title { gap: 6px; }
+  .preview-bar__title strong { font-size: 12px; }
+  #preview-status { display: none; }
+  .preview-device { padding: 0 9px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { background: #20202b; color: #f3f3fa; }
+  body { background-color: #20202b; }
+  .preview-bar { border-color: #44445a; background: #292938; }
+  .preview-bar__badge { border-color: #a895f0; background: #39304f; color: #e3d9ff; }
+  #preview-status { color: #b7b7c9; }
+  .preview-bar__actions { border-color: #4b4b62; background: #20202b; }
+  .preview-device { color: #d4d4e2; }
+  .preview-device.is-on { background: #8067d7; color: #fff; }
+}

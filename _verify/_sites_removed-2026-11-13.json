@@ -1,0 +1,30 @@
+[
+  {
+    "id": "gloud",
+    "name": "格来云游戏",
+    "url": "https://www.gloud.cn/",
+    "why": "gloud.cn 已易主成「佛山市政迅税务咨询服务有限公司」，页面 title 是博彩/色情引流的 HTML 实体串，不能再作为收录站",
+    "raw": {
+      "id": "gloud",
+      "cat": "games",
+      "name": "格来云游戏",
+      "url": "https://www.gloud.cn/",
+      "desc": "国内最早做云游戏的一批，主机游戏多",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 280,
+      "home": true,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "",
+      "verified": "",
+      "status": "seed",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "云端游戏"
+    }
+  }
+]

@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NS 好价文章 · 本地版式预览</title>
+<style>
+:root {
+  color-scheme: light;
+  --font-body: "Source Han Sans SC", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --canvas: 220 24% 90%;
+  --surface: 0 0% 100%;
+  --surface-soft: 42 54% 96%;
+  --surface-muted: 220 20% 96%;
+  --ink: 222 28% 14%;
+  --muted: 220 12% 42%;
+  --faint: 220 14% 62%;
+  --line: 220 18% 84%;
+  --line-strong: 220 22% 72%;
+  --brand: 166 64% 29%;
+  --brand-strong: 166 72% 23%;
+  --brand-soft: 166 58% 93%;
+  --accent: 14 78% 52%;
+  --accent-soft: 14 82% 95%;
+  --warning: 38 82% 43%;
+  --warning-soft: 42 90% 93%;
+  --danger: 354 64% 45%;
+  --danger-soft: 354 72% 96%;
+  --stripe: 220 24% 98%;
+  --hover: 166 52% 95%;
+  --shadow: 222 30% 20% / 0.13;
+  --grid: 220 20% 76% / 0.24;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: 222 26% 10%;
+  --surface: 222 24% 15%;
+  --surface-soft: 220 22% 18%;
+  --surface-muted: 220 18% 20%;
+  --ink: 210 30% 94%;
+  --muted: 215 16% 72%;
+  --faint: 215 14% 60%;
+  --line: 218 18% 30%;
+  --line-strong: 218 20% 40%;
+  --brand: 162 58% 62%;
+  --brand-strong: 162 66% 72%;
+  --brand-soft: 166 42% 20%;
+  --accent: 16 82% 66%;
+  --accent-soft: 14 44% 23%;
+  --warning: 42 88% 66%;
+  --warning-soft: 40 42% 22%;
+  --danger: 354 76% 72%;
+  --danger-soft: 354 38% 23%;
+  --stripe: 222 22% 18%;
+  --hover: 166 32% 21%;
+  --shadow: 0 0% 0% / 0.32;
+  --grid: 215 20% 40% / 0.16;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 72px 24px 48px;
+  background-color: hsl(var(--canvas));
+  background-image: linear-gradient(hsl(var(--grid)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--grid)) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: hsl(var(--ink));
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: auto;
+}
+button { font: inherit; }
+a { color: hsl(var(--brand)); text-underline-offset: 3px; }
+a:hover { color: hsl(var(--brand-strong)); }
+.preview-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 10px 22px;
+  border-bottom: 1px solid hsl(var(--line));
+  background: hsl(var(--surface) / 0.96);
+  backdrop-filter: blur(12px);
+}
+.preview-bar__label { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+.preview-bar__dot { width: 9px; height: 9px; border-radius: 50%; background: hsl(var(--accent)); box-shadow: 0 0 0 4px hsl(var(--accent-soft)); }
+.preview-bar__note { color: hsl(var(--muted)); font-size: 12px; font-weight: 400; }
+.preview-controls { display: flex; align-items: center; gap: 8px; }
+.preview-controls button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid hsl(var(--line));
+  border-radius: 8px;
+  background: hsl(var(--surface));
+  color: hsl(var(--ink));
+  cursor: pointer;
+}
+.preview-controls button:hover { background: hsl(var(--surface-muted)); }
+.preview-controls button[aria-pressed="true"] { border-color: hsl(var(--brand)); background: hsl(var(--brand-soft)); color: hsl(var(--brand-strong)); }
+.preview-shell {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid hsl(var(--line-strong));
+  border-radius: 20px;
+  background: hsl(var(--surface));
+  box-shadow: 0 14px 40px hsl(var(--shadow)), 6px 6px 0 hsl(var(--line-strong) / 0.35);
+  transition: max-width 180ms ease;
+}
+body.mobile-preview .preview-shell { max-width: 430px; }
+.preview-sitebar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 72px;
+  padding: 14px 26px;
+  border-bottom: 1px solid hsl(var(--line));
+  background: hsl(var(--surface-soft));
+}
+.preview-sitebar img { width: auto; height: 38px; }
+.preview-sitebar nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: auto; font-size: 13px; }
+.preview-sitebar nav a { color: hsl(var(--muted)); text-decoration: none; }
+.preview-sitebar nav a:hover { color: hsl(var(--brand)); }
+.preview-main { padding: 30px 42px 46px; }
+.preview-crumb { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; color: hsl(var(--muted)); font-size: 12px; }
+.preview-crumb a { color: inherit; text-decoration: none; }
+.preview-hero { margin-bottom: 26px; }
+.preview-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: hsl(var(--brand)); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; }
+.preview-kicker::before { content: ""; width: 22px; height: 4px; background: hsl(var(--brand)); }
+.preview-hero h1 { max-width: 1040px; margin: 0; font-size: clamp(30px, 3.7vw, 42px); font-weight: 800; line-height: 1.22; letter-spacing: -0.035em; }
+.preview-hero h1 span { display: inline-block; margin-top: 6px; color: hsl(var(--muted)); font-size: 0.66em; font-weight: 650; letter-spacing: -0.02em; }
+.preview-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 0; color: hsl(var(--muted)); font-size: 12px; }
+.preview-meta span + span::before { content: "·"; margin-right: 14px; color: hsl(var(--faint)); }
+.feature-cover {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 24px;
+  min-height: 0;
+  margin: 0 0 30px;
+  padding: 42px;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  border: 1px solid hsl(var(--line-strong));
+  border-radius: 18px;
+  background: hsl(var(--surface-soft));
+}
+.feature-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.7;
+  background-image: linear-gradient(hsl(var(--line) / 0.34) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--line) / 0.34) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.cover-copy { position: relative; z-index: 2; align-self: center; }
+.cover-eyebrow { display: inline-flex; align-items: center; min-height: 28px; margin-bottom: 20px; padding: 4px 10px; border: 1px solid hsl(var(--brand) / 0.35); border-radius: 999px; background: hsl(var(--brand-soft)); color: hsl(var(--brand-strong)); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
+.cover-title { margin: 0; font-size: clamp(48px, 6vw, 72px); font-weight: 850; line-height: 0.98; letter-spacing: -0.055em; }
+.cover-subtitle { max-width: 420px; margin: 18px 0 0; color: hsl(var(--muted)); font-size: 15px; line-height: 1.7; }
+.cover-stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.cover-stat { min-width: 138px; padding: 12px 16px; border-left: 4px solid hsl(var(--brand)); background: hsl(var(--surface) / 0.88); }
+.cover-stat--accent { border-left-color: hsl(var(--accent)); }
+.cover-stat strong { display: block; color: hsl(var(--ink)); font-size: 27px; font-weight: 850; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cover-stat span { display: block; margin-top: 5px; color: hsl(var(--muted)); font-size: 11px; }
+.cover-foot { display: flex; align-items: center; gap: 12px; margin-top: 24px; color: hsl(var(--muted)); font-size: 11px; }
+.cover-foot b { color: hsl(var(--ink)); font-weight: 800; letter-spacing: 0.08em; }
+.cover-art { position: relative; min-height: 300px; }
+.price-ticket {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  width: 210px;
+  min-height: 126px;
+  padding: 20px 22px;
+  border: 1px solid hsl(var(--line-strong));
+  border-radius: 14px;
+  background: hsl(var(--surface));
+  box-shadow: 7px 7px 0 hsl(var(--shadow));
+}
+.price-ticket::after { content: ""; position: absolute; top: 50%; right: -7px; width: 13px; height: 13px; border: 1px solid hsl(var(--line-strong)); border-left: 0; border-bottom: 0; background: inherit; transform: translateY(-50%) rotate(45deg); }
+.price-ticket small { color: hsl(var(--muted)); font-size: 11px; font-weight: 700; }
+.price-ticket strong { display: block; margin-top: 4px; font-size: 31px; font-weight: 850; line-height: 1.1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.price-ticket span { margin-top: 8px; color: hsl(var(--muted)); font-size: 11px; }
+.price-ticket--one { top: 8px; left: 4%; transform: rotate(-5deg); }
+.price-ticket--two { top: 116px; right: 0; transform: rotate(4deg); border-color: hsl(var(--accent) / 0.45); background: hsl(var(--accent-soft)); }
+.price-ticket--two strong { color: hsl(var(--accent)); }
+.price-ticket--three { bottom: 0; left: 18%; transform: rotate(-2deg); border-color: hsl(var(--brand) / 0.45); background: hsl(var(--brand-soft)); }
+.price-ticket--three strong { color: hsl(var(--brand-strong)); font-size: 25px; }
+.preview-article {
+  padding: 36px 40px 42px;
+  border: 1px solid hsl(var(--line));
+  border-radius: 18px;
+  background: hsl(var(--surface));
+}
+.prose { color: hsl(var(--ink)); font-family: var(--font-body); font-size: 16px; line-height: 1.85; }
+.prose p { margin: 0 0 20px; font-size: inherit; line-height: inherit; }
+.prose h2, .prose h3, .prose h4 { font-family: var(--font-body); text-shadow: none; letter-spacing: -0.02em; }
+.prose h2 { margin: 44px 0 18px; padding-left: 15px; font-size: 27px; font-weight: 800; line-height: 1.35; }
+.prose h2::before { top: 7px; width: 6px; height: 24px; border-radius: 2px; }
+.prose h3 { margin: 32px 0 14px; color: hsl(var(--brand-strong)); font-size: 21px; font-weight: 780; line-height: 1.45; }
+.prose h4 { font-size: 17px; font-weight: 750; }
+.prose ul, .prose ol { margin: 0 0 22px; }
+.prose li { margin-bottom: 9px; font-size: inherit; line-height: 1.8; }
+.prose strong { font-weight: 750; }
+.prose blockquote {
+  margin: 24px 0;
+  padding: 18px 20px;
+  border: 1px solid hsl(var(--warning) / 0.32);
+  border-radius: 12px;
+  background: hsl(var(--warning-soft));
+}
+.prose blockquote p { margin: 0; }
+.prose .table-wrap {
+  position: relative;
+  margin: 24px 0 30px;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-margin-top: 72px;
+  border: 1px solid hsl(var(--line));
+  border-radius: 12px;
+  background: hsl(var(--surface));
+  scrollbar-color: hsl(var(--line-strong)) hsl(var(--surface-muted));
+}
+.table-swipe-hint { display: none; margin: -12px 0 10px; color: hsl(var(--muted)); font-size: 11px; text-align: right; }
+.prose table { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; font-family: var(--font-body); font-size: 14px; line-height: 1.55; }
+.prose th, .prose td { padding: 13px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid hsl(var(--line)); background: var(--row-bg, hsl(var(--surface))); }
+.prose th { position: sticky; top: 0; z-index: 3; padding-top: 12px; padding-bottom: 12px; border-bottom: 2px solid hsl(var(--line-strong)); background: hsl(var(--surface-muted)); color: hsl(var(--muted)); font-family: var(--font-body); font-size: 11px; font-weight: 750; letter-spacing: 0.04em; white-space: nowrap; }
+.prose tbody tr { --row-bg: hsl(var(--surface)); }
+.prose tbody tr:nth-child(even) { --row-bg: hsl(var(--stripe)); }
+.prose tbody tr:hover { --row-bg: hsl(var(--hover)); }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose .col-index { width: 46px; min-width: 46px; color: hsl(var(--faint)); font-size: 11px; text-align: center; font-variant-numeric: tabular-nums; }
+.prose .col-name { min-width: 174px; color: hsl(var(--ink)); font-size: 15px; font-weight: 750; }
+.mobile-subline { display: none; }
+.prose .col-version, .prose .col-region { min-width: 116px; color: hsl(var(--muted)); font-size: 12px; }
+.prose .col-price { min-width: 128px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prose th.col-price { text-align: right; }
+.price-main { display: block; color: hsl(var(--brand-strong)); font-size: 18px; font-weight: 850; line-height: 1.25; letter-spacing: -0.025em; }
+.price-sub { display: block; max-width: 190px; margin-top: 5px; color: hsl(var(--muted)); font-size: 10.5px; font-weight: 400; line-height: 1.5; white-space: normal; }
+.prose .col-deadline { min-width: 112px; color: hsl(var(--muted)); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prose .col-note { min-width: 270px; color: hsl(var(--muted)); font-size: 12.5px; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  margin: 0 5px 3px 0;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.2;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.tag--new { border-color: hsl(var(--brand) / 0.24); background: hsl(var(--brand-soft)); color: hsl(var(--brand-strong)); }
+.tag--normal { border-color: hsl(var(--line)); background: hsl(var(--surface-muted)); color: hsl(var(--muted)); }
+.tag--low { border-color: hsl(var(--brand) / 0.3); background: transparent; color: hsl(var(--brand)); }
+.tag--expired { border-color: hsl(var(--danger) / 0.25); background: hsl(var(--danger-soft)); color: hsl(var(--danger)); }
+.tag--ending { border-color: hsl(var(--warning) / 0.28); background: hsl(var(--warning-soft)); color: hsl(var(--warning)); }
+.prose tr.is-expired .col-name, .prose tr.is-expired .price-main { color: hsl(var(--muted)); }
+.prose tr.is-expired .price-main { text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: hsl(var(--faint)); }
+.prose tr.is-ending .price-main { color: hsl(var(--warning)); }
+.preview-endnote { margin: 26px 0 0; padding: 16px 18px; border: 1px dashed hsl(var(--line-strong)); border-radius: 12px; background: hsl(var(--surface-muted)); color: hsl(var(--muted)); font-size: 12px; }
+.preview-endnote strong { color: hsl(var(--ink)); }
+@media (max-width: 900px) {
+  body { padding: 68px 14px 32px; }
+  .preview-shell { border-radius: 15px; }
+  .preview-sitebar { padding: 12px 18px; }
+  .preview-sitebar nav { display: none; }
+  .preview-main { padding: 24px 22px 34px; }
+  .feature-cover { min-height: 340px; padding: 30px; }
+  .preview-article { padding: 28px 26px 34px; }
+}
+@media (max-width: 640px) {
+  body { padding-top: 64px; }
+  .preview-bar { min-height: 54px; padding: 8px 12px; }
+  .preview-bar__note { display: none; }
+  .preview-controls { gap: 5px; }
+  .preview-controls button { min-height: 32px; padding: 5px 8px; font-size: 11px; }
+  .preview-main { padding: 20px 14px 26px; }
+  .preview-crumb { margin-bottom: 17px; }
+  .preview-hero h1 { font-size: 30px; }
+  .preview-meta { font-size: 11px; }
+  .feature-cover { grid-template-columns: 1fr; min-height: 0; padding: 18px 16px; aspect-ratio: 16 / 9; border-radius: 14px; }
+  .cover-copy { max-width: 74%; }
+  .cover-eyebrow { min-height: 22px; margin-bottom: 9px; padding: 3px 8px; font-size: 8px; }
+  .cover-title { font-size: 39px; }
+  .cover-subtitle { display: none; }
+  .cover-stats { gap: 6px; margin-top: 11px; }
+  .cover-stat { min-width: 0; flex: 1 1 82px; padding: 7px 9px; border-left-width: 3px; }
+  .cover-stat strong { font-size: 20px; }
+  .cover-stat span { margin-top: 3px; font-size: 9px; }
+  .cover-foot { gap: 7px; margin-top: 10px; font-size: 8px; }
+  .cover-foot span { display: none; }
+  .cover-art { position: absolute; right: -18px; bottom: 6px; width: 126px; min-height: 150px; margin: 0; }
+  .price-ticket { width: 120px; min-height: 82px; padding: 11px 13px; border-radius: 10px; box-shadow: 4px 4px 0 hsl(var(--shadow)); }
+  .price-ticket small { font-size: 8px; }
+  .price-ticket strong { margin-top: 3px; font-size: 22px; }
+  .price-ticket span { margin-top: 5px; font-size: 8px; }
+  .price-ticket--one { top: 0; left: 0; transform: rotate(-5deg); }
+  .price-ticket--two, .price-ticket--three { display: none; }
+  .preview-article { padding: 23px 16px 28px; border-radius: 14px; }
+  .prose { font-size: 15.5px; line-height: 1.82; }
+  .prose h2 { margin-top: 36px; font-size: 23px; }
+  .prose h3 { font-size: 19px; }
+  .prose blockquote { padding: 15px 16px; }
+  .table-swipe-hint { display: block; }
+  .prose .table-wrap { margin-left: -6px; margin-right: -6px; border-radius: 10px; }
+  .prose table { min-width: 700px; }
+  .prose th, .prose td { padding: 12px 10px; }
+  .prose .col-index { position: sticky; left: 0; z-index: 2; width: 32px; min-width: 32px; }
+  .prose th.col-index { z-index: 5; }
+  .prose .col-name { position: sticky; left: 32px; z-index: 2; min-width: 140px; box-shadow: 5px 0 0 hsl(var(--line) / 0.55); }
+  .prose th.col-name { z-index: 5; }
+  .prose .col-version, .prose .col-region { display: none; }
+  .prose .mobile-subline { display: block; margin-top: 3px; color: hsl(var(--muted)); font-size: 10px; font-weight: 400; line-height: 1.35; }
+  .prose .col-price { min-width: 132px; white-space: normal; }
+  .prose .price-main { white-space: normal; font-size: 16px; }
+  .prose .col-note { min-width: 250px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .preview-shell { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="preview-bar">
+  <div class="preview-bar__label"><span class="preview-bar__dot" aria-hidden="true"></span>本地版式预览<span class="preview-bar__note">未改正式源码 · 未发布</span></div>
+  <div class="preview-controls" aria-label="预览控制">
+    <button type="button" data-view="desktop" aria-pressed="true">桌面</button>
+    <button type="button" data-view="mobile" aria-pressed="false">手机</button>
+    <button type="button" id="theme-toggle" aria-pressed="false">夜间</button>
+  </div>
+</div>
+<div class="preview-shell">
+  <header class="preview-sitebar">
+    <img src="../../../dist/assets/img/logo-header.png" alt="存档点" width="524" height="120">
+    <nav aria-label="预览导航">
+      <a href="../../../dist/index.html">首页</a>
+      <a href="../../../dist/blog/c/deals/index.html">好价情报</a>
+      <a href="../../../dist/tools/handheld/index.html">掌机数据库</a>
+    </nav>
+  </header>
+  <main class="preview-main">
+    <nav class="preview-crumb" aria-label="位置"><a href="../../../dist/index.html">首页</a><span>›</span><a href="../../../dist/blog/index.html">文章</a><span>›</span><span>好价情报</span></nav>
+    <header class="preview-hero">
+      <p class="preview-kicker">好价情报 · 存档 15</p>
+      <h1>NS 好价：卡带 16 款、数字版 32 款<span>（11 月 25 日整理）</span></h1>
+      <p class="preview-meta"><span>2026-11-25</span><span>约 9 分钟读完</span><span>折扣 / 正版</span></p>
+    </header>
+    <figure class="feature-cover" aria-label="本期封面版式样张">
+      <div class="cover-copy">
+        <span class="cover-eyebrow">NINTENDO SWITCH · 本期好价</span>
+        <h2 class="cover-title">NS 好价</h2>
+        <p class="cover-subtitle">卡带看渠道到手价，数字版看区服商店折扣。两条价格线，一张表看明白。</p>
+        <div class="cover-stats">
+          <div class="cover-stat"><strong>16</strong><span>款卡带</span></div>
+          <div class="cover-stat cover-stat--accent"><strong>32</strong><span>款数字版</span></div>
+        </div>
+        <div class="cover-foot"><b>2026.11.25</b><span>价格快照 · 截止状态已标注</span></div>
+      </div>
+      <div class="cover-art" aria-hidden="true">
+        <div class="price-ticket price-ticket--one"><small>卡带到手价</small><strong>¥121 起</strong><span>16 款 · 按价格排列</span></div>
+        <div class="price-ticket price-ticket--two"><small>数字版</small><strong>32 款</strong><span>港服 / 日服 / 巴西服</span></div>
+        <div class="price-ticket price-ticket--three"><small>本期整理</small><strong>11 月 25 日</strong><span>已截止条目单独标记</span></div>
+      </div>
+    </figure>
+    <article class="prose preview-article">
+<p>卡带看渠道到手价，数字版看区服商店折扣。两套价格完全不是一回事，本文分开列，不混着比。</p>
+<p>发布于 2026 年 11 月 25 日，价格为当日前后核对结果。卡带受库存与补贴档位影响，数字版受区服汇率与活动周期影响，两条线定价逻辑不同，混在一起看容易判断失误。</p>
+<blockquote><p><strong>先看截止状态。</strong> 本期数字版清单包含 11 月 23—25 日截止的条目，原表作为当日快照保留，并已标注「已截止 / 当日截止」。如果是 11 月 25 日之后阅读，这些条目的活动可能已经结束，不代表当前仍可购买。</p></blockquote>
+<h2 id="一卡带渠道到手价">一、卡带：渠道到手价</h2>
+<p>16 款，按价格从低到高排列</p>
+<p>下表为 11 月 22—25 日前后的卡带到手价，渠道与券种未在销售页注明。所谓「到手价」指页面所示付款口径，实际付款以商品页当时显示为准；同一款游戏在不同档位、不同日期会出现不同价格，隔天再看可能已经变了。「新史低 / 平史低 / 非史低」沿用渠道标注，本文不推算历史低点。</p>
+<p><strong>表 1 · 卡带好价（到手价，单位：元）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>游戏</th><th>版本</th><th>到手价</th><th>备注</th></tr></thead><tbody><tr><td>1</td><td>暗喻幻想</td><td>NS2 版</td><td>121</td><td>新史低，降 3；不急可继续蹲 10X 或两位数</td></tr><tr><td>2</td><td>皮克敏 1+2</td><td>—</td><td>136</td><td>新史低，降 9</td></tr><tr><td>3</td><td>潜水员戴夫 完全版</td><td>—</td><td>166</td><td>新史低，较半个月前降 4</td></tr><tr><td>4</td><td>真·三国无双 2</td><td>港版</td><td>168</td><td>新史低，降 8</td></tr><tr><td>5</td><td>新雷曼传奇</td><td>—</td><td>191</td><td>新史低，较 4 天前降 24；建议 12 月初再看</td></tr><tr><td>6</td><td>怪猎 荒野 豪华版</td><td>—</td><td>195</td><td>非史低，贵 8；另有双卡版 278（盒内两张相同卡带，折合约 139/张）；建议 12 月初再看</td></tr><tr><td>7</td><td>塞尔达 旷野之息</td><td>NS2 版</td><td>227</td><td>非史低，贵 9；货量靠手速</td></tr><tr><td>8</td><td>马里奥空间盛会</td><td>日版</td><td>228</td><td>平史低</td></tr><tr><td>9</td><td>匹诺曹 完全版</td><td>—</td><td>234</td><td>平史低</td></tr><tr><td>10</td><td>鬼武者</td><td>港版</td><td>236</td><td>非史低，贵 8；数量不多，时常断货</td></tr><tr><td>11</td><td>异度之刃 2</td><td>日版</td><td>236</td><td>新史低，降 7</td></tr><tr><td>12</td><td>火焰纹章 万紫千红</td><td>日版</td><td>262</td><td>新史低，降 2；26X 档位以上不建议入</td></tr><tr><td>13</td><td>艾尔登法环（带 DLC）</td><td>—</td><td>281</td><td>新史低，降 6；再版量不小</td></tr><tr><td>14</td><td>马车 8 带 DLC 同捆</td><td>—</td><td>282</td><td>平史低，货量不多</td></tr><tr><td>15</td><td>宝可梦 Z-A 同捆</td><td>—</td><td>373</td><td>平史低；需 100（口径未注明），货量少；另出现过 387</td></tr><tr><td>16</td><td>宝森 + DLC</td><td>—</td><td>401</td><td>平史低，价格稳定；需 100（口径未注明）</td></tr></tbody></table></div>
+<p>「需 100」为页面标注原文，具体指券种还是凑单门槛未注明，本文不做解释。</p>
+<h3 id="几个值得注意的点">几个值得注意的点</h3>
+<p><strong>新史低 8 款，平史低 5 款，非史低 3 款。</strong> 新史低集中在中小体量与老作品：下限《暗喻幻想》NS2 版 121 元，其次《皮克敏 1+2》136 元；《新雷曼传奇》4 天降 24 元是本期降幅最大的一项。非史低的三项分别是《怪猎 荒野 豪华版》195 元、《塞尔达 旷野之息》NS2 版 227 元、《鬼武者》236 元。</p>
+<p><strong>两项建议 12 月初再看。</strong> 《怪猎 荒野 豪华版》上周曾到 187 元，本期 195 元；《新雷曼传奇》当前虽标新史低，同样建议等到 12 月初。这两项的价格走势要看后续补货，不在本期推荐结论里。</p>
+<p><strong>价格上沿是捆绑与合集类。</strong> 《宝森 + DLC》401 元、《宝可梦 Z-A 同捆》373 元、《马车 8 带 DLC 同捆》282 元排在高位；《艾尔登法环（带 DLC）》281 元、《火焰纹章 万紫千红》262 元次之。</p>
+<p><strong>与上一期（<a href="../../../dist/blog/2026-11-21-switch-deals/index.html">11 月 21 日清单</a>）重叠的条目，价格有变动。</strong> 《艾尔登法环 褪色者版》288 → 281 元，《火焰纹章 万紫千红》278 → 262 元，《异度之刃 2》日版 240 → 236 元，《暗喻幻想》128 → 121 元，《匹诺曹的谎言》234 元持平。注意重叠条目版本未必相同（钥匙卡 / 实体卡、国际版 / NS2 版），价格不能直接画等号。</p>
+<h2 id="二数字版eshop-区服折扣32-款">二、数字版：eShop 区服折扣（32 款）</h2>
+<p>折后价折合人民币，原币并列；截止日期为各服活动结束日</p>
+<p>数字版价格来自各区服商店促销页，人民币金额按当时汇率折算，原币标价以商店页为准。各区服定价、税率与汇率不同，同一款游戏在不同服的价格经常差一截；部分条目没有折扣比例，下表照原样区分，不并入史低口径。32 款游戏分两张清单列出，共 34 条记录；《萌猫公园 2》和《植物大战僵尸：重植版》跨清单重复，港服相同价格在备注中对照。</p>
+<h3 id="清单一16-款">清单一（16 款）</h3>
+<p><strong>表 2 · 数字版折后价（人民币 / 原币并列）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>游戏</th><th>区服</th><th>折后价</th><th>截止</th><th>备注</th></tr></thead><tbody><tr><td>1</td><td>EA SPORTS FC 27</td><td>NS 港 / 日；NS2 港 / 日</td><td>198 / 158；232 / 179（HKD 234 / JPY 3800；HKD 274 / JPY 4300）</td><td>11-29</td><td>MC 76；1-4 人；全区中文；NS 36.3G / NS2 82.3G</td></tr><tr><td>2</td><td>百花百狼 Nightshade</td><td>日</td><td>101（JPY 2440）</td><td>11-25（当日截止）</td><td>2018-12-19；1 人；日欧美中文；3.0G；NS/NS2；乙女文字冒险</td></tr><tr><td>3</td><td>采维 TEVI</td><td>港 / 日</td><td>93 / 91（HKD 110 / JPY 2199）</td><td>11-29</td><td>MC 81；1 人；全区中文；1.6G；NS/NS2；2D 平台动作</td></tr><tr><td>4</td><td>沉星之序 Order of the Sinking Star</td><td>港</td><td>113（HKD 133）</td><td>11-29</td><td>MC 84；1 人；全区中文；14.8G；NS2；无实体卡</td></tr><tr><td>5</td><td>高达破坏者 4 Gundam Breaker 4</td><td>港</td><td>123（HKD 145）</td><td>11-29</td><td>2024-08-28；1 人；港区中文；6.9G；NS/NS2；零件自定义联机</td></tr><tr><td>6</td><td>公鸡神探 鲜血染红 Chicken Police: Paint it RED!</td><td>日</td><td>28（JPY 693）</td><td>11-25（当日截止）</td><td>MC 83；1 人；日美欧中文；3.9G；NS/NS2；黑色电影风解谜</td></tr><tr><td>7</td><td>怪兽远征 A Monster's Expedition</td><td>港 / 巴西</td><td>31 / 20（HKD 37 / BRL 17.99）</td><td>11-24（已截止）</td><td>MC 92；1 人；全区中文；0.8G；NS/NS2；推树解谜；无实体卡</td></tr><tr><td>8</td><td>萌猫公园 2 Pico Park 2</td><td>港 / 巴西</td><td>31 / 17（HKD 37 / BRL 15.36）</td><td>11-26</td><td>2-8 人；全区中文；0.3G；NS/NS2；合作聚会</td></tr><tr><td>9</td><td>枪弹辩驳 希望学园与绝望高中生 周年版</td><td>港 / 日</td><td>11 / 8（HKD 14 / JPY 200）</td><td>11-24（已截止）</td><td>2021-11-03；1 人；港区中文；2.5G；NS/NS2；10 周年强化版；无实体卡</td></tr><tr><td>10</td><td>上古卷轴 5：天际周年纪念版 + 辐射 4：周年纪念版套装</td><td>日</td><td>273（JPY 6534）</td><td>11-29</td><td>2026-02-24；1 人；全区中文；117G；NS2；无实体卡</td></tr><tr><td>11</td><td>双影奇境 Split Fiction</td><td>港</td><td>203（HKD 239）</td><td>11-29</td><td>MC 91；2 人；全区中文；69.2G；NS2；《双人成行》续作；有实体卡</td></tr><tr><td>12</td><td>亡灵诡计：来世 Death's Gambit: Afterlife</td><td>巴西</td><td>31（BRL 745）</td><td>11-25（当日截止）</td><td>MC 78；1 人；全区中文；1.4G；NS/NS2；像素横版动作；无实体卡</td></tr><tr><td>13</td><td>未命名的鹅游戏 Untitled Goose Game</td><td>日</td><td>33（JPY 792）</td><td>11-23（已截止）</td><td>MC 81；1 人；全区中文；1.1G；NS/NS2；恶作剧解谜；有实体卡</td></tr><tr><td>14</td><td>像素垃圾 伊甸园 2 PixelJunk Eden 2</td><td>港 / 日</td><td>19 / 12（HKD 23 / JPY 300）</td><td>11-23（已截止）</td><td>MC 78；1-2 人；全区中文；0.8G；NS/NS2；迷幻平台冒险；有实体卡</td></tr><tr><td>15</td><td>珍妮的线索：小侦探 Jenny LeClue Detectivu</td><td>日</td><td>8（JPY 199）</td><td>11-23（已截止）</td><td>2020-08-25；1 人；日美欧区中文；NS 1.7G / NS2 2.2G；NS/NS2；手绘 2D 冒险；无实体卡</td></tr><tr><td>16</td><td>植物大战僵尸：重植版 Plants vs. Zombies: Replanted</td><td>港 / 巴西</td><td>73 / 61（HKD 87 / BRL 54.45）</td><td>港 11-29 / 巴西 12-03</td><td>MC 76；1-2 人；全区中文；3G；NS/NS2；NS2 支持鼠标模式；无实体卡</td></tr></tbody></table></div>
+<h3 id="清单二18-款">清单二（18 款）</h3>
+<p><strong>表 3 · 数字版折后价（人民币 / 原币并列）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>游戏</th><th>区服</th><th>折后价</th><th>截止</th><th>备注</th></tr></thead><tbody><tr><td>1</td><td>蔚蓝 Celeste</td><td>巴西</td><td>18（史低）</td><td>12-01</td><td>2D 平台跳跃解谜；2018 TGA 年度独立，IGN 10；主角登山，与内心的恐惧和解</td></tr><tr><td>2</td><td>死亡细胞 Dead Cells</td><td>港</td><td>79（史低 51，非史低）</td><td>11-29</td><td>肉鸽 + 类银河恶魔城；上百种武器技能，死亡收集细胞永久解锁</td></tr><tr><td>3</td><td>真人快打 1 Mortal Kombat 1</td><td>港</td><td>39（HKD 46，−85%，新史低）</td><td>11-30</td><td>暴力美学格斗；本地双人对战</td></tr><tr><td>4</td><td>真人快打 11 Mortal Kombat 11</td><td>港</td><td>39（HKD 46，平史低）</td><td>11-30</td><td>终极版含全人物 DLC；本地双人对战</td></tr><tr><td>5</td><td>战鼓啪嗒砰 1+2</td><td>港</td><td>100（5 折，平史低）</td><td>11-29</td><td>音乐节奏 + 策略战斗；剪影手绘，配乐洗脑</td></tr><tr><td>6</td><td>一起玩农场 Farm Together</td><td>日</td><td>21（史低）</td><td>11-26</td><td>纯种田；无剧情压力与作物枯萎机制；多人联机</td></tr><tr><td>7</td><td>萌猫公园 1 Pico Park</td><td>港 / 巴西</td><td>20 / 12（史低）</td><td>11-26</td><td>多人派对游戏</td></tr><tr><td>8</td><td>萌猫公园 2 Pico Park 2</td><td>港 / 巴西</td><td>31 / 18（史低）</td><td>11-26</td><td>1-10 人；轻竞技 + 高社交；与清单一同款，港服同价 31 元</td></tr><tr><td>9</td><td>圣女战旗</td><td>港</td><td>29（史低）</td><td>12-01</td><td>火纹精要平替；18 世纪法国大革命背景；中 / 日语音配</td></tr><tr><td>10</td><td>龙之信条：黑暗崛起</td><td>日</td><td>20（JPY 487，−88%，史低）</td><td>11-30</td><td>开放世界 ARPG；三基础职业进阶九大职业</td></tr><tr><td>11</td><td>植物大战僵尸：重植版 Plants vs. Zombies: Replanted</td><td>日</td><td>66（5.5 折，新史低）</td><td>11-29</td><td>本地双人合作、对战与新玩法；清单一港 / 巴西 73 / 61 元</td></tr><tr><td>12</td><td>毛线小精灵 2 Unravel Two</td><td>日</td><td>36（JPY 870，−70%，史低）</td><td>11-29</td><td>无中文；双人本地同屏平台解谜，情侣 / 好友 / 亲子向</td></tr><tr><td>13</td><td>毁灭战士 DOOM</td><td>日</td><td>25（史低）</td><td>11-29</td><td>第一人称射击；高速移动、密集枪战</td></tr><tr><td>14</td><td>乐高星球大战：天行者传奇 豪华版</td><td>港 / 巴西</td><td>港 54（HKD 54，−90%）/ 巴西 31（1 折，新史低）</td><td>11-29</td><td>本地 1-2 人；7 个人物 DLC；收录 9 部电影剧情，300+ 角色</td></tr><tr><td>15</td><td>乐高都市：卧底风云 LEGO City Undercover</td><td>港</td><td>20（HKD 24，−92%，史低）</td><td>11-30</td><td>沙盒动作冒险；卧底警察；本地双人</td></tr><tr><td>16</td><td>乐高漫威超级英雄 2</td><td>港</td><td>29（史低）</td><td>11-30</td><td>200+ 漫威角色；1-4 人本地同屏合作</td></tr><tr><td>17</td><td>惊悚故事</td><td>日</td><td>9.5（史低）</td><td>12-02</td><td>黑暗童话恐怖解谜；安徒生童话灵感；多结局</td></tr><tr><td>18</td><td>纸境时空</td><td>日</td><td>9.5（史低）</td><td>12-02</td><td>折纸核心解谜；可折叠纸张世界拼图冒险</td></tr></tbody></table></div>
+<h3 id="清单上的几个特征">清单上的几个特征</h3>
+<p><strong>价格上下限分两张清单看。</strong> 清单一折后价最低为《枪弹辩驳》日服 8 元、《珍妮的线索》日服 8 元，最高为《上古卷轴 5 + 辐射 4 套装》日服 273 元、《双影奇境》港服 203 元；清单二集中在 9.5—100 元，最高《战鼓啪嗒砰 1+2》港服 100 元。</p>
+<p><strong>港服覆盖面最广，巴西服出现在小体量作品上。</strong> 两张清单合计港服参与条目最多，日服次之；巴西服多见于《怪兽远征》《萌猫公园》系列等独立小品。跨区购买涉及账号区服与支付方式，条件以各服规则为准。</p>
+<p><strong>本期截止日横跨 11-23 至 12-03。</strong> 清单一有 11-23 截止三款、11-24 截止两款、11-25 当日截止三款；11-29 与 11-30 是两波集中截止日，拖到 12 月的只剩《蔚蓝》《圣女战旗》《惊悚故事》《纸境时空》四款。已经截止的条目保留在表内，是为了说明本期价格快照，不是当前购买入口。</p>
+<p><strong>重复出现的条目。</strong> 《植物大战僵尸：重植版》三期在列：11-21 期港 / 日 74 / 66 元，清单一港 / 巴西 73 / 61 元，清单二日服 66 元新史低；《萌猫公园 2》两张清单都在，港服均为 31 元；《萌猫公园 1》仅清单二收录。</p>
+<h2 id="三买之前先分清三件事">三、买之前先分清三件事</h2>
+<p><strong>卡带还是数字版。</strong> 卡带能出二手、能借人，但受库存与补贴档位影响，价格波动大；数字版随时可买、不用换卡，但没有转售价值，且绑定账号区服。同一款游戏两边都便宜时，先想清楚是要「拥有」还是「玩过」。</p>
+<p><strong>版本与平台要按商品页核对。</strong> 本表的版本与平台标注只反映销售页标识，港版、日版、国际版在语言支持、DLC 区服匹配、售后渠道上都有差别；NS 与 NS2 版本分开销售的作品，买之前确认机器型号对应的版本。</p>
+<p><strong>页面价不等于最终成交价。</strong> 卡带条目可能已含补贴或店铺券；数字版为商店促销折算价，看到「史低」字样先核对历史曲线，不要凭名单直接下单。</p>
+<h2 id="四免责声明">四、免责声明</h2>
+<p><strong>价格时效。</strong> 卡带价格随库存、补货与补贴档位实时变动，数字版折扣随各区服活动周期上下架。本文反映 2026 年 11 月 25 日前后的公开促销价格，不保证阅读时仍然有效，也不承诺任何价格会复现。</p>
+<p><strong>渠道与标注口径。</strong> 卡带条目的渠道与券种未在销售页注明；「新史低」「平史低」「非史低」沿用渠道标注，本文未独立核对历史价格曲线，也不把划线价当成曾经成交价。</p>
+<p><strong>两套口径不可混用。</strong> 卡带为实体渠道到手价口径，数字版为商店促销口径，两者不是同一种商品形态，不能直接比价。</p>
+<p><strong>汇率与区服限制。</strong> 数字版人民币金额随汇率波动，实际扣款以支付渠道结算为准；跨区购买涉及账号区服、支付方式与平台条款，相关风险由购买者自行承担。</p>
+<p><strong>名称与版本。</strong> 部分游戏使用简称或通行译名，如「宝森」；个别译名与正式中文名存在出入，以商店页名称为准。语言支持、DLC 兼容与售后范围以商店页和实物包装为准。</p>
+<p><strong>不构成购买建议。</strong> 本文仅用于了解行情、判断入手时机，不构成购买、投资或任何形式的建议与承诺。下单前请自行核实商品版本、店铺资质、发货渠道与售后条款。</p>
+<p><strong>无关联声明。</strong> 本文与任天堂、各发行商及任何销售平台无隶属或合作关系，未收取推广费用，不包含返利链接；文中提及的商品与商标归各自权利人所有。</p>
+<h2 id="去哪看实时价">去哪看实时价</h2>
+<p>这篇文章的价格是 2026 年 11 月 25 日核对的一次快照，卡带会随库存和补贴档位变，数字版会随各区服活动上下架，过期是常态。要看当天的情况：</p>
+<ul><li><a href="../../../dist/blog/../../dist/week/index.html">本周史低汇总</a>：站内采集脚本每天更新，主机与 PC 分栏</li><li><a href="../../../dist/blog/../../dist/week/pc/index.html">PC 游戏史低</a>：只做 PC 平台，按商店筛</li><li><a href="../../../dist/blog/../../dist/c/deals/index.html">折扣情报站</a>：按平台和商店分类的常驻入口</li></ul>
+<p>价格以商店页和商品页当时显示为准，本文不承诺任何价格复现。</p>
+  </article>
+    <p class="preview-endnote"><strong>预览说明：</strong>这一页只用于确认表格、字体和封面方向。封面目前是 HTML 版式样张，不是最终图片资产；正文与价格沿用正式文章，没有改写内容。</p>
+  </main>
+</div>
+<script>
+(function () {
+  var escapeHtml = function (text) {
+    return String(text).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  };
+  var tagClass = { '新史低': 'tag--new', '非史低': 'tag--normal', '平史低': 'tag--low', '史低': 'tag--low', '已截止': 'tag--expired', '当日截止': 'tag--ending' };
+  var badgeText = function (text) {
+    return escapeHtml(text).replace(/(当日截止|已截止|新史低|非史低|平史低|史低)/g, function (term) {
+      return '<span class="tag ' + tagClass[term] + '">' + term + '</span>';
+    });
+  };
+  var columnClass = { '#': 'col-index', '游戏': 'col-name', '版本': 'col-version', '区服': 'col-region', '到手价': 'col-price', '折后价': 'col-price', '截止': 'col-deadline', '备注': 'col-note' };
+  document.querySelectorAll('.prose table').forEach(function (table) {
+    var heads = Array.from(table.querySelectorAll('thead th'));
+    var classes = heads.map(function (th) { return columnClass[th.textContent.trim()] || ''; });
+    heads.forEach(function (th, i) { if (classes[i]) th.classList.add(classes[i]); });
+    var wrap = table.closest('.table-wrap');
+    if (wrap && !wrap.previousElementSibling?.classList.contains('table-swipe-hint')) {
+      var hint = document.createElement('div');
+      hint.className = 'table-swipe-hint';
+      hint.textContent = '← 左右滑动查看完整表格 →';
+      wrap.parentNode.insertBefore(hint, wrap);
+    }
+    Array.from(table.querySelectorAll('tbody tr')).forEach(function (row) {
+      var cells = Array.from(row.cells);
+      cells.forEach(function (cell, i) {
+        if (classes[i]) cell.classList.add(classes[i]);
+        var raw = cell.textContent.trim();
+        if (classes[i] === 'col-price') {
+          var split = raw.indexOf('（');
+          if (split > 0) {
+            cell.innerHTML = '<span class="price-main">' + escapeHtml(raw.slice(0, split)) + '</span><span class="price-sub">' + badgeText(raw.slice(split)) + '</span>';
+          } else {
+            cell.innerHTML = '<span class="price-main">' + escapeHtml(raw) + '</span>';
+          }
+        } else if (classes[i] === 'col-note' || classes[i] === 'col-deadline') {
+          cell.innerHTML = badgeText(raw);
+        }
+      });
+      var nameIndex = classes.indexOf('col-name');
+      var metaIndex = classes.findIndex(function (name) { return name === 'col-version' || name === 'col-region'; });
+      var meta = metaIndex >= 0 ? cells[metaIndex]?.textContent.trim() : '';
+      if (nameIndex >= 0 && meta && meta !== '—') {
+        cells[nameIndex].insertAdjacentHTML('beforeend', '<span class="mobile-subline">' + escapeHtml(meta) + '</span>');
+      }
+      var deadline = cells[classes.indexOf('col-deadline')]?.textContent || '';
+      if (deadline.includes('已截止')) row.classList.add('is-expired');
+      else if (deadline.includes('当日截止')) row.classList.add('is-ending');
+    });
+  });
+  document.querySelectorAll('[data-view]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var mobile = button.dataset.view === 'mobile';
+      document.body.classList.toggle('mobile-preview', mobile);
+      document.querySelectorAll('[data-view]').forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); });
+    });
+  });
+  document.getElementById('theme-toggle').addEventListener('click', function () {
+    var dark = document.documentElement.dataset.theme !== 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    this.textContent = dark ? '日间' : '夜间';
+    this.setAttribute('aria-pressed', String(dark));
+  });
+})();
+</script>
+</body>
+</html>

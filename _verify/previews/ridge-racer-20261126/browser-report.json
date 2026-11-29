@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-26",
+  "base": "http://127.0.0.1:8765",
+  "desktop": {
+    "viewport": "1440x1000",
+    "title": "山脊赛车全系列：从 1993 街机到 PS1、PSP、Switch，哪一代值得回头玩 · 存档点",
+    "h1Count": 1,
+    "categoryCrumb": "卡带拾录",
+    "archive": "存档 16",
+    "cover": {
+      "file": "post-ridge-racer-cover.webp",
+      "naturalWidth": 1200,
+      "naturalHeight": 675,
+      "complete": true
+    },
+    "bodyImages": [
+      { "file": "post-ridge-racer-1.webp", "naturalWidth": 576, "naturalHeight": 360, "complete": true },
+      { "file": "post-ridge-racer-2.webp", "naturalWidth": 890, "naturalHeight": 500, "complete": true },
+      { "file": "post-ridge-racer-3.webp", "naturalWidth": 889, "naturalHeight": 500, "complete": true }
+    ],
+    "horizontalOverflow": 0,
+    "threeViewsPreserved": true,
+    "nitrousIntroducedIn2004Preserved": true
+  },
+  "category": {
+    "h1": "卡带拾录",
+    "articlePresent": true,
+    "horizontalOverflow": 0
+  },
+  "listing": {
+    "articlePresent": true,
+    "visibleArticleLinks": 1
+  },
+  "homepage": {
+    "articlePresent": true,
+    "horizontalOverflow": 0
+  },
+  "internalLinks": [
+    { "href": "../2026-11-21-sfc-36/index.html", "status": 200 },
+    { "href": "../../blog/c/guide/index.html", "status": 200 },
+    { "href": "../../blog/c/cartridge/index.html", "status": 200 }
+  ],
+  "mobile": {
+    "viewport": "390x844",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "horizontalOverflow": 0,
+    "overflowingElements": 0,
+    "imagesFit": true
+  },
+  "screenshots": [
+    "article-desktop-top.png",
+    "article-mobile-top.png",
+    "article-mobile-body.png"
+  ],
+  "scripts": [
+    "review.mjs",
+    "entry-review.mjs"
+  ],
+  "result": "通过"
+}

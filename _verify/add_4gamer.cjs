@@ -1,3 +1,4 @@
+/* 【2026-11-22 站长提醒】一次性脚本，早就跑过了，不要再运行：它会把已经删掉的站重新写回 data/sites.json。 */
 /* 一次性：把 4Gamer 加回 games/资讯评测（lang: ja） */
 const fs = require('fs');
 const P = 'F:/AI/网站/网站项目/sites.json';

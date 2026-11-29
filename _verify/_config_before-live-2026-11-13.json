@@ -1,0 +1,191 @@
+{
+  "siteName": "存档点",
+  "siteNameCN": "SavePoint",
+  "domain": "https://cundangdian.com",
+  "description": "把常用的游戏站记在一起：模拟器、开源掌机、正版折扣、攻略与玩家社区。收录第三方站点，附预算分配 / 配置单 / 电源估算。",
+  "defaultPalette": "indigo",
+  "defaultTheme": "light",
+  "ogImage": "/assets/img/og-default.png",
+  "icp": "湘ICP备2026054037号-1",
+  "psb": "",
+  "psbCode": "",
+  "startYear": 2026,
+  "contactEmail": "justqoo@163.com",
+  "showResources": true,
+  "live": false,
+  "tagline": "把常用的游戏站记在一起",
+  "subline": "本站只做导航，不提供游戏文件。",
+  "notice": "",
+  "ads": {
+    "enabled": false,
+    "provider": "",
+    "snippets": {}
+  },
+  "analytics": {
+    "provider": "",
+    "id": ""
+  },
+  "quickLinks": [
+    {
+      "name": "163 邮箱",
+      "url": "https://mail.163.com/",
+      "orb": "teal"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/",
+      "orb": "sky"
+    },
+    {
+      "name": "码云 Gitee",
+      "url": "https://gitee.com/",
+      "orb": "coral"
+    },
+    {
+      "name": "百度网盘",
+      "url": "https://pan.baidu.com/",
+      "orb": "yellow"
+    },
+    {
+      "name": "夸克网盘",
+      "url": "https://pan.quark.cn/",
+      "orb": "mint"
+    },
+    {
+      "name": "微信文件传输",
+      "url": "https://filehelper.weixin.qq.com/",
+      "orb": "grape"
+    },
+    {
+      "name": "B 站",
+      "url": "https://www.bilibili.com/",
+      "orb": "coral"
+    },
+    {
+      "name": "腾讯文档",
+      "url": "https://docs.qq.com/",
+      "orb": "sky"
+    }
+  ],
+  "postCategories": [
+    {
+      "id": "news",
+      "name": "热门资讯"
+    },
+    {
+      "id": "guide",
+      "name": "教学类"
+    },
+    {
+      "id": "deals",
+      "name": "史低类"
+    }
+  ],
+  "postTags": {
+    "开源掌机": "handheld",
+    "装机": "build",
+    "显卡": "gpu",
+    "CPU": "cpu",
+    "装系统": "os",
+    "复古": "retro",
+    "模拟器": "emu",
+    "折扣": "deal",
+    "正版": "genuine",
+    "推荐": "pick",
+    "站务": "site",
+    "公告": "announce",
+    "屏幕": "screen",
+    "选购": "buying",
+    "预算": "budget",
+    "工具": "tools",
+    "对比": "compare",
+    "系统": "sys",
+    "新手": "newbie",
+    "芯片": "chip",
+    "独立游戏": "indie"
+  },
+  "redirects": {
+    "c/os/": "c/hardware/",
+    "c/platform/": "c/games/",
+    "c/newgames/": "c/games/",
+    "c/handheld/": "c/retro/",
+    "c/guides/": "c/community/",
+    "c/cloud/": "c/deals/",
+    "c/webgames/": "c/deals/",
+    "c/gametools/": "c/tools/",
+    "c/assist/": "c/tools/",
+    "c/tools/": "c/hardware/"
+  },
+  "hotWords": [
+    "Steam 史低",
+    "掌机对比",
+    "GBA 在线玩",
+    "免费领游戏",
+    "装机预算",
+    "红警"
+  ],
+  "friendLinks": [],
+  "leisure": {
+    "film": [
+      {
+        "name": "央视频",
+        "url": "https://www.yangshipin.cn/",
+        "desc": "央视的视频站，直播和节目回放多",
+        "orb": "teal",
+        "icon": "tv"
+      },
+      {
+        "name": "B 站",
+        "url": "https://www.bilibili.com/",
+        "desc": "弹幕视频站，教程和游戏区多",
+        "orb": "coral",
+        "icon": "tv"
+      },
+      {
+        "name": "腾讯视频",
+        "url": "https://v.qq.com/",
+        "desc": "剧集和电影",
+        "orb": "sky",
+        "icon": "tv"
+      },
+      {
+        "name": "爱奇艺",
+        "url": "https://www.iqiyi.com/",
+        "desc": "剧集和电影，综艺多",
+        "orb": "yellow",
+        "icon": "tv"
+      }
+    ],
+    "music": [
+      {
+        "name": "QQ 音乐",
+        "url": "https://y.qq.com/",
+        "desc": "腾讯家的音乐平台",
+        "orb": "yellow",
+        "icon": "music"
+      },
+      {
+        "name": "网易云音乐",
+        "url": "https://music.163.com/",
+        "desc": "网易旗下，歌单和评论出名",
+        "orb": "coral",
+        "icon": "music"
+      },
+      {
+        "name": "酷狗音乐",
+        "url": "https://www.kugou.com/",
+        "desc": "老牌音乐平台，曲库全",
+        "orb": "teal",
+        "icon": "music"
+      }
+    ]
+  },
+  "featurePost": "",
+  "weather": {
+    "enabled": true,
+    "fallbackCity": "本地",
+    "fallbackLat": 39.9042,
+    "fallbackLon": 116.4074,
+    "cacheMinutes": 30
+  }
+}

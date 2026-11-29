@@ -1,0 +1,391 @@
+{
+  "taskSpaceId": 1,
+  "results": {
+    "desktop": {
+      "initial": {
+        "title": "掌机数据库_351台掌机参数对比 - 存档点",
+        "h1": "掌机数据库",
+        "intro": "收录 351 台开源、安卓与 Windows 掌机：屏幕、分辨率、比例、PPI、上市年份直接查，能按比例和平台筛、按密度排序；芯片、电池、机身尺寸、可刷哪些第三方固件（muOS / KNULLI / dArkOS / ROCKNIX / MinUI）在并排对比里看。",
+        "count": "共 351 台",
+        "total": 351,
+        "windows": 21,
+        "tableRows": 24,
+        "cards": 24,
+        "overflow": -10,
+        "viewport": [
+          1440,
+          1000
+        ],
+        "mobileLayout": false,
+        "dialogOpen": false
+      },
+      "windows": {
+        "title": "掌机数据库_351台掌机参数对比 - 存档点",
+        "h1": "掌机数据库",
+        "intro": "收录 351 台开源、安卓与 Windows 掌机：屏幕、分辨率、比例、PPI、上市年份直接查，能按比例和平台筛、按密度排序；芯片、电池、机身尺寸、可刷哪些第三方固件（muOS / KNULLI / dArkOS / ROCKNIX / MinUI）在并排对比里看。",
+        "count": "筛出 21 台",
+        "total": 351,
+        "windows": 21,
+        "tableRows": 21,
+        "cards": 21,
+        "overflow": -10,
+        "viewport": [
+          1440,
+          1000
+        ],
+        "mobileLayout": false,
+        "dialogOpen": false
+      },
+      "images": {
+        "dom": {
+          "count": 40,
+          "ids": [
+            "../../assets/img/handhelds/p-ayaneo-air-1s.webp",
+            "../../assets/img/handhelds/p-ayaneo-air-plus.webp",
+            "../../assets/img/handhelds/p-gpd-win-4-2025.webp",
+            "../../assets/img/handhelds/p-lenovo-legion-go.webp",
+            "../../assets/img/handhelds/p-onexplayer-g1.webp",
+            "../../assets/img/handhelds/p-ayaneo-2s.webp",
+            "../../assets/img/handhelds/p-ayaneo-next-2.webp",
+            "../../assets/img/handhelds/p-gpd-win-5.webp",
+            "../../assets/img/handhelds/p-msi-claw-a1m.webp",
+            "../../assets/img/handhelds/p-onexfly.webp",
+            "../../assets/img/handhelds/p-rog-ally.webp",
+            "../../assets/img/handhelds/p-rog-ally-x.webp",
+            "../../assets/img/handhelds/p-rog-xbox-ally.webp",
+            "../../assets/img/handhelds/p-rog-xbox-ally-x.webp",
+            "../../assets/img/handhelds/p-gpd-win-max-3.webp",
+            "../../assets/img/handhelds/p-gpd-win-max-2-2025.webp",
+            "../../assets/img/handhelds/p-msi-claw-8-ai-plus.webp",
+            "../../assets/img/handhelds/p-legion-go-gen-2.webp",
+            "../../assets/img/handhelds/p-onexplayer-3.webp",
+            "../../assets/img/handhelds/p-ayaneo-next-lite.webp"
+          ]
+        },
+        "decoded": [
+          {
+            "id": "ayaneo-air-1s",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "ayaneo-air-plus",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "ayaneo-2s",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "ayaneo-next-lite",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "ayaneo-next-2",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "gpd-win-4-2025",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "gpd-win-max-2-2025",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "gpd-win-max-3",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "gpd-win-5",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "legion-go-gen-2",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "lenovo-legion-go",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "msi-claw-8-ai-plus",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "msi-claw-a1m",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "onexfly",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "onexplayer-3",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "onexplayer-g1",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "rog-ally",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "rog-ally-x",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "rog-xbox-ally",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "rog-xbox-ally-x",
+            "width": 500,
+            "height": 500
+          }
+        ]
+      },
+      "search": [
+        "rog-xbox-ally",
+        "rog-xbox-ally-x"
+      ],
+      "detail": {
+        "name": "ROG Xbox Ally",
+        "specs": 19,
+        "official": "官方页面"
+      },
+      "compare": {
+        "heading": "ROG Xbox Ally vs GPD Win 5",
+        "columns": 3,
+        "fields": 20
+      },
+      "screenshot": "C:/Users/chaoxi/AppData/Local/Temp/windows-handheld-desktop-20261125.png"
+    },
+    "mobile": {
+      "initial": {
+        "title": "掌机数据库_351台掌机参数对比 - 存档点",
+        "h1": "掌机数据库",
+        "intro": "收录 351 台开源、安卓与 Windows 掌机：屏幕、分辨率、比例、PPI、上市年份直接查，能按比例和平台筛、按密度排序；芯片、电池、机身尺寸、可刷哪些第三方固件（muOS / KNULLI / dArkOS / ROCKNIX / MinUI）在并排对比里看。",
+        "count": "共 351 台",
+        "total": 351,
+        "windows": 21,
+        "tableRows": 24,
+        "cards": 24,
+        "overflow": 0,
+        "viewport": [
+          390,
+          844
+        ],
+        "mobileLayout": true,
+        "dialogOpen": false
+      },
+      "windows": {
+        "title": "掌机数据库_351台掌机参数对比 - 存档点",
+        "h1": "掌机数据库",
+        "intro": "收录 351 台开源、安卓与 Windows 掌机：屏幕、分辨率、比例、PPI、上市年份直接查，能按比例和平台筛、按密度排序；芯片、电池、机身尺寸、可刷哪些第三方固件（muOS / KNULLI / dArkOS / ROCKNIX / MinUI）在并排对比里看。",
+        "count": "筛出 21 台",
+        "total": 351,
+        "windows": 21,
+        "tableRows": 21,
+        "cards": 21,
+        "overflow": 0,
+        "viewport": [
+          390,
+          844
+        ],
+        "mobileLayout": true,
+        "dialogOpen": false
+      },
+      "images": {
+        "dom": {
+          "count": 40,
+          "ids": [
+            "../../assets/img/handhelds/p-ayaneo-air-1s.webp",
+            "../../assets/img/handhelds/p-ayaneo-air-plus.webp",
+            "../../assets/img/handhelds/p-gpd-win-4-2025.webp",
+            "../../assets/img/handhelds/p-lenovo-legion-go.webp",
+            "../../assets/img/handhelds/p-onexplayer-g1.webp",
+            "../../assets/img/handhelds/p-ayaneo-2s.webp",
+            "../../assets/img/handhelds/p-ayaneo-next-2.webp",
+            "../../assets/img/handhelds/p-gpd-win-5.webp",
+            "../../assets/img/handhelds/p-msi-claw-a1m.webp",
+            "../../assets/img/handhelds/p-onexfly.webp",
+            "../../assets/img/handhelds/p-rog-ally.webp",
+            "../../assets/img/handhelds/p-rog-ally-x.webp",
+            "../../assets/img/handhelds/p-rog-xbox-ally.webp",
+            "../../assets/img/handhelds/p-rog-xbox-ally-x.webp",
+            "../../assets/img/handhelds/p-gpd-win-max-3.webp",
+            "../../assets/img/handhelds/p-gpd-win-max-2-2025.webp",
+            "../../assets/img/handhelds/p-msi-claw-8-ai-plus.webp",
+            "../../assets/img/handhelds/p-legion-go-gen-2.webp",
+            "../../assets/img/handhelds/p-onexplayer-3.webp",
+            "../../assets/img/handhelds/p-ayaneo-next-lite.webp"
+          ]
+        },
+        "decoded": [
+          {
+            "id": "ayaneo-air-1s",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "ayaneo-air-plus",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "ayaneo-2s",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "ayaneo-next-lite",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "ayaneo-next-2",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "gpd-win-4-2025",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "gpd-win-max-2-2025",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "gpd-win-max-3",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "gpd-win-5",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "legion-go-gen-2",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "lenovo-legion-go",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "msi-claw-8-ai-plus",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "msi-claw-a1m",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "onexfly",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "onexplayer-3",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "onexplayer-g1",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "rog-ally",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "rog-ally-x",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "rog-xbox-ally",
+            "width": 500,
+            "height": 500
+          },
+          {
+            "id": "rog-xbox-ally-x",
+            "width": 500,
+            "height": 500
+          }
+        ]
+      },
+      "search": [
+        "onexplayer-g1",
+        "onexplayer-3"
+      ],
+      "detail": {
+        "title": "OneXPlayer G1",
+        "name": "OneXPlayer G1",
+        "specs": 19,
+        "official": "官方页面",
+        "overflow": 0
+      },
+      "screenshot": "C:/Users/chaoxi/AppData/Local/Temp/windows-handheld-mobile-detail-20261125.png",
+      "compare": {
+        "title": "OneXPlayer G1 vs ROG Xbox Ally",
+        "columns": 3,
+        "fields": 20,
+        "selected": [
+          "OneXPlayer G1",
+          "ROG Xbox Ally"
+        ],
+        "overflow": 0
+      },
+      "compareScreenshot": "C:/Users/chaoxi/AppData/Local/Temp/windows-handheld-mobile-compare-20261125.png",
+      "final": {
+        "title": "掌机数据库_351台掌机参数对比 - 存档点",
+        "h1": "掌机数据库",
+        "intro": "收录 351 台开源、安卓与 Windows 掌机：屏幕、分辨率、比例、PPI、上市年份直接查，能按比例和平台筛、按密度排序；芯片、电池、机身尺寸、可刷哪些第三方固件（muOS / KNULLI / dArkOS / ROCKNIX / MinUI）在并排对比里看。",
+        "count": "筛出 21 台",
+        "total": 351,
+        "windows": 21,
+        "tableRows": 21,
+        "cards": 21,
+        "overflow": 0,
+        "viewport": [
+          390,
+          844
+        ],
+        "mobileLayout": true,
+        "dialogOpen": false
+      }
+    },
+    "errors": []
+  }
+}

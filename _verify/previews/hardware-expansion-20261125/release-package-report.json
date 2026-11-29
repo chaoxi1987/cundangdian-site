@@ -1,0 +1,30 @@
+{
+  "zip": "F:\\AI\\网站\\网站项目\\网站版本\\dist-主站-20261125-2253.zip",
+  "bytes": 18161095,
+  "sha256": "658e505fb7dd7ae19e7d3f3d1eae42ef6d80722225781f013e20300ac33ed341",
+  "zip_files": 2742,
+  "dist_files": 2742,
+  "ai_entries": 0,
+  "bak_entries": 0,
+  "duplicate_entries": 0,
+  "bad_crc_entry": null,
+  "content_mismatches": [],
+  "missing_from_zip": [],
+  "zip_only": [],
+  "zip_modes": [
+    "0o666"
+  ],
+  "baseline_zip": "F:\\AI\\网站\\网站项目\\网站版本\\dist-主站-20261125-1950.zip",
+  "build": {
+    "errors": 0,
+    "warnings": 3,
+    "files": 2742
+  },
+  "check": {
+    "passed": 174,
+    "failed": 0,
+    "info": 12,
+    "exit_code": 0
+  },
+  "indexnow_pushed": false
+}

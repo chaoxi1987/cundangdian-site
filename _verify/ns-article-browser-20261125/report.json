@@ -1,0 +1,53 @@
+{
+  "errors": [],
+  "views": {
+    "desktop": {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "scrollY": 1475,
+      "table": {
+        "top": 19.625,
+        "width": 1152,
+        "scrollWidth": 1152,
+        "left": 0,
+        "max": 0
+      },
+      "pageOverflow": -10,
+      "brokenLoadedImages": [],
+      "cover": {
+        "src": "../../assets/img/covers/deals.png",
+        "width": 1200,
+        "height": 675
+      }
+    },
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollY": 1285,
+      "table": {
+        "top": 20.140625,
+        "width": 314,
+        "scrollWidth": 428,
+        "left": 114,
+        "max": 114
+      },
+      "pageOverflow": 0,
+      "brokenLoadedImages": [],
+      "cover": {
+        "src": "../../assets/img/covers/deals.png",
+        "width": 1200,
+        "height": 675
+      }
+    }
+  },
+  "entry": {
+    "href": "../../blog/2026-11-25-switch-deals/index.html",
+    "text": "2026-11-25 · 好价情报NS 好价：卡带 16 款、数字版 32 款（11 月 25 日整理）2026 年 11 月 25 日整理：卡带 16 款 121—401 元到手价，eShop 数字版 32 款含区服折后价、原币与截止日期；价格与版本以商店页为准。",
+    "actual": "/blog/2026-11-25-switch-deals/index.html"
+  },
+  "summary": "PASS"
+}

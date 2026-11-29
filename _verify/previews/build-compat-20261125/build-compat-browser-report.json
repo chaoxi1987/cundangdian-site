@@ -1,0 +1,1639 @@
+{
+  "startedAt": "2026-11-25T15:24:24.305Z",
+  "taskSpaceId": 1,
+  "tests": [
+    {
+      "hash": "",
+      "selected": {
+        "cpu": "",
+        "gpu": "",
+        "mb": "",
+        "mem": "",
+        "ssd": "",
+        "psu": "",
+        "cooler": "",
+        "case": ""
+      },
+      "blanks": [
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "disabled": {
+        "cpu": [],
+        "gpu": [],
+        "mb": [],
+        "mem": [],
+        "ssd": [],
+        "psu": [],
+        "cooler": [],
+        "case": []
+      },
+      "resourceVersion": "http://127.0.0.1:8775/assets/css/site.css?v=txw3c8",
+      "name": "首次无 hash 不写地址栏且八项为空",
+      "pass": true
+    },
+    {
+      "hash": "",
+      "selected": {
+        "cpu": "",
+        "gpu": "",
+        "mb": "",
+        "mem": "",
+        "ssd": "",
+        "psu": "",
+        "cooler": "",
+        "case": ""
+      },
+      "blanks": [
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "disabled": {
+        "cpu": [],
+        "gpu": [],
+        "mb": [],
+        "mem": [],
+        "ssd": [],
+        "psu": [],
+        "cooler": [],
+        "case": []
+      },
+      "resourceVersion": "http://127.0.0.1:8775/assets/css/site.css?v=txw3c8",
+      "name": "空选项始终可用，初始无误禁选",
+      "pass": true
+    },
+    {
+      "mb": [
+        {
+          "id": "a520m",
+          "selected": false,
+          "disabled": true,
+          "text": "A520M（入门） · AM4·DDR4 · 接口不符",
+          "title": "主板接口 AM4，已选 CPU 是 LGA1700",
+          "className": ""
+        },
+        {
+          "id": "a620m",
+          "selected": false,
+          "disabled": true,
+          "text": "A620M（入门） · AM5·DDR5 · 接口不符",
+          "title": "主板接口 AM5，已选 CPU 是 LGA1700",
+          "className": ""
+        },
+        {
+          "id": "h610m",
+          "selected": false,
+          "disabled": false,
+          "text": "H610M（入门） · LGA1700·DDR4",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b760m",
+          "selected": false,
+          "disabled": false,
+          "text": "B760M · LGA1700·DDR4",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "cooler": [
+        {
+          "id": "air-low",
+          "selected": false,
+          "disabled": true,
+          "text": "下压式风冷 · 约 95W · 散热不足",
+          "title": "散热约 95W，CPU 满载约 219W",
+          "className": ""
+        },
+        {
+          "id": "air-single",
+          "selected": false,
+          "disabled": true,
+          "text": "单塔风冷（4 热管） · 约 150W · 散热不足",
+          "title": "散热约 150W，CPU 满载约 219W",
+          "className": ""
+        },
+        {
+          "id": "air-down4",
+          "selected": false,
+          "disabled": true,
+          "text": "四热管下压（二手） · 约 130W · 散热不足",
+          "title": "散热约 130W，CPU 满载约 219W",
+          "className": ""
+        },
+        {
+          "id": "air-dual",
+          "selected": false,
+          "disabled": false,
+          "text": "双塔风冷（6 热管） · 约 220W",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "aio240",
+          "selected": false,
+          "disabled": false,
+          "text": "240 一体水冷 · 约 260W",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "blankMb": {
+        "id": "",
+        "selected": true,
+        "disabled": false,
+        "text": "（不选）",
+        "title": "",
+        "className": ""
+      },
+      "name": "先选 CPU：错误插槽主板置灰，同插槽保留",
+      "pass": true
+    },
+    {
+      "mb": [
+        {
+          "id": "a520m",
+          "selected": false,
+          "disabled": true,
+          "text": "A520M（入门） · AM4·DDR4 · 接口不符",
+          "title": "主板接口 AM4，已选 CPU 是 LGA1700",
+          "className": ""
+        },
+        {
+          "id": "a620m",
+          "selected": false,
+          "disabled": true,
+          "text": "A620M（入门） · AM5·DDR5 · 接口不符",
+          "title": "主板接口 AM5，已选 CPU 是 LGA1700",
+          "className": ""
+        },
+        {
+          "id": "h610m",
+          "selected": false,
+          "disabled": false,
+          "text": "H610M（入门） · LGA1700·DDR4",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b760m",
+          "selected": false,
+          "disabled": false,
+          "text": "B760M · LGA1700·DDR4",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "cooler": [
+        {
+          "id": "air-low",
+          "selected": false,
+          "disabled": true,
+          "text": "下压式风冷 · 约 95W · 散热不足",
+          "title": "散热约 95W，CPU 满载约 219W",
+          "className": ""
+        },
+        {
+          "id": "air-single",
+          "selected": false,
+          "disabled": true,
+          "text": "单塔风冷（4 热管） · 约 150W · 散热不足",
+          "title": "散热约 150W，CPU 满载约 219W",
+          "className": ""
+        },
+        {
+          "id": "air-down4",
+          "selected": false,
+          "disabled": true,
+          "text": "四热管下压（二手） · 约 130W · 散热不足",
+          "title": "散热约 130W，CPU 满载约 219W",
+          "className": ""
+        },
+        {
+          "id": "air-dual",
+          "selected": false,
+          "disabled": false,
+          "text": "双塔风冷（6 热管） · 约 220W",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "aio240",
+          "selected": false,
+          "disabled": false,
+          "text": "240 一体水冷 · 约 260W",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "blankMb": {
+        "id": "",
+        "selected": true,
+        "disabled": false,
+        "text": "（不选）",
+        "title": "",
+        "className": ""
+      },
+      "name": "先选 CPU：低于满载 75% 的散热置灰",
+      "pass": true
+    },
+    {
+      "id": "",
+      "selected": true,
+      "disabled": false,
+      "text": "（不选）",
+      "title": "",
+      "className": "",
+      "name": "CPU 联动后主板「不选」仍可用",
+      "pass": true
+    },
+    {
+      "cpu": [
+        {
+          "id": "r5-5600",
+          "selected": false,
+          "disabled": true,
+          "text": "锐龙 5 5600 · 65W · 接口不符",
+          "title": "CPU 接口 AM4，已选主板是 LGA1700",
+          "className": ""
+        },
+        {
+          "id": "r5-9600",
+          "selected": false,
+          "disabled": true,
+          "text": "锐龙 5 9600 · 65W · 接口不符",
+          "title": "CPU 接口 AM5，已选主板是 LGA1700",
+          "className": ""
+        },
+        {
+          "id": "i3-12100f",
+          "selected": false,
+          "disabled": false,
+          "text": "i3-12100F · 58W",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "e5-2673v3",
+          "selected": false,
+          "disabled": true,
+          "text": "E5-2673 v3（二手） · 105W · 接口不符",
+          "title": "CPU 接口 LGA2011-3，已选主板是 LGA1700",
+          "className": ""
+        }
+      ],
+      "mem": [
+        {
+          "id": "d4-8x2-3200",
+          "selected": false,
+          "disabled": false,
+          "text": "DDR4 3200 16GB（8G×2）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "d5-8x2-5600",
+          "selected": false,
+          "disabled": true,
+          "text": "DDR5 5600 16GB（8G×2） · 内存不符",
+          "title": "这是 DDR5，已选主板只支持 DDR4",
+          "className": ""
+        },
+        {
+          "id": "d3-8x2-1600",
+          "selected": false,
+          "disabled": true,
+          "text": "DDR3 1600 16GB（8G×2，二手） · 内存不符",
+          "title": "这是 DDR3，已选主板只支持 DDR4",
+          "className": ""
+        }
+      ],
+      "case": [
+        {
+          "id": "itx",
+          "selected": false,
+          "disabled": true,
+          "text": "ITX 小机箱 · 板型不符",
+          "title": "ITX 机箱放不进 M-ATX 主板",
+          "className": ""
+        },
+        {
+          "id": "matx",
+          "selected": false,
+          "disabled": false,
+          "text": "MATX 中塔",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "atx",
+          "selected": false,
+          "disabled": false,
+          "text": "ATX 中塔",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "blanks": [
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "name": "先选主板：CPU 按插槽双向置灰",
+      "pass": true
+    },
+    {
+      "cpu": [
+        {
+          "id": "r5-5600",
+          "selected": false,
+          "disabled": true,
+          "text": "锐龙 5 5600 · 65W · 接口不符",
+          "title": "CPU 接口 AM4，已选主板是 LGA1700",
+          "className": ""
+        },
+        {
+          "id": "r5-9600",
+          "selected": false,
+          "disabled": true,
+          "text": "锐龙 5 9600 · 65W · 接口不符",
+          "title": "CPU 接口 AM5，已选主板是 LGA1700",
+          "className": ""
+        },
+        {
+          "id": "i3-12100f",
+          "selected": false,
+          "disabled": false,
+          "text": "i3-12100F · 58W",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "e5-2673v3",
+          "selected": false,
+          "disabled": true,
+          "text": "E5-2673 v3（二手） · 105W · 接口不符",
+          "title": "CPU 接口 LGA2011-3，已选主板是 LGA1700",
+          "className": ""
+        }
+      ],
+      "mem": [
+        {
+          "id": "d4-8x2-3200",
+          "selected": false,
+          "disabled": false,
+          "text": "DDR4 3200 16GB（8G×2）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "d5-8x2-5600",
+          "selected": false,
+          "disabled": true,
+          "text": "DDR5 5600 16GB（8G×2） · 内存不符",
+          "title": "这是 DDR5，已选主板只支持 DDR4",
+          "className": ""
+        },
+        {
+          "id": "d3-8x2-1600",
+          "selected": false,
+          "disabled": true,
+          "text": "DDR3 1600 16GB（8G×2，二手） · 内存不符",
+          "title": "这是 DDR3，已选主板只支持 DDR4",
+          "className": ""
+        }
+      ],
+      "case": [
+        {
+          "id": "itx",
+          "selected": false,
+          "disabled": true,
+          "text": "ITX 小机箱 · 板型不符",
+          "title": "ITX 机箱放不进 M-ATX 主板",
+          "className": ""
+        },
+        {
+          "id": "matx",
+          "selected": false,
+          "disabled": false,
+          "text": "MATX 中塔",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "atx",
+          "selected": false,
+          "disabled": false,
+          "text": "ATX 中塔",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "blanks": [
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "name": "DDR4 主板置灰 DDR5 / DDR3 内存",
+      "pass": true
+    },
+    {
+      "cpu": [
+        {
+          "id": "r5-5600",
+          "selected": false,
+          "disabled": true,
+          "text": "锐龙 5 5600 · 65W · 接口不符",
+          "title": "CPU 接口 AM4，已选主板是 LGA1700",
+          "className": ""
+        },
+        {
+          "id": "r5-9600",
+          "selected": false,
+          "disabled": true,
+          "text": "锐龙 5 9600 · 65W · 接口不符",
+          "title": "CPU 接口 AM5，已选主板是 LGA1700",
+          "className": ""
+        },
+        {
+          "id": "i3-12100f",
+          "selected": false,
+          "disabled": false,
+          "text": "i3-12100F · 58W",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "e5-2673v3",
+          "selected": false,
+          "disabled": true,
+          "text": "E5-2673 v3（二手） · 105W · 接口不符",
+          "title": "CPU 接口 LGA2011-3，已选主板是 LGA1700",
+          "className": ""
+        }
+      ],
+      "mem": [
+        {
+          "id": "d4-8x2-3200",
+          "selected": false,
+          "disabled": false,
+          "text": "DDR4 3200 16GB（8G×2）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "d5-8x2-5600",
+          "selected": false,
+          "disabled": true,
+          "text": "DDR5 5600 16GB（8G×2） · 内存不符",
+          "title": "这是 DDR5，已选主板只支持 DDR4",
+          "className": ""
+        },
+        {
+          "id": "d3-8x2-1600",
+          "selected": false,
+          "disabled": true,
+          "text": "DDR3 1600 16GB（8G×2，二手） · 内存不符",
+          "title": "这是 DDR3，已选主板只支持 DDR4",
+          "className": ""
+        }
+      ],
+      "case": [
+        {
+          "id": "itx",
+          "selected": false,
+          "disabled": true,
+          "text": "ITX 小机箱 · 板型不符",
+          "title": "ITX 机箱放不进 M-ATX 主板",
+          "className": ""
+        },
+        {
+          "id": "matx",
+          "selected": false,
+          "disabled": false,
+          "text": "MATX 中塔",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "atx",
+          "selected": false,
+          "disabled": false,
+          "text": "ATX 中塔",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "blanks": [
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "name": "MATX 主板置灰 ITX 机箱，其余板型可选",
+      "pass": true
+    },
+    {
+      "0": {
+        "id": "",
+        "selected": true,
+        "disabled": false,
+        "text": "（不选）",
+        "title": "",
+        "className": ""
+      },
+      "1": {
+        "id": "",
+        "selected": true,
+        "disabled": false,
+        "text": "（不选）",
+        "title": "",
+        "className": ""
+      },
+      "2": {
+        "id": "",
+        "selected": true,
+        "disabled": false,
+        "text": "（不选）",
+        "title": "",
+        "className": ""
+      },
+      "name": "主板联动后 CPU / 内存 / 机箱空选项仍可用",
+      "pass": true
+    },
+    {
+      "0": {
+        "id": "d4-8x2-3200",
+        "selected": false,
+        "disabled": true,
+        "text": "DDR4 3200 16GB（8G×2） · 内存不符",
+        "title": "这是 DDR4，已选主板只支持 DDR5",
+        "className": ""
+      },
+      "1": {
+        "id": "d5-8x2-5600",
+        "selected": false,
+        "disabled": false,
+        "text": "DDR5 5600 16GB（8G×2）",
+        "title": "",
+        "className": ""
+      },
+      "2": {
+        "id": "d3-8x2-1600",
+        "selected": false,
+        "disabled": true,
+        "text": "DDR3 1600 16GB（8G×2，二手） · 内存不符",
+        "title": "这是 DDR3，已选主板只支持 DDR5",
+        "className": ""
+      },
+      "name": "DDR5 主板置灰 DDR4 / DDR3，DDR5 可选",
+      "pass": true
+    },
+    {
+      "atxBoard": [
+        {
+          "id": "itx",
+          "selected": false,
+          "disabled": true,
+          "text": "ITX 小机箱 · 板型不符",
+          "title": "ITX 机箱放不进 ATX 主板",
+          "className": ""
+        },
+        {
+          "id": "matx",
+          "selected": false,
+          "disabled": true,
+          "text": "MATX 中塔 · 板型不符",
+          "title": "MATX 机箱放不进 ATX 主板",
+          "className": ""
+        },
+        {
+          "id": "atx",
+          "selected": false,
+          "disabled": false,
+          "text": "ATX 中塔",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "matxCase": [
+        {
+          "id": "b550",
+          "selected": false,
+          "disabled": true,
+          "text": "B550 大板 · AM4·DDR4 · 板型不符",
+          "title": "ATX 主板装不进已选 MATX 机箱",
+          "className": ""
+        },
+        {
+          "id": "b760i-d5",
+          "selected": false,
+          "disabled": false,
+          "text": "B760I（ITX，DDR5） · LGA1700·DDR5",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b650m",
+          "selected": false,
+          "disabled": false,
+          "text": "B650M · AM5·DDR5",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b760",
+          "selected": false,
+          "disabled": true,
+          "text": "B760 大板 · LGA1700·DDR4 · 板型不符",
+          "title": "ATX 主板装不进已选 MATX 机箱",
+          "className": ""
+        }
+      ],
+      "itxCase": [
+        {
+          "id": "b550i",
+          "selected": false,
+          "disabled": false,
+          "text": "B550I（ITX） · AM4·DDR4",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b760i-d5",
+          "selected": false,
+          "disabled": false,
+          "text": "B760I（ITX，DDR5） · LGA1700·DDR5",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b760m",
+          "selected": false,
+          "disabled": true,
+          "text": "B760M · LGA1700·DDR4 · 板型不符",
+          "title": "M-ATX 主板装不进已选 ITX 机箱",
+          "className": ""
+        },
+        {
+          "id": "b760",
+          "selected": false,
+          "disabled": true,
+          "text": "B760 大板 · LGA1700·DDR4 · 板型不符",
+          "title": "ATX 主板装不进已选 ITX 机箱",
+          "className": ""
+        }
+      ],
+      "name": "ATX 主板置灰 ITX / MATX 机箱",
+      "pass": true
+    },
+    {
+      "atxBoard": [
+        {
+          "id": "itx",
+          "selected": false,
+          "disabled": true,
+          "text": "ITX 小机箱 · 板型不符",
+          "title": "ITX 机箱放不进 ATX 主板",
+          "className": ""
+        },
+        {
+          "id": "matx",
+          "selected": false,
+          "disabled": true,
+          "text": "MATX 中塔 · 板型不符",
+          "title": "MATX 机箱放不进 ATX 主板",
+          "className": ""
+        },
+        {
+          "id": "atx",
+          "selected": false,
+          "disabled": false,
+          "text": "ATX 中塔",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "matxCase": [
+        {
+          "id": "b550",
+          "selected": false,
+          "disabled": true,
+          "text": "B550 大板 · AM4·DDR4 · 板型不符",
+          "title": "ATX 主板装不进已选 MATX 机箱",
+          "className": ""
+        },
+        {
+          "id": "b760i-d5",
+          "selected": false,
+          "disabled": false,
+          "text": "B760I（ITX，DDR5） · LGA1700·DDR5",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b650m",
+          "selected": false,
+          "disabled": false,
+          "text": "B650M · AM5·DDR5",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b760",
+          "selected": false,
+          "disabled": true,
+          "text": "B760 大板 · LGA1700·DDR4 · 板型不符",
+          "title": "ATX 主板装不进已选 MATX 机箱",
+          "className": ""
+        }
+      ],
+      "itxCase": [
+        {
+          "id": "b550i",
+          "selected": false,
+          "disabled": false,
+          "text": "B550I（ITX） · AM4·DDR4",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b760i-d5",
+          "selected": false,
+          "disabled": false,
+          "text": "B760I（ITX，DDR5） · LGA1700·DDR5",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b760m",
+          "selected": false,
+          "disabled": true,
+          "text": "B760M · LGA1700·DDR4 · 板型不符",
+          "title": "M-ATX 主板装不进已选 ITX 机箱",
+          "className": ""
+        },
+        {
+          "id": "b760",
+          "selected": false,
+          "disabled": true,
+          "text": "B760 大板 · LGA1700·DDR4 · 板型不符",
+          "title": "ATX 主板装不进已选 ITX 机箱",
+          "className": ""
+        }
+      ],
+      "name": "先选 MATX 机箱反向置灰 ATX 主板，ITX / MATX 可选",
+      "pass": true
+    },
+    {
+      "atxBoard": [
+        {
+          "id": "itx",
+          "selected": false,
+          "disabled": true,
+          "text": "ITX 小机箱 · 板型不符",
+          "title": "ITX 机箱放不进 ATX 主板",
+          "className": ""
+        },
+        {
+          "id": "matx",
+          "selected": false,
+          "disabled": true,
+          "text": "MATX 中塔 · 板型不符",
+          "title": "MATX 机箱放不进 ATX 主板",
+          "className": ""
+        },
+        {
+          "id": "atx",
+          "selected": false,
+          "disabled": false,
+          "text": "ATX 中塔",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "matxCase": [
+        {
+          "id": "b550",
+          "selected": false,
+          "disabled": true,
+          "text": "B550 大板 · AM4·DDR4 · 板型不符",
+          "title": "ATX 主板装不进已选 MATX 机箱",
+          "className": ""
+        },
+        {
+          "id": "b760i-d5",
+          "selected": false,
+          "disabled": false,
+          "text": "B760I（ITX，DDR5） · LGA1700·DDR5",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b650m",
+          "selected": false,
+          "disabled": false,
+          "text": "B650M · AM5·DDR5",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b760",
+          "selected": false,
+          "disabled": true,
+          "text": "B760 大板 · LGA1700·DDR4 · 板型不符",
+          "title": "ATX 主板装不进已选 MATX 机箱",
+          "className": ""
+        }
+      ],
+      "itxCase": [
+        {
+          "id": "b550i",
+          "selected": false,
+          "disabled": false,
+          "text": "B550I（ITX） · AM4·DDR4",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b760i-d5",
+          "selected": false,
+          "disabled": false,
+          "text": "B760I（ITX，DDR5） · LGA1700·DDR5",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "b760m",
+          "selected": false,
+          "disabled": true,
+          "text": "B760M · LGA1700·DDR4 · 板型不符",
+          "title": "M-ATX 主板装不进已选 ITX 机箱",
+          "className": ""
+        },
+        {
+          "id": "b760",
+          "selected": false,
+          "disabled": true,
+          "text": "B760 大板 · LGA1700·DDR4 · 板型不符",
+          "title": "ATX 主板装不进已选 ITX 机箱",
+          "className": ""
+        }
+      ],
+      "name": "先选 ITX 机箱只允许 ITX 主板",
+      "pass": true
+    },
+    {
+      "cpuThenMb": {
+        "selected": {
+          "cpu": "i5-13400f",
+          "gpu": "",
+          "mb": "h610m-d5",
+          "mem": "",
+          "ssd": "",
+          "psu": "",
+          "cooler": "",
+          "case": ""
+        },
+        "disabled": {
+          "cpu": [
+            "ultra5-245k",
+            "ultra7-265k",
+            "ultra9-285k",
+            "r5-5500",
+            "r5-5600",
+            "r5-5600x",
+            "r7-5700x",
+            "r7-5700x3d",
+            "r7-5800x3d",
+            "r5-7500f",
+            "r5-7600",
+            "r5-9600x",
+            "r7-7700",
+            "r7-9700x",
+            "r7-7800x3d",
+            "r7-9800x3d",
+            "r9-7900x",
+            "r9-7950x",
+            "r9-9900x",
+            "r9-9900x3d",
+            "r9-9950x",
+            "r9-9950x3d",
+            "e5-2673v3",
+            "e5-1245v3",
+            "i3-9100f",
+            "r3-2200ge",
+            "r5-5600g",
+            "ultra5-225",
+            "ultra5-245",
+            "r7-5700g",
+            "r5-8600g",
+            "r7-8700g",
+            "r5-9600"
+          ],
+          "gpu": [],
+          "mb": [
+            "a520m",
+            "a620m",
+            "b550m",
+            "b650m",
+            "b550",
+            "b550i",
+            "b650",
+            "b650i",
+            "b860m",
+            "b650e",
+            "b860",
+            "b860i",
+            "b850",
+            "x670e",
+            "z890",
+            "x870",
+            "x870e",
+            "x99-d3",
+            "b85-itx",
+            "h311-d3",
+            "a320-itx"
+          ],
+          "mem": [
+            "d4-8x2-3200",
+            "d4-8x2-3600",
+            "d4-16x2-3200",
+            "d4-16x2-3600",
+            "d3-8x2-1600",
+            "d3-4x2-1600"
+          ],
+          "ssd": [],
+          "psu": [],
+          "cooler": [
+            "air-low",
+            "air-tower2"
+          ],
+          "case": [
+            "itx"
+          ]
+        }
+      },
+      "mbThenCpu": {
+        "selected": {
+          "cpu": "i5-13400f",
+          "gpu": "",
+          "mb": "h610m-d5",
+          "mem": "",
+          "ssd": "",
+          "psu": "",
+          "cooler": "",
+          "case": ""
+        },
+        "disabled": {
+          "cpu": [
+            "ultra5-245k",
+            "ultra7-265k",
+            "ultra9-285k",
+            "r5-5500",
+            "r5-5600",
+            "r5-5600x",
+            "r7-5700x",
+            "r7-5700x3d",
+            "r7-5800x3d",
+            "r5-7500f",
+            "r5-7600",
+            "r5-9600x",
+            "r7-7700",
+            "r7-9700x",
+            "r7-7800x3d",
+            "r7-9800x3d",
+            "r9-7900x",
+            "r9-7950x",
+            "r9-9900x",
+            "r9-9900x3d",
+            "r9-9950x",
+            "r9-9950x3d",
+            "e5-2673v3",
+            "e5-1245v3",
+            "i3-9100f",
+            "r3-2200ge",
+            "r5-5600g",
+            "ultra5-225",
+            "ultra5-245",
+            "r7-5700g",
+            "r5-8600g",
+            "r7-8700g",
+            "r5-9600"
+          ],
+          "gpu": [],
+          "mb": [
+            "a520m",
+            "a620m",
+            "b550m",
+            "b650m",
+            "b550",
+            "b550i",
+            "b650",
+            "b650i",
+            "b860m",
+            "b650e",
+            "b860",
+            "b860i",
+            "b850",
+            "x670e",
+            "z890",
+            "x870",
+            "x870e",
+            "x99-d3",
+            "b85-itx",
+            "h311-d3",
+            "a320-itx"
+          ],
+          "mem": [
+            "d4-8x2-3200",
+            "d4-8x2-3600",
+            "d4-16x2-3200",
+            "d4-16x2-3600",
+            "d3-8x2-1600",
+            "d3-4x2-1600"
+          ],
+          "ssd": [],
+          "psu": [],
+          "cooler": [
+            "air-low",
+            "air-tower2"
+          ],
+          "case": [
+            "itx"
+          ]
+        }
+      },
+      "name": "选择顺序不影响最终联动结果",
+      "pass": true
+    },
+    {
+      "pair": [
+        {
+          "id": "e5-2673v3",
+          "selected": true,
+          "disabled": false,
+          "text": "E5-2673 v3（二手） · 105W",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "x99-d3",
+          "selected": true,
+          "disabled": false,
+          "text": "X99（DDR3 魔改，二手） · LGA2011-3·DDR3",
+          "title": "",
+          "className": ""
+        },
+        {
+          "id": "d3-8x2-1600",
+          "selected": true,
+          "disabled": false,
+          "text": "DDR3 1600 16GB（8G×2，二手）",
+          "title": "",
+          "className": ""
+        }
+      ],
+      "bad": [],
+      "name": "老 LGA2011-3 + DDR3 仍能配成对",
+      "pass": true
+    },
+    {
+      "0": {
+        "id": "p450",
+        "selected": false,
+        "disabled": true,
+        "text": "450W 铜牌 · 450W · 功率不足",
+        "title": "电源 450W，当前配置估算需 1050W",
+        "className": ""
+      },
+      "1": {
+        "id": "p850",
+        "selected": false,
+        "disabled": true,
+        "text": "850W 金牌 · 850W · 功率不足",
+        "title": "电源 850W，当前配置估算需 1050W",
+        "className": ""
+      },
+      "2": {
+        "id": "p1000",
+        "selected": false,
+        "disabled": true,
+        "text": "1000W 金牌 · 1000W · 功率不足",
+        "title": "电源 1000W，当前配置估算需 1050W",
+        "className": ""
+      },
+      "3": {
+        "id": "p1200",
+        "selected": false,
+        "disabled": false,
+        "text": "1200W 白金 · 1200W",
+        "title": "",
+        "className": ""
+      },
+      "name": "高端配置按统一功率估算置灰小电源",
+      "pass": true
+    },
+    {
+      "low": {
+        "id": "air-low",
+        "selected": false,
+        "disabled": true,
+        "text": "下压式风冷 · 约 95W · 散热不足",
+        "title": "散热约 95W，CPU 满载约 200W",
+        "className": ""
+      },
+      "boundary": {
+        "id": "air-single",
+        "selected": true,
+        "disabled": false,
+        "text": "单塔风冷（4 热管） · 约 150W",
+        "title": "",
+        "className": ""
+      },
+      "badges": [
+        {
+          "cls": "tool-badge tool-badge--warn",
+          "text": "散热余量偏小：CPU 满载约 200W，满载会吵或降频，建议上一档"
+        },
+        {
+          "cls": "tool-badge tool-badge--warn",
+          "text": "还差 6 项：显卡、主板、内存、硬盘、电源、机箱"
+        },
+        {
+          "cls": "tool-badge tool-badge--warn",
+          "text": "CPU 和显卡都选上才能判断均衡度"
+        },
+        {
+          "cls": "tool-badge tool-badge--warn",
+          "text": "还没选电源，估算需要 400W"
+        },
+        {
+          "cls": "tool-badge tool-badge--warn",
+          "text": "价格未填：合计留空，拿图去问价就行"
+        }
+      ],
+      "name": "散热 75% 边界不禁用，仅余量不足时警告",
+      "pass": true
+    },
+    {
+      "oc": {
+        "option": {
+          "id": "b760m",
+          "selected": true,
+          "disabled": false,
+          "text": "B760M · LGA1700·DDR4",
+          "title": "",
+          "className": ""
+        },
+        "badges": [
+          {
+            "cls": "tool-badge tool-badge--warn",
+            "text": "i5-12600K 配 B760M 不能超频：不打算超频可以换不带 K 的型号省点钱，要超频就换 Z 系主板"
+          },
+          {
+            "cls": "tool-badge tool-badge--warn",
+            "text": "还差 6 项：显卡、内存、硬盘、电源、散热、机箱"
+          },
+          {
+            "cls": "tool-badge tool-badge--warn",
+            "text": "CPU 和显卡都选上才能判断均衡度"
+          },
+          {
+            "cls": "tool-badge tool-badge--warn",
+            "text": "还没选电源，估算需要 400W"
+          },
+          {
+            "cls": "tool-badge tool-badge--warn",
+            "text": "价格未填：合计留空，拿图去问价就行"
+          }
+        ]
+      },
+      "bios": {
+        "option": {
+          "id": "h610m",
+          "selected": true,
+          "disabled": false,
+          "text": "H610M（入门） · LGA1700·DDR4",
+          "title": "",
+          "className": ""
+        },
+        "badges": [
+          {
+            "cls": "tool-badge tool-badge--bad",
+            "text": "i5-14400F 没有核显，不装显卡开不了机"
+          },
+          {
+            "cls": "tool-badge tool-badge--warn",
+            "text": "这块主板的出厂 BIOS 可能还不认 i5-14400F：买前问商家是否已升级 BIOS，或选带免 CPU 刷 BIOS 功能的型号"
+          },
+          {
+            "cls": "tool-badge tool-badge--warn",
+            "text": "还差 6 项：显卡、内存、硬盘、电源、散热、机箱"
+          },
+          {
+            "cls": "tool-badge tool-badge--warn",
+            "text": "CPU 和显卡都选上才能判断均衡度"
+          },
+          {
+            "cls": "tool-badge tool-badge--warn",
+            "text": "还没选电源，估算需要 400W"
+          },
+          {
+            "cls": "tool-badge tool-badge--warn",
+            "text": "价格未填：合计留空，拿图去问价就行"
+          }
+        ]
+      },
+      "igpu": {
+        "blankGpu": {
+          "id": "",
+          "selected": true,
+          "disabled": false,
+          "text": "（不选）",
+          "title": "",
+          "className": ""
+        },
+        "gpu": {
+          "id": "gtx1650",
+          "selected": false,
+          "disabled": false,
+          "text": "GTX 1650 · 75W",
+          "title": "",
+          "className": ""
+        },
+        "bad": [
+          "i3-12100F 没有核显，不装显卡开不了机"
+        ]
+      },
+      "name": "不能超频与 BIOS 提醒不误置灰",
+      "pass": true
+    },
+    {
+      "blankGpu": {
+        "id": "",
+        "selected": true,
+        "disabled": false,
+        "text": "（不选）",
+        "title": "",
+        "className": ""
+      },
+      "gpu": {
+        "id": "gtx1650",
+        "selected": false,
+        "disabled": false,
+        "text": "GTX 1650 · 75W",
+        "title": "",
+        "className": ""
+      },
+      "bad": [
+        "i3-12100F 没有核显，不装显卡开不了机"
+      ],
+      "name": "无核显只提示需要显卡，不禁用显卡或空选项",
+      "pass": true
+    },
+    {
+      "value": "r5-5600",
+      "option": {
+        "id": "r5-5600",
+        "selected": true,
+        "disabled": false,
+        "text": "锐龙 5 5600 · 65W · 当前不兼容",
+        "title": "CPU 接口 AM4，已选主板是 AM5",
+        "className": "is-current-conflict"
+      },
+      "bad": [
+        "接口对不上：CPU 是 AM4，主板是 AM5，装不上",
+        "锐龙 5 5600 没有核显，不装显卡开不了机"
+      ],
+      "resolved": {
+        "option": {
+          "id": "r5-5600",
+          "selected": true,
+          "disabled": false,
+          "text": "锐龙 5 5600 · 65W",
+          "title": "",
+          "className": ""
+        },
+        "bad": [
+          "锐龙 5 5600 没有核显，不装显卡开不了机"
+        ]
+      },
+      "name": "当前已选不兼容件保留、标出且不锁死，修正后恢复",
+      "pass": true
+    },
+    {
+      "selected": "r5-9600",
+      "current": {
+        "id": "r5-9600",
+        "selected": true,
+        "disabled": false,
+        "text": "锐龙 5 9600 · 65W · 当前不兼容",
+        "title": "CPU 接口 AM5，已选主板是 AM4",
+        "className": "is-current-conflict"
+      },
+      "previous": {
+        "id": "r5-5600",
+        "selected": false,
+        "disabled": false,
+        "text": "锐龙 5 5600 · 65W",
+        "title": "",
+        "className": ""
+      },
+      "incompatible": {
+        "id": "r7-7700",
+        "selected": false,
+        "disabled": true,
+        "text": "锐龙 7 7700 · 65W · 接口不符",
+        "title": "CPU 接口 AM5，已选主板是 AM4",
+        "className": ""
+      },
+      "mb": {
+        "id": "a520m",
+        "selected": true,
+        "disabled": false,
+        "text": "A520M（入门） · AM4·DDR4 · 当前不兼容",
+        "title": "主板接口 AM4，已选 CPU 是 AM5",
+        "className": "is-current-conflict"
+      },
+      "bad": [
+        "接口对不上：CPU 是 AM5，主板是 AM4，装不上"
+      ],
+      "name": "先选 CPU 后改 CPU：当前冲突保留，错误插槽置灰且兼容旧选可再选",
+      "pass": true
+    },
+    {
+      "selected": {
+        "cpu": "r5-5600",
+        "gpu": "gtx1060-6g",
+        "mb": "b650m",
+        "mem": "d4-8x2-3200",
+        "ssd": "nv4-1t",
+        "psu": "p400",
+        "cooler": "air-single",
+        "case": "matx"
+      },
+      "prices": [
+        "800",
+        "900",
+        "1000",
+        "300",
+        "400",
+        "250",
+        "80",
+        "120"
+      ],
+      "name": "旧不兼容 #c= 完整恢复且当前冲突不被清空",
+      "current": [
+        {
+          "id": "r5-5600",
+          "selected": true,
+          "disabled": false,
+          "text": "锐龙 5 5600 · 65W · 当前不兼容",
+          "title": "CPU 接口 AM4，已选主板是 AM5",
+          "className": "is-current-conflict"
+        },
+        {
+          "id": "b650m",
+          "selected": true,
+          "disabled": false,
+          "text": "B650M · AM5·DDR5 · 当前不兼容",
+          "title": "主板接口 AM5，已选 CPU 是 AM4",
+          "className": "is-current-conflict"
+        },
+        {
+          "id": "d4-8x2-3200",
+          "selected": true,
+          "disabled": false,
+          "text": "DDR4 3200 16GB（8G×2） · 当前不兼容",
+          "title": "这是 DDR4，已选主板只支持 DDR5",
+          "className": "is-current-conflict"
+        }
+      ],
+      "bad": [
+        "接口对不上：CPU 是 AM4，主板是 AM5，装不上",
+        "内存对不上：主板只吃 DDR5，选的是 DDR4"
+      ],
+      "hash": "#s=2&w=psu&b=6000-aaa-0&c=r5-5600~gtx1060-6g~b650m~d4-8x2-3200~nv4-1t~p400~air-single~matx%7C800~900~1000~300~400~250~80~120%7C%E6%97%A7%E4%B8%8D%E5%85%BC%E5%AE%B9%E9%85%8D%E7%BD%AE&t=cpu",
+      "pass": true
+    },
+    {
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": 0,
+      "hint": "价格留空就不算进合计。站内不存价格，自己填当时看到的价就行。灰色选项表示与已选配件不兼容；已经选上的不兼容配件会保留并标出，不会自动替换。接口、内存类型、板型、散热和电源会随选择联动；显卡限长、散热扣具等仍需按商品详情核对。",
+      "disabledMbCount": 25,
+      "disabledMemCount": 6,
+      "errors": [],
+      "name": "390px 手机无横向溢出且联动可用",
+      "pass": true
+    },
+    {
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "overflow": 0,
+      "hint": "价格留空就不算进合计。站内不存价格，自己填当时看到的价就行。灰色选项表示与已选配件不兼容；已经选上的不兼容配件会保留并标出，不会自动替换。接口、内存类型、板型、散热和电源会随选择联动；显卡限长、散热扣具等仍需按商品详情核对。",
+      "disabledMbCount": 25,
+      "disabledMemCount": 6,
+      "errors": [],
+      "name": "页面说明包含灰色禁选与不自动替换",
+      "pass": true
+    },
+    {
+      "name": "浏览器操作期间无未捕获脚本错误",
+      "pass": true
+    }
+  ],
+  "finishedAt": "2026-11-25T15:24:28.166Z",
+  "pass": 25,
+  "fail": 0
+}

@@ -1,0 +1,131 @@
+{
+  "checkedAt": "2026-11-25T11:56:31.268Z",
+  "desktop": {
+    "url": "https://www.cundangdian.com/blog/2026-11-25-switch-deals/",
+    "title": "NS 好价：卡带 16 款、数字版 32 款（11 月 25 日整理） · 存档点",
+    "canonical": "https://www.cundangdian.com/blog/2026-11-25-switch-deals/",
+    "h1": "NS 好价：卡带 16 款、数字版 32 款（11 月 25 日整理）",
+    "h1Font": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "proseFontSize": "16px",
+    "proseLineHeight": "29.6px",
+    "cover": {
+      "src": "https://www.cundangdian.com/assets/posts-images/ns-deals-20261125.webp",
+      "naturalWidth": 1200,
+      "naturalHeight": 675,
+      "complete": true,
+      "ratio": 1.7777777777777777
+    },
+    "tables": [
+      {
+        "rows": 16,
+        "tags": 16,
+        "expired": 0,
+        "ending": 0,
+        "clientWidth": 1150,
+        "scrollWidth": 1150,
+        "priceFullyVisible": true,
+        "priceRight": 665,
+        "wrapRight": 1291
+      },
+      {
+        "rows": 16,
+        "tags": 8,
+        "expired": 5,
+        "ending": 3,
+        "clientWidth": 1150,
+        "scrollWidth": 1463,
+        "priceFullyVisible": true,
+        "priceRight": 917,
+        "wrapRight": 1291
+      },
+      {
+        "rows": 18,
+        "tags": 19,
+        "expired": 0,
+        "ending": 0,
+        "clientWidth": 1150,
+        "scrollWidth": 1263,
+        "priceFullyVisible": true,
+        "priceRight": 817,
+        "wrapRight": 1291
+      }
+    ],
+    "mobileSubline": 41,
+    "brokenImages": [
+      "https://www.cundangdian.com/assets/posts-images/post-switch-deals.png",
+      "https://www.cundangdian.com/assets/posts-images/post-ns-deals-v3.webp",
+      "https://www.cundangdian.com/assets/posts-images/post-redalert-win11.png",
+      "https://www.cundangdian.com/assets/img/psb.png?v=wwu2ds"
+    ],
+    "pageOverflow": false,
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "resourceVersion": "https://www.cundangdian.com/assets/css/site.css?v=wwu2ds"
+  },
+  "mobile": {
+    "url": "https://www.cundangdian.com/blog/2026-11-25-switch-deals/",
+    "title": "NS 好价：卡带 16 款、数字版 32 款（11 月 25 日整理） · 存档点",
+    "canonical": "https://www.cundangdian.com/blog/2026-11-25-switch-deals/",
+    "h1": "NS 好价：卡带 16 款、数字版 32 款（11 月 25 日整理）",
+    "h1Font": "\"Source Han Sans SC\", \"Noto Sans CJK SC\", \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, -apple-system, sans-serif",
+    "proseFontSize": "15.5px",
+    "proseLineHeight": "28.21px",
+    "cover": {
+      "src": "https://www.cundangdian.com/assets/posts-images/ns-deals-20261125.webp",
+      "naturalWidth": 1200,
+      "naturalHeight": 675,
+      "complete": true,
+      "ratio": 1.7777777777777777
+    },
+    "tables": [
+      {
+        "rows": 16,
+        "tags": 16,
+        "expired": 0,
+        "ending": 0,
+        "clientWidth": 324,
+        "scrollWidth": 700,
+        "priceFullyVisible": true,
+        "priceRight": 347,
+        "wrapRight": 358
+      },
+      {
+        "rows": 16,
+        "tags": 8,
+        "expired": 5,
+        "ending": 3,
+        "clientWidth": 324,
+        "scrollWidth": 700,
+        "priceFullyVisible": true,
+        "priceRight": 347,
+        "wrapRight": 358
+      },
+      {
+        "rows": 18,
+        "tags": 19,
+        "expired": 0,
+        "ending": 0,
+        "clientWidth": 324,
+        "scrollWidth": 700,
+        "priceFullyVisible": true,
+        "priceRight": 347,
+        "wrapRight": 358
+      }
+    ],
+    "mobileSubline": 41,
+    "brokenImages": [
+      "https://www.cundangdian.com/assets/posts-images/post-switch-deals.png",
+      "https://www.cundangdian.com/assets/posts-images/post-ns-deals-v3.webp",
+      "https://www.cundangdian.com/assets/posts-images/post-redalert-win11.png",
+      "https://www.cundangdian.com/assets/img/psb.png?v=wwu2ds"
+    ],
+    "pageOverflow": false,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "resourceVersion": "https://www.cundangdian.com/assets/css/site.css?v=wwu2ds"
+  }
+}

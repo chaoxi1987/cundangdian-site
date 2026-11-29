@@ -1,0 +1,69 @@
+{
+  "url": "http://127.0.0.1:8765/_verify/previews/build-wizard-20261125/",
+  "checkedAt": "2026-11-25T12:58:22.109Z",
+  "initial": {
+    "title": "装机向导_电脑配置单与电源估算 - 存档点",
+    "route": [
+      "01挑件分预算，配八件，查兼容",
+      "02装按顺序安装，首次点亮",
+      "03调核电源，查档位，做开机检查"
+    ],
+    "phases": [
+      "preview-phase-pick",
+      "preview-phase-build",
+      "preview-phase-tune"
+    ],
+    "assemblyChecks": 8,
+    "tuneChecks": 6,
+    "quickEntries": [
+      "按预算配先分预算，自动配一套适合还没确定配件搭配，先看预算怎么分→",
+      "DIY 玩家入口自己攒机，直接出配置单跳过预算与装机清单，八件自己选，直接生成询价单→"
+    ],
+    "openSteps": [
+      "wz-1"
+    ],
+    "overflow": 0
+  },
+  "diyEntry": {
+    "step2Open": true,
+    "hash": "#s=2",
+    "status": "当前：挑件"
+  },
+  "checkProgress": "1 / 8 已完成",
+  "carry": {
+    "step3Open": true,
+    "cpu": "",
+    "gpu": "",
+    "status": "当前：调"
+  },
+  "mobile": {
+    "frameWidth": 390,
+    "pageWidth": 390,
+    "overflow": 0,
+    "routeWidth": 318,
+    "routeScrollWidth": 316,
+    "phases": 3,
+    "assemblyChecks": 8,
+    "quickEntries": 2
+  },
+  "widthControls": {
+    "mobile": {
+      "pressed": "true",
+      "frameWidth": 366,
+      "mobileClass": true
+    },
+    "desktop": {
+      "pressed": "true",
+      "frameWidth": 390,
+      "mobileClass": false
+    }
+  },
+  "screenshots": [
+    "desktop-top.png",
+    "desktop-diy.png",
+    "desktop-build.png",
+    "desktop-tune.png",
+    "mobile-top.png",
+    "mobile-build.png"
+  ]
+}

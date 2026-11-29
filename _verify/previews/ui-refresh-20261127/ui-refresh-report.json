@@ -1,0 +1,581 @@
+{
+  "checks": {
+    "desktop home no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "width": 1440,
+        "height": 1000,
+        "scrollWidth": 1430,
+        "scrollHeight": 4388
+      }
+    },
+    "desktop hero title 34px": {
+      "pass": true,
+      "detail": {
+        "x": 118,
+        "y": 244.453125,
+        "width": 450.84375,
+        "height": 39.09375,
+        "right": 568.84375,
+        "bottom": 283.546875,
+        "font": "34px",
+        "lineHeight": "39.1px",
+        "display": "block",
+        "color": "rgb(236, 233, 248)",
+        "background": "rgba(0, 0, 0, 0)"
+      }
+    },
+    "desktop title and search modes do not overlap": {
+      "pass": true,
+      "detail": [
+        {
+          "x": 118,
+          "y": 244.453125,
+          "width": 450.84375,
+          "height": 39.09375,
+          "right": 568.84375,
+          "bottom": 283.546875,
+          "font": "34px",
+          "lineHeight": "39.1px",
+          "display": "block",
+          "color": "rgb(236, 233, 248)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "x": 580.84375,
+          "y": 225,
+          "width": 189.15625,
+          "height": 78,
+          "right": 770,
+          "bottom": 303,
+          "font": "15px",
+          "lineHeight": "25.5px",
+          "display": "flex",
+          "color": "rgb(236, 233, 248)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    "desktop boot status visible": {
+      "pass": true,
+      "detail": {
+        "x": 219.9375,
+        "y": 179,
+        "width": 42.25,
+        "height": 17,
+        "right": 262.1875,
+        "bottom": 196,
+        "font": "9px",
+        "lineHeight": "9px",
+        "display": "inline",
+        "color": "rgb(62, 214, 181)",
+        "background": "rgb(36, 31, 56)"
+      }
+    },
+    "category shelf aligned with title": {
+      "pass": true,
+      "detail": {
+        ".category-hero__head": {
+          "x": 93,
+          "y": 215.390625,
+          "width": 1248,
+          "height": 45,
+          "right": 1341,
+          "bottom": 260.390625,
+          "font": "15px",
+          "lineHeight": "25.5px",
+          "display": "flex",
+          "color": "rgb(30, 26, 64)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        ".category-shelf": {
+          "x": 1237.5,
+          "y": 218.890625,
+          "width": 103.5,
+          "height": 38,
+          "right": 1341,
+          "bottom": 256.890625,
+          "font": "15px",
+          "lineHeight": "25.5px",
+          "display": "flex",
+          "color": "rgb(30, 26, 64)",
+          "background": "rgb(251, 250, 255)"
+        },
+        ".page-hero__title": {
+          "x": 93,
+          "y": 215.390625,
+          "width": 220.328125,
+          "height": 45,
+          "right": 313.328125,
+          "bottom": 260.390625,
+          "font": "36px",
+          "lineHeight": "45px",
+          "display": "block",
+          "color": "rgb(30, 26, 64)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1000,
+          "scrollWidth": 1430,
+          "scrollHeight": 2752
+        }
+      }
+    },
+    "article category highlights only blog": {
+      "pass": true,
+      "detail": [
+        {
+          "text": "文章",
+          "cls": "tab tab--blog"
+        }
+      ]
+    },
+    "desktop post no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "width": 1440,
+        "height": 1000,
+        "scrollWidth": 1430,
+        "scrollHeight": 10417
+      }
+    },
+    "desktop reading rail and panel aligned": {
+      "pass": true,
+      "detail": [
+        {
+          "x": 129,
+          "y": 1040.390625,
+          "width": 184,
+          "height": 388.828125,
+          "right": 313,
+          "bottom": 1429.21875,
+          "font": "15px",
+          "lineHeight": "25.5px",
+          "display": "block",
+          "color": "rgb(30, 26, 64)",
+          "background": "rgb(245, 244, 252)"
+        },
+        {
+          "x": 341,
+          "y": 1040.390625,
+          "width": 960,
+          "height": 8502.21875,
+          "right": 1301,
+          "bottom": 9542.609375,
+          "font": "16px",
+          "lineHeight": "29.6px",
+          "display": "block",
+          "color": "rgb(30, 26, 64)",
+          "background": "rgb(245, 244, 252)"
+        }
+      ]
+    },
+    "desktop paragraph width <=720": {
+      "pass": true,
+      "detail": {
+        "x": 461,
+        "y": 1072.390625,
+        "width": 720,
+        "height": 29.59375,
+        "right": 1181,
+        "bottom": 1101.984375,
+        "font": "16px",
+        "lineHeight": "29.6px",
+        "display": "block",
+        "color": "rgb(30, 26, 64)",
+        "background": "rgba(0, 0, 0, 0)"
+      }
+    },
+    "desktop wide table breaks out of text column": {
+      "pass": true,
+      "detail": {
+        "x": 389,
+        "y": 1665.953125,
+        "width": 864,
+        "height": 2311.5,
+        "right": 1253,
+        "bottom": 3977.453125,
+        "font": "16px",
+        "lineHeight": "29.6px",
+        "display": "block",
+        "color": "rgb(30, 26, 64)",
+        "background": "rgb(251, 250, 255)"
+      }
+    },
+    "desktop toc click jumps and updates progress": {
+      "pass": true,
+      "detail": {
+        "hash": "#二数字版34-项黑五与常规精选分开看",
+        "y": 4625,
+        "current": "#二数字版34-项黑五与常规精选分开看",
+        "progress": "48%",
+        "aria": "48"
+      }
+    },
+    "desktop toc jump keeps only blog tab current": {
+      "pass": true,
+      "detail": [
+        {
+          "text": "文章",
+          "cls": "tab tab--blog"
+        }
+      ]
+    },
+    "desktop reading progress reaches 100": {
+      "pass": true,
+      "detail": "100%"
+    },
+    "mobile home no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "height": 844,
+        "scrollWidth": 390,
+        "scrollHeight": 3435
+      }
+    },
+    "mobile title and modes do not overlap": {
+      "pass": true,
+      "detail": [
+        {
+          "x": 62.390625,
+          "y": 133,
+          "width": 265.203125,
+          "height": 26,
+          "right": 327.59375,
+          "bottom": 159,
+          "font": "20px",
+          "lineHeight": "26px",
+          "display": "block",
+          "color": "rgb(236, 233, 248)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "x": 79.515625,
+          "y": 169,
+          "width": 230.9375,
+          "height": 46,
+          "right": 310.453125,
+          "bottom": 215,
+          "font": "15px",
+          "lineHeight": "25.5px",
+          "display": "flex",
+          "color": "rgb(236, 233, 248)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    },
+    "mobile footer clears fixed bottom bar": {
+      "pass": true,
+      "detail": {
+        "bar": {
+          "x": 0,
+          "y": 784,
+          "width": 390,
+          "height": 60,
+          "top": 784,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        },
+        "hits": [],
+        "last": {
+          "x": 18,
+          "y": 683.265625,
+          "width": 354,
+          "height": 66.375,
+          "top": 683.265625,
+          "right": 372,
+          "bottom": 749.640625,
+          "left": 18
+        }
+      }
+    },
+    "mobile post no horizontal overflow": {
+      "pass": true,
+      "detail": {
+        "tocOpen": false,
+        "docWidth": 390,
+        "wrap": {
+          "client": 328,
+          "scroll": 700
+        }
+      }
+    },
+    "mobile toc defaults closed": {
+      "pass": true,
+      "detail": false
+    },
+    "mobile table scrolls only inside wrapper": {
+      "pass": true,
+      "detail": {
+        "client": 328,
+        "scroll": 700
+      }
+    },
+    "mobile toc jump closes menu and updates current": {
+      "pass": true,
+      "detail": {
+        "hash": "#二数字版34-项黑五与常规精选分开看",
+        "open": false,
+        "current": "#二数字版34-项黑五与常规精选分开看",
+        "progress": "45%"
+      }
+    },
+    "mobile article footer clears bottom bar": {
+      "pass": true,
+      "detail": []
+    },
+    "no-JS article keeps usable static toc": {
+      "pass": true,
+      "detail": {
+        "open": true,
+        "links": 5,
+        "first": "#一卡带45-款到手价",
+        "id": "一卡带45-款到手价"
+      }
+    },
+    "recommendation rail initial state": {
+      "pass": true,
+      "detail": {
+        "count": "1 / 3",
+        "prev": true,
+        "next": false,
+        "left": 0,
+        "client": 354,
+        "scroll": 910
+      }
+    },
+    "recommendation next moves one card": {
+      "pass": true,
+      "detail": {
+        "count": "2 / 3",
+        "prev": false,
+        "next": false,
+        "left": 302
+      }
+    },
+    "recommendation keyboard reaches end": {
+      "pass": true,
+      "detail": {
+        "count": "3 / 3",
+        "prev": false,
+        "next": true,
+        "left": 556
+      }
+    },
+    "dark indigo sidebar contrast >=4.5": {
+      "pass": true,
+      "detail": {
+        "min": 5.16,
+        "items": [
+          {
+            "text": "站内工具",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(108, 90, 214)",
+            "ratio": 5.16
+          },
+          {
+            "text": "热门标签",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(108, 90, 214)",
+            "ratio": 5.16
+          },
+          {
+            "text": "最新文章",
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(108, 90, 214)",
+            "ratio": 5.16
+          }
+        ]
+      }
+    },
+    "dark candy sidebar contrast >=4.5": {
+      "pass": true,
+      "detail": {
+        "min": 4.67,
+        "items": [
+          {
+            "text": "站内工具",
+            "fg": "rgb(255, 244, 220)",
+            "bg": "rgb(201, 50, 99)",
+            "ratio": 4.67
+          },
+          {
+            "text": "热门标签",
+            "fg": "rgb(255, 244, 220)",
+            "bg": "rgb(201, 50, 99)",
+            "ratio": 4.67
+          },
+          {
+            "text": "最新文章",
+            "fg": "rgb(255, 244, 220)",
+            "bg": "rgb(201, 50, 99)",
+            "ratio": 4.67
+          }
+        ]
+      }
+    },
+    "dark teal sidebar contrast >=4.5": {
+      "pass": true,
+      "detail": {
+        "min": 11.09,
+        "items": [
+          {
+            "text": "站内工具",
+            "fg": "rgb(34, 32, 26)",
+            "bg": "rgb(242, 211, 107)",
+            "ratio": 11.09
+          },
+          {
+            "text": "热门标签",
+            "fg": "rgb(34, 32, 26)",
+            "bg": "rgb(242, 211, 107)",
+            "ratio": 11.09
+          },
+          {
+            "text": "最新文章",
+            "fg": "rgb(34, 32, 26)",
+            "bg": "rgb(242, 211, 107)",
+            "ratio": 11.09
+          }
+        ]
+      }
+    },
+    "dark mustard sidebar contrast >=4.5": {
+      "pass": true,
+      "detail": {
+        "min": 12.87,
+        "items": [
+          {
+            "text": "站内工具",
+            "fg": "rgb(22, 19, 12)",
+            "bg": "rgb(255, 210, 77)",
+            "ratio": 12.87
+          },
+          {
+            "text": "热门标签",
+            "fg": "rgb(22, 19, 12)",
+            "bg": "rgb(255, 210, 77)",
+            "ratio": 12.87
+          },
+          {
+            "text": "最新文章",
+            "fg": "rgb(22, 19, 12)",
+            "bg": "rgb(255, 210, 77)",
+            "ratio": 12.87
+          }
+        ]
+      }
+    }
+  },
+  "screenshots": [],
+  "screenshotNote": "Ego 截图通道异常；最终目视检查改用已安装 Chrome（Chrome DevTools MCP）完成，截图在工具响应中查看，未写入项目。",
+  "visualReview": [
+    {"page": "desktop-home", "url": "http://127.0.0.1:4173/index.html", "viewport": "1440x1000", "pass": true},
+    {"page": "desktop-category", "url": "http://127.0.0.1:4173/c/retro/index.html", "viewport": "1440x1000", "pass": true},
+    {"page": "desktop-post-top", "url": "http://127.0.0.1:4173/blog/2026-11-27-switch-black-friday-deals/index.html", "viewport": "1440x1000", "pass": true},
+    {"page": "desktop-post-reading", "url": "http://127.0.0.1:4173/blog/2026-11-27-switch-black-friday-deals/index.html", "viewport": "1440x1000", "pass": true},
+    {"page": "mobile-post", "url": "http://127.0.0.1:4173/blog/2026-11-27-switch-black-friday-deals/index.html", "viewport": "390x844 mobile", "pass": true},
+    {"page": "mobile-home", "url": "http://127.0.0.1:4173/index.html", "viewport": "390x844 mobile", "pass": true}
+  ],
+  "contrasts": [
+    {
+      "palette": "indigo",
+      "min": 5.16,
+      "items": [
+        {
+          "text": "站内工具",
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(108, 90, 214)",
+          "ratio": 5.16
+        },
+        {
+          "text": "热门标签",
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(108, 90, 214)",
+          "ratio": 5.16
+        },
+        {
+          "text": "最新文章",
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(108, 90, 214)",
+          "ratio": 5.16
+        }
+      ]
+    },
+    {
+      "palette": "candy",
+      "min": 4.67,
+      "items": [
+        {
+          "text": "站内工具",
+          "fg": "rgb(255, 244, 220)",
+          "bg": "rgb(201, 50, 99)",
+          "ratio": 4.67
+        },
+        {
+          "text": "热门标签",
+          "fg": "rgb(255, 244, 220)",
+          "bg": "rgb(201, 50, 99)",
+          "ratio": 4.67
+        },
+        {
+          "text": "最新文章",
+          "fg": "rgb(255, 244, 220)",
+          "bg": "rgb(201, 50, 99)",
+          "ratio": 4.67
+        }
+      ]
+    },
+    {
+      "palette": "teal",
+      "min": 11.09,
+      "items": [
+        {
+          "text": "站内工具",
+          "fg": "rgb(34, 32, 26)",
+          "bg": "rgb(242, 211, 107)",
+          "ratio": 11.09
+        },
+        {
+          "text": "热门标签",
+          "fg": "rgb(34, 32, 26)",
+          "bg": "rgb(242, 211, 107)",
+          "ratio": 11.09
+        },
+        {
+          "text": "最新文章",
+          "fg": "rgb(34, 32, 26)",
+          "bg": "rgb(242, 211, 107)",
+          "ratio": 11.09
+        }
+      ]
+    },
+    {
+      "palette": "mustard",
+      "min": 12.87,
+      "items": [
+        {
+          "text": "站内工具",
+          "fg": "rgb(22, 19, 12)",
+          "bg": "rgb(255, 210, 77)",
+          "ratio": 12.87
+        },
+        {
+          "text": "热门标签",
+          "fg": "rgb(22, 19, 12)",
+          "bg": "rgb(255, 210, 77)",
+          "ratio": 12.87
+        },
+        {
+          "text": "最新文章",
+          "fg": "rgb(22, 19, 12)",
+          "bg": "rgb(255, 210, 77)",
+          "ratio": 12.87
+        }
+      ]
+    }
+  ]
+}

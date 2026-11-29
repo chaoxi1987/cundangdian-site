@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>装机向导三阶段 · 本地预览</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <header class="preview-bar">
+    <div class="preview-bar__title">
+      <span class="preview-bar__badge">本地预览</span>
+      <strong>装机向导：挑件 / 装 / 调</strong>
+      <span id="preview-status">当前：挑件</span>
+    </div>
+    <div class="preview-bar__actions" aria-label="预览宽度">
+      <button type="button" class="preview-device is-on" data-width="desktop" aria-pressed="true">桌面</button>
+      <button type="button" class="preview-device" data-width="mobile" aria-pressed="false">手机 390</button>
+    </div>
+  </header>
+
+  <main class="preview-stage" id="preview-stage">
+    <iframe
+      id="preview-frame"
+      title="装机向导三阶段交互预览"
+      src="../../../dist/tools/build/index.html"
+      loading="eager"
+    ></iframe>
+  </main>
+
+  <script src="preview.js"></script>
+</body>
+</html>

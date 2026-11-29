@@ -1,0 +1,11 @@
+const fs = require("fs");
+const h = fs.readFileSync("dist/index.html", "utf8");
+const count = (re) => (h.match(re) || []).length;
+console.log("qlink sel:", count(/class="qlink sel"/g));
+console.log("qlink any:", count(/class="qlink/g));
+console.log("qlink--empty:", count(/qlink--empty/g));
+console.log("flink--empty:", count(/flink--empty/g));
+console.log("week-card--:", count(/week-card week-card--/g));
+const foot = h.split('class="pagefoot__links"')[1] || "";
+const footNav = foot.split("</nav>")[0];
+console.log("footer nav:", footNav.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
