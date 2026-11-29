@@ -1,0 +1,345 @@
+{
+ "id": 401,
+ "name_en": "kricketot",
+ "name_zh": "圆法师",
+ "name_ja": "コロボーシ",
+ "genus_zh": "蟋蟀宝可梦",
+ "gen": 4,
+ "is_legendary": false,
+ "is_mythical": false,
+ "color": "red",
+ "habitat": null,
+ "height_dm": 3,
+ "weight_hg": 22,
+ "base_exp": 39,
+ "capture_rate": 255,
+ "gender_rate": 4,
+ "growth_rate": "medium-slow",
+ "types": [
+  {
+   "en": "bug",
+   "zh": "虫",
+   "slot": 1
+  }
+ ],
+ "stats": [
+  {
+   "en": "hp",
+   "zh": "HP",
+   "base": 37,
+   "effort": 0
+  },
+  {
+   "en": "attack",
+   "zh": "攻击",
+   "base": 25,
+   "effort": 0
+  },
+  {
+   "en": "defense",
+   "zh": "防御",
+   "base": 41,
+   "effort": 1
+  },
+  {
+   "en": "special-attack",
+   "zh": "特攻",
+   "base": 25,
+   "effort": 0
+  },
+  {
+   "en": "special-defense",
+   "zh": "特防",
+   "base": 41,
+   "effort": 0
+  },
+  {
+   "en": "speed",
+   "zh": "速度",
+   "base": 25,
+   "effort": 0
+  }
+ ],
+ "stats_total": 194,
+ "abilities": [
+  {
+   "en": "shed-skin",
+   "zh": "蜕皮",
+   "hidden": false,
+   "slot": 1,
+   "effect_en": "Has a 33% chance of curing any major status ailment after each turn.",
+   "effect_zh": null
+  },
+  {
+   "en": "run-away",
+   "zh": "逃跑",
+   "hidden": true,
+   "slot": 3,
+   "effect_en": "Ensures success fleeing from wild battles.",
+   "effect_zh": null
+  }
+ ],
+ "moves": [
+  {
+   "en": "absorb",
+   "zh": "吸取",
+   "type": "grass",
+   "type_zh": "草",
+   "class": "special",
+   "power": 20,
+   "accuracy": 100,
+   "pp": 25,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "bide",
+   "zh": "忍耐",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": null,
+   "accuracy": null,
+   "pp": 10,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "growl",
+   "zh": "叫声",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": 100,
+   "pp": 40,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "pound",
+   "zh": "拍击",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 35,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "tackle",
+   "zh": "撞击",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 35,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "struggle-bug",
+   "zh": "虫之抵抗",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "special",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "level-up",
+   "level": 6
+  },
+  {
+   "en": "bug-bite",
+   "zh": "虫咬",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "level-up",
+   "level": 16
+  },
+  {
+   "en": "endeavor",
+   "zh": "蛮干",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": null,
+   "accuracy": 100,
+   "pp": 5,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "mud-slap",
+   "zh": "掷泥",
+   "type": "ground",
+   "type_zh": "地面",
+   "class": "special",
+   "power": 20,
+   "accuracy": 100,
+   "pp": 10,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "snore",
+   "zh": "打鼾",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "special",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "string-shot",
+   "zh": "吐丝",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "status",
+   "power": null,
+   "accuracy": 95,
+   "pp": 40,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "uproar",
+   "zh": "吵闹",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "special",
+   "power": 90,
+   "accuracy": 100,
+   "pp": 10,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "lunge",
+   "zh": "猛扑",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "skitter-smack",
+   "zh": "爬击",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "physical",
+   "power": 70,
+   "accuracy": 90,
+   "pp": 10,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "tera-blast",
+   "zh": "太晶爆发",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "special",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "method": "machine",
+   "level": 0
+  }
+ ],
+ "evolution": {
+  "id": 208,
+  "tree": {
+   "id": 401,
+   "en": "kricketot",
+   "zh": "圆法师",
+   "in_scope": true,
+   "evo": null,
+   "evolves_to": [
+    {
+     "id": 402,
+     "en": "kricketune",
+     "zh": "音箱蟀",
+     "in_scope": true,
+     "evo": {
+      "trigger": "level-up",
+      "min_level": 10,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "known_move": null,
+      "location": null,
+      "trade_species": null
+     },
+     "evolves_to": [],
+     "evo_full": {
+      "trigger": "level-up",
+      "min_level": 10,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "min_affection": null,
+      "min_beauty": null,
+      "known_move": null,
+      "known_move_type": null,
+      "location": null,
+      "region": null,
+      "gender": null,
+      "relative_physical_stats": null,
+      "min_steps": null,
+      "min_damage_taken": null,
+      "needs_overworld_rain": false,
+      "turn_upside_down": false,
+      "party_species": null,
+      "party_type": null,
+      "trade_species": null,
+      "near_special_rock": false,
+      "used_move": null,
+      "min_move_count": null,
+      "version_group": "diamond-pearl",
+      "item_zh": null,
+      "held_item_zh": null,
+      "known_move_zh": null,
+      "used_move_zh": null,
+      "known_move_type_zh": null,
+      "party_type_zh": null,
+      "location_zh": null,
+      "party_species_zh": null,
+      "trade_species_zh": null
+     },
+     "evo_zh": "Lv.10",
+     "evo_short": "Lv.10",
+     "evo_alt": [],
+     "evo_alt_n": 0
+    }
+   ]
+  }
+ },
+ "flavor_zh": [
+  "前后摇晃头部让触角相互碰撞的话，就会奏出木琴一般的声响。",
+  "用互相撞击触角发出的声音和伙伴对话。那音色是秋夜的风景诗。",
+  "每当腿短的它快要跌倒时，坚硬的触角就会互相摩擦，发出如木琴般的声音。",
+  "触角之间互相碰撞的话，就会奏出叮叮咚咚如同木琴一般的音色。",
+  "当树木染上秋色时数量便会变多。敲打触角所奏出的音色听起来很像马林巴这种异国乐器。"
+ ],
+ "sprite_src": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/401.png",
+ "sprite": "/assets/img/dex/0401.png",
+ "source": "pokeapi.co",
+ "flavor_src": "pokemon-dataset-zh(MIT) / 神奇宝贝百科"
+}

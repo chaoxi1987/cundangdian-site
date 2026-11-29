@@ -1,0 +1,257 @@
+{
+ "id": 360,
+ "name_en": "wynaut",
+ "name_zh": "小果然",
+ "name_ja": "ソーナノ",
+ "genus_zh": "开朗宝可梦",
+ "gen": 3,
+ "is_legendary": false,
+ "is_mythical": false,
+ "color": "blue",
+ "habitat": "cave",
+ "height_dm": 6,
+ "weight_hg": 140,
+ "base_exp": 52,
+ "capture_rate": 125,
+ "gender_rate": 4,
+ "growth_rate": "medium",
+ "types": [
+  {
+   "en": "psychic",
+   "zh": "超能力",
+   "slot": 1
+  }
+ ],
+ "stats": [
+  {
+   "en": "hp",
+   "zh": "HP",
+   "base": 95,
+   "effort": 1
+  },
+  {
+   "en": "attack",
+   "zh": "攻击",
+   "base": 23,
+   "effort": 0
+  },
+  {
+   "en": "defense",
+   "zh": "防御",
+   "base": 48,
+   "effort": 0
+  },
+  {
+   "en": "special-attack",
+   "zh": "特攻",
+   "base": 23,
+   "effort": 0
+  },
+  {
+   "en": "special-defense",
+   "zh": "特防",
+   "base": 48,
+   "effort": 0
+  },
+  {
+   "en": "speed",
+   "zh": "速度",
+   "base": 23,
+   "effort": 0
+  }
+ ],
+ "stats_total": 260,
+ "abilities": [
+  {
+   "en": "shadow-tag",
+   "zh": "踩影",
+   "hidden": false,
+   "slot": 1,
+   "effect_en": "Prevents opponents from fleeing or switching out.",
+   "effect_zh": null
+  },
+  {
+   "en": "telepathy",
+   "zh": "心灵感应",
+   "hidden": true,
+   "slot": 3,
+   "effect_en": "Protects against friendly Pokémon's damaging moves.",
+   "effect_zh": null
+  }
+ ],
+ "moves": [
+  {
+   "en": "amnesia",
+   "zh": "瞬间失忆",
+   "type": "psychic",
+   "type_zh": "超能力",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 20,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "charm",
+   "zh": "撒娇",
+   "type": "fairy",
+   "type_zh": "妖精",
+   "class": "status",
+   "power": null,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "counter",
+   "zh": "双倍奉还",
+   "type": "fighting",
+   "type_zh": "格斗",
+   "class": "physical",
+   "power": null,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "destiny-bond",
+   "zh": "同命",
+   "type": "ghost",
+   "type_zh": "幽灵",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 5,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "encore",
+   "zh": "再来一次",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": 100,
+   "pp": 5,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "mirror-coat",
+   "zh": "镜面反射",
+   "type": "psychic",
+   "type_zh": "超能力",
+   "class": "special",
+   "power": null,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "safeguard",
+   "zh": "神秘守护",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 25,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "splash",
+   "zh": "跃起",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 40,
+   "method": "level-up",
+   "level": 1
+  }
+ ],
+ "evolution": {
+  "id": 100,
+  "tree": {
+   "id": 360,
+   "en": "wynaut",
+   "zh": "小果然",
+   "in_scope": true,
+   "evo": null,
+   "evolves_to": [
+    {
+     "id": 202,
+     "en": "wobbuffet",
+     "zh": "果然翁",
+     "in_scope": true,
+     "evo": {
+      "trigger": "level-up",
+      "min_level": 15,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "known_move": null,
+      "location": null,
+      "trade_species": null
+     },
+     "evolves_to": [],
+     "evo_full": {
+      "trigger": "level-up",
+      "min_level": 15,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "min_affection": null,
+      "min_beauty": null,
+      "known_move": null,
+      "known_move_type": null,
+      "location": null,
+      "region": null,
+      "gender": null,
+      "relative_physical_stats": null,
+      "min_steps": null,
+      "min_damage_taken": null,
+      "needs_overworld_rain": false,
+      "turn_upside_down": false,
+      "party_species": null,
+      "party_type": null,
+      "trade_species": null,
+      "near_special_rock": false,
+      "used_move": null,
+      "min_move_count": null,
+      "version_group": "ruby-sapphire",
+      "item_zh": null,
+      "held_item_zh": null,
+      "known_move_zh": null,
+      "used_move_zh": null,
+      "known_move_type_zh": null,
+      "party_type_zh": null,
+      "location_zh": null,
+      "party_species_zh": null,
+      "trade_species_zh": null
+     },
+     "evo_zh": "Lv.15",
+     "evo_short": "Lv.15",
+     "evo_alt": [],
+     "evo_alt_n": 0
+    }
+   ]
+  }
+ },
+ "flavor_zh": [
+  "和大群伙伴一起行动，通过和伙伴彼此推挤来锻炼自己的忍耐力。",
+  "具有集体行动的习性。睡觉的时候会聚集在洞窟中，和伙伴们把身体挨在一起。"
+ ],
+ "sprite_src": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/360.png",
+ "sprite": "/assets/img/dex/0360.png",
+ "source": "pokeapi.co"
+}

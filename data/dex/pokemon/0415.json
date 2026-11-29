@@ -1,0 +1,382 @@
+{
+ "id": 415,
+ "name_en": "combee",
+ "name_zh": "三蜜蜂",
+ "name_ja": "ミツハニー",
+ "genus_zh": "幼蜂宝可梦",
+ "gen": 4,
+ "is_legendary": false,
+ "is_mythical": false,
+ "color": "yellow",
+ "habitat": null,
+ "height_dm": 3,
+ "weight_hg": 55,
+ "base_exp": 49,
+ "capture_rate": 120,
+ "gender_rate": 1,
+ "growth_rate": "medium-slow",
+ "types": [
+  {
+   "en": "bug",
+   "zh": "虫",
+   "slot": 1
+  },
+  {
+   "en": "flying",
+   "zh": "飞行",
+   "slot": 2
+  }
+ ],
+ "stats": [
+  {
+   "en": "hp",
+   "zh": "HP",
+   "base": 30,
+   "effort": 0
+  },
+  {
+   "en": "attack",
+   "zh": "攻击",
+   "base": 30,
+   "effort": 0
+  },
+  {
+   "en": "defense",
+   "zh": "防御",
+   "base": 42,
+   "effort": 0
+  },
+  {
+   "en": "special-attack",
+   "zh": "特攻",
+   "base": 30,
+   "effort": 0
+  },
+  {
+   "en": "special-defense",
+   "zh": "特防",
+   "base": 42,
+   "effort": 0
+  },
+  {
+   "en": "speed",
+   "zh": "速度",
+   "base": 70,
+   "effort": 1
+  }
+ ],
+ "stats_total": 244,
+ "abilities": [
+  {
+   "en": "honey-gather",
+   "zh": "采蜜",
+   "hidden": false,
+   "slot": 1,
+   "effect_en": "The Pokémon may pick up Honey after battle.",
+   "effect_zh": null
+  },
+  {
+   "en": "hustle",
+   "zh": "活力",
+   "hidden": true,
+   "slot": 3,
+   "effect_en": "Strengthens physical moves to inflict 1.5× damage, but decreases their accuracy to 0.8×.",
+   "effect_zh": null
+  }
+ ],
+ "moves": [
+  {
+   "en": "bug-bite",
+   "zh": "虫咬",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "gust",
+   "zh": "起风",
+   "type": "flying",
+   "type_zh": "飞行",
+   "class": "special",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 35,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "struggle-bug",
+   "zh": "虫之抵抗",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "special",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "sweet-scent",
+   "zh": "甜甜香气",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "bug-buzz",
+   "zh": "虫鸣",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "special",
+   "power": 90,
+   "accuracy": 100,
+   "pp": 10,
+   "method": "level-up",
+   "level": 29
+  },
+  {
+   "en": "air-cutter",
+   "zh": "空气利刃",
+   "type": "flying",
+   "type_zh": "飞行",
+   "class": "special",
+   "power": 60,
+   "accuracy": 95,
+   "pp": 25,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "dual-wingbeat",
+   "zh": "双翼",
+   "type": "flying",
+   "type_zh": "飞行",
+   "class": "physical",
+   "power": 40,
+   "accuracy": 90,
+   "pp": 10,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "endeavor",
+   "zh": "蛮干",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": null,
+   "accuracy": 100,
+   "pp": 5,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "mud-slap",
+   "zh": "掷泥",
+   "type": "ground",
+   "type_zh": "地面",
+   "class": "special",
+   "power": 20,
+   "accuracy": 100,
+   "pp": 10,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "ominous-wind",
+   "zh": "奇异之风",
+   "type": "ghost",
+   "type_zh": "幽灵",
+   "class": "special",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 5,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "snore",
+   "zh": "打鼾",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "special",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "string-shot",
+   "zh": "吐丝",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "status",
+   "power": null,
+   "accuracy": 95,
+   "pp": 40,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "swift",
+   "zh": "高速星星",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "special",
+   "power": 60,
+   "accuracy": null,
+   "pp": 20,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "tailwind",
+   "zh": "顺风",
+   "type": "flying",
+   "type_zh": "飞行",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 15,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "lunge",
+   "zh": "猛扑",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "physical",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "skitter-smack",
+   "zh": "爬击",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "physical",
+   "power": 70,
+   "accuracy": 90,
+   "pp": 10,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "sleep-talk",
+   "zh": "梦话",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 10,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "tera-blast",
+   "zh": "太晶爆发",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "special",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "method": "machine",
+   "level": 0
+  }
+ ],
+ "evolution": {
+  "id": 214,
+  "tree": {
+   "id": 415,
+   "en": "combee",
+   "zh": "三蜜蜂",
+   "in_scope": true,
+   "evo": null,
+   "evolves_to": [
+    {
+     "id": 416,
+     "en": "vespiquen",
+     "zh": "蜂女王",
+     "in_scope": true,
+     "evo": {
+      "trigger": "level-up",
+      "min_level": 21,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "known_move": null,
+      "location": null,
+      "trade_species": null
+     },
+     "evolves_to": [],
+     "evo_full": {
+      "trigger": "level-up",
+      "min_level": 21,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "min_affection": null,
+      "min_beauty": null,
+      "known_move": null,
+      "known_move_type": null,
+      "location": null,
+      "region": null,
+      "gender": 1,
+      "relative_physical_stats": null,
+      "min_steps": null,
+      "min_damage_taken": null,
+      "needs_overworld_rain": false,
+      "turn_upside_down": false,
+      "party_species": null,
+      "party_type": null,
+      "trade_species": null,
+      "near_special_rock": false,
+      "used_move": null,
+      "min_move_count": null,
+      "version_group": "diamond-pearl",
+      "item_zh": null,
+      "held_item_zh": null,
+      "known_move_zh": null,
+      "used_move_zh": null,
+      "known_move_type_zh": null,
+      "party_type_zh": null,
+      "location_zh": null,
+      "party_species_zh": null,
+      "trade_species_zh": null
+     },
+     "evo_zh": "Lv.21，雌性",
+     "evo_short": "Lv.21",
+     "evo_alt": [],
+     "evo_alt_n": 0
+    }
+   ]
+  }
+ },
+ "flavor_zh": [
+  "３只一直都在一起，但每一只对花蜜的喜好却略有不同。",
+  "从早到晚都在采集花蜜。这一切都是为了自己的族群和蜂女王。"
+ ],
+ "sprite_src": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/415.png",
+ "sprite": "/assets/img/dex/0415.png",
+ "source": "pokeapi.co"
+}

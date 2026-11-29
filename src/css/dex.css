@@ -1,0 +1,1720 @@
+/* =========================================================
+   宝可梦图鉴 /dex/ —— 只在图鉴页加载，不进全站 bundle。
+   外观是一台红色图鉴机：红色机身 + 内嵌屏幕 + 顶部镜头和指示灯 + 底部按键。
+   配色一律走调色板变量（--card / --line / --ink），所以四套皮肤 × 日夜都跟得上。
+   机身红是设备固有色，不随皮肤变 —— 换皮肤只换屏幕和文字。
+   ========================================================= */
+
+/* ---- 机身：红色翻盖图鉴机 ----
+   原版是一只红色翻盖机：左上角有一级台阶（镜头和指示灯都坐在台阶上），台阶往右收口，
+   中间是白色内面板，下半是十字键和按键。这里照这个结构搭：
+   .pdex__step 是凸出来的台阶，.pdex__body 是机身本体。
+   台阶左边和本体的左边对齐、盖住本体左上角 28px，两条边框接上以后
+   轮廓就自然长出那个「台阶缺口」，不用 clip-path（clip-path 会把硬阴影和描边一起切掉）。 */
+.pdex {
+  --dex-red: #d0242c;
+  --dex-red-dk: #8d151b;
+  --dex-red-lt: #ef5a4e;
+  --dex-ink: #fff6ef;
+  --dex-shadow: #16130a;
+  /* 内面板用冷白（偏灰），屏幕是暖奶油色（--panel），
+     两者要能看出「白塑料框里嵌一块屏」；原来两个都是米白，糊成一片。 */
+  --dex-bezel-lt: #fffdf6;
+  --dex-bezel: #efeade;
+  --dex-bezel-dk: #d3ccb8;
+  --dex-black: #2b2620;
+  --dex-green: #4f9e55;
+  --dex-blue: #3aa6d8;
+  --dex-gold: #e8b53a;
+  position: relative;
+  /* 上边距从 20 收到 12：详情页要把整台机器塞进一屏，上面站点头 + 面包屑已经占了 220 */
+  margin: 12px 0 30px;
+  /* 台阶比机身顶边高出来的那一截，本体从这行下面开始 */
+  padding-top: 30px;
+  color: var(--dex-ink);
+}
+
+html[data-theme="dark"] .pdex {
+  --dex-red: #ab2420;
+  --dex-red-dk: #68100f;
+  --dex-red-lt: #c9433a;
+  --dex-ink: #ffe9dd;
+  --dex-shadow: #000;
+  --dex-bezel-lt: #d8d3c4;
+  --dex-bezel: #c0baa8;
+  --dex-bezel-dk: #958d7c;
+}
+
+.pdex__step {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 46%;
+  min-width: 210px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  background: linear-gradient(180deg, var(--dex-red-lt), var(--dex-red) 62%);
+  border: 3px solid var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .16);
+  filter: drop-shadow(3px 0 0 var(--dex-red-dk));
+}
+
+.pdex__lens {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, #ffffff 0 5%, #9ad8ff 6% 24%, #2f83d4 25% 60%, #113f6e 61% 100%);
+  box-shadow:
+    inset 0 0 0 3px #e6eef5,
+    inset 0 0 0 5px var(--dex-red-dk),
+    0 0 0 3px var(--line);
+}
+
+.pdex__lens::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 7px;
+  width: 10px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .8);
+  transform: rotate(-25deg);
+}
+
+.pdex__leds {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.pdex__leds i {
+  width: 9px;
+  height: 9px;
+  display: block;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: #e04b3f;
+}
+
+/* 原版这台是「红 / 黄绿 / 绿」三颗，不是红黄绿 */
+.pdex__leds i:nth-child(2) { background: #8fbf3a; }
+.pdex__leds i:nth-child(3) { background: #5fc46a; }
+
+.pdex__brand {
+  margin-left: auto;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--dex-ink);
+  opacity: .95;
+}
+
+.pdex__brand b {
+  font-weight: normal;
+  color: #ffd24d;
+}
+
+/* ---- 机身本体 ---- */
+.pdex__body {
+  position: relative;
+  z-index: 1;
+  padding: 9px 14px 8px;
+  background: var(--dex-red);
+  border: 3px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--dex-shadow), inset 0 -7px 0 rgba(0, 0, 0, .18);
+}
+
+/* ---- 内面板：白色塑料里嵌一块屏（原版那种「屏中屏」） ---- */
+.pdex__bezel {
+  position: relative;
+  /* 白塑料框要够厚才有「屏嵌在面板里」的感觉（原版就是这么一块厚白框） */
+  padding: 22px 20px;
+  background: linear-gradient(180deg, var(--dex-bezel-lt), var(--dex-bezel) 55%, var(--dex-bezel-dk));
+  border: 3px solid var(--line);
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .55), 0 4px 0 var(--dex-red-dk);
+}
+
+html[data-theme="dark"] .pdex__bezel {
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .25), 0 4px 0 var(--dex-red-dk);
+}
+
+/* 面板上的两颗小灯和右下角的喇叭格，纯装饰，别挡鼠标 */
+.pdex__dots,
+.pdex__speaker {
+  position: absolute;
+  pointer-events: none;
+}
+
+.pdex__dots {
+  top: 5px;
+  right: 11px;
+  display: flex;
+  gap: 5px;
+}
+
+.pdex__dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d0242c;
+}
+
+.pdex__speaker {
+  right: 10px;
+  bottom: 6px;
+  display: flex;
+  gap: 3px;
+}
+
+.pdex__speaker i {
+  display: block;
+  width: 2px;
+  height: 12px;
+  background: rgba(0, 0, 0, .3);
+}
+
+.pdex__screen {
+  position: relative;
+  padding: 14px;
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-radius: 4px;
+  /* 内阴影并进 box-shadow：原来用 ::after 画的，详情页改成滚动容器后
+     绝对定位的伪元素会跟着内容一起滚走，描边就跑了。 */
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .10), inset 0 0 0 1px rgba(0, 0, 0, .16);
+  color: var(--fg);
+}
+
+/* 详情页：屏幕高度固定，内容在屏内滚动。
+   站长 2026-11-11 15:26：「点一只精灵就跳到另一页，整个图鉴机被拉得很长，
+   不能在一个界面里显示」。以前详情页 2000px 高，得滚半天才看到机身按键。
+   clamp 下限 400 保证矮屏还能看，上限 820 防止超大屏把屏幕拉成一片。
+   手机上不锁（嵌套滚动在手机上很难受），保持整页滚。 */
+.pdex__screen--detail {
+  height: clamp(400px, calc(100vh - 457px), 820px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) var(--inset);
+}
+
+.pdex__screen--detail::-webkit-scrollbar { width: 12px; }
+.pdex__screen--detail::-webkit-scrollbar-track { background: var(--inset); }
+.pdex__screen--detail::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border: 2px solid var(--inset);
+}
+
+/* ---- 底部按键区（2026-11-11 方案 F「真机还原」）----
+   站长实拍放大后判定上一版不合格：长条「返回上一页」键、方块 B 键、
+   左边悬空的圆点+绿条、扎眼的蓝色键盘格、悬空的金点、飘在红壳上的说明小字。
+   现在照 GBA SP 重排：左十字键 / 中 START+SELECT 两颗小椭圆 /
+   右 B（左下）与返回（右上）斜排圆键 / 右一片喇叭网；
+   说明文字全部降成键下 12px 丝印，不再有飘在壳上的整行说明。 */
+.pdex__pad {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 40px;
+  padding: 16px 20px 18px;
+  min-height: 124px;
+}
+
+/* 一组键 = 键 + 键下丝印 */
+.pdex__grp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+}
+
+/* START / SELECT：真机是斜着并排的两颗小椭圆键 */
+.pdex__grp--mid {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-end;
+  margin-bottom: 4px;
+  transform: rotate(-7deg);
+}
+
+.pdex__grp--ab {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  gap: 2px 14px;
+  align-items: end;
+}
+
+.pdex__grp--ab > .pdex__col:first-child { grid-column: 1; grid-row: 2; }
+.pdex__grp--ab > .pdex__col:last-child { grid-column: 2; grid-row: 1; }
+
+.pdex__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+/* 键下丝印：机器上印的那种小字，不跟键面抢注意力 */
+.pdex__silk {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1;
+  /* 2026-11-28（P2-1）：半透明米白压红壳只有 3.93:1；
+     改用不透明 --dex-ink，浅色 / 深色主题分别约 4.96:1 / 6.55:1。 */
+  color: var(--dex-ink);
+  white-space: nowrap;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
+}
+
+/* START / SELECT 键帽 */
+.pdex__mini {
+  display: block;
+  width: 58px;
+  height: 21px;
+  border: 3px solid rgba(0, 0, 0, .55);
+  border-radius: 999px;
+  background: #4a4238;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .20), inset 0 -3px 0 rgba(0, 0, 0, .34),
+              2px 2px 0 var(--dex-shadow);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 15px;
+  color: rgba(255, 246, 239, .92);
+  text-align: center;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* START 比 SELECT 更深一点，真机上是两颗同色深键 */
+.pdex__mini--sta { background: #2f2a24; }
+
+/* 圆键（B / 返回）：真机 A、B 是圆的，不是方块 */
+.pdex__key {
+  flex: 0 0 auto;
+  border: 3px solid var(--line);
+  background: var(--dex-black);
+}
+
+.pdex__key--b,
+.pdex__key--back {
+  width: 56px;
+  height: 56px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: 22px;
+  line-height: 1;
+  color: rgba(255, 246, 239, .92);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, .18), inset 0 -5px 0 rgba(0, 0, 0, .38),
+              3px 3px 0 var(--dex-shadow);
+}
+
+.pdex__key--b:hover,
+.pdex__key--b:focus-visible,
+.pdex__key--back:hover,
+.pdex__key--back:focus-visible { background: #4a4238; }
+
+/* 十字键：底板用 clip-path 一次切出来，四个臂各自定位；只有左右两个是控件 */
+.pdex__dpad {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex: 0 0 auto;
+}
+
+.pdex__dpad::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--dex-black);
+  clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%,
+                     66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%);
+  filter: drop-shadow(2px 2px 0 var(--dex-shadow));
+}
+
+/* 十字键中心的凹陷圆点：原版 GBA 十字键中间是下沉的，不是平的 */
+.pdex__dpad::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  background: var(--dex-black);
+  border: 2px solid rgba(255, 255, 255, .14);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pdex__arm {
+  position: absolute;
+  top: 33.3%;
+  width: 33.4%;
+  height: 33.4%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 1;
+  color: rgba(255, 255, 255, .82);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  /* 方向键是压进塑料里的刻痕，不是浮在上面的图标 */
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .7);
+}
+
+.pdex__arm--l { left: 0; }
+.pdex__arm--r { right: 0; }
+
+.pdex__arm:hover,
+.pdex__arm:focus-visible { background: rgba(255, 255, 255, .18); color: #fff; }
+
+.pdex__arm.is-off,
+.pdex__arm:disabled {
+  opacity: .35;
+  cursor: default;
+  background: none;
+}
+
+/* 喇叭网：真机右下是一片斜圆孔，不是蓝色方块 */
+.pdex__kbd {
+  align-self: flex-end;
+  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 14px);
+  grid-auto-rows: 14px;
+  gap: 5px;
+  transform: rotate(-8deg);
+}
+
+.pdex__kbd i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .42);
+  border: 2px solid rgba(0, 0, 0, .30);
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, .40), 0 1px 0 rgba(255, 255, 255, .14);
+}
+
+
+/* =========================================================
+   图鉴列表页
+   ========================================================= */
+
+.dex-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--inset);
+}
+
+.dex-bar__label {
+  font-size: 12px;
+  letter-spacing: .1em;
+  opacity: .75;
+}
+
+.dex-search {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--fg);
+  background: var(--card);
+  border: 3px solid var(--line);
+}
+
+.dex-search::placeholder { color: var(--muted, #8a8570); }
+
+.dex-bar__count {
+  font-size: 12px;
+  opacity: .8;
+}
+
+.dex-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.dex-filter button {
+  font: inherit;
+  font-size: 11px;
+  padding: 2px 7px;
+  cursor: pointer;
+  color: var(--fg);
+  background: var(--card);
+  border: 3px solid var(--line);
+  box-shadow: 2px 2px 0 var(--dex-shadow);
+}
+
+.dex-filter button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 3px 3px 0 var(--dex-shadow);
+}
+
+.dex-filter button:hover { background: var(--accent-hi); }
+
+.dex-grid {
+  display: grid;
+  /* 2026-11-11：改成每页 24 只之后，格子再压小一档，1280 宽一行能排 10 只 */
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 全代搜索网格也是 display:grid，必须显式尊重 hidden，否则会跟本代清单同时显示。 */
+.dex-grid[hidden] { display: none; }
+
+.dex-grid > li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* JS 过滤时给 li 加 hidden，别让 grid 留出空位 */
+.dex-grid > li[hidden] { display: none; }
+
+/* ---- 世代选择（GEN 1 已收录，往后几代先占位） ---- */
+.dex-gens {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.dex-gen {
+  display: grid;
+  gap: 1px;
+  padding: 4px 5px 5px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--fg);
+  background: var(--card);
+  border: 3px solid var(--line);
+  box-shadow: 2px 2px 0 var(--inset);
+}
+
+.dex-gen__no {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.dex-gen__region {
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.dex-gen__n {
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* 当前这一代：实心高亮，和筛选按钮同一个色 */
+.dex-gen.is-live {
+  background: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 3px 3px 0 var(--dex-shadow);
+}
+
+.dex-gen.is-live .dex-gen__no,
+.dex-gen.is-live .dex-gen__n { color: var(--accent-fg); opacity: .82; }
+
+/* 还没收录的：虚线框 + 变淡，不给链接（不做死链） */
+.dex-gen.is-todo {
+  border-style: dashed;
+  box-shadow: none;
+  opacity: .55;
+}
+
+a.dex-gen:hover { background: var(--accent-hi); }
+
+/* ---- 分页 ---- */
+.dex-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 3px solid var(--inset);
+}
+
+.dex-pager button {
+  font: inherit;
+  font-size: 12px;
+  padding: 2px 8px;
+  cursor: pointer;
+  color: var(--fg);
+  background: var(--card);
+  border: 3px solid var(--line);
+  box-shadow: 2px 2px 0 var(--inset);
+}
+
+.dex-pager button[aria-current="page"] {
+  background: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 3px 3px 0 var(--dex-shadow);
+}
+
+.dex-pager button:disabled {
+  opacity: .4;
+  cursor: default;
+  box-shadow: none;
+}
+
+.dex-pager button:not(:disabled):hover { background: var(--accent-hi); }
+
+.dex-pager__info {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.dex-empty {
+  margin: 16px 0 4px;
+  font-size: 13px;
+  opacity: .75;
+}
+
+.dex-cell {
+  display: block;
+  padding: 6px 4px 8px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--fg);
+  background: var(--card);
+  border: 3px solid var(--line);
+  box-shadow: 2px 2px 0 var(--inset);
+}
+
+.dex-cell:hover {
+  background: var(--accent-hi);
+  box-shadow: 4px 4px 0 var(--inset);
+}
+
+/* 收藏是独立按钮，不塞进链接内部；键盘与触屏都能直接操作。 */
+.dex-grid > li { position: relative; }
+
+.dex-fav {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 2;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--fg);
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 3px;
+  box-shadow: 1px 1px 0 var(--inset);
+  cursor: pointer;
+}
+
+.dex-fav[aria-pressed="true"] {
+  color: var(--dex-gold);
+  background: var(--ink);
+  -webkit-text-stroke: .6px var(--line);
+  text-shadow: 1px 1px 0 var(--line);
+}
+
+.dex-fav:hover { background: var(--accent-hi); }
+.dex-fav[hidden] { display: none; }
+.dex-fav:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.dex-local {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 12px;
+  padding: 8px;
+  background: var(--card);
+  border: 3px solid var(--line);
+  box-shadow: 2px 2px 0 var(--inset);
+}
+
+.dex-local[hidden] { display: none; }
+.dex-local__views { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.dex-local button {
+  min-height: 38px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--fg);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  cursor: pointer;
+}
+
+.dex-local button[aria-pressed="true"] {
+  color: var(--accent-fg);
+  background: var(--accent);
+  box-shadow: 2px 2px 0 var(--inset);
+}
+
+.dex-local button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.dex-local__meta { flex: 1 1 180px; margin: 0; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.dex-local__clear { color: var(--muted); }
+
+.dex-cell__no {
+  display: block;
+  font-size: 11px;
+  letter-spacing: .08em;
+  opacity: .65;
+}
+
+.dex-cell__img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 2px auto 4px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+
+.dex-cell__name {
+  display: block;
+  font-size: 14px;
+  line-height: 1.2;
+  word-break: break-all;
+}
+
+.dex-cell__types {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+/* =========================================================
+   属性标签
+   ========================================================= */
+
+.dex-type {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #fff;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, .45);
+  border: 2px solid rgba(0, 0, 0, .35);
+  white-space: nowrap;
+}
+
+.dex-type[data-t="normal"]   { background: #9fa19f; }
+.dex-type[data-t="fire"]     { background: #e8622f; }
+.dex-type[data-t="water"]    { background: #3a8fe0; }
+.dex-type[data-t="electric"] { background: #d9a400; }
+.dex-type[data-t="grass"]    { background: #4fa93f; }
+.dex-type[data-t="ice"]      { background: #4bb8b0; }
+.dex-type[data-t="fighting"] { background: #c0392b; }
+.dex-type[data-t="poison"]   { background: #9b4dab; }
+.dex-type[data-t="ground"]   { background: #b8933f; }
+.dex-type[data-t="flying"]   { background: #7f9fe0; }
+.dex-type[data-t="psychic"]  { background: #e05a8f; }
+.dex-type[data-t="bug"]      { background: #8a9c20; }
+.dex-type[data-t="rock"]     { background: #a89050; }
+.dex-type[data-t="ghost"]    { background: #6c5b9b; }
+.dex-type[data-t="dragon"]   { background: #5a5ad6; }
+.dex-type[data-t="dark"]     { background: #5a4a3f; }
+.dex-type[data-t="steel"]    { background: #8a9aa6; }
+.dex-type[data-t="fairy"]    { background: #d97fc0; }
+
+/* =========================================================
+   详情页
+   ========================================================= */
+
+.dex-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--inset);
+}
+
+.dex-head__no {
+  font-size: 13px;
+  letter-spacing: .12em;
+  padding: 2px 6px;
+  color: var(--accent-fg);
+  background: var(--accent);
+  border: 2px solid var(--line);
+}
+
+.dex-head__name {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.dex-head__sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  letter-spacing: .04em;
+  opacity: .72;
+}
+
+.dex-head__types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.dex-fav--detail {
+  position: static;
+  margin-left: auto;
+  min-width: 92px;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.dex-main {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.dex-figure {
+  margin: 0;
+  text-align: center;
+}
+
+.dex-figure__img {
+  width: 192px;
+  height: 192px;
+  padding: 10px;
+  image-rendering: pixelated;
+  object-fit: contain;
+  background: var(--card);
+  border: 3px solid var(--line);
+  box-shadow: inset 0 0 0 3px var(--inset);
+}
+
+.dex-figure figcaption {
+  margin-top: 6px;
+  font-size: 11px;
+  opacity: .7;
+}
+
+.dex-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  font-size: 13px;
+  align-content: start;
+}
+
+.dex-facts dt { opacity: .65; }
+.dex-facts dd { margin: 0; }
+
+.dex-flavor {
+  margin-top: 14px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  background: var(--card);
+  border-left: 6px solid var(--accent);
+}
+
+.dex-section {
+  margin-top: 22px;
+}
+
+.dex-section > h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  letter-spacing: .08em;
+}
+
+/* 版本适用范围就地说明：不藏页脚，也不把跨版本汇总写成唯一结论。 */
+.dex-scope {
+  margin: 0 0 10px;
+  padding: 7px 9px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+  background: var(--card);
+  border-left: 3px solid var(--line);
+}
+
+/* ---- 属性克制 ---- */
+.dex-chart {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.dex-chart__row {
+  display: grid;
+  grid-template-columns: 3.5em 1fr;
+  align-items: start;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--inset);
+}
+.dex-chart__k {
+  font-weight: 700;
+  letter-spacing: .05em;
+  padding-top: 2px;
+}
+.dex-chart__k--weak { color: #c0392b; }
+.dex-chart__k--resist { color: #2e7d4f; }
+.dex-chart__k--immune { color: #6c5b9b; }
+.dex-chart__v {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+}
+.dex-chart__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+.dex-chart__m {
+  font-size: 11px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* ---- 种族值 ---- */
+.dex-stats {
+  display: grid;
+  gap: 0;
+  font-size: 13px;
+}
+
+/* 三列固定关系：名字 / 数值 / 条。第三列 1fr 永远吃满剩余宽度，
+   条里的百分比才有稳定参照（表格布局做不到，会提前断掉）。 */
+.dex-stat {
+  display: grid;
+  grid-template-columns: 5.5em 3.5em 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--inset);
+}
+
+.dex-stat__k { opacity: .7; }
+
+.dex-stat__v {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dex-stat__bar {
+  display: block;
+  height: 12px;
+  background: var(--card);
+  border: 2px solid var(--line);
+}
+
+.dex-stat__bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.dex-stat--total {
+  border-bottom: 0;
+  border-top: 3px solid var(--inset);
+  padding-top: 6px;
+  font-weight: bold;
+}
+
+/* 手机窄屏：三列（名字 + 数值 + 1fr 条）会把条形挤细，改两行——
+   名字与数值一行、条形整行铺满在第二行，恢复可读宽度。桌面不变。 */
+@media (max-width: 640px) {
+  .dex-stat { grid-template-columns: 1fr auto; row-gap: 5px; }
+  .dex-stat__bar { grid-column: 1 / -1; }
+}
+
+/* ---- 特性 ---- */
+.dex-abilities {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.dex-abilities li {
+  padding: 8px 10px;
+  font-size: 13px;
+  background: var(--card);
+  border: 3px solid var(--inset);
+}
+
+.dex-abilities b { font-size: 14px; }
+
+.dex-ability__effect {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.dex-abilities .tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  font-size: 11px;
+  color: var(--accent-fg);
+  background: var(--accent);
+}
+
+/* ---- 进化链 ---- */
+.dex-evo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2026-11-28（P2-1）：ul 的直接子元素只能是 li。
+   每个 li 装「一个形态 + 指向下一形态的箭头」，既保留原来的横向链式布局，
+   也让读屏把进化顺序读成列表，而不是把链接和箭头当成裸子元素。 */
+.dex-evo__item {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.dex-evo__item > .dex-evo__arrow {
+  flex: 0 0 auto;
+  margin-left: 8px;
+}
+
+.dex-evo__node {
+  display: block;
+  /* 定宽：不定宽时方块被下面的条件小字撑开，一排 8 个宽窄不一，很难看 */
+  width: 96px;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--fg);
+  background: var(--card);
+  border: 3px solid var(--line);
+  box-shadow: 2px 2px 0 var(--inset);
+}
+
+.dex-evo__node img {
+  display: block;
+  width: 56px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  margin: 0 auto 2px;
+  image-rendering: pixelated;
+}
+
+.dex-evo__node span { font-size: 12px; }
+
+/* 进化条件小字（2026-11-11 站长：「没有记录如何进化？」）
+   放在节点下面而不是箭头里：箭头位置只够 3–5 个字，写成
+   「白天，亲密度 ≥160」会把整条链撑到折行。 */
+.dex-evo__cond {
+  display: block;
+  margin: 4px auto 0;
+  font-size: 11px;
+  font-style: normal;
+  line-height: 1.35;
+  color: var(--muted);
+  white-space: normal;
+}
+
+.dex-evo__version {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  opacity: .78;
+}
+
+/* 其他版本条件从 title 移到原生 details：手机可点，键盘可展开，读屏也能获取。 */
+.dex-evo__alts {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.dex-evo__alts > summary {
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  cursor: pointer;
+  background: var(--card);
+  border: 2px solid var(--inset);
+}
+
+.dex-evo__alts > summary::before { content: "▸ "; opacity: .7; }
+.dex-evo__alts[open] > summary::before { content: "▾ "; }
+.dex-evo__alts[open] > summary { margin-bottom: 7px; }
+
+.dex-evo__alts ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.dex-evo__alts li { margin: 5px 0; line-height: 1.6; }
+.dex-evo__alts > p { margin: 7px 0 0; color: var(--muted); line-height: 1.6; }
+.dex-evo__missing { color: var(--muted); }
+
+/* 当前这只的方块是实心强调色，小字跟着反色，否则同色看不见 */
+.dex-evo__node--cur .dex-evo__cond { color: var(--accent-fg); opacity: .8; }
+
+.dex-evo__node--cur {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.dex-evo__node--off {
+  opacity: .55;
+  cursor: default;
+}
+
+.dex-evo__arrow {
+  font-size: 12px;
+  /* 夜间版原来用 opacity .6，浅字压深底基本看不见，改成调色板里的次级前景色 */
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.dex-evo__sib {
+  margin: 10px 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+}
+
+/* 「进一步进化：」独占一行：伊布有 8 个分支，行内标签占掉 70px，
+   第 8 个方块就被挤到第二行掉出屏幕（2026-11-11 实测 1280 宽）。 */
+.dex-evo__sib .ui {
+  flex: 1 0 100%;
+  margin-bottom: 2px;
+  color: var(--muted);
+}
+
+.dex-evo__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 2026-11-11 站长：「进化链这个空白太多？」
+   主链方块原来是定宽 96、一律贴左边，两段的链（珍珠贝→樱花鱼）右边空出 500 多像素。
+   宽屏上改成平分整行：图放大到原图尺寸 96、名字 12→14、条件 11→12，
+   多出来的宽度变成看得清的内容，而不是一片空面板；方块也统一等高。
+   分支行（.dex-evo__sib）不动——那里要 8 个并排（伊布），一放宽就折行。
+   手机上也不做：屏幕本来就窄，方块保持 78 定宽（见文末 640 断点）。 */
+@media (min-width: 641px) {
+  .dex-evo { align-items: stretch; }
+
+  /* Flex 分配到 li，节点在 li 内铺满；箭头留在两项之间并垂直居中。 */
+  .dex-evo > .dex-evo__item {
+    display: flex;
+    align-items: center;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .dex-evo > .dex-evo__item > .dex-evo__arrow {
+    display: flex;
+    align-items: center;
+  }
+
+  .dex-evo > .dex-evo__item > .dex-evo__node {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 96px;
+  }
+
+  /* 只有一只的链（根形态、页面上没有上一阶）不铺满：
+     试过让它吃满整行，结果是一条横贯面板的大色块，比空白更难看。 */
+  .dex-evo > .dex-evo__item--single { flex: 0 0 auto; width: 96px; }
+  .dex-evo > .dex-evo__item--single > .dex-evo__node {
+    flex: 0 0 auto;
+    width: 96px;
+  }
+
+  .dex-evo__node img { width: 96px; height: auto; }
+
+  /* 单只的那种回到原来的 56，不然 96 宽的方块会被图撑破 */
+  .dex-evo__item--single .dex-evo__node img { width: 56px; height: auto; }
+
+  .dex-evo__node span { font-size: 14px; }
+  .dex-evo__item--single .dex-evo__node span { font-size: 12px; }
+
+  .dex-evo__node .dex-evo__cond { font-size: 12px; }
+  .dex-evo__item--single .dex-evo__node .dex-evo__cond { font-size: 11px; }
+}
+
+/* ---- 招式表 ---- */
+.dex-moves {
+  width: 100%;
+  /* 2026-11-11 站长：详情页下半部分右侧一大块空白。
+     原来这里卡了 max-width: 760px，屏幕宽 1100 就空出 340px。
+     现在铺满整块屏，多出来的宽度全给「招式」列——数值列是定宽的，
+     只让名字列吃剩余，七列的比例不会乱。 */
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.dex-moves th,
+.dex-moves td {
+  padding: 4px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--inset);
+}
+
+.dex-moves thead th {
+  font-size: 11px;
+  font-weight: normal;
+  letter-spacing: .06em;
+  opacity: .7;
+  border-bottom: 3px solid var(--inset);
+}
+
+/* 不定列宽时浏览器把「属性」「分类」两列撑得很宽，招式名反而挤在左边。
+   固定住这几列，宽度只在 等级 / 属性 / 分类 / 威力 / 命中 / PP 上，招式名列吃剩下的。 */
+.dex-moves th:nth-child(1),
+.dex-moves td:nth-child(1) { width: 3.6em; }
+.dex-moves th:nth-child(3),
+.dex-moves td:nth-child(3) { width: 6.2em; }
+.dex-moves th:nth-child(4),
+.dex-moves td:nth-child(4) { width: 4.4em; }
+.dex-moves th:nth-child(5),
+.dex-moves td:nth-child(5),
+.dex-moves th:nth-child(6),
+.dex-moves td:nth-child(6),
+.dex-moves th:nth-child(7),
+.dex-moves td:nth-child(7) { width: 3.4em; }
+
+.dex-moves td.num { text-align: right; }
+
+.dex-moves tbody tr:nth-child(even) { background: var(--card); }
+
+/* ---- 招式筛选与响应式视图 ---- */
+.dex-moves-panel { margin-top: 12px; }
+.dex-moves-panel [hidden] { display: none !important; }
+
+.dex-moves-tools {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.4fr) repeat(2, minmax(130px, .7fr)) auto;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 8px;
+  padding: 9px;
+  background: var(--card);
+  border: 2px solid var(--inset);
+}
+
+.dex-moves-tools label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.dex-moves-tools input,
+.dex-moves-tools select,
+.dex-moves-tools button {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--fg);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 0;
+}
+
+.dex-moves-tools button { cursor: pointer; }
+.dex-moves-tools button:disabled { opacity: .45; cursor: default; }
+
+.dex-moves-tools input:focus-visible,
+.dex-moves-tools select:focus-visible,
+.dex-moves-tools button:focus-visible,
+.dex-moves-table-wrap:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dex-moves-status {
+  margin: 7px 0 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.dex-moves-empty {
+  margin: 8px 0 12px;
+  padding: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--card);
+  border-left: 3px solid var(--line);
+}
+
+.dex-moves-group__title {
+  margin: 12px 0 7px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dex-moves-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) var(--inset);
+}
+
+/* 手机卡由 dex.js 从同一份表格数据生成；默认隐藏，无脚本时不出现半套内容。 */
+.dex-moves-mobile { display: none; }
+
+.dex-moves-panel details { margin-top: 14px; }
+
+.dex-moves-panel details > summary {
+  cursor: pointer;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: var(--card);
+  border: 3px solid var(--inset);
+  list-style: none;
+}
+
+.dex-moves-panel details > summary::-webkit-details-marker { display: none; }
+
+.dex-moves-panel details > summary::before {
+  content: "▸ ";
+  opacity: .7;
+}
+
+.dex-moves-panel details[open] > summary::before { content: "▾ "; }
+
+.dex-moves-panel details[open] > summary { margin-bottom: 8px; }
+
+/* ---- 上一只 / 下一只 ---- */
+.dex-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 3px solid var(--inset);
+}
+
+.dex-nav a,
+.dex-nav span {
+  display: block;
+  padding: 6px 10px;
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--fg);
+  background: var(--card);
+  border: 3px solid var(--line);
+  box-shadow: 2px 2px 0 var(--inset);
+}
+
+.dex-nav .is-off {
+  opacity: .4;
+  box-shadow: none;
+}
+
+/* ---- 免责与来源 ---- */
+.dex-source {
+  margin-top: 20px;
+  font-size: 11px;
+  line-height: 1.7;
+  opacity: .7;
+}
+
+/* =========================================================
+   手机
+   ========================================================= */
+
+@media (max-width: 640px) {
+  /* 台阶照样要露出来，只是整体矮一档 */
+  .pdex {
+    margin: 16px 0 24px;
+    padding-top: 24px;
+  }
+
+  .pdex__step {
+    width: 62%;
+    height: 48px;
+    gap: 8px;
+    padding: 0 9px;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .pdex__lens { width: 30px; height: 30px; }
+  .pdex__lens::after { left: 7px; top: 5px; width: 7px; height: 4px; }
+  .pdex__leds { gap: 4px; }
+  .pdex__leds i { width: 7px; height: 7px; }
+
+  .pdex__body {
+    padding: 7px 8px 6px;
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 var(--dex-shadow), inset 0 -5px 0 rgba(0, 0, 0, .18);
+  }
+
+  .pdex__bezel { padding: 11px 10px; border-radius: 8px; }
+  .pdex__screen { padding: 10px; }
+  /* 手机上不锁屏幕高度：嵌套滚动在手指操作下很难受，整页滚更顺手 */
+  .pdex__screen--detail { height: auto; overflow: visible; }
+  /* 手机内面板只有 260 出头，两颗装饰灯会顶到卡片上 */
+  .pdex__dots { display: none; }
+  .pdex__speaker i { height: 9px; }
+
+  /* 手机：键位不变，整体缩一档，喇叭网省掉（手机机身本来就窄）。
+     间距收到 8px 才排得下三组键（350px 宽里刚好一行）；
+     丝印保留 12px 且不折行 —— 像素字要在 12 的整数倍才清晰，
+     折行会让两组高度参差，比短一点更难看。 */
+  .pdex__pad {
+    gap: 8px; margin-top: 8px; min-height: 0;
+    padding: 10px 4px 12px; flex-wrap: wrap; row-gap: 10px;
+  }
+  .pdex__dpad { width: 66px; height: 66px; }
+  .pdex__dpad::after { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+  .pdex__arm { font-size: 15px; }
+  .pdex__mini { width: 46px; height: 18px; font-size: 12px; line-height: 12px; }
+  .pdex__key--b,
+  .pdex__key--back { width: 46px; height: 46px; font-size: 18px; }
+  .pdex__grp { gap: 7px; }
+  .pdex__grp--mid { gap: 6px; }
+  /* 两列定宽，「返回上一页」五个字的丝印不再把右列撑宽，键位才不会歪 */
+  .pdex__grp--ab { grid-template-columns: 58px 58px; gap: 2px 4px; }
+  .pdex__col { gap: 7px; }
+  /* 丝印比列宽长时居中溢出，不去撑列宽（免得键位排不齐） */
+  .pdex__silk { font-size: 12px; white-space: nowrap; text-align: center; }
+  /* 手机上十字键不配丝印：「上一只 / 下一只」六个字在 12px 像素字下有 90px 宽，
+     加上 START/SELECT 和两个圆键就排不下一行，会折行把机身撑歪。
+     箭头本身已经说明了翻页，B 和返回两键留丝印就够了。 */
+  .pdex__grp--dpad .pdex__silk { display: none; }
+  .pdex__kbd { display: none; }
+
+  .pdex__brand { font-size: 10px; letter-spacing: .06em; }
+
+  .dex-main {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .dex-figure__img {
+    width: 144px;
+    height: 144px;
+    margin: 0 auto;
+  }
+
+  /* 进化链：手机屏内只有 270px 宽，96px 的方块一排只放得下 2 个，
+     伊布 8 个分支要折 4 行。收到 78px + 小图，一行 3 个。 */
+  .dex-evo { gap: 6px; }
+  .dex-evo__item > .dex-evo__arrow { margin-left: 6px; }
+  .dex-evo__node { width: 78px; padding: 4px 5px; }
+  .dex-evo__node img { width: 44px; height: auto; }
+  .dex-evo__node span { font-size: 11px; }
+  .dex-evo__cond { font-size: 10px; margin-top: 3px; }
+  .dex-evo__sib { gap: 6px; }
+  .dex-evo__step { gap: 4px; }
+  .dex-evo__arrow { font-size: 11px; }
+
+  .dex-head__name { font-size: 22px; }
+  .dex-head__types { margin-left: 0; width: 100%; }
+
+  /* 手机直接锁 4 列：auto-fill 在 320 出头的屏宽里只排得下 3 列。
+     minmax(0,1fr) 而不是 1fr：1fr 的最小值按内容撑（双属性标签 + nowrap
+     会把列顶到 76px，320/360 宽下直接横溢）。 */
+  .dex-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  /* 世代卡片：9 张排成 3 行会把手机首屏占掉一大块，
+     改成一条横向滑动的条，右边露出半张卡提示还能划。 */
+  .dex-gens {
+    display: flex;
+    grid-template-columns: none;
+    gap: 5px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .dex-gens::-webkit-scrollbar { display: none; }
+
+  .dex-gen { flex: 0 0 84px; padding: 3px 4px 4px; }
+  .dex-gen__region { font-size: 12px; }
+
+  /* 手机内屏只有 250px 左右，9 个按钮会折成两行。
+     数字页藏起来，只留「上一页 / 下一页」和页码信息，一行放得下；
+     7 页的规模点两下就到，不必给跳页。 */
+  .dex-pager { gap: 6px; }
+  .dex-pager button { font-size: 11px; padding: 3px 7px; }
+  .dex-pager button[data-p]:not([data-p="prev"]):not([data-p="next"]) { display: none; }
+  .dex-pager__info { width: auto; margin: 0 0 0 auto; }
+
+  .dex-cell__img { width: 54px; height: 54px; }
+  .dex-cell { padding: 6px 3px 8px; }
+  .dex-cell__types .dex-type { font-size: 10px; padding: 0 3px; }
+  .dex-cell__name { font-size: 13px; }
+
+  /* 无脚本时不再用 display:none 丢列：完整七列保留在可聚焦的横滑区域。
+     dex.js 成功配对手机卡后，才隐藏桌面表并显示完整字段卡片。 */
+  .dex-moves { min-width: 560px; }
+  .dex-moves-table-wrap { margin-bottom: 10px; }
+
+  .dex-moves-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dex-moves-tools__search { grid-column: 1 / -1; }
+  .dex-moves-tools input,
+  .dex-moves-tools select,
+  .dex-moves-tools button {
+    min-height: 44px;
+    padding: 8px 9px;
+    font-size: 16px;
+  }
+  .dex-moves-tools__clear {
+    grid-column: 1 / -1;
+    width: auto;
+    min-width: 88px;
+    justify-self: end;
+  }
+
+  .dex-moves-panel details > summary {
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 10px;
+    line-height: 1.5;
+  }
+
+  .dex-moves-panel.is-enhanced .dex-moves-table-wrap { display: none; }
+  .dex-moves-panel.is-enhanced .dex-moves-mobile {
+    display: grid;
+    gap: 8px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dex-moves-mobile__item {
+    min-width: 0;
+    padding: 9px;
+    background: var(--card);
+    border: 2px solid var(--inset);
+    box-shadow: 2px 2px 0 var(--inset);
+  }
+
+  .dex-moves-mobile__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px 10px;
+    margin: 0;
+  }
+
+  .dex-moves-mobile__field { min-width: 0; }
+  .dex-moves-mobile__field--name {
+    grid-column: 1 / -1;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--inset);
+  }
+  .dex-moves-mobile__field dt {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+  .dex-moves-mobile__field dd {
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .dex-moves-mobile__field--name dd { font-size: 15px; }
+  .dex-moves-mobile__field--type .dex-type { font-size: 11px; }
+
+}
+
+/* =========================================================
+   2026-11-11 像素字落到图鉴页
+   字体子集已重跑（_verify/font_subset.py，3230 字），缺字清零。
+   FusionPixel 是 12px 网格，字号只在 12 / 24 上取整，不然边缘会发虚。
+   ========================================================= */
+.page-dex .dex-head__name,
+.page-dex .dex-head__no,
+.page-dex .dex-cell__name,
+.page-dex .dex-cell__no,
+.page-dex .dex-section > h2,
+.page-dex .dex-gen__no,
+.page-dex .dex-gen__n,
+.page-dex .dex-bar__count,
+.page-dex .dex-pager button,
+.page-dex .dex-pager__info {
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: none;
+}
+
+.page-dex .dex-head__name { font-size: 24px; }
+.page-dex .dex-head__no { font-size: 12px; }
+.page-dex .dex-section > h2 { font-size: 12px; letter-spacing: .12em; }
+.page-dex .dex-cell__name { font-size: 12px; line-height: 1.4; }
+.page-dex .dex-cell__no { font-size: 12px; }
+.page-dex .dex-gen__no { font-size: 12px; letter-spacing: 0; }
+.page-dex .dex-gen__n { font-size: 12px; }
+.page-dex .dex-pager button,
+.page-dex .dex-pager__info { font-size: 12px; }
+
+/* =========================================================
+   2026-11-11 21:15 复审：上一轮只是往空白处补一行 12px 小字（微调），
+   字在屏幕上看不清、没有版式、像是把字直接贴在网格上。这轮重做结构：
+   横带 + 左右双栏 + 12/24/60px 字阶 + 右栏本代全国编号。
+   21:22 站长选「方案 2 开机屏」：底用 --line（深色）+ --card 反白字，
+   4px 粗边 + 内描边 + 8px 硬阴影 + 2px CRT 扫描线，和下方掌机屏幕同源。
+   夜间 --line / --card 会反转成亮屏深字（芥末黄夜间是亮黄带黑字），
+   这正是「暗机身 + 发光屏幕」，不是质感 bug，别再按反转去修。
+   不是上一轮那块白色平板：白板是 --card 实底 + 细系统黑体，外来组件。
+   右栏编号由 generations.json 的 range 自动算，9 张列表页各不同。
+   全是静态文字与 CSS，关 JS 也完整可见；dex.css 只随图鉴页加载。
+   ========================================================= */
+.page-dex .page-hero { padding: 0; margin: 0 0 30px; }
+.page-dex .crumb { font-size: 12px; color: var(--fg); margin-bottom: 16px; }
+.page-dex .crumb a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.page-dex .crumb span[aria-hidden] { color: var(--divider); }
+
+.page-dex .dex-hero {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  gap: 16px 32px; align-items: end;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 2px, transparent 2px 4px), var(--line);
+  color: var(--card);
+  border: 4px solid var(--line);
+  box-shadow: inset 0 0 0 4px var(--accent-lo), 8px 8px 0 var(--accent-lo);
+  padding: 28px 30px 30px;
+}
+.page-dex .dex-hero__main { min-width: 0; }
+.page-dex .dex-hero__side { text-align: right; padding-bottom: 6px; }
+
+.page-dex .page-hero__kicker,
+.page-dex .page-hero__title,
+.page-dex .page-hero__intro,
+.page-dex .dex-hero__range {
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
+}
+.page-dex .page-hero__kicker {
+  font-size: 24px; line-height: 1.35; letter-spacing: .04em;
+  color: var(--card); margin: 0 0 10px;
+}
+.page-dex .page-hero__title {
+  font-size: 60px; line-height: 1.2; margin: 0 0 6px;
+  letter-spacing: .04em; color: var(--card); text-shadow: none;
+}
+.page-dex .page-hero__intro {
+  font-size: 24px; line-height: 1.5; color: var(--card);
+  margin: 0; max-width: 40ch;
+}
+.page-dex .dex-hero__range {
+  display: block; font-size: 36px; line-height: 1;
+  letter-spacing: .02em; white-space: nowrap; color: var(--card);
+}
+
+/* 芥末黄全站的 3px 纯黑硬阴影 / 2px 琥珀影：在实底带里一律去掉，否则又是一层重影 */
+html[data-palette="mustard"][data-theme] .page-dex .page-hero__title,
+html[data-palette="mustard"][data-theme] .page-dex .page-hero__kicker,
+html[data-palette="mustard"][data-theme] .page-dex .page-hero__intro {
+  text-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .page-dex .page-hero { margin-bottom: 20px; }
+  .page-dex .dex-hero {
+    grid-template-columns: 1fr; gap: 14px;
+    padding: 18px 18px 20px;
+    box-shadow: inset 0 0 0 3px var(--accent-lo), 5px 5px 0 var(--accent-lo);
+  }
+  .page-dex .dex-hero__side { text-align: left; padding-bottom: 0; }
+  .page-dex .page-hero__kicker { font-size: 16px; }
+  .page-dex .page-hero__title { font-size: 36px; letter-spacing: 0; }
+  /* 24px 像素字的长句在 390 宽放不下：说明文字回系统黑体 16px */
+  .page-dex .page-hero__intro {
+    font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto;
+    max-width: none;
+  }
+  .page-dex .dex-hero__range { font-size: 24px; }
+}

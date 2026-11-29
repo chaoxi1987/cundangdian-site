@@ -1,0 +1,310 @@
+{
+ "id": 602,
+ "name_en": "tynamo",
+ "name_zh": "麻麻小鱼",
+ "name_ja": "シビシラス",
+ "genus_zh": "电鱼宝可梦",
+ "gen": 5,
+ "is_legendary": false,
+ "is_mythical": false,
+ "color": "white",
+ "habitat": null,
+ "height_dm": 2,
+ "weight_hg": 3,
+ "base_exp": 55,
+ "capture_rate": 190,
+ "gender_rate": 4,
+ "growth_rate": "slow",
+ "types": [
+  {
+   "en": "electric",
+   "zh": "电",
+   "slot": 1
+  }
+ ],
+ "stats": [
+  {
+   "en": "hp",
+   "zh": "HP",
+   "base": 35,
+   "effort": 0
+  },
+  {
+   "en": "attack",
+   "zh": "攻击",
+   "base": 55,
+   "effort": 0
+  },
+  {
+   "en": "defense",
+   "zh": "防御",
+   "base": 40,
+   "effort": 0
+  },
+  {
+   "en": "special-attack",
+   "zh": "特攻",
+   "base": 45,
+   "effort": 0
+  },
+  {
+   "en": "special-defense",
+   "zh": "特防",
+   "base": 40,
+   "effort": 0
+  },
+  {
+   "en": "speed",
+   "zh": "速度",
+   "base": 60,
+   "effort": 1
+  }
+ ],
+ "stats_total": 275,
+ "abilities": [
+  {
+   "en": "levitate",
+   "zh": "飘浮",
+   "hidden": false,
+   "slot": 1,
+   "effect_en": "Evades Ground moves.",
+   "effect_zh": null
+  }
+ ],
+ "moves": [
+  {
+   "en": "charge-beam",
+   "zh": "充电光束",
+   "type": "electric",
+   "type_zh": "电",
+   "class": "special",
+   "power": 50,
+   "accuracy": 90,
+   "pp": 10,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "spark",
+   "zh": "电光",
+   "type": "electric",
+   "type_zh": "电",
+   "class": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "tackle",
+   "zh": "撞击",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 35,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "thunder-wave",
+   "zh": "电磁波",
+   "type": "electric",
+   "type_zh": "电",
+   "class": "status",
+   "power": null,
+   "accuracy": 90,
+   "pp": 20,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "magnet-rise",
+   "zh": "电磁飘浮",
+   "type": "electric",
+   "type_zh": "电",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 10,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "charge",
+   "zh": "充电",
+   "type": "electric",
+   "type_zh": "电",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 20,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "knock-off",
+   "zh": "拍落",
+   "type": "dark",
+   "type_zh": "恶",
+   "class": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "tera-blast",
+   "zh": "太晶爆发",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "special",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "method": "machine",
+   "level": 0
+  }
+ ],
+ "evolution": {
+  "id": 306,
+  "tree": {
+   "id": 602,
+   "en": "tynamo",
+   "zh": "麻麻小鱼",
+   "in_scope": true,
+   "evo": null,
+   "evolves_to": [
+    {
+     "id": 603,
+     "en": "eelektrik",
+     "zh": "麻麻鳗",
+     "in_scope": true,
+     "evo": {
+      "trigger": "level-up",
+      "min_level": 39,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "known_move": null,
+      "location": null,
+      "trade_species": null
+     },
+     "evolves_to": [
+      {
+       "id": 604,
+       "en": "eelektross",
+       "zh": "麻麻鳗鱼王",
+       "in_scope": true,
+       "evo": {
+        "trigger": "use-item",
+        "min_level": null,
+        "item": "thunder-stone",
+        "held_item": null,
+        "time_of_day": "",
+        "min_happiness": null,
+        "known_move": null,
+        "location": null,
+        "trade_species": null
+       },
+       "evolves_to": [],
+       "evo_full": {
+        "trigger": "use-item",
+        "min_level": null,
+        "item": "thunder-stone",
+        "held_item": null,
+        "time_of_day": "",
+        "min_happiness": null,
+        "min_affection": null,
+        "min_beauty": null,
+        "known_move": null,
+        "known_move_type": null,
+        "location": null,
+        "region": null,
+        "gender": null,
+        "relative_physical_stats": null,
+        "min_steps": null,
+        "min_damage_taken": null,
+        "needs_overworld_rain": false,
+        "turn_upside_down": false,
+        "party_species": null,
+        "party_type": null,
+        "trade_species": null,
+        "near_special_rock": false,
+        "used_move": null,
+        "min_move_count": null,
+        "version_group": "black-white",
+        "item_zh": "雷之石",
+        "held_item_zh": null,
+        "known_move_zh": null,
+        "used_move_zh": null,
+        "known_move_type_zh": null,
+        "party_type_zh": null,
+        "location_zh": null,
+        "party_species_zh": null,
+        "trade_species_zh": null
+       },
+       "evo_zh": "使用雷之石",
+       "evo_short": "雷之石",
+       "evo_alt": [],
+       "evo_alt_n": 0
+      }
+     ],
+     "evo_full": {
+      "trigger": "level-up",
+      "min_level": 39,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "min_affection": null,
+      "min_beauty": null,
+      "known_move": null,
+      "known_move_type": null,
+      "location": null,
+      "region": null,
+      "gender": null,
+      "relative_physical_stats": null,
+      "min_steps": null,
+      "min_damage_taken": null,
+      "needs_overworld_rain": false,
+      "turn_upside_down": false,
+      "party_species": null,
+      "party_type": null,
+      "trade_species": null,
+      "near_special_rock": false,
+      "used_move": null,
+      "min_move_count": null,
+      "version_group": "black-white",
+      "item_zh": null,
+      "held_item_zh": null,
+      "known_move_zh": null,
+      "used_move_zh": null,
+      "known_move_type_zh": null,
+      "party_type_zh": null,
+      "location_zh": null,
+      "party_species_zh": null,
+      "trade_species_zh": null
+     },
+     "evo_zh": "Lv.39",
+     "evo_short": "Lv.39",
+     "evo_alt": [],
+     "evo_alt_n": 0
+    }
+   ]
+  }
+ },
+ "flavor_zh": [
+  "１条的电力虽小，但是许多麻麻小鱼聚在一起，其威力可以比得上雷电。",
+  "会成群行动的宝可梦。拥有制造电力的器官，遇到危机时就会发电。",
+  "因为只能发出很弱的电，所以要许多麻麻小鱼聚集起来，才能放出强力的电来。"
+ ],
+ "sprite_src": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/602.png",
+ "sprite": "/assets/img/dex/0602.png",
+ "source": "pokeapi.co",
+ "flavor_src": "pokemon-dataset-zh(MIT) / 神奇宝贝百科"
+}

@@ -1,0 +1,113 @@
+{
+ "id": 201,
+ "name_en": "unown",
+ "name_zh": "未知图腾",
+ "name_ja": "アンノーン",
+ "genus_zh": "象征宝可梦",
+ "gen": 2,
+ "is_legendary": false,
+ "is_mythical": false,
+ "color": "black",
+ "habitat": "rare",
+ "height_dm": 5,
+ "weight_hg": 50,
+ "base_exp": 118,
+ "capture_rate": 225,
+ "gender_rate": -1,
+ "growth_rate": "medium",
+ "types": [
+  {
+   "en": "psychic",
+   "zh": "超能力",
+   "slot": 1
+  }
+ ],
+ "stats": [
+  {
+   "en": "hp",
+   "zh": "HP",
+   "base": 48,
+   "effort": 0
+  },
+  {
+   "en": "attack",
+   "zh": "攻击",
+   "base": 72,
+   "effort": 1
+  },
+  {
+   "en": "defense",
+   "zh": "防御",
+   "base": 48,
+   "effort": 0
+  },
+  {
+   "en": "special-attack",
+   "zh": "特攻",
+   "base": 72,
+   "effort": 1
+  },
+  {
+   "en": "special-defense",
+   "zh": "特防",
+   "base": 48,
+   "effort": 0
+  },
+  {
+   "en": "speed",
+   "zh": "速度",
+   "base": 48,
+   "effort": 0
+  }
+ ],
+ "stats_total": 336,
+ "abilities": [
+  {
+   "en": "levitate",
+   "zh": "飘浮",
+   "hidden": false,
+   "slot": 1,
+   "effect_en": "Evades Ground moves.",
+   "effect_zh": null
+  }
+ ],
+ "moves": [
+  {
+   "en": "hidden-power",
+   "zh": "觉醒力量",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "special",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "level-up",
+   "level": 1
+  }
+ ],
+ "evolution": {
+  "id": 99,
+  "tree": {
+   "id": 201,
+   "en": "unown",
+   "zh": "未知图腾",
+   "in_scope": true,
+   "evo": null,
+   "evolves_to": []
+  }
+ },
+ "flavor_zh": [
+  "形态像是过去石板上记载的文字，传闻说二者有所联系。",
+  "身体很薄，会一直贴在墙上。它的外形好像有着某种含义。",
+  "据说因为有很多种类存在，所以各自应该拥有不同的能力。",
+  "身体像是古代文字的宝可梦。虽然已有人在研究先出现的是文字还是未知图腾，但至今仍是个谜。",
+  "很像古代文明的文字。是先有文字还是先有未知图腾，这是世界七大不可思议之一。",
+  "据说它们会用心灵感应与伙伴互通想法。平时总是贴在墙上。",
+  "只有一只的话什么都不会发生，然而据说两只以上出现的时候，就会产生出某种力量。",
+  "奇形怪状不似生物，且个体之间形状各异，本人指出其身姿与异国文字的共通之处，但未获重视。"
+ ],
+ "sprite_src": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/201.png",
+ "sprite": "/assets/img/dex/0201.png",
+ "source": "pokeapi.co",
+ "flavor_src": "pokemon-dataset-zh(MIT) / 神奇宝贝百科"
+}

@@ -1,0 +1,226 @@
+{
+ "id": 129,
+ "name_en": "magikarp",
+ "name_zh": "鲤鱼王",
+ "name_ja": "コイキング",
+ "genus_zh": "鱼宝可梦",
+ "gen": 1,
+ "is_legendary": false,
+ "is_mythical": false,
+ "color": "red",
+ "habitat": "waters-edge",
+ "height_dm": 9,
+ "weight_hg": 100,
+ "base_exp": 40,
+ "capture_rate": 255,
+ "gender_rate": 4,
+ "growth_rate": "slow",
+ "types": [
+  {
+   "en": "water",
+   "zh": "水",
+   "slot": 1
+  }
+ ],
+ "stats": [
+  {
+   "en": "hp",
+   "zh": "HP",
+   "base": 20,
+   "effort": 0
+  },
+  {
+   "en": "attack",
+   "zh": "攻击",
+   "base": 10,
+   "effort": 0
+  },
+  {
+   "en": "defense",
+   "zh": "防御",
+   "base": 55,
+   "effort": 0
+  },
+  {
+   "en": "special-attack",
+   "zh": "特攻",
+   "base": 15,
+   "effort": 0
+  },
+  {
+   "en": "special-defense",
+   "zh": "特防",
+   "base": 20,
+   "effort": 0
+  },
+  {
+   "en": "speed",
+   "zh": "速度",
+   "base": 80,
+   "effort": 1
+  }
+ ],
+ "stats_total": 200,
+ "abilities": [
+  {
+   "en": "swift-swim",
+   "zh": "悠游自如",
+   "hidden": false,
+   "slot": 1,
+   "effect_en": "Doubles Speed during rain.",
+   "effect_zh": null
+  },
+  {
+   "en": "rattled",
+   "zh": "胆怯",
+   "hidden": true,
+   "slot": 3,
+   "effect_en": "Raises Speed one stage upon being hit by a Dark, Ghost, or Bug move.",
+   "effect_zh": null
+  }
+ ],
+ "moves": [
+  {
+   "en": "splash",
+   "zh": "跃起",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 40,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "tackle",
+   "zh": "撞击",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 35,
+   "method": "level-up",
+   "level": 15
+  },
+  {
+   "en": "flail",
+   "zh": "抓狂",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": null,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "level-up",
+   "level": 25
+  },
+  {
+   "en": "bounce",
+   "zh": "弹跳",
+   "type": "flying",
+   "type_zh": "飞行",
+   "class": "physical",
+   "power": 85,
+   "accuracy": 85,
+   "pp": 5,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "hydro-pump",
+   "zh": "水炮",
+   "type": "water",
+   "type_zh": "水",
+   "class": "special",
+   "power": 110,
+   "accuracy": 80,
+   "pp": 5,
+   "method": "machine",
+   "level": 0
+  }
+ ],
+ "evolution": {
+  "id": 64,
+  "tree": {
+   "id": 129,
+   "en": "magikarp",
+   "zh": "鲤鱼王",
+   "in_scope": true,
+   "evo": null,
+   "evolves_to": [
+    {
+     "id": 130,
+     "en": "gyarados",
+     "zh": "暴鲤龙",
+     "in_scope": true,
+     "evo": {
+      "trigger": "level-up",
+      "min_level": 20,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "known_move": null,
+      "location": null,
+      "trade_species": null
+     },
+     "evolves_to": [],
+     "evo_full": {
+      "trigger": "level-up",
+      "min_level": 20,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "min_affection": null,
+      "min_beauty": null,
+      "known_move": null,
+      "known_move_type": null,
+      "location": null,
+      "region": null,
+      "gender": null,
+      "relative_physical_stats": null,
+      "min_steps": null,
+      "min_damage_taken": null,
+      "needs_overworld_rain": false,
+      "turn_upside_down": false,
+      "party_species": null,
+      "party_type": null,
+      "trade_species": null,
+      "near_special_rock": false,
+      "used_move": null,
+      "min_move_count": null,
+      "version_group": "red-blue",
+      "item_zh": null,
+      "held_item_zh": null,
+      "known_move_zh": null,
+      "used_move_zh": null,
+      "known_move_type_zh": null,
+      "party_type_zh": null,
+      "location_zh": null,
+      "party_species_zh": null,
+      "trade_species_zh": null
+     },
+     "evo_zh": "Lv.20",
+     "evo_short": "Lv.20",
+     "evo_alt": [],
+     "evo_alt_n": 0
+    }
+   ]
+  }
+ },
+ "flavor_zh": [
+  "力量很弱，派不上用场，但就只有繁殖力惊人。多得简直要看腻了。",
+  "因为胡乱跃起，马上就被袭击了，但据说多亏了鲤鱼王，大多数宝可梦都能活得更久。",
+  "在非常遥远的过去，它还是十分强大的，但随着时间的推移，它变得越来越弱，越来越弱了。",
+  "生命力顽强，即便在污水中也毫不在意。生活在世界各地的水边。",
+  "因靠不住而出名的宝可梦。海里、河里、池子里、还有水洼里……它们会在各种地方游来游去。",
+  "力量和速度几乎都不行。是世界上最弱最可怜的宝可梦。",
+  "又弱又可怜的宝可梦。在水流比较快的地方只能任凭自己被水冲走。"
+ ],
+ "sprite_src": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/129.png",
+ "sprite": "/assets/img/dex/0129.png",
+ "source": "pokeapi.co"
+}

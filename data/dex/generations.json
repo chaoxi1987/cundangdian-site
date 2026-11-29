@@ -1,0 +1,14 @@
+{
+  "note": "图鉴世代。status=live 的会给链接、出整套列表页和详情页（数量按 data/dex/pokemon 里实际文件数算）；todo 的只显示「待补」卡片、不生成链接，避免死链。以后抓了新一代，把 status 改成 live 就自动出页面。",
+  "items": [
+    { "gen": 1, "region": "关东", "range": "1-151", "status": "live" },
+    { "gen": 2, "region": "城都", "range": "152-251", "status": "live" },
+    { "gen": 3, "region": "丰缘", "range": "252-386", "status": "live" },
+    { "gen": 4, "region": "神奥", "range": "387-493", "status": "live" },
+    { "gen": 5, "region": "合众", "range": "494-649", "status": "live" },
+    { "gen": 6, "region": "卡洛斯", "range": "650-721", "status": "live" },
+    { "gen": 7, "region": "阿罗拉", "range": "722-809", "status": "live" },
+    { "gen": 8, "region": "伽勒尔", "range": "810-905", "status": "live" },
+    { "gen": 9, "region": "帕底亚", "range": "906-1025", "status": "live" }
+  ]
+}

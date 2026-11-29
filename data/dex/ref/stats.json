@@ -1,0 +1,42 @@
+{
+ "hp": {
+  "id": 1,
+  "zh": "HP",
+  "en": "HP"
+ },
+ "attack": {
+  "id": 2,
+  "zh": "攻击",
+  "en": "攻击"
+ },
+ "defense": {
+  "id": 3,
+  "zh": "防御",
+  "en": "防御"
+ },
+ "special-attack": {
+  "id": 4,
+  "zh": "特攻",
+  "en": "特攻"
+ },
+ "special-defense": {
+  "id": 5,
+  "zh": "特防",
+  "en": "特防"
+ },
+ "speed": {
+  "id": 6,
+  "zh": "速度",
+  "en": "速度"
+ },
+ "accuracy": {
+  "id": 7,
+  "zh": "命中",
+  "en": "命中"
+ },
+ "evasion": {
+  "id": 8,
+  "zh": "闪避",
+  "en": "闪避"
+ }
+}

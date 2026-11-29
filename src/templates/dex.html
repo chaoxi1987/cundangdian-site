@@ -1,0 +1,83 @@
+<main class="page-wrap page-wrap--wide" id="main" tabindex="-1">
+  <nav class="crumb ui" aria-label="位置导航">
+    <a href="{{ROOT}}index.html">首页</a> <span aria-hidden="true">›</span>
+    {{DEX_CRUMB}}
+  </nav>
+
+  <div class="pdex">
+{{PDEX_TOP}}
+    <div class="pdex__body">
+      <div class="pdex__bezel">
+        <span class="pdex__dots" aria-hidden="true"><i></i><i></i></span>
+        <span class="pdex__speaker" aria-hidden="true"><i></i><i></i><i></i></span>
+
+        <div class="pdex__screen pdex__screen--detail">
+      <header class="dex-head">
+        <span class="dex-head__no ui">No.{{DEX_NO}}</span>
+        <div class="dex-head__id">
+          <h1 class="dex-head__name">{{DEX_NAME}}</h1>
+          <p class="dex-head__sub ui">{{DEX_SUB}}</p>
+          <div class="dex-head__types">{{DEX_TYPES}}</div>
+        </div>
+        <button class="dex-fav dex-fav--detail" type="button" data-dex-entry="{{DEX_ENTRY_JSON}}" data-dex-detail aria-pressed="false" hidden>☆ 收藏</button>
+      </header>
+
+      <div class="dex-main">
+        <figure class="dex-figure">
+          <img class="dex-figure__img" src="{{ROOT}}assets/img/dex/{{DEX_IMG}}.png" width="192" height="192" alt="{{DEX_NAME}}的像素精灵图">
+          <figcaption>像素精灵图（原图 96×96，已裁掉留白）</figcaption>
+        </figure>
+
+        <div>
+          <dl class="dex-facts">
+{{DEX_FACTS}}
+          </dl>
+          <div class="dex-flavor">{{DEX_FLAVOR}}</div>
+        </div>
+      </div>
+
+      <section class="dex-section" aria-labelledby="dex-stats-h">
+        <h2 id="dex-stats-h">种族值</h2>
+        <div class="dex-stats">
+{{DEX_STATS}}
+        </div>
+      </section>
+
+      <section class="dex-section" aria-labelledby="dex-abil-h">
+        <h2 id="dex-abil-h">特性</h2>
+        <p class="dex-scope">特性效果和可用版本可能随游戏变化。当前数据源没有中文效果说明，也未保存版本组，故这里只列特性名，不补写效果。</p>
+        <ul class="dex-abilities">
+{{DEX_ABILITIES}}
+        </ul>
+      </section>
+
+      <section class="dex-section" aria-labelledby="dex-def-h">
+        <h2 id="dex-def-h">属性克制</h2>
+        <div class="dex-chart">
+{{DEX_DEFENSE}}
+        </div>
+      </section>
+
+      <section class="dex-section" aria-labelledby="dex-evo-h">
+        <h2 id="dex-evo-h">进化</h2>
+        <p class="dex-scope">进化条件汇总自多个版本组。节点只标主条件的参考版本，不代表唯一适用版本；其他已收录条件可展开查看，缺失版本不补猜。</p>
+{{DEX_EVO}}
+      </section>
+
+      <section class="dex-section" aria-labelledby="dex-moves-h">
+        <h2 id="dex-moves-h">招式</h2>
+        <p class="dex-scope">招式汇总自多个版本组，同一招式只保留一种学习方式和等级；具体可学招式、等级及数值可能因游戏版本而异。当前数据未保存逐条版本组，不能把本表当作单一版本的完整招式表。</p>
+{{DEX_MOVES}}
+      </section>
+
+      <nav class="dex-nav" aria-label="上一只 / 下一只">
+{{DEX_NAV}}
+      </nav>
+
+      <p class="dex-source">数据来源 PokéAPI（pokeapi.co），精灵图为官方 96×96 像素图。城都到帕底亚的部分图鉴说明 PokéAPI 未收录中文，取自神奇宝贝百科的开源数据集 pokemon-dataset-zh（MIT，Copyright © 2024 42arch；<a href="{{ROOT}}licenses/pokemon-dataset-zh-MIT.txt">版权与许可全文</a>）；其中帕奇利兹、青藤蛇、胖胖哈力、布里卡隆四只在源站的图鉴文本是空的，改用同份数据集里的外形与习性段。该许可仅适用于数据集，不改变宝可梦名称、形象等第三方权利。招式和特性的效果说明 PokéAPI 没有中文，本页只列数值，不编文字；特性与招式的版本适用范围见各节说明。</p>
+        </div>
+      </div>
+{{PDEX_PAD}}
+    </div>
+  </div>
+</main>

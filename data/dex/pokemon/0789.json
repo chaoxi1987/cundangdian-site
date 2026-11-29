@@ -1,0 +1,298 @@
+{
+ "id": 789,
+ "name_en": "cosmog",
+ "name_zh": "科斯莫古",
+ "name_ja": "コスモッグ",
+ "genus_zh": "星云宝可梦",
+ "gen": 7,
+ "is_legendary": true,
+ "is_mythical": false,
+ "color": "blue",
+ "habitat": null,
+ "height_dm": 2,
+ "weight_hg": 1,
+ "base_exp": 40,
+ "capture_rate": 45,
+ "gender_rate": -1,
+ "growth_rate": "slow",
+ "types": [
+  {
+   "en": "psychic",
+   "zh": "超能力",
+   "slot": 1
+  }
+ ],
+ "stats": [
+  {
+   "en": "hp",
+   "zh": "HP",
+   "base": 43,
+   "effort": 1
+  },
+  {
+   "en": "attack",
+   "zh": "攻击",
+   "base": 29,
+   "effort": 0
+  },
+  {
+   "en": "defense",
+   "zh": "防御",
+   "base": 31,
+   "effort": 0
+  },
+  {
+   "en": "special-attack",
+   "zh": "特攻",
+   "base": 29,
+   "effort": 0
+  },
+  {
+   "en": "special-defense",
+   "zh": "特防",
+   "base": 31,
+   "effort": 0
+  },
+  {
+   "en": "speed",
+   "zh": "速度",
+   "base": 37,
+   "effort": 0
+  }
+ ],
+ "stats_total": 200,
+ "abilities": [
+  {
+   "en": "unaware",
+   "zh": "纯朴",
+   "hidden": false,
+   "slot": 1,
+   "effect_en": "Ignores other Pokémon's stat modifiers for damage and accuracy calculation.",
+   "effect_zh": null
+  }
+ ],
+ "moves": [
+  {
+   "en": "splash",
+   "zh": "跃起",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 40,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "teleport",
+   "zh": "瞬间移动",
+   "type": "psychic",
+   "type_zh": "超能力",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 20,
+   "method": "level-up",
+   "level": 1
+  }
+ ],
+ "evolution": {
+  "id": 413,
+  "tree": {
+   "id": 789,
+   "en": "cosmog",
+   "zh": "科斯莫古",
+   "in_scope": true,
+   "evo": null,
+   "evolves_to": [
+    {
+     "id": 790,
+     "en": "cosmoem",
+     "zh": "科斯莫姆",
+     "in_scope": true,
+     "evo": {
+      "trigger": "level-up",
+      "min_level": 43,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "known_move": null,
+      "location": null,
+      "trade_species": null
+     },
+     "evolves_to": [
+      {
+       "id": 791,
+       "en": "solgaleo",
+       "zh": "索尔迦雷欧",
+       "in_scope": true,
+       "evo": {
+        "trigger": "level-up",
+        "min_level": 53,
+        "item": null,
+        "held_item": null,
+        "time_of_day": "",
+        "min_happiness": null,
+        "known_move": null,
+        "location": null,
+        "trade_species": null
+       },
+       "evolves_to": [],
+       "evo_full": {
+        "trigger": "level-up",
+        "min_level": 53,
+        "item": null,
+        "held_item": null,
+        "time_of_day": "",
+        "min_happiness": null,
+        "min_affection": null,
+        "min_beauty": null,
+        "known_move": null,
+        "known_move_type": null,
+        "location": null,
+        "region": null,
+        "gender": null,
+        "relative_physical_stats": null,
+        "min_steps": null,
+        "min_damage_taken": null,
+        "needs_overworld_rain": false,
+        "turn_upside_down": false,
+        "party_species": null,
+        "party_type": null,
+        "trade_species": null,
+        "near_special_rock": false,
+        "used_move": null,
+        "min_move_count": null,
+        "version_group": "sun-moon",
+        "item_zh": null,
+        "held_item_zh": null,
+        "known_move_zh": null,
+        "used_move_zh": null,
+        "known_move_type_zh": null,
+        "party_type_zh": null,
+        "location_zh": null,
+        "party_species_zh": null,
+        "trade_species_zh": null
+       },
+       "evo_zh": "Lv.53",
+       "evo_short": "Lv.53",
+       "evo_alt": [],
+       "evo_alt_n": 0
+      },
+      {
+       "id": 792,
+       "en": "lunala",
+       "zh": "露奈雅拉",
+       "in_scope": true,
+       "evo": {
+        "trigger": "level-up",
+        "min_level": 53,
+        "item": null,
+        "held_item": null,
+        "time_of_day": "",
+        "min_happiness": null,
+        "known_move": null,
+        "location": null,
+        "trade_species": null
+       },
+       "evolves_to": [],
+       "evo_full": {
+        "trigger": "level-up",
+        "min_level": 53,
+        "item": null,
+        "held_item": null,
+        "time_of_day": "",
+        "min_happiness": null,
+        "min_affection": null,
+        "min_beauty": null,
+        "known_move": null,
+        "known_move_type": null,
+        "location": null,
+        "region": null,
+        "gender": null,
+        "relative_physical_stats": null,
+        "min_steps": null,
+        "min_damage_taken": null,
+        "needs_overworld_rain": false,
+        "turn_upside_down": false,
+        "party_species": null,
+        "party_type": null,
+        "trade_species": null,
+        "near_special_rock": false,
+        "used_move": null,
+        "min_move_count": null,
+        "version_group": "sun-moon",
+        "item_zh": null,
+        "held_item_zh": null,
+        "known_move_zh": null,
+        "used_move_zh": null,
+        "known_move_type_zh": null,
+        "party_type_zh": null,
+        "location_zh": null,
+        "party_species_zh": null,
+        "trade_species_zh": null
+       },
+       "evo_zh": "Lv.53",
+       "evo_short": "Lv.53",
+       "evo_alt": [],
+       "evo_alt_n": 0
+      }
+     ],
+     "evo_full": {
+      "trigger": "level-up",
+      "min_level": 43,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "min_affection": null,
+      "min_beauty": null,
+      "known_move": null,
+      "known_move_type": null,
+      "location": null,
+      "region": null,
+      "gender": null,
+      "relative_physical_stats": null,
+      "min_steps": null,
+      "min_damage_taken": null,
+      "needs_overworld_rain": false,
+      "turn_upside_down": false,
+      "party_species": null,
+      "party_type": null,
+      "trade_species": null,
+      "near_special_rock": false,
+      "used_move": null,
+      "min_move_count": null,
+      "version_group": "sun-moon",
+      "item_zh": null,
+      "held_item_zh": null,
+      "known_move_zh": null,
+      "used_move_zh": null,
+      "known_move_type_zh": null,
+      "party_type_zh": null,
+      "location_zh": null,
+      "party_species_zh": null,
+      "trade_species_zh": null
+     },
+     "evo_zh": "Lv.43",
+     "evo_short": "Lv.43",
+     "evo_alt": [],
+     "evo_alt_n": 0
+    }
+   ]
+  }
+ },
+ "flavor_zh": [
+  "容易消逝的气体状身体。一边收集大气的尘埃，一边慢慢地成长着。",
+  "在遥远的过去被称呼为星之子。据说是其他世界的宝可梦，但具体情况不详。",
+  "那不可靠的气体状身体只要稍微有点风就会被吹走，但却总是完全不在意的样子。",
+  "是否是这个世界的宝可梦尚且是个谜。在遇到危机的时候会使用空间跳跃，隐身去安全的地方。",
+  "来自其他的宇宙。气体构成的身体十分轻盈，连微风都能把它吹走。",
+  "没有警戒心且好奇心强，所以经常会遇到麻烦。危急时会用瞬间移动来逃跑。"
+ ],
+ "sprite_src": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/789.png",
+ "sprite": "/assets/img/dex/0789.png",
+ "source": "pokeapi.co"
+}

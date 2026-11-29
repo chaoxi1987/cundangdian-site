@@ -1,0 +1,22 @@
+{
+ "source": "https://pokeapi.co/api/v2",
+ "fetched_at": "2026-11-11T19:27:25+0800",
+ "range": "722-1025",
+ "count": 1025,
+ "bytes": 20243859,
+ "ref": {
+  "types": 18,
+  "stats": 8,
+  "abilities": 284,
+  "moves": 797
+ },
+ "missing": {
+  "effect_zh": 191,
+  "flavor_zh": 127
+ },
+ "notes": [
+  "招式 / 特性的效果说明 PokéAPI 无中文，effect_zh 为 null，effect_en 保留原文。",
+  "精灵图为 96x96 像素（sprites/pokemon/{id}.png），已下载到 src/img/dex/。",
+  "进化链里 in_scope=false 的表示不在本次抓取范围，页面显示「未收录」。"
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "id": 412,
+ "name_en": "burmy",
+ "name_zh": "结草儿",
+ "name_ja": "ミノムッチ",
+ "genus_zh": "蓑衣虫宝可梦",
+ "gen": 4,
+ "is_legendary": false,
+ "is_mythical": false,
+ "color": "green",
+ "habitat": null,
+ "height_dm": 2,
+ "weight_hg": 34,
+ "base_exp": 45,
+ "capture_rate": 120,
+ "gender_rate": 4,
+ "growth_rate": "medium",
+ "types": [
+  {
+   "en": "bug",
+   "zh": "虫",
+   "slot": 1
+  }
+ ],
+ "stats": [
+  {
+   "en": "hp",
+   "zh": "HP",
+   "base": 40,
+   "effort": 0
+  },
+  {
+   "en": "attack",
+   "zh": "攻击",
+   "base": 29,
+   "effort": 0
+  },
+  {
+   "en": "defense",
+   "zh": "防御",
+   "base": 45,
+   "effort": 0
+  },
+  {
+   "en": "special-attack",
+   "zh": "特攻",
+   "base": 29,
+   "effort": 0
+  },
+  {
+   "en": "special-defense",
+   "zh": "特防",
+   "base": 45,
+   "effort": 1
+  },
+  {
+   "en": "speed",
+   "zh": "速度",
+   "base": 36,
+   "effort": 0
+  }
+ ],
+ "stats_total": 224,
+ "abilities": [
+  {
+   "en": "shed-skin",
+   "zh": "蜕皮",
+   "hidden": false,
+   "slot": 1,
+   "effect_en": "Has a 33% chance of curing any major status ailment after each turn.",
+   "effect_zh": null
+  },
+  {
+   "en": "overcoat",
+   "zh": "防尘",
+   "hidden": true,
+   "slot": 3,
+   "effect_en": "Protects against damage from weather.",
+   "effect_zh": null
+  }
+ ],
+ "moves": [
+  {
+   "en": "protect",
+   "zh": "守住",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 10,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "struggle-bug",
+   "zh": "虫之抵抗",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "special",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "tackle",
+   "zh": "撞击",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 35,
+   "method": "level-up",
+   "level": 10
+  },
+  {
+   "en": "bug-bite",
+   "zh": "虫咬",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "level-up",
+   "level": 15
+  },
+  {
+   "en": "hidden-power",
+   "zh": "觉醒力量",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "special",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "level-up",
+   "level": 20
+  },
+  {
+   "en": "string-shot",
+   "zh": "吐丝",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "status",
+   "power": null,
+   "accuracy": 95,
+   "pp": 40,
+   "method": "level-up",
+   "level": 20
+  },
+  {
+   "en": "electroweb",
+   "zh": "电网",
+   "type": "electric",
+   "type_zh": "电",
+   "class": "special",
+   "power": 55,
+   "accuracy": 95,
+   "pp": 15,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "snore",
+   "zh": "打鼾",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "special",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "tutor",
+   "level": 0
+  }
+ ],
+ "evolution": {
+  "id": 213,
+  "tree": {
+   "id": 412,
+   "en": "burmy",
+   "zh": "结草儿",
+   "in_scope": true,
+   "evo": null,
+   "evolves_to": [
+    {
+     "id": 413,
+     "en": "wormadam",
+     "zh": "结草贵妇",
+     "in_scope": true,
+     "evo": {
+      "trigger": "level-up",
+      "min_level": 20,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "known_move": null,
+      "location": null,
+      "trade_species": null
+     },
+     "evolves_to": [],
+     "evo_full": {
+      "trigger": "level-up",
+      "min_level": 20,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "min_affection": null,
+      "min_beauty": null,
+      "known_move": null,
+      "known_move_type": null,
+      "location": null,
+      "region": null,
+      "gender": 1,
+      "relative_physical_stats": null,
+      "min_steps": null,
+      "min_damage_taken": null,
+      "needs_overworld_rain": false,
+      "turn_upside_down": false,
+      "party_species": null,
+      "party_type": null,
+      "trade_species": null,
+      "near_special_rock": false,
+      "used_move": null,
+      "min_move_count": null,
+      "version_group": "diamond-pearl",
+      "item_zh": null,
+      "held_item_zh": null,
+      "known_move_zh": null,
+      "used_move_zh": null,
+      "known_move_type_zh": null,
+      "party_type_zh": null,
+      "location_zh": null,
+      "party_species_zh": null,
+      "trade_species_zh": null
+     },
+     "evo_zh": "Lv.20，雌性",
+     "evo_short": "Lv.20",
+     "evo_alt": [],
+     "evo_alt_n": 0
+    },
+    {
+     "id": 414,
+     "en": "mothim",
+     "zh": "绅士蛾",
+     "in_scope": true,
+     "evo": {
+      "trigger": "level-up",
+      "min_level": 20,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "known_move": null,
+      "location": null,
+      "trade_species": null
+     },
+     "evolves_to": [],
+     "evo_full": {
+      "trigger": "level-up",
+      "min_level": 20,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "min_affection": null,
+      "min_beauty": null,
+      "known_move": null,
+      "known_move_type": null,
+      "location": null,
+      "region": null,
+      "gender": 2,
+      "relative_physical_stats": null,
+      "min_steps": null,
+      "min_damage_taken": null,
+      "needs_overworld_rain": false,
+      "turn_upside_down": false,
+      "party_species": null,
+      "party_type": null,
+      "trade_species": null,
+      "near_special_rock": false,
+      "used_move": null,
+      "min_move_count": null,
+      "version_group": "diamond-pearl",
+      "item_zh": null,
+      "held_item_zh": null,
+      "known_move_zh": null,
+      "used_move_zh": null,
+      "known_move_type_zh": null,
+      "party_type_zh": null,
+      "location_zh": null,
+      "party_species_zh": null,
+      "trade_species_zh": null
+     },
+     "evo_zh": "Lv.20，雄性",
+     "evo_short": "Lv.20",
+     "evo_alt": [],
+     "evo_alt_n": 0
+    }
+   ]
+  }
+ },
+ "flavor_zh": [
+  "为了抵御寒冷的秋风，会用小树枝和落叶当材料，做成蓑衣裹在身上。",
+  "如果蓑衣在战斗中坏掉了，就会用附近的材料立刻重新做一件蓑衣。",
+  "就算是生长在找不到包裹身体的材料的地方，也会不知不觉地缠上蓑衣。",
+  "身体被蓑衣包着能忍耐寒冷季节，炎热的季节蓑衣也会较薄。",
+  "蓑衣只要稍有缺损，就会立即用身边的材料加以修补。蓑衣内的身体十分细瘦且畏惧寒冷。（草木蓑衣）将吐出的丝揉合泥沙制成蓑衣。泥沙所制的蓑衣不耐风雨，因此它会躲藏在洞穴等处。（砂土蓑衣）当身边找不到适合的材料时，会用尘土草芥等垃圾来做蓑衣。裹起来的感觉似乎意外地还不坏。（垃圾蓑衣）"
+ ],
+ "sprite_src": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/412.png",
+ "sprite": "/assets/img/dex/0412.png",
+ "source": "pokeapi.co",
+ "flavor_src": "pokemon-dataset-zh(MIT) / 神奇宝贝百科"
+}

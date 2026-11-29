@@ -1,0 +1,119 @@
+{
+ "id": 132,
+ "name_en": "ditto",
+ "name_zh": "百变怪",
+ "name_ja": "メタモン",
+ "genus_zh": "变身宝可梦",
+ "gen": 1,
+ "is_legendary": false,
+ "is_mythical": false,
+ "color": "purple",
+ "habitat": "urban",
+ "height_dm": 3,
+ "weight_hg": 40,
+ "base_exp": 101,
+ "capture_rate": 35,
+ "gender_rate": -1,
+ "growth_rate": "medium",
+ "types": [
+  {
+   "en": "normal",
+   "zh": "一般",
+   "slot": 1
+  }
+ ],
+ "stats": [
+  {
+   "en": "hp",
+   "zh": "HP",
+   "base": 48,
+   "effort": 1
+  },
+  {
+   "en": "attack",
+   "zh": "攻击",
+   "base": 48,
+   "effort": 0
+  },
+  {
+   "en": "defense",
+   "zh": "防御",
+   "base": 48,
+   "effort": 0
+  },
+  {
+   "en": "special-attack",
+   "zh": "特攻",
+   "base": 48,
+   "effort": 0
+  },
+  {
+   "en": "special-defense",
+   "zh": "特防",
+   "base": 48,
+   "effort": 0
+  },
+  {
+   "en": "speed",
+   "zh": "速度",
+   "base": 48,
+   "effort": 0
+  }
+ ],
+ "stats_total": 288,
+ "abilities": [
+  {
+   "en": "limber",
+   "zh": "柔软",
+   "hidden": false,
+   "slot": 1,
+   "effect_en": "Prevents paralysis.",
+   "effect_zh": null
+  },
+  {
+   "en": "imposter",
+   "zh": "变身者",
+   "hidden": true,
+   "slot": 3,
+   "effect_en": "Transforms upon entering battle.",
+   "effect_zh": null
+  }
+ ],
+ "moves": [
+  {
+   "en": "transform",
+   "zh": "变身",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 10,
+   "method": "level-up",
+   "level": 1
+  }
+ ],
+ "evolution": {
+  "id": 66,
+  "tree": {
+   "id": 132,
+   "en": "ditto",
+   "zh": "百变怪",
+   "in_scope": true,
+   "evo": null,
+   "evolves_to": []
+  }
+ },
+ "flavor_zh": [
+  "通过重组细胞让自己样子变得和眼前的对手一模一样。相似度依个体而有所不同。",
+  "因其惊人的变身能力，无论与谁都能成为伙伴。但是百变怪同类间关系恶劣。",
+  "可以变身成任何东西，但好像每只百变怪都有着自己擅长和不擅长变形的东西。",
+  "会变身成它看到的东西。但对于不在眼前的东西，它只能靠记忆来变身，所以有时也会失败。",
+  "看到敌人的一瞬间身体便如同要融化一般开始转变，几乎能变身成和对方完全相同的样子。",
+  "能够通过重组全身的细胞，变得与看到的东西一模一样，然而一旦放松就会变回原形。",
+  "当两只百变怪相遇的时候，为了能变成和对方相同的样子，它们动起来会比平常更加剧烈。"
+ ],
+ "sprite_src": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/132.png",
+ "sprite": "/assets/img/dex/0132.png",
+ "source": "pokeapi.co"
+}

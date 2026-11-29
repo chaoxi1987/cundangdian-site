@@ -1,0 +1,519 @@
+<main class="page-wrap page-wrap--wide" id="main" tabindex="-1">
+  <header class="page-hero">
+    <nav class="crumb ui" aria-label="位置导航">
+      <a href="{{ROOT}}index.html">首页</a> <span aria-hidden="true">›</span>
+      <a href="{{ROOT}}tools/index.html">站内工具</a>{{DEX_CRUMB}}
+    </nav>
+    <div class="dex-hero">
+      <div class="dex-hero__main">
+        <h1 class="page-hero__title">宝可梦图鉴</h1>
+        <p class="page-hero__intro">{{DEX_REGION}}地区 {{DEX_COUNT}} 只，按全国编号排。点一只进去看图、属性、种族值、特性、进化和招式。</p>
+      </div>
+      <div class="dex-hero__side">
+        <span class="dex-hero__range">No.{{DEX_RANGE}}</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="pdex">
+{{PDEX_TOP}}
+    <div class="pdex__body">
+      <div class="pdex__bezel">
+        <span class="pdex__dots" aria-hidden="true"><i></i><i></i></span>
+        <span class="pdex__speaker" aria-hidden="true"><i></i><i></i><i></i></span>
+
+        <div class="pdex__screen">
+          <div class="dex-gens" aria-label="选世代">
+{{DEX_GENS}}
+          </div>
+
+          <div class="dex-bar">
+            <span class="dex-bar__label ui">搜索</span>
+            <input class="dex-search" id="dex-q" type="search" placeholder="名字、英文名或编号 · 搜全代" autocomplete="off" aria-label="搜索全部九代宝可梦">
+            <span class="dex-bar__count ui" id="dex-count">{{DEX_COUNT}} 只</span>
+          </div>
+
+          <div class="dex-filter" id="dex-filter" role="group" aria-label="按属性筛选">
+            <button type="button" data-type="" aria-pressed="true">全部</button>
+{{DEX_FILTER_BTNS}}
+          </div>
+
+          <div class="dex-local" id="dex-local" hidden>
+            <div class="dex-local__views" role="group" aria-label="图鉴清单范围">
+              <button type="button" data-dex-view="all" aria-pressed="true">全部</button>
+              <button type="button" data-dex-view="fav" aria-pressed="false">收藏</button>
+              <button type="button" data-dex-view="recent" aria-pressed="false">最近浏览</button>
+            </div>
+            <p class="dex-local__meta" id="dex-local-meta" role="status" aria-live="polite"></p>
+            <button class="dex-local__clear" type="button" data-dex-clear hidden>清空</button>
+          </div>
+
+          <ul class="dex-grid" id="dex-grid" aria-label="本世代宝可梦">
+{{DEX_CELLS}}
+          </ul>
+
+          <ul class="dex-grid" id="dex-global-grid" aria-label="全代宝可梦搜索结果" hidden></ul>
+
+          <p class="dex-empty" id="dex-empty" hidden>没有符合条件的宝可梦。</p>
+
+          <nav class="dex-pager" id="dex-pager" aria-label="分页" hidden></nav>
+        </div>
+      </div>
+{{PDEX_PAD}}
+    </div>
+  </div>
+
+</main>
+
+<script>
+(function () {
+  var staticGrid = document.getElementById('dex-grid');
+  var globalGrid = document.getElementById('dex-global-grid');
+  if (!staticGrid || !globalGrid) return;
+
+  /* 本代清单始终是静态 HTML；关键词 / 属性激活时切到按需加载的全代索引。
+     两个网格分开，关掉脚本或请求失败时都不会把本代内容误当成全代结果。 */
+  var staticCells = [].slice.call(staticGrid.querySelectorAll('li'));
+  var globalCells = [];
+  var allRows = null;
+  var loadPromise = null;
+  var loading = false;
+  var loadError = false;
+  var grid = staticGrid;
+  var cells = staticCells;
+  var q = document.getElementById('dex-q');
+  var btns = [].slice.call(document.getElementById('dex-filter').querySelectorAll('button'));
+  var cnt = document.getElementById('dex-count');
+  var empty = document.getElementById('dex-empty');
+  var pager = document.getElementById('dex-pager');
+  var padPrev = document.querySelector('[data-dex-page="prev"]');
+  var padNext = document.querySelector('[data-dex-page="next"]');
+  var padHome = document.querySelector('[data-dex-home]');
+  var TYPE_ZH = {{DEX_TYPE_ZH_JSON}};
+  var ROOT = '{{ROOT}}';
+  var INDEX_URL = ROOT + 'assets/data/dex-search.json?v={{DEX_INDEX_VERSION}}';
+  var type = '';
+  var view = 'all';
+  var viewBtns = [].slice.call(document.querySelectorAll('[data-dex-view]'));
+  var localBox = document.getElementById('dex-local');
+  var localMeta = document.getElementById('dex-local-meta');
+  var localClear = document.querySelector('[data-dex-clear]');
+  var page = 1;
+  var list = cells;
+  var pages = 1;
+
+  /* 翻到后面只显示半页时，机身高度不能跟着缩。列数或筛选结果变化才重新量。 */
+  var minH = 0;
+  var lastCols = 0;
+  var colsCache = 0;
+  var lastFitKey = '';
+
+  function pad3(n) { return String(n).padStart(3, '0'); }
+  function pad4(n) { return String(n).padStart(4, '0'); }
+
+  function colCount() {
+    var tpl = window.getComputedStyle(grid).gridTemplateColumns;
+    var n = tpl && tpl !== 'none' ? tpl.trim().split(/\s+/).length : 0;
+    if (n) colsCache = n;
+    return colsCache || 9;
+  }
+
+  function perPage() {
+    var c = colCount();
+    return c * (c <= 4 ? 6 : 3);
+  }
+
+  function needsGlobal() {
+    return view !== 'all' || !!type || !!(q.value || '').trim();
+  }
+
+  function paintLocal() {
+    var api = window.DexLocal;
+    if (!api) return;
+    var favCount = api.state().fav.length;
+    var recentCount = api.state().recent.length;
+    localMeta.textContent = api.message || ('收藏 ' + favCount + ' 只 · 最近浏览 ' + recentCount + ' 只，只存在本机浏览器。');
+    viewBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-dex-view') === view));
+      var key = b.getAttribute('data-dex-view');
+      var n = key === 'fav' ? favCount : (key === 'recent' ? recentCount : 0);
+      b.textContent = key === 'fav' ? '收藏 ' + n : (key === 'recent' ? '最近浏览 ' + n : '全部');
+    });
+    localClear.hidden = (view === 'fav' ? favCount : recentCount) === 0;
+    localClear.textContent = view === 'fav' ? '清空收藏' : '清空最近浏览';
+    localClear.dataset.dexClear = view;
+  }
+
+  function setActiveGrid() {
+    var global = needsGlobal();
+    grid = global ? globalGrid : staticGrid;
+    cells = global ? globalCells : staticCells;
+    staticGrid.hidden = global;
+    globalGrid.hidden = !global;
+  }
+
+  function syncFilterButtons() {
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', (b.getAttribute('data-type') || '') === type ? 'true' : 'false');
+    });
+  }
+
+  function writeUrl(method) {
+    var u = new URL(window.location.href);
+    var kw = (q.value || '').trim();
+    if (kw) u.searchParams.set('q', kw);
+    else u.searchParams.delete('q');
+    if (type) u.searchParams.set('type', type);
+    else u.searchParams.delete('type');
+    if (view !== 'all') u.searchParams.set('view', view);
+    else u.searchParams.delete('view');
+    if (page > 1) u.searchParams.set('page', String(page));
+    else u.searchParams.delete('page');
+    try {
+      window.history[method]({ dex: true }, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* file:// 等环境可能不允许 History API，筛选本身仍可用 */ }
+  }
+
+  function readUrl() {
+    var params = new URLSearchParams(window.location.search);
+    q.value = params.get('q') || '';
+    var wantedType = params.get('type') || '';
+    type = Object.prototype.hasOwnProperty.call(TYPE_ZH, wantedType) ? wantedType : '';
+    var wantedView = params.get('view') || 'all';
+    view = wantedView === 'fav' || wantedView === 'recent' ? wantedView : 'all';
+    var wantedPage = parseInt(params.get('page'), 10);
+    page = wantedPage > 0 ? wantedPage : 1;
+    syncFilterButtons();
+    paintLocal();
+  }
+
+  function typeTag(en) {
+    var span = document.createElement('span');
+    span.className = 'dex-type';
+    span.setAttribute('data-t', en);
+    span.textContent = TYPE_ZH[en] || en;
+    return span;
+  }
+
+  function globalCell(row) {
+    var no = pad3(row.i);
+    var kw = [row.n, row.e, no, String(row.i)].join(' ').toLowerCase();
+    var li = document.createElement('li');
+    li.setAttribute('data-name', kw);
+    li.setAttribute('data-label', row.n);
+    li.setAttribute('data-en', row.e);
+    li.setAttribute('data-id', String(row.i));
+    li.setAttribute('data-types', row.t.join(','));
+    li.setAttribute('data-gen', String(row.g));
+
+    var a = document.createElement('a');
+    a.className = 'dex-cell';
+    a.href = ROOT + row.u;
+
+    var num = document.createElement('span');
+    num.className = 'dex-cell__no';
+    num.textContent = 'No.' + no;
+
+    var img = document.createElement('img');
+    img.className = 'dex-cell__img';
+    img.src = ROOT + 'assets/img/dex/' + pad4(row.i) + '.png';
+    img.width = 72;
+    img.height = 72;
+    img.alt = '';
+    img.loading = 'lazy';
+
+    var name = document.createElement('span');
+    name.className = 'dex-cell__name';
+    name.textContent = row.n;
+
+    var types = document.createElement('span');
+    types.className = 'dex-cell__types';
+    row.t.forEach(function (en) { types.appendChild(typeTag(en)); });
+
+    a.appendChild(num);
+    a.appendChild(img);
+    a.appendChild(name);
+    a.appendChild(types);
+    li.appendChild(a);
+    var fav = document.createElement('button');
+    fav.type = 'button';
+    fav.className = 'dex-fav';
+    fav.setAttribute('data-dex-fav', String(row.i));
+    fav.setAttribute('aria-label', '收藏 ' + row.n);
+    fav.setAttribute('aria-pressed', 'false');
+    fav.textContent = '☆';
+    fav.title = '收藏 ' + row.n;
+    li.appendChild(fav);
+    return li;
+  }
+
+  function validRows(rows) {
+    return Array.isArray(rows) && rows.length > 0 && rows.every(function (row) {
+      return row && Number.isInteger(row.i) && typeof row.n === 'string' &&
+        typeof row.e === 'string' && Number.isInteger(row.g) &&
+        Array.isArray(row.t) && row.t.every(function (t) { return typeof t === 'string'; }) &&
+        typeof row.u === 'string' && /^dex\/(?:gen\d\/)?\d{3,4}\/$/.test(row.u);
+    });
+  }
+
+  function loadGlobal() {
+    if (allRows) return Promise.resolve();
+    if (loadPromise) return loadPromise;
+    if (typeof window.fetch !== 'function') {
+      loadError = true;
+      render();
+      return Promise.resolve();
+    }
+    loading = true;
+    loadError = false;
+    render();
+    globalGrid.setAttribute('aria-busy', 'true');
+    loadPromise = window.fetch(INDEX_URL, { credentials: 'same-origin' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (rows) {
+        if (!validRows(rows)) throw new Error('索引结构不正确');
+        allRows = rows.slice().sort(function (a, b) { return a.i - b.i; });
+        allRows.forEach(function (row) {
+          row.searchText = [row.n, row.e, pad3(row.i), String(row.i)].join(' ').toLowerCase();
+        });
+        /* 1025 条只留在内存里参与筛选；DOM 仅创建当前页，避免首次搜索长任务。 */
+        globalCells = [];
+        globalGrid.replaceChildren();
+      })
+      .catch(function () {
+        loadError = true;
+      })
+      .then(function () {
+        loading = false;
+        loadPromise = null;
+        globalGrid.removeAttribute('aria-busy');
+        render();
+      });
+    return loadPromise;
+  }
+
+  function scheduleRender() {
+    if (needsGlobal() && !allRows && !loadError) loadGlobal();
+    else render();
+  }
+
+  function fitGrid(shown, force) {
+    var c = colCount();
+    if (!force && minH && c === lastCols) { grid.style.minHeight = minH + 'px'; return; }
+    if (!shown.length) return;
+
+    grid.style.minHeight = '';
+    var h = Math.round(grid.getBoundingClientRect().height);
+    minH = Math.max(minH, h);
+    lastCols = c;
+    grid.style.minHeight = minH + 'px';
+  }
+
+  function render() {
+    setActiveGrid();
+    var global = needsGlobal();
+
+    if (global && !allRows) {
+      list = [];
+      cnt.textContent = loadError ? '搜索未载入' : '载入中…';
+      empty.textContent = loadError
+        ? '全代搜索暂时无法加载，请刷新重试。'
+        : '正在载入全代图鉴…';
+      empty.hidden = false;
+      pager.hidden = true;
+      pager.innerHTML = '';
+      if (padPrev) padPrev.disabled = true;
+      if (padNext) padNext.disabled = true;
+      if (minH) grid.style.minHeight = minH + 'px';
+      if (loading) grid.setAttribute('aria-busy', 'true');
+      else grid.removeAttribute('aria-busy');
+      return;
+    }
+
+    grid.removeAttribute('aria-busy');
+    var per = perPage();
+    var kw = (q.value || '').trim().toLowerCase();
+    var beforePage = page;
+    var shown;
+
+    if (global) {
+      var localIds = null;
+      if (view !== 'all') {
+        localIds = window.DexLocal
+          ? new Set(window.DexLocal.state()[view].map(function (row) { return row.i; }))
+          : new Set();
+      }
+      list = allRows.filter(function (row) {
+        var okView = !localIds || localIds.has(row.i);
+        var okT = !type || row.t.indexOf(type) >= 0;
+        var okK = !kw || row.searchText.indexOf(kw) >= 0;
+        return okView && okT && okK;
+      });
+    } else {
+      list = cells.filter(function (el) {
+        var okT = !type || (el.getAttribute('data-types') || '').split(',').indexOf(type) >= 0;
+        var name = el.getAttribute('data-name') || '';
+        var okK = !kw || name.indexOf(kw) >= 0;
+        return okT && okK;
+      });
+    }
+
+    if (view === 'recent' && window.DexLocal) {
+      var ranks = new Map(window.DexLocal.state().recent.map(function (row, i) { return [row.i, i]; }));
+      list.sort(function (a, b) { return ranks.get(a.i) - ranks.get(b.i); });
+    }
+    pages = Math.max(1, Math.ceil(list.length / per));
+    if (page > pages) page = pages;
+    if (page !== beforePage) writeUrl('replaceState');
+
+    if (global) {
+      globalCells = list.slice((page - 1) * per, page * per).map(globalCell);
+      var frag = document.createDocumentFragment();
+      globalCells.forEach(function (el) { frag.appendChild(el); });
+      globalGrid.replaceChildren(frag);
+      if (window.DexLocal) window.DexLocal.paint(globalGrid);
+      cells = globalCells;
+      shown = globalCells;
+    } else {
+      cells.forEach(function (el) { el.hidden = true; });
+      shown = list.slice((page - 1) * per, page * per);
+      shown.forEach(function (el) { el.hidden = false; });
+    }
+
+    var prefix = view === 'fav' ? '收藏 ' : (view === 'recent' ? '最近 ' : (global ? '全代 ' : ''));
+    cnt.textContent = prefix + list.length + ' 只';
+    empty.textContent = view === 'fav' ? '还没有收藏。点卡片右上角的星标即可收藏。'
+      : (view === 'recent' ? '还没有最近浏览记录，打开任意宝可梦详情页后会记在这里。' : '没有符合条件的宝可梦。');
+    empty.hidden = list.length > 0;
+    pager.hidden = pages <= 1;
+
+    if (!pager.hidden) {
+      var html = '<button type="button" data-p="prev"' + (page <= 1 ? ' disabled' : '') + '>‹ 上一页</button>';
+      for (var i = 1; i <= pages; i++) {
+        html += '<button type="button" data-p="' + i + '"' +
+          (i === page ? ' aria-current="page"' : '') + '>' + i + '</button>';
+      }
+      html += '<button type="button" data-p="next"' + (page >= pages ? ' disabled' : '') + '>下一页 ›</button>' +
+        '<span class="dex-pager__info">第 ' + page + ' / ' + pages + ' 页</span>';
+      pager.innerHTML = html;
+    } else {
+      pager.innerHTML = '';
+    }
+
+    if (padPrev) padPrev.disabled = page <= 1;
+    if (padNext) padNext.disabled = page >= pages;
+
+    var fitKey = (global ? 'global' : 'local') + '|' + view + '|' + kw + '|' + type + '|' + list.length;
+    if (fitKey !== lastFitKey) { minH = 0; lastFitKey = fitKey; }
+    fitGrid(shown, false);
+  }
+
+  function backToTop() {
+    var bezel = document.querySelector('.pdex__bezel');
+    if (bezel && bezel.getBoundingClientRect().top < 0) bezel.scrollIntoView();
+  }
+
+  function go(delta) {
+    var next = page + delta;
+    if (next < 1 || next > pages) return;
+    page = next;
+    render();
+    writeUrl('pushState');
+    backToTop();
+  }
+
+  viewBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      view = b.getAttribute('data-dex-view') || 'all';
+      page = 1;
+      paintLocal();
+      writeUrl('pushState');
+      scheduleRender();
+    });
+  });
+
+  if (localClear) {
+    localClear.addEventListener('click', function () {
+      if (window.DexLocal && view !== 'all') {
+        window.DexLocal.clear(view);
+        page = 1;
+        scheduleRender();
+      }
+    });
+  }
+
+  window.addEventListener('dex-local-change', function () {
+    paintLocal();
+    if (window.DexLocal) window.DexLocal.paint(document);
+    scheduleRender();
+  });
+
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      type = b.getAttribute('data-type') || '';
+      page = 1;
+      syncFilterButtons();
+      writeUrl('pushState');
+      scheduleRender();
+    });
+  });
+
+  q.addEventListener('input', function () {
+    page = 1;
+    writeUrl('replaceState');
+    scheduleRender();
+  });
+
+  pager.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    var p = b.getAttribute('data-p');
+    if (p === 'prev') go(-1);
+    else if (p === 'next') go(1);
+    else {
+      page = Number(p);
+      render();
+      writeUrl('pushState');
+      backToTop();
+    }
+  });
+
+  if (padPrev) padPrev.addEventListener('click', function () { go(-1); });
+  if (padNext) padNext.addEventListener('click', function () { go(1); });
+
+  if (padHome) {
+    padHome.addEventListener('click', function (e) {
+      e.preventDefault();
+      q.value = '';
+      type = '';
+      view = 'all';
+      page = 1;
+      syncFilterButtons();
+      paintLocal();
+      writeUrl('pushState');
+      render();
+      backToTop();
+    });
+  }
+
+  window.addEventListener('popstate', function () {
+    readUrl();
+    scheduleRender();
+  });
+
+  var rz;
+  window.addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () { minH = 0; render(); }, 150);
+  });
+
+  readUrl();
+  scheduleRender();
+  if (window.location.hash === '#dex-q') {
+    setTimeout(function () { q.focus(); }, 0);
+  }
+})();
+</script>

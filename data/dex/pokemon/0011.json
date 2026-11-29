@@ -1,0 +1,277 @@
+{
+ "id": 11,
+ "name_en": "metapod",
+ "name_zh": "铁甲蛹",
+ "name_ja": "トランセル",
+ "genus_zh": "蛹宝可梦",
+ "gen": 1,
+ "is_legendary": false,
+ "is_mythical": false,
+ "color": "green",
+ "habitat": "forest",
+ "height_dm": 7,
+ "weight_hg": 99,
+ "base_exp": 72,
+ "capture_rate": 120,
+ "gender_rate": 4,
+ "growth_rate": "medium",
+ "types": [
+  {
+   "en": "bug",
+   "zh": "虫",
+   "slot": 1
+  }
+ ],
+ "stats": [
+  {
+   "en": "hp",
+   "zh": "HP",
+   "base": 50,
+   "effort": 0
+  },
+  {
+   "en": "attack",
+   "zh": "攻击",
+   "base": 20,
+   "effort": 0
+  },
+  {
+   "en": "defense",
+   "zh": "防御",
+   "base": 55,
+   "effort": 2
+  },
+  {
+   "en": "special-attack",
+   "zh": "特攻",
+   "base": 25,
+   "effort": 0
+  },
+  {
+   "en": "special-defense",
+   "zh": "特防",
+   "base": 25,
+   "effort": 0
+  },
+  {
+   "en": "speed",
+   "zh": "速度",
+   "base": 30,
+   "effort": 0
+  }
+ ],
+ "stats_total": 205,
+ "abilities": [
+  {
+   "en": "shed-skin",
+   "zh": "蜕皮",
+   "hidden": false,
+   "slot": 1,
+   "effect_en": "Has a 33% chance of curing any major status ailment after each turn.",
+   "effect_zh": null
+  }
+ ],
+ "moves": [
+  {
+   "en": "harden",
+   "zh": "变硬",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 30,
+   "method": "level-up",
+   "level": 0
+  },
+  {
+   "en": "bug-bite",
+   "zh": "虫咬",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "electroweb",
+   "zh": "电网",
+   "type": "electric",
+   "type_zh": "电",
+   "class": "special",
+   "power": 55,
+   "accuracy": 95,
+   "pp": 15,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "iron-defense",
+   "zh": "铁壁",
+   "type": "steel",
+   "type_zh": "钢",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 15,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "string-shot",
+   "zh": "吐丝",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "status",
+   "power": null,
+   "accuracy": 95,
+   "pp": 40,
+   "method": "tutor",
+   "level": 0
+  }
+ ],
+ "evolution": {
+  "id": 4,
+  "tree": {
+   "id": 10,
+   "en": "caterpie",
+   "zh": "绿毛虫",
+   "in_scope": true,
+   "evo": null,
+   "evolves_to": [
+    {
+     "id": 11,
+     "en": "metapod",
+     "zh": "铁甲蛹",
+     "in_scope": true,
+     "evo": {
+      "trigger": "level-up",
+      "min_level": 7,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "known_move": null,
+      "location": null,
+      "trade_species": null
+     },
+     "evolves_to": [
+      {
+       "id": 12,
+       "en": "butterfree",
+       "zh": "巴大蝶",
+       "in_scope": true,
+       "evo": {
+        "trigger": "level-up",
+        "min_level": 10,
+        "item": null,
+        "held_item": null,
+        "time_of_day": "",
+        "min_happiness": null,
+        "known_move": null,
+        "location": null,
+        "trade_species": null
+       },
+       "evolves_to": [],
+       "evo_full": {
+        "trigger": "level-up",
+        "min_level": 10,
+        "item": null,
+        "held_item": null,
+        "time_of_day": "",
+        "min_happiness": null,
+        "min_affection": null,
+        "min_beauty": null,
+        "known_move": null,
+        "known_move_type": null,
+        "location": null,
+        "region": null,
+        "gender": null,
+        "relative_physical_stats": null,
+        "min_steps": null,
+        "min_damage_taken": null,
+        "needs_overworld_rain": false,
+        "turn_upside_down": false,
+        "party_species": null,
+        "party_type": null,
+        "trade_species": null,
+        "near_special_rock": false,
+        "used_move": null,
+        "min_move_count": null,
+        "version_group": "red-blue",
+        "item_zh": null,
+        "held_item_zh": null,
+        "known_move_zh": null,
+        "used_move_zh": null,
+        "known_move_type_zh": null,
+        "party_type_zh": null,
+        "location_zh": null,
+        "party_species_zh": null,
+        "trade_species_zh": null
+       },
+       "evo_zh": "Lv.10",
+       "evo_short": "Lv.10",
+       "evo_alt": [],
+       "evo_alt_n": 0
+      }
+     ],
+     "evo_full": {
+      "trigger": "level-up",
+      "min_level": 7,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "min_affection": null,
+      "min_beauty": null,
+      "known_move": null,
+      "known_move_type": null,
+      "location": null,
+      "region": null,
+      "gender": null,
+      "relative_physical_stats": null,
+      "min_steps": null,
+      "min_damage_taken": null,
+      "needs_overworld_rain": false,
+      "turn_upside_down": false,
+      "party_species": null,
+      "party_type": null,
+      "trade_species": null,
+      "near_special_rock": false,
+      "used_move": null,
+      "min_move_count": null,
+      "version_group": "red-blue",
+      "item_zh": null,
+      "held_item_zh": null,
+      "known_move_zh": null,
+      "used_move_zh": null,
+      "known_move_type_zh": null,
+      "party_type_zh": null,
+      "location_zh": null,
+      "party_species_zh": null,
+      "trade_species_zh": null
+     },
+     "evo_zh": "Lv.7",
+     "evo_short": "Lv.7",
+     "evo_alt": [],
+     "evo_alt_n": 0
+    }
+   ]
+  }
+ },
+ "flavor_zh": [
+  "壳中藏着软乎乎的身体。几乎不动是为了防止身体一不留神就露出来。",
+  "虽说坚硬，但还是虫的外壳。因为有时也会破裂，所以禁止用于激烈的战斗。",
+  "壳里面是黏糊糊的液体。为了准备迎接进化，正在不断地更新体内的细胞。",
+  "外壳非常坚硬，即使受到小笃儿的啄击也能安然无恙，但壳里的身体会因晃动而流出来。",
+  "它会让外壳变硬来保护自己。然而在遇到强烈的冲击力时，它的身体还是会被撞出来。",
+  "正处于等待进化的状态。除了变硬之外什么都做不了，只能动也不动以免引来袭击。",
+  "虽然有坚硬的外壳，因为壳里的身体很软，所以无法抵抗强力的攻击。"
+ ],
+ "sprite_src": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/11.png",
+ "sprite": "/assets/img/dex/0011.png",
+ "source": "pokeapi.co"
+}

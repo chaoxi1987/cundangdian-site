@@ -1,0 +1,507 @@
+{
+ "normal": {
+  "id": 1,
+  "zh": "一般",
+  "double_to": [],
+  "half_to": [
+   "rock",
+   "steel"
+  ],
+  "no_to": [
+   "ghost"
+  ],
+  "double_from": [
+   "fighting"
+  ],
+  "half_from": [],
+  "no_from": [
+   "ghost"
+  ]
+ },
+ "fighting": {
+  "id": 2,
+  "zh": "格斗",
+  "double_to": [
+   "normal",
+   "rock",
+   "steel",
+   "ice",
+   "dark"
+  ],
+  "half_to": [
+   "flying",
+   "poison",
+   "bug",
+   "psychic",
+   "fairy"
+  ],
+  "no_to": [
+   "ghost"
+  ],
+  "double_from": [
+   "flying",
+   "psychic",
+   "fairy"
+  ],
+  "half_from": [
+   "rock",
+   "bug",
+   "dark"
+  ],
+  "no_from": []
+ },
+ "flying": {
+  "id": 3,
+  "zh": "飞行",
+  "double_to": [
+   "fighting",
+   "bug",
+   "grass"
+  ],
+  "half_to": [
+   "rock",
+   "steel",
+   "electric"
+  ],
+  "no_to": [],
+  "double_from": [
+   "rock",
+   "electric",
+   "ice"
+  ],
+  "half_from": [
+   "fighting",
+   "bug",
+   "grass"
+  ],
+  "no_from": [
+   "ground"
+  ]
+ },
+ "poison": {
+  "id": 4,
+  "zh": "毒",
+  "double_to": [
+   "grass",
+   "fairy"
+  ],
+  "half_to": [
+   "poison",
+   "ground",
+   "rock",
+   "ghost"
+  ],
+  "no_to": [
+   "steel"
+  ],
+  "double_from": [
+   "ground",
+   "psychic"
+  ],
+  "half_from": [
+   "fighting",
+   "poison",
+   "bug",
+   "grass",
+   "fairy"
+  ],
+  "no_from": []
+ },
+ "ground": {
+  "id": 5,
+  "zh": "地面",
+  "double_to": [
+   "poison",
+   "rock",
+   "steel",
+   "fire",
+   "electric"
+  ],
+  "half_to": [
+   "bug",
+   "grass"
+  ],
+  "no_to": [
+   "flying"
+  ],
+  "double_from": [
+   "water",
+   "grass",
+   "ice"
+  ],
+  "half_from": [
+   "poison",
+   "rock"
+  ],
+  "no_from": [
+   "electric"
+  ]
+ },
+ "rock": {
+  "id": 6,
+  "zh": "岩石",
+  "double_to": [
+   "flying",
+   "bug",
+   "fire",
+   "ice"
+  ],
+  "half_to": [
+   "fighting",
+   "ground",
+   "steel"
+  ],
+  "no_to": [],
+  "double_from": [
+   "fighting",
+   "ground",
+   "steel",
+   "water",
+   "grass"
+  ],
+  "half_from": [
+   "normal",
+   "flying",
+   "poison",
+   "fire"
+  ],
+  "no_from": []
+ },
+ "bug": {
+  "id": 7,
+  "zh": "虫",
+  "double_to": [
+   "grass",
+   "psychic",
+   "dark"
+  ],
+  "half_to": [
+   "fighting",
+   "flying",
+   "poison",
+   "ghost",
+   "steel",
+   "fire",
+   "fairy"
+  ],
+  "no_to": [],
+  "double_from": [
+   "flying",
+   "rock",
+   "fire"
+  ],
+  "half_from": [
+   "fighting",
+   "ground",
+   "grass"
+  ],
+  "no_from": []
+ },
+ "ghost": {
+  "id": 8,
+  "zh": "幽灵",
+  "double_to": [
+   "ghost",
+   "psychic"
+  ],
+  "half_to": [
+   "dark"
+  ],
+  "no_to": [
+   "normal"
+  ],
+  "double_from": [
+   "ghost",
+   "dark"
+  ],
+  "half_from": [
+   "poison",
+   "bug"
+  ],
+  "no_from": [
+   "normal",
+   "fighting"
+  ]
+ },
+ "steel": {
+  "id": 9,
+  "zh": "钢",
+  "double_to": [
+   "rock",
+   "ice",
+   "fairy"
+  ],
+  "half_to": [
+   "steel",
+   "fire",
+   "water",
+   "electric"
+  ],
+  "no_to": [],
+  "double_from": [
+   "fighting",
+   "ground",
+   "fire"
+  ],
+  "half_from": [
+   "normal",
+   "flying",
+   "rock",
+   "bug",
+   "steel",
+   "grass",
+   "psychic",
+   "ice",
+   "dragon",
+   "fairy"
+  ],
+  "no_from": [
+   "poison"
+  ]
+ },
+ "fire": {
+  "id": 10,
+  "zh": "火",
+  "double_to": [
+   "bug",
+   "steel",
+   "grass",
+   "ice"
+  ],
+  "half_to": [
+   "rock",
+   "fire",
+   "water",
+   "dragon"
+  ],
+  "no_to": [],
+  "double_from": [
+   "ground",
+   "rock",
+   "water"
+  ],
+  "half_from": [
+   "bug",
+   "steel",
+   "fire",
+   "grass",
+   "ice",
+   "fairy"
+  ],
+  "no_from": []
+ },
+ "water": {
+  "id": 11,
+  "zh": "水",
+  "double_to": [
+   "ground",
+   "rock",
+   "fire"
+  ],
+  "half_to": [
+   "water",
+   "grass",
+   "dragon"
+  ],
+  "no_to": [],
+  "double_from": [
+   "grass",
+   "electric"
+  ],
+  "half_from": [
+   "steel",
+   "fire",
+   "water",
+   "ice"
+  ],
+  "no_from": []
+ },
+ "grass": {
+  "id": 12,
+  "zh": "草",
+  "double_to": [
+   "ground",
+   "rock",
+   "water"
+  ],
+  "half_to": [
+   "flying",
+   "poison",
+   "bug",
+   "steel",
+   "fire",
+   "grass",
+   "dragon"
+  ],
+  "no_to": [],
+  "double_from": [
+   "flying",
+   "poison",
+   "bug",
+   "fire",
+   "ice"
+  ],
+  "half_from": [
+   "ground",
+   "water",
+   "grass",
+   "electric"
+  ],
+  "no_from": []
+ },
+ "electric": {
+  "id": 13,
+  "zh": "电",
+  "double_to": [
+   "flying",
+   "water"
+  ],
+  "half_to": [
+   "grass",
+   "electric",
+   "dragon"
+  ],
+  "no_to": [
+   "ground"
+  ],
+  "double_from": [
+   "ground"
+  ],
+  "half_from": [
+   "flying",
+   "steel",
+   "electric"
+  ],
+  "no_from": []
+ },
+ "psychic": {
+  "id": 14,
+  "zh": "超能力",
+  "double_to": [
+   "fighting",
+   "poison"
+  ],
+  "half_to": [
+   "steel",
+   "psychic"
+  ],
+  "no_to": [
+   "dark"
+  ],
+  "double_from": [
+   "bug",
+   "ghost",
+   "dark"
+  ],
+  "half_from": [
+   "fighting",
+   "psychic"
+  ],
+  "no_from": []
+ },
+ "ice": {
+  "id": 15,
+  "zh": "冰",
+  "double_to": [
+   "flying",
+   "ground",
+   "grass",
+   "dragon"
+  ],
+  "half_to": [
+   "steel",
+   "fire",
+   "water",
+   "ice"
+  ],
+  "no_to": [],
+  "double_from": [
+   "fighting",
+   "rock",
+   "steel",
+   "fire"
+  ],
+  "half_from": [
+   "ice"
+  ],
+  "no_from": []
+ },
+ "dragon": {
+  "id": 16,
+  "zh": "龙",
+  "double_to": [
+   "dragon"
+  ],
+  "half_to": [
+   "steel"
+  ],
+  "no_to": [
+   "fairy"
+  ],
+  "double_from": [
+   "ice",
+   "dragon",
+   "fairy"
+  ],
+  "half_from": [
+   "fire",
+   "water",
+   "grass",
+   "electric"
+  ],
+  "no_from": []
+ },
+ "dark": {
+  "id": 17,
+  "zh": "恶",
+  "double_to": [
+   "ghost",
+   "psychic"
+  ],
+  "half_to": [
+   "fighting",
+   "dark",
+   "fairy"
+  ],
+  "no_to": [],
+  "double_from": [
+   "fighting",
+   "bug",
+   "fairy"
+  ],
+  "half_from": [
+   "ghost",
+   "dark"
+  ],
+  "no_from": [
+   "psychic"
+  ]
+ },
+ "fairy": {
+  "id": 18,
+  "zh": "妖精",
+  "double_to": [
+   "fighting",
+   "dragon",
+   "dark"
+  ],
+  "half_to": [
+   "poison",
+   "steel",
+   "fire"
+  ],
+  "no_to": [],
+  "double_from": [
+   "poison",
+   "steel"
+  ],
+  "half_from": [
+   "fighting",
+   "bug",
+   "dark"
+  ],
+  "no_from": [
+   "dragon"
+  ]
+ }
+}

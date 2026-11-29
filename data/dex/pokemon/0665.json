@@ -1,0 +1,319 @@
+{
+ "id": 665,
+ "name_en": "spewpa",
+ "name_zh": "粉蝶蛹",
+ "name_ja": "コフーライ",
+ "genus_zh": "喷粉宝可梦",
+ "gen": 6,
+ "is_legendary": false,
+ "is_mythical": false,
+ "color": "black",
+ "habitat": null,
+ "height_dm": 3,
+ "weight_hg": 84,
+ "base_exp": 75,
+ "capture_rate": 120,
+ "gender_rate": 4,
+ "growth_rate": "medium",
+ "types": [
+  {
+   "en": "bug",
+   "zh": "虫",
+   "slot": 1
+  }
+ ],
+ "stats": [
+  {
+   "en": "hp",
+   "zh": "HP",
+   "base": 45,
+   "effort": 0
+  },
+  {
+   "en": "attack",
+   "zh": "攻击",
+   "base": 22,
+   "effort": 0
+  },
+  {
+   "en": "defense",
+   "zh": "防御",
+   "base": 60,
+   "effort": 2
+  },
+  {
+   "en": "special-attack",
+   "zh": "特攻",
+   "base": 27,
+   "effort": 0
+  },
+  {
+   "en": "special-defense",
+   "zh": "特防",
+   "base": 30,
+   "effort": 0
+  },
+  {
+   "en": "speed",
+   "zh": "速度",
+   "base": 29,
+   "effort": 0
+  }
+ ],
+ "stats_total": 213,
+ "abilities": [
+  {
+   "en": "shed-skin",
+   "zh": "蜕皮",
+   "hidden": false,
+   "slot": 1,
+   "effect_en": "Has a 33% chance of curing any major status ailment after each turn.",
+   "effect_zh": null
+  },
+  {
+   "en": "friend-guard",
+   "zh": "友情防守",
+   "hidden": true,
+   "slot": 3,
+   "effect_en": "Decreases all direct damage taken by friendly Pokémon to 0.75×.",
+   "effect_zh": null
+  }
+ ],
+ "moves": [
+  {
+   "en": "protect",
+   "zh": "守住",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 10,
+   "method": "level-up",
+   "level": 0
+  },
+  {
+   "en": "harden",
+   "zh": "变硬",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 30,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "bug-bite",
+   "zh": "虫咬",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "physical",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "electroweb",
+   "zh": "电网",
+   "type": "electric",
+   "type_zh": "电",
+   "class": "special",
+   "power": 55,
+   "accuracy": 95,
+   "pp": 15,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "iron-defense",
+   "zh": "铁壁",
+   "type": "steel",
+   "type_zh": "钢",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 15,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "pounce",
+   "zh": "虫扑",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "physical",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "struggle-bug",
+   "zh": "虫之抵抗",
+   "type": "bug",
+   "type_zh": "虫",
+   "class": "special",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "tera-blast",
+   "zh": "太晶爆发",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "special",
+   "power": 80,
+   "accuracy": 100,
+   "pp": 10,
+   "method": "machine",
+   "level": 0
+  }
+ ],
+ "evolution": {
+  "id": 342,
+  "tree": {
+   "id": 664,
+   "en": "scatterbug",
+   "zh": "粉蝶虫",
+   "in_scope": true,
+   "evo": null,
+   "evolves_to": [
+    {
+     "id": 665,
+     "en": "spewpa",
+     "zh": "粉蝶蛹",
+     "in_scope": true,
+     "evo": {
+      "trigger": "level-up",
+      "min_level": 9,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "known_move": null,
+      "location": null,
+      "trade_species": null
+     },
+     "evolves_to": [
+      {
+       "id": 666,
+       "en": "vivillon",
+       "zh": "彩粉蝶",
+       "in_scope": true,
+       "evo": {
+        "trigger": "level-up",
+        "min_level": 12,
+        "item": null,
+        "held_item": null,
+        "time_of_day": "",
+        "min_happiness": null,
+        "known_move": null,
+        "location": null,
+        "trade_species": null
+       },
+       "evolves_to": [],
+       "evo_full": {
+        "trigger": "level-up",
+        "min_level": 12,
+        "item": null,
+        "held_item": null,
+        "time_of_day": "",
+        "min_happiness": null,
+        "min_affection": null,
+        "min_beauty": null,
+        "known_move": null,
+        "known_move_type": null,
+        "location": null,
+        "region": null,
+        "gender": null,
+        "relative_physical_stats": null,
+        "min_steps": null,
+        "min_damage_taken": null,
+        "needs_overworld_rain": false,
+        "turn_upside_down": false,
+        "party_species": null,
+        "party_type": null,
+        "trade_species": null,
+        "near_special_rock": false,
+        "used_move": null,
+        "min_move_count": null,
+        "version_group": "x-y",
+        "item_zh": null,
+        "held_item_zh": null,
+        "known_move_zh": null,
+        "used_move_zh": null,
+        "known_move_type_zh": null,
+        "party_type_zh": null,
+        "location_zh": null,
+        "party_species_zh": null,
+        "trade_species_zh": null
+       },
+       "evo_zh": "Lv.12",
+       "evo_short": "Lv.12",
+       "evo_alt": [],
+       "evo_alt_n": 0
+      }
+     ],
+     "evo_full": {
+      "trigger": "level-up",
+      "min_level": 9,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "min_affection": null,
+      "min_beauty": null,
+      "known_move": null,
+      "known_move_type": null,
+      "location": null,
+      "region": null,
+      "gender": null,
+      "relative_physical_stats": null,
+      "min_steps": null,
+      "min_damage_taken": null,
+      "needs_overworld_rain": false,
+      "turn_upside_down": false,
+      "party_species": null,
+      "party_type": null,
+      "trade_species": null,
+      "near_special_rock": false,
+      "used_move": null,
+      "min_move_count": null,
+      "version_group": "x-y",
+      "item_zh": null,
+      "held_item_zh": null,
+      "known_move_zh": null,
+      "used_move_zh": null,
+      "known_move_type_zh": null,
+      "party_type_zh": null,
+      "location_zh": null,
+      "party_species_zh": null,
+      "trade_species_zh": null
+     },
+     "evo_zh": "Lv.9",
+     "evo_short": "Lv.9",
+     "evo_alt": [],
+     "evo_alt_n": 0
+    }
+   ]
+  }
+ },
+ "flavor_zh": [
+  "隐藏在繁茂的树荫中生活。一旦被敌人袭击，就会尖尖地竖起体毛威吓对方。",
+  "身体很坚硬，即便是鸟宝可梦的鸟嘴也伤不了它分毫。挥撒粉末进行防守。",
+  "被毛头小鹰的鸟嘴袭击时，就会靠尖锐的体毛和带毒的黑色粉末来迎战。",
+  "没有固定的住处。会随心所欲地在山野漫步，储存进化时所需的能量。"
+ ],
+ "sprite_src": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/665.png",
+ "sprite": "/assets/img/dex/0665.png",
+ "source": "pokeapi.co",
+ "flavor_src": "pokemon-dataset-zh(MIT) / 神奇宝贝百科"
+}

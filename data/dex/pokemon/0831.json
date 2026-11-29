@@ -1,0 +1,529 @@
+{
+ "id": 831,
+ "name_en": "wooloo",
+ "name_zh": "毛辫羊",
+ "name_ja": "ウールー",
+ "genus_zh": "绵羊宝可梦",
+ "gen": 8,
+ "is_legendary": false,
+ "is_mythical": false,
+ "color": "white",
+ "habitat": null,
+ "height_dm": 6,
+ "weight_hg": 60,
+ "base_exp": 122,
+ "capture_rate": 255,
+ "gender_rate": 4,
+ "growth_rate": "medium",
+ "types": [
+  {
+   "en": "normal",
+   "zh": "一般",
+   "slot": 1
+  }
+ ],
+ "stats": [
+  {
+   "en": "hp",
+   "zh": "HP",
+   "base": 42,
+   "effort": 0
+  },
+  {
+   "en": "attack",
+   "zh": "攻击",
+   "base": 40,
+   "effort": 0
+  },
+  {
+   "en": "defense",
+   "zh": "防御",
+   "base": 55,
+   "effort": 1
+  },
+  {
+   "en": "special-attack",
+   "zh": "特攻",
+   "base": 40,
+   "effort": 0
+  },
+  {
+   "en": "special-defense",
+   "zh": "特防",
+   "base": 45,
+   "effort": 0
+  },
+  {
+   "en": "speed",
+   "zh": "速度",
+   "base": 48,
+   "effort": 0
+  }
+ ],
+ "stats_total": 270,
+ "abilities": [
+  {
+   "en": "fluffy",
+   "zh": "毛茸茸",
+   "hidden": false,
+   "slot": 1,
+   "effect_en": "Damage from contact moves is halved.  Damage from Fire moves is doubled.",
+   "effect_zh": null
+  },
+  {
+   "en": "run-away",
+   "zh": "逃跑",
+   "hidden": false,
+   "slot": 2,
+   "effect_en": "Ensures success fleeing from wild battles.",
+   "effect_zh": null
+  },
+  {
+   "en": "bulletproof",
+   "zh": "防弹",
+   "hidden": true,
+   "slot": 3,
+   "effect_en": "Protects against bullet, ball, and bomb-based moves.",
+   "effect_zh": null
+  }
+ ],
+ "moves": [
+  {
+   "en": "growl",
+   "zh": "叫声",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": 100,
+   "pp": 40,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "tackle",
+   "zh": "撞击",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": 40,
+   "accuracy": 100,
+   "pp": 35,
+   "method": "level-up",
+   "level": 1
+  },
+  {
+   "en": "defense-curl",
+   "zh": "变圆",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 40,
+   "method": "level-up",
+   "level": 4
+  },
+  {
+   "en": "copycat",
+   "zh": "仿效",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 20,
+   "method": "level-up",
+   "level": 8
+  },
+  {
+   "en": "guard-split",
+   "zh": "防守平分",
+   "type": "psychic",
+   "type_zh": "超能力",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 10,
+   "method": "level-up",
+   "level": 12
+  },
+  {
+   "en": "double-kick",
+   "zh": "二连踢",
+   "type": "fighting",
+   "type_zh": "格斗",
+   "class": "physical",
+   "power": 30,
+   "accuracy": 100,
+   "pp": 30,
+   "method": "level-up",
+   "level": 16
+  },
+  {
+   "en": "headbutt",
+   "zh": "头锤",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "level-up",
+   "level": 21
+  },
+  {
+   "en": "take-down",
+   "zh": "猛撞",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": 90,
+   "accuracy": 85,
+   "pp": 20,
+   "method": "level-up",
+   "level": 25
+  },
+  {
+   "en": "guard-swap",
+   "zh": "防守互换",
+   "type": "psychic",
+   "type_zh": "超能力",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 10,
+   "method": "level-up",
+   "level": 28
+  },
+  {
+   "en": "reversal",
+   "zh": "起死回生",
+   "type": "fighting",
+   "type_zh": "格斗",
+   "class": "physical",
+   "power": null,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "level-up",
+   "level": 32
+  },
+  {
+   "en": "cotton-guard",
+   "zh": "棉花防守",
+   "type": "grass",
+   "type_zh": "草",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 10,
+   "method": "level-up",
+   "level": 36
+  },
+  {
+   "en": "double-edge",
+   "zh": "舍身冲撞",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": 120,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "level-up",
+   "level": 40
+  },
+  {
+   "en": "counter",
+   "zh": "双倍奉还",
+   "type": "fighting",
+   "type_zh": "格斗",
+   "class": "physical",
+   "power": null,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "egg",
+   "level": 0
+  },
+  {
+   "en": "stomp",
+   "zh": "踩踏",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": 65,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "egg",
+   "level": 0
+  },
+  {
+   "en": "swagger",
+   "zh": "虚张声势",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": 85,
+   "pp": 15,
+   "method": "egg",
+   "level": 0
+  },
+  {
+   "en": "grassy-glide",
+   "zh": "青草滑梯",
+   "type": "grass",
+   "type_zh": "草",
+   "class": "physical",
+   "power": 55,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "tutor",
+   "level": 0
+  },
+  {
+   "en": "agility",
+   "zh": "高速移动",
+   "type": "psychic",
+   "type_zh": "超能力",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 30,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "attract",
+   "zh": "迷人",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "electro-ball",
+   "zh": "电球",
+   "type": "electric",
+   "type_zh": "电",
+   "class": "special",
+   "power": null,
+   "accuracy": 100,
+   "pp": 10,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "endure",
+   "zh": "挺住",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 10,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "facade",
+   "zh": "硬撑",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "physical",
+   "power": 70,
+   "accuracy": 100,
+   "pp": 20,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "payback",
+   "zh": "以牙还牙",
+   "type": "dark",
+   "type_zh": "恶",
+   "class": "physical",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 10,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "protect",
+   "zh": "守住",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 10,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "rest",
+   "zh": "睡觉",
+   "type": "psychic",
+   "type_zh": "超能力",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 5,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "round",
+   "zh": "轮唱",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "special",
+   "power": 60,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "sleep-talk",
+   "zh": "梦话",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 10,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "snore",
+   "zh": "打鼾",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "special",
+   "power": 50,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "substitute",
+   "zh": "替身",
+   "type": "normal",
+   "type_zh": "一般",
+   "class": "status",
+   "power": null,
+   "accuracy": null,
+   "pp": 10,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "thunder-wave",
+   "zh": "电磁波",
+   "type": "electric",
+   "type_zh": "电",
+   "class": "status",
+   "power": null,
+   "accuracy": 90,
+   "pp": 20,
+   "method": "machine",
+   "level": 0
+  },
+  {
+   "en": "wild-charge",
+   "zh": "疯狂伏特",
+   "type": "electric",
+   "type_zh": "电",
+   "class": "physical",
+   "power": 90,
+   "accuracy": 100,
+   "pp": 15,
+   "method": "machine",
+   "level": 0
+  }
+ ],
+ "evolution": {
+  "id": 438,
+  "tree": {
+   "id": 831,
+   "en": "wooloo",
+   "zh": "毛辫羊",
+   "in_scope": true,
+   "evo": null,
+   "evolves_to": [
+    {
+     "id": 832,
+     "en": "dubwool",
+     "zh": "毛毛角羊",
+     "in_scope": true,
+     "evo": {
+      "trigger": "level-up",
+      "min_level": 24,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "known_move": null,
+      "location": null,
+      "trade_species": null
+     },
+     "evolves_to": [],
+     "evo_full": {
+      "trigger": "level-up",
+      "min_level": 24,
+      "item": null,
+      "held_item": null,
+      "time_of_day": "",
+      "min_happiness": null,
+      "min_affection": null,
+      "min_beauty": null,
+      "known_move": null,
+      "known_move_type": null,
+      "location": null,
+      "region": null,
+      "gender": null,
+      "relative_physical_stats": null,
+      "min_steps": null,
+      "min_damage_taken": null,
+      "needs_overworld_rain": false,
+      "turn_upside_down": false,
+      "party_species": null,
+      "party_type": null,
+      "trade_species": null,
+      "near_special_rock": false,
+      "used_move": null,
+      "min_move_count": null,
+      "version_group": "sword-shield",
+      "item_zh": null,
+      "held_item_zh": null,
+      "known_move_zh": null,
+      "used_move_zh": null,
+      "known_move_type_zh": null,
+      "party_type_zh": null,
+      "location_zh": null,
+      "party_species_zh": null,
+      "trade_species_zh": null
+     },
+     "evo_zh": "Lv.24",
+     "evo_short": "Lv.24",
+     "evo_alt": [],
+     "evo_alt_n": 0
+    }
+   ]
+  }
+ },
+ "flavor_zh": [
+  "卷卷的体毛弹性十足。就算从悬崖上掉下去，也不会受伤。",
+  "要是身上的毛长得太长就会不能动弹。用毛辫羊的体毛织成的布结实得让人吃惊。"
+ ],
+ "sprite_src": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/831.png",
+ "sprite": "/assets/img/dex/0831.png",
+ "source": "pokeapi.co"
+}
