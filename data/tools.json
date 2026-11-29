@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "id": "handheld",
+      "title": "掌机数据库",
+      "short": "掌机数据库",
+      "kicker": "掌机",
+      "icon": "gb",
+      "orb": "grape",
+      "brief": "{N} 台机型，挑两台并排比",
+      "intro": "查屏幕、芯片、电池与固件支持，挑两台掌机并排对比。",
+      "desc": "收录 {N} 台开源、安卓与 Windows 掌机：屏幕、分辨率、比例、PPI、上市年份直接查，能按比例和平台筛、按密度排序；芯片、电池、机身尺寸、可刷哪些第三方固件（muOS / KNULLI / dArkOS / ROCKNIX / MinUI）在并排对比里看。",
+      "note": "数据来自厂商官网与公开资料，价格与库存请以官方页面为准；参数有疑问以官网为准。像素密度由分辨率与尺寸算出，不是厂商标注值。"
+    },
+    {
+      "id": "build",
+      "title": "装机向导",
+      "short": "装机向导",
+      "kicker": "装机",
+      "icon": "pc",
+      "orb": "mint",
+      "brief": "预算、配置单、电源，一页走完",
+      "intro": "分预算、选八件配件、查兼容性与电源，最后导出询价单；不报现价，价格按实际成交价填写。",
+      "desc": "先按用途分配预算，再自己选八件配件、查兼容性与电源瓦数，最后导一张询价单给店家报价。预算低到 800 元也能用；不按金额自动猜型号或容量，CPU、显卡、内存都按当前实际成交价自行选择。",
+      "note": "预算比例是公开装机指南的经验值，功耗按官网标称值估算；均衡度只比较档位差；兼容性查接口、内存、板型、散热、核显和 BIOS，散热按满载功耗判断。价格每天都在动，站内不存，只做加总。"
+    },
+    {
+      "id": "screen",
+      "title": "屏幕测试",
+      "short": "屏幕测试",
+      "kicker": "屏幕",
+      "icon": "tv",
+      "orb": "sky",
+      "brief": "算 PPI、屏幕尺寸和点距",
+      "intro": "填尺寸与分辨率，算 PPI、点距，最多三块屏并排对比。",
+      "desc": "算屏幕的 PPI、实际尺寸和点距：填英寸与分辨率就出结果，最多 3 块屏并排对比，还能生成链接分享给朋友看；买显示器前核一遍参数是否与标称一致。",
+      "note": "纯数学计算，结果精确到小数点后两位。"
+    },
+    {
+      "id": "pad",
+      "title": "手柄测试",
+      "short": "手柄测试",
+      "kicker": "外设",
+      "icon": "pad",
+      "orb": "mint",
+      "brief": "插上手柄，按键和摇杆逐个试",
+      "intro": "检测手柄按键、摇杆、扳机、震动与死区。",
+      "desc": "连上手柄挨个按：哪个键没反应、摇杆回中准不准、扳机行程线不线性、震动马达还转不转、死区多大，这一页全看得到。二手手柄验货或者调漂移都用得上。",
+      "note": "在本机浏览器里直接读 Gamepad 接口，不上传、不用装驱动。部分手柄在网页里只认到 4 根轴，是浏览器给的限制，不是手柄坏了。"
+    },
+    {
+      "id": "key",
+      "title": "键盘测试",
+      "short": "键盘测试",
+      "kicker": "外设",
+      "icon": "pc",
+      "orb": "yellow",
+      "brief": "按键高亮、同按几键、鼠标双击",
+      "intro": "检测键盘坏键、同按无冲，以及鼠标侧键与双击间隔。",
+      "desc": "敲键盘逐键亮，看有没有坏键、能同时按下几个键、会不会冲突；再试鼠标左中右、侧键、双击间隔和滚轮。二手键盘鼠标收货时先过一遍，比装好才发现省事。",
+      "note": "按键只在本机判定，不记录你按了什么内容。浏览器会拦掉少数系统级组合键（比如 Alt+F4），属于正常现象。"
+    },
+    {
+      "id": "dex",
+      "title": "宝可梦图鉴",
+      "short": "宝可梦图鉴",
+      "kicker": "图鉴",
+      "icon": "book",
+      "orb": "coral",
+      "brief": "九代 1025 只，按世代翻、按名字搜",
+      "intro": "九代 1025 只宝可梦，按名字、世代与属性查。",
+      "desc": "九代 1025 只宝可梦，每只一个独立页面：属性、种族值、特性、进化链、招式表都能查，支持按属性与世代筛选；关掉脚本也能看到全部内容，手机上打开也快。",
+      "note": "数据来自 PokéAPI，图鉴说明部分取自神奇宝贝百科。",
+      "standalone": true,
+      "url": "dex/"
+    }
+  ],
+  "pro": [
+    {
+      "name": "PCPartPicker",
+      "url": "https://pcpartpicker.com/",
+      "desc": "装机搭配、兼容性检查、价格汇总（英文）"
+    },
+    {
+      "name": "be quiet! 电源计算器",
+      "url": "https://www.bequiet.com/en/psucalculator",
+      "desc": "电源功率估算（英文）"
+    },
+    {
+      "name": "超能网天梯",
+      "url": "https://www.expreview.com/",
+      "desc": "中文硬件天梯与评测"
+    },
+    {
+      "name": "UFO Test",
+      "url": "https://www.testufo.com/",
+      "desc": "显示器刷新率与响应时间测试"
+    },
+    {
+      "name": "EIZO 显示器测试",
+      "url": "https://www.eizo.com.cn/global/library/basics/eizo-monitor-test/index.html",
+      "desc": "坏点、色彩、亮度在线测试"
+    },
+    {
+      "name": "HTML5 手柄测试",
+      "url": "https://hardwaretester.com/gamepad",
+      "desc": "按键与摇杆在线检测"
+    },
+    {
+      "name": "SteamDB",
+      "url": "https://steamdb.info/",
+      "desc": "Steam 游戏数据库与史低查询"
+    },
+    {
+      "name": "GG.deals",
+      "url": "https://gg.deals/",
+      "desc": "全网游戏折扣对比"
+    },
+    {
+      "name": "IsThereAnyDeal",
+      "url": "https://isthereanydeal.com/",
+      "desc": "正版游戏历史价格查询"
+    },
+    {
+      "name": "Handhelds Wiki",
+      "url": "https://handhelds.wiki/",
+      "desc": "掌机数据库与刷机资料（英文）"
+    }
+  ]
+}

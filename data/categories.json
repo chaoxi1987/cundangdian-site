@@ -1,0 +1,152 @@
+{
+  "version": 4,
+  "categories": [
+    {
+      "id": "playonline",
+      "name": "点开即玩",
+      "tab": "点开即玩",
+      "orb": "grape",
+      "icon": "arcade",
+      "order": 1,
+      "homeCard": true,
+      "subs": [
+        "在线玩老游戏",
+        "宝可梦在线玩",
+        "网页小游戏"
+      ],
+      "intro": "不用装模拟器，浏览器打开就能玩。云游戏在「单机游戏」里。",
+      "tools": [],
+      "postCats": [
+        "cartridge"
+      ],
+      "lead": [
+        "gba-suilang",
+        "nes-heheda",
+        "dos-lol"
+      ],
+      "leadNote": "想马上玩，先开这四个",
+      "homeLead": [
+        "panzijie-football",
+        "classicgamezone",
+        "ggemu",
+        "8090game"
+      ],
+      "homeLast": [
+        "yikm"
+      ]
+    },
+    {
+      "id": "retro",
+      "name": "掌机复古",
+      "tab": "掌机复古",
+      "orb": "yellow",
+      "icon": "stick",
+      "order": 2,
+      "homeCard": true,
+      "subs": [
+        "资讯社区",
+        "模拟器与游戏合集",
+        {
+          "name": "工具",
+          "link": {
+            "href": "emulators",
+            "label": "掌机模拟器总表"
+          },
+          "preview": 10,
+          "previewLabel": "展开更多工具"
+        },
+        "厂商"
+      ],
+      "intro": "「模拟器与游戏合集」是资料和资源，「工具」是模拟器、串流和刷机，厂商官网单独一组。",
+      "tools": [
+        "handheld"
+      ],
+      "postCats": [
+        "news",
+        "guide"
+      ],
+      "lead": [
+        "tgbus",
+        "retroarch",
+        "mgba",
+        "muos"
+      ],
+      "leadNote": "掌机入门先看这几个",
+      "homeLead": [],
+      "homeLast": []
+    },
+    {
+      "id": "games",
+      "name": "单机游戏",
+      "tab": "单机游戏",
+      "orb": "teal",
+      "icon": "bag",
+      "order": 3,
+      "homeCard": true,
+      "subs": [
+        "单机大站",
+        "游戏攻略站",
+        "折扣情报站",
+        "游戏辅助",
+        "云端游戏",
+        "第三方资源"
+      ],
+      "intro": "资讯、攻略、史低、修改器都在这里；末尾第三方资源是备份站，与本站无关。",
+      "tools": [],
+      "postCats": [],
+      "lead": [
+        "gamersky",
+        "3dm",
+        "ali213",
+        "bwiki"
+      ],
+      "leadNote": "新来的先点这四个",
+      "homeLead": [
+        "gamersky",
+        "3dm",
+        "ali213",
+        "site"
+      ],
+      "homeLast": [
+        "gamer520"
+      ]
+    },
+    {
+      "id": "hardware",
+      "name": "硬件装机",
+      "tab": "硬件装机",
+      "orb": "sky",
+      "icon": "pc",
+      "order": 4,
+      "homeCard": true,
+      "subs": [
+        "选机装机",
+        "系统与驱动",
+        "性能与画面",
+        "游戏工具"
+      ],
+      "intro": "按装机流程排：选机 → 系统驱动 → 跑分测画面 → 游戏工具。系统只用微软官方镜像。",
+      "tools": [
+        "build"
+      ],
+      "postCats": [
+        "guide",
+        "news"
+      ],
+      "lead": [
+        "cpu-tier",
+        "gpu-tier",
+        "win11",
+        "zhuangit"
+      ],
+      "leadNote": "装机先开这四页",
+      "homeLead": [
+        "cpu-tier",
+        "gpu-tier",
+        "jd-diy",
+        "zol-diy"
+      ],
+      "homeLast": []
+    }
+  ]
+}

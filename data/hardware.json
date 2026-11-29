@@ -1,5 +1,5 @@
 {
-  "_说明": "硬件数据。价格一律留空（行情每周变，站内不放会过期的数字），功耗取厂商标称。核验日期为空表示还没人工核对过，页面会显示「待核验」。本文件由 _verify/make_hardware.py 生成，后台改完别再重跑脚本。",
+  "_说明": "硬件数据。价格一律留空（行情每周变，站内不放会过期的数字），功耗取厂商标称。没有数据的字段留空，不猜。二手配件标在名字里，功耗与接口仍按厂商规格。这个文件是手改的，没有生成脚本；改完直接 build。",
   "sources": [
     {
       "name": "Intel 处理器产品页",
@@ -20,63 +20,77 @@
     {
       "name": "Intel Arc 显卡",
       "url": "https://www.intel.cn/content/www/cn/zh/products/graphics/desktop/arc.html"
+    },
+    {
+      "name": "Intel Xeon E5 v3 产品页",
+      "url": "https://www.intel.cn/content/www/cn/zh/products/processors/xeon.html"
     }
   ],
   "budgetRules": {
     "esports": {
       "label": "网游电竞",
-      "cpu": 0.2,
-      "gpu": 0.32,
-      "mb": 0.1,
-      "ram": 0.08,
-      "ssd": 0.1,
-      "psu": 0.08,
-      "case": 0.12
+      "cpu": 0.18,
+      "gpu": 0.38,
+      "mb": 0.08,
+      "ram": 0.11,
+      "ssd": 0.08,
+      "psu": 0.07,
+      "case": 0.1
     },
     "aaa": {
       "label": "3A 大作",
-      "cpu": 0.22,
-      "gpu": 0.4,
-      "mb": 0.1,
-      "ram": 0.08,
-      "ssd": 0.09,
+      "cpu": 0.18,
+      "gpu": 0.46,
+      "mb": 0.08,
+      "ram": 0.11,
+      "ssd": 0.07,
       "psu": 0.06,
-      "case": 0.05
+      "case": 0.04
     },
     "office": {
       "label": "办公学习",
-      "cpu": 0.26,
-      "gpu": 0.12,
+      "cpu": 0.22,
+      "gpu": 0.08,
       "mb": 0.12,
-      "ram": 0.1,
-      "ssd": 0.16,
+      "ram": 0.16,
+      "ssd": 0.2,
       "psu": 0.1,
-      "case": 0.14
+      "case": 0.12
     },
     "retro": {
       "label": "复古模拟",
-      "cpu": 0.3,
-      "gpu": 0.2,
-      "mb": 0.12,
-      "ram": 0.1,
+      "cpu": 0.24,
+      "gpu": 0.24,
+      "mb": 0.1,
+      "ram": 0.14,
       "ssd": 0.12,
       "psu": 0.08,
       "case": 0.08
     },
     "ai": {
       "label": "AI 与剪辑",
-      "cpu": 0.2,
-      "gpu": 0.42,
-      "mb": 0.11,
-      "ram": 0.1,
-      "ssd": 0.09,
-      "psu": 0.05,
+      "cpu": 0.16,
+      "gpu": 0.43,
+      "mb": 0.09,
+      "ram": 0.18,
+      "ssd": 0.07,
+      "psu": 0.04,
       "case": 0.03
+    },
+    "budget": {
+      "label": "千元二手机",
+      "cpu": 0.04,
+      "gpu": 0.4,
+      "mb": 0.17,
+      "ram": 0.16,
+      "ssd": 0.11,
+      "psu": 0.07,
+      "case": 0.05
     }
   },
   "budgetMeta": {
     "monitorShare": 0.18,
-    "minTotal": 1500,
+    "minTotal": 800,
     "maxTotal": 50000
   },
   "psuRule": {
@@ -99,6 +113,8 @@
       "brand": "Intel",
       "tier": "T1",
       "tdp": 58,
+      "maxW": 89,
+      "igpu": false,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -111,6 +127,8 @@
       "brand": "Intel",
       "tier": "T1",
       "tdp": 58,
+      "maxW": 110,
+      "igpu": false,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -123,6 +141,22 @@
       "brand": "Intel",
       "tier": "T2",
       "tdp": 65,
+      "maxW": 117,
+      "igpu": false,
+      "socket": "LGA1700",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
+      "verified": ""
+    },
+    {
+      "id": "i5-12400",
+      "name": "i5-12400",
+      "brand": "Intel",
+      "tier": "T2",
+      "tdp": 65,
+      "maxW": 117,
+      "igpu": true,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -135,6 +169,8 @@
       "brand": "Intel",
       "tier": "T3",
       "tdp": 65,
+      "maxW": 148,
+      "igpu": false,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -147,6 +183,8 @@
       "brand": "Intel",
       "tier": "T3",
       "tdp": 65,
+      "maxW": 148,
+      "igpu": false,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -159,6 +197,22 @@
       "brand": "Intel",
       "tier": "T3",
       "tdp": 65,
+      "maxW": 148,
+      "igpu": false,
+      "socket": "LGA1700",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
+      "verified": ""
+    },
+    {
+      "id": "i5-14400",
+      "name": "i5-14400",
+      "brand": "Intel",
+      "tier": "T3",
+      "tdp": 65,
+      "maxW": 148,
+      "igpu": true,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -171,6 +225,8 @@
       "brand": "Intel",
       "tier": "T4",
       "tdp": 65,
+      "maxW": 117,
+      "igpu": false,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -183,6 +239,8 @@
       "brand": "Intel",
       "tier": "T4",
       "tdp": 125,
+      "maxW": 150,
+      "igpu": true,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -195,6 +253,8 @@
       "brand": "Intel",
       "tier": "T5",
       "tdp": 125,
+      "maxW": 181,
+      "igpu": true,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -207,6 +267,8 @@
       "brand": "Intel",
       "tier": "T5",
       "tdp": 125,
+      "maxW": 181,
+      "igpu": true,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -219,6 +281,8 @@
       "brand": "Intel",
       "tier": "T6",
       "tdp": 65,
+      "maxW": 180,
+      "igpu": true,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -231,6 +295,8 @@
       "brand": "Intel",
       "tier": "T6",
       "tdp": 65,
+      "maxW": 219,
+      "igpu": true,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -243,6 +309,8 @@
       "brand": "Intel",
       "tier": "T7",
       "tdp": 125,
+      "maxW": 253,
+      "igpu": true,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -255,6 +323,8 @@
       "brand": "Intel",
       "tier": "T7",
       "tdp": 125,
+      "maxW": 253,
+      "igpu": true,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -267,6 +337,8 @@
       "brand": "Intel",
       "tier": "T8",
       "tdp": 125,
+      "maxW": 241,
+      "igpu": true,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -279,6 +351,8 @@
       "brand": "Intel",
       "tier": "T8",
       "tdp": 125,
+      "maxW": 253,
+      "igpu": true,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -291,6 +365,8 @@
       "brand": "Intel",
       "tier": "T8",
       "tdp": 125,
+      "maxW": 253,
+      "igpu": true,
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
@@ -303,6 +379,8 @@
       "brand": "Intel",
       "tier": "T5",
       "tdp": 125,
+      "maxW": 159,
+      "igpu": true,
       "socket": "LGA1851",
       "price": null,
       "buyUrl": "",
@@ -315,6 +393,8 @@
       "brand": "Intel",
       "tier": "T7",
       "tdp": 125,
+      "maxW": 250,
+      "igpu": true,
       "socket": "LGA1851",
       "price": null,
       "buyUrl": "",
@@ -327,6 +407,8 @@
       "brand": "Intel",
       "tier": "T8",
       "tdp": 125,
+      "maxW": 250,
+      "igpu": true,
       "socket": "LGA1851",
       "price": null,
       "buyUrl": "",
@@ -339,6 +421,8 @@
       "brand": "AMD",
       "tier": "T1",
       "tdp": 65,
+      "maxW": 88,
+      "igpu": false,
       "socket": "AM4",
       "price": null,
       "buyUrl": "",
@@ -351,6 +435,8 @@
       "brand": "AMD",
       "tier": "T2",
       "tdp": 65,
+      "maxW": 88,
+      "igpu": false,
       "socket": "AM4",
       "price": null,
       "buyUrl": "",
@@ -363,6 +449,8 @@
       "brand": "AMD",
       "tier": "T2",
       "tdp": 65,
+      "maxW": 88,
+      "igpu": false,
       "socket": "AM4",
       "price": null,
       "buyUrl": "",
@@ -375,6 +463,8 @@
       "brand": "AMD",
       "tier": "T4",
       "tdp": 65,
+      "maxW": 88,
+      "igpu": false,
       "socket": "AM4",
       "price": null,
       "buyUrl": "",
@@ -387,6 +477,8 @@
       "brand": "AMD",
       "tier": "T4",
       "tdp": 105,
+      "maxW": 142,
+      "igpu": false,
       "socket": "AM4",
       "price": null,
       "buyUrl": "",
@@ -399,6 +491,8 @@
       "brand": "AMD",
       "tier": "T5",
       "tdp": 105,
+      "maxW": 142,
+      "igpu": false,
       "socket": "AM4",
       "price": null,
       "buyUrl": "",
@@ -411,6 +505,8 @@
       "brand": "AMD",
       "tier": "T3",
       "tdp": 65,
+      "maxW": 88,
+      "igpu": false,
       "socket": "AM5",
       "price": null,
       "buyUrl": "",
@@ -423,6 +519,8 @@
       "brand": "AMD",
       "tier": "T3",
       "tdp": 65,
+      "maxW": 88,
+      "igpu": true,
       "socket": "AM5",
       "price": null,
       "buyUrl": "",
@@ -435,6 +533,8 @@
       "brand": "AMD",
       "tier": "T4",
       "tdp": 65,
+      "maxW": 88,
+      "igpu": true,
       "socket": "AM5",
       "price": null,
       "buyUrl": "",
@@ -447,6 +547,8 @@
       "brand": "AMD",
       "tier": "T5",
       "tdp": 65,
+      "maxW": 88,
+      "igpu": true,
       "socket": "AM5",
       "price": null,
       "buyUrl": "",
@@ -459,6 +561,8 @@
       "brand": "AMD",
       "tier": "T6",
       "tdp": 65,
+      "maxW": 88,
+      "igpu": true,
       "socket": "AM5",
       "price": null,
       "buyUrl": "",
@@ -471,6 +575,8 @@
       "brand": "AMD",
       "tier": "T6",
       "tdp": 120,
+      "maxW": 162,
+      "igpu": true,
       "socket": "AM5",
       "price": null,
       "buyUrl": "",
@@ -483,6 +589,8 @@
       "brand": "AMD",
       "tier": "T7",
       "tdp": 120,
+      "maxW": 162,
+      "igpu": true,
       "socket": "AM5",
       "price": null,
       "buyUrl": "",
@@ -495,6 +603,8 @@
       "brand": "AMD",
       "tier": "T8",
       "tdp": 170,
+      "maxW": 230,
+      "igpu": true,
       "socket": "AM5",
       "price": null,
       "buyUrl": "",
@@ -507,6 +617,8 @@
       "brand": "AMD",
       "tier": "T8",
       "tdp": 170,
+      "maxW": 230,
+      "igpu": true,
       "socket": "AM5",
       "price": null,
       "buyUrl": "",
@@ -519,6 +631,8 @@
       "brand": "AMD",
       "tier": "T8",
       "tdp": 120,
+      "maxW": 162,
+      "igpu": true,
       "socket": "AM5",
       "price": null,
       "buyUrl": "",
@@ -531,6 +645,8 @@
       "brand": "AMD",
       "tier": "T8",
       "tdp": 120,
+      "maxW": 162,
+      "igpu": true,
       "socket": "AM5",
       "price": null,
       "buyUrl": "",
@@ -543,6 +659,8 @@
       "brand": "AMD",
       "tier": "T8",
       "tdp": 170,
+      "maxW": 230,
+      "igpu": true,
       "socket": "AM5",
       "price": null,
       "buyUrl": "",
@@ -555,11 +673,228 @@
       "brand": "AMD",
       "tier": "T8",
       "tdp": 170,
+      "maxW": 230,
+      "igpu": true,
       "socket": "AM5",
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
       "verified": ""
+    },
+    {
+      "id": "e5-2673v3",
+      "name": "E5-2673 v3（二手）",
+      "brand": "Intel",
+      "tier": "T2",
+      "tdp": 105,
+      "maxW": 120,
+      "igpu": false,
+      "socket": "LGA2011-3",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/xeon.html",
+      "verified": "2026-11",
+      "used": true
+    },
+    {
+      "id": "e5-1245v3",
+      "name": "E5-1245 v3（二手）",
+      "brand": "Intel",
+      "tier": "T1",
+      "tdp": 84,
+      "maxW": 100,
+      "igpu": true,
+      "socket": "LGA1150",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/xeon.html",
+      "verified": "2026-11",
+      "used": true
+    },
+    {
+      "id": "i3-9100f",
+      "name": "i3-9100F（二手）",
+      "brand": "Intel",
+      "tier": "T1",
+      "tdp": 65,
+      "maxW": 90,
+      "igpu": false,
+      "socket": "LGA1151",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/xeon.html",
+      "verified": "2026-11",
+      "used": true
+    },
+    {
+      "id": "i3-12100",
+      "name": "i3-12100",
+      "brand": "Intel",
+      "tier": "T1",
+      "tdp": 60,
+      "maxW": 89,
+      "igpu": true,
+      "socket": "LGA1700",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
+      "verified": "2026-11"
+    },
+    {
+      "id": "r3-2200ge",
+      "name": "锐龙 3 2200GE（二手）",
+      "brand": "AMD",
+      "tier": "T1",
+      "tdp": 35,
+      "maxW": 50,
+      "igpu": true,
+      "socket": "AM4",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
+      "verified": "2026-11",
+      "used": true
+    },
+    {
+      "id": "r5-5600g",
+      "name": "锐龙 5 5600G（二手）",
+      "brand": "AMD",
+      "tier": "T3",
+      "tdp": 65,
+      "maxW": 88,
+      "igpu": true,
+      "socket": "AM4",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
+      "verified": "2026-11",
+      "used": true
+    },
+    {
+      "id": "i3-13100",
+      "name": "i3-13100",
+      "brand": "Intel",
+      "tier": "T1",
+      "tdp": 60,
+      "maxW": 110,
+      "igpu": true,
+      "socket": "LGA1700",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/230575/intel-core-i313100-processor-12m-cache-up-to-4-50-ghz/specifications.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "i5-13600",
+      "name": "i5-13600",
+      "brand": "Intel",
+      "tier": "T4",
+      "tdp": 65,
+      "maxW": 154,
+      "igpu": true,
+      "socket": "LGA1700",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/230574/intel-core-i513600-processor-24m-cache-up-to-5-00-ghz/specifications.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "i5-14600",
+      "name": "i5-14600",
+      "brand": "Intel",
+      "tier": "T4",
+      "tdp": 65,
+      "maxW": 154,
+      "igpu": true,
+      "socket": "LGA1700",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/236845/intel-core-i5-processor-14600-24m-cache-up-to-5-20-ghz/specifications.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "ultra5-225",
+      "name": "酷睿 Ultra 5 225",
+      "brand": "Intel",
+      "tier": "T3",
+      "tdp": 65,
+      "maxW": 121,
+      "igpu": true,
+      "socket": "LGA1851",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.com/content/www/cn/zh/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "ultra5-245",
+      "name": "酷睿 Ultra 5 245",
+      "brand": "Intel",
+      "tier": "T5",
+      "tdp": 65,
+      "maxW": 121,
+      "igpu": true,
+      "socket": "LGA1851",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.com/content/www/cn/zh/products/sku/241876/intel-core-ultra-5-processor-245-24m-cache-up-to-5-10-ghz/specifications.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "r7-5700g",
+      "name": "锐龙 7 5700G",
+      "brand": "AMD",
+      "tier": "T4",
+      "tdp": 65,
+      "maxW": null,
+      "igpu": true,
+      "socket": "AM4",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700g.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "r5-8600g",
+      "name": "锐龙 5 8600G",
+      "brand": "AMD",
+      "tier": "T3",
+      "tdp": 65,
+      "maxW": null,
+      "igpu": true,
+      "socket": "AM5",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8600g.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "r7-8700g",
+      "name": "锐龙 7 8700G",
+      "brand": "AMD",
+      "tier": "T5",
+      "tdp": 65,
+      "maxW": null,
+      "igpu": true,
+      "socket": "AM5",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8700g.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "r5-9600",
+      "name": "锐龙 5 9600",
+      "brand": "AMD",
+      "tier": "T3",
+      "tdp": 65,
+      "maxW": null,
+      "igpu": true,
+      "socket": "AM5",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600.html",
+      "verified": "2026-11-25"
     }
   ],
   "gpus": [
@@ -612,18 +947,6 @@
       "verified": ""
     },
     {
-      "id": "rx6600",
-      "name": "Radeon RX 6600",
-      "brand": "AMD",
-      "tier": "T1",
-      "tdp": 132,
-      "psuRec": 450,
-      "price": null,
-      "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
-    },
-    {
       "id": "rtx3060",
       "name": "RTX 3060 12GB",
       "brand": "NVIDIA",
@@ -633,6 +956,18 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
+      "verified": ""
+    },
+    {
+      "id": "rx6600",
+      "name": "Radeon RX 6600",
+      "brand": "AMD",
+      "tier": "T2",
+      "tdp": 132,
+      "psuRec": 450,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
       "verified": ""
     },
     {
@@ -780,6 +1115,30 @@
       "verified": ""
     },
     {
+      "id": "rtx5060ti8",
+      "name": "RTX 5060 Ti 8GB",
+      "brand": "NVIDIA",
+      "tier": "T4",
+      "tdp": 180,
+      "psuRec": 600,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
+      "verified": ""
+    },
+    {
+      "id": "rtx5060ti16",
+      "name": "RTX 5060 Ti 16GB",
+      "brand": "NVIDIA",
+      "tier": "T4",
+      "tdp": 180,
+      "psuRec": 600,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
+      "verified": ""
+    },
+    {
       "id": "rtx3070",
       "name": "RTX 3070",
       "brand": "NVIDIA",
@@ -852,6 +1211,18 @@
       "verified": ""
     },
     {
+      "id": "rx9070gre",
+      "name": "Radeon RX 9070 GRE",
+      "brand": "AMD",
+      "tier": "T5",
+      "tdp": 220,
+      "psuRec": 650,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
+      "verified": ""
+    },
+    {
       "id": "rx9070",
       "name": "Radeon RX 9070",
       "brand": "AMD",
@@ -876,11 +1247,11 @@
       "verified": ""
     },
     {
-      "id": "rtx3080",
-      "name": "RTX 3080",
+      "id": "rtx3070ti",
+      "name": "RTX 3070 Ti",
       "brand": "NVIDIA",
       "tier": "T5",
-      "tdp": 320,
+      "tdp": 290,
       "psuRec": 750,
       "price": null,
       "buyUrl": "",
@@ -900,11 +1271,11 @@
       "verified": ""
     },
     {
-      "id": "rtx3070ti",
-      "name": "RTX 3070 Ti",
+      "id": "rtx3080",
+      "name": "RTX 3080",
       "brand": "NVIDIA",
       "tier": "T6",
-      "tdp": 290,
+      "tdp": 320,
       "psuRec": 750,
       "price": null,
       "buyUrl": "",
@@ -1035,7 +1406,7 @@
       "id": "rtx3090",
       "name": "RTX 3090",
       "brand": "NVIDIA",
-      "tier": "T8",
+      "tier": "T7",
       "tdp": 350,
       "psuRec": 750,
       "price": null,
@@ -1066,6 +1437,260 @@
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
       "verified": ""
+    },
+    {
+      "id": "rx580-8g",
+      "name": "RX 580 8G（二手）",
+      "brand": "AMD",
+      "tier": "T2",
+      "tdp": 185,
+      "psuRec": 500,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
+      "verified": "2026-11",
+      "used": true
+    },
+    {
+      "id": "gtx1060-6g",
+      "name": "GTX 1060 6G（二手）",
+      "brand": "NVIDIA",
+      "tier": "T2",
+      "tdp": 120,
+      "psuRec": 400,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
+      "verified": "2026-11",
+      "used": true
+    },
+    {
+      "id": "rx580-4g",
+      "name": "RX 580 4G（二手）",
+      "brand": "AMD",
+      "tier": "T2",
+      "tdp": 185,
+      "psuRec": 500,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
+      "verified": "2026-11",
+      "used": true
+    },
+    {
+      "id": "gtx1060-3g",
+      "name": "GTX 1060 3G（二手）",
+      "brand": "NVIDIA",
+      "tier": "T1",
+      "tdp": 120,
+      "psuRec": 400,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
+      "verified": "2026-11",
+      "used": true
+    },
+    {
+      "id": "p106-100",
+      "name": "P106-100（矿卡，要靠核显出画面）",
+      "brand": "NVIDIA",
+      "tier": "T2",
+      "tdp": 120,
+      "psuRec": 400,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
+      "verified": "2026-11",
+      "used": true
+    },
+    {
+      "id": "rx6500xt-4g",
+      "name": "Radeon RX 6500 XT 4GB",
+      "brand": "AMD",
+      "tier": "T2",
+      "tdp": 107,
+      "psuRec": 400,
+      "vram": 4,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6500-xt.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "rx6600xt",
+      "name": "Radeon RX 6600 XT",
+      "brand": "AMD",
+      "tier": "T2",
+      "tdp": 160,
+      "psuRec": 500,
+      "vram": 8,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600-xt.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "rx6750xt",
+      "name": "Radeon RX 6750 XT",
+      "brand": "AMD",
+      "tier": "T4",
+      "tdp": 250,
+      "psuRec": 650,
+      "vram": 12,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6750-xt.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "rx6800",
+      "name": "Radeon RX 6800",
+      "brand": "AMD",
+      "tier": "T5",
+      "tdp": 250,
+      "psuRec": 650,
+      "vram": 16,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6800.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "rx6800xt",
+      "name": "Radeon RX 6800 XT",
+      "brand": "AMD",
+      "tier": "T6",
+      "tdp": 300,
+      "psuRec": 750,
+      "vram": 16,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6800-xt.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "arc-b570",
+      "name": "Arc B570",
+      "brand": "Intel",
+      "tier": "T3",
+      "tdp": 150,
+      "psuRec": 600,
+      "vram": 10,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "arc-a380",
+      "name": "Arc A380",
+      "brand": "Intel",
+      "tier": "T2",
+      "tdp": 75,
+      "psuRec": null,
+      "vram": 6,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.com/content/www/us/en/products/sku/227959/intel-arc-a380-graphics/specifications.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "arc-a770-8g",
+      "name": "Arc A770 8GB",
+      "brand": "Intel",
+      "tier": "T3",
+      "tdp": 225,
+      "psuRec": null,
+      "vram": 8,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.com/content/www/us/en/products/sku/227955/intel-arc-a770-graphics-8gb/specifications.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "arc-a770-16g",
+      "name": "Arc A770 16GB",
+      "brand": "Intel",
+      "tier": "T4",
+      "tdp": 225,
+      "psuRec": null,
+      "vram": 16,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.com/content/www/us/en/products/sku/229151/intel-arc-a770-graphics-16gb/specifications.html",
+      "verified": "2026-11-25"
+    },
+    {
+      "id": "asus-dual-rtx5060-o8g",
+      "name": "华硕 DUAL RTX 5060 OC 8GB",
+      "brand": "NVIDIA",
+      "tier": "T3",
+      "tdp": 145,
+      "psuRec": 550,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.asus.com/hk/motherboards-components/graphics-card/dual/dual-rtx5060-o8g/techspec/",
+      "verified": "2026-11-29",
+      "specific": true,
+      "lengthMm": 228,
+      "powerConnectors": { "pcie8pin": 1 },
+      "physicalSource": "https://www.asus.com/hk/motherboards-components/graphics-card/dual/dual-rtx5060-o8g/techspec/",
+      "physicalVerified": "2026-11-29",
+      "physicalNote": "港版 DUAL-RTX5060-O8G，尺寸 228 × 123 × 50mm；不套用到其他厂商或 OC 版本。"
+    },
+    {
+      "id": "asus-dual-rtx4060-o8g",
+      "name": "华硕 DUAL RTX 4060 OC 8GB",
+      "brand": "NVIDIA",
+      "tier": "T3",
+      "tdp": 115,
+      "psuRec": 550,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.asus.com.cn/motherboards-components/graphics-cards/dual/dual-rtx4060-o8g/techspec/",
+      "verified": "2026-11-29",
+      "specific": true,
+      "lengthMm": 227.2,
+      "powerConnectors": { "pcie8pin": 1 },
+      "physicalSource": "https://www.asus.com.cn/motherboards-components/graphics-cards/dual/dual-rtx4060-o8g/techspec/",
+      "physicalVerified": "2026-11-29",
+      "physicalNote": "中国版 DUAL-RTX4060-O8G，尺寸 227.2 × 123.24 × 49.6mm。"
+    },
+    {
+      "id": "sapphire-pulse-rx7800xt-16g",
+      "name": "蓝宝石 PULSE RX 7800 XT 16GB",
+      "brand": "AMD",
+      "tier": "T5",
+      "tdp": 263,
+      "psuRec": 700,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.sapphiretech.com.cn/en/consumer/pulse-radeon-rx-7800-xt-16g-gddr6",
+      "verified": "2026-11-29",
+      "specific": true,
+      "lengthMm": 280,
+      "powerConnectors": { "pcie8pin": 2 },
+      "physicalSource": "https://www.sapphiretech.com.cn/en/consumer/pulse-radeon-rx-7800-xt-16g-gddr6",
+      "physicalVerified": "2026-11-29",
+      "physicalNote": "型号 11330-02-20G，尺寸 280(L) × 128.75(W) × 52.57(H)mm。"
+    },
+    {
+      "id": "asrock-b580-challenger-12go",
+      "name": "华擎 Arc B580 Challenger 12GB OC",
+      "brand": "Intel",
+      "tier": "T3",
+      "tdp": 190,
+      "psuRec": 600,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.asrockchina.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Challenger%2012GB%20OC",
+      "verified": "2026-11-29",
+      "specific": true,
+      "lengthMm": 249,
+      "powerConnectors": { "pcie8pin": 1 },
+      "physicalSource": "https://www.asrockchina.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Challenger%2012GB%20OC",
+      "physicalVerified": "2026-11-29",
+      "physicalNote": "型号 B580 CL 12GO，尺寸 249 × 132 × 41mm。"
     }
   ],
   "mbs": [
@@ -1160,6 +1785,15 @@
       "price": null
     },
     {
+      "id": "b550i",
+      "name": "B550I（ITX）",
+      "socket": "AM4",
+      "mem": "DDR4",
+      "form": "ITX",
+      "tier": "T3",
+      "price": null
+    },
+    {
       "id": "b760",
       "name": "B760 大板",
       "socket": "LGA1700",
@@ -1178,11 +1812,29 @@
       "price": null
     },
     {
+      "id": "b760i-d5",
+      "name": "B760I（ITX，DDR5）",
+      "socket": "LGA1700",
+      "mem": "DDR5",
+      "form": "ITX",
+      "tier": "T4",
+      "price": null
+    },
+    {
       "id": "b650",
       "name": "B650 大板",
       "socket": "AM5",
       "mem": "DDR5",
       "form": "ATX",
+      "tier": "T4",
+      "price": null
+    },
+    {
+      "id": "b650i",
+      "name": "B650I（ITX）",
+      "socket": "AM5",
+      "mem": "DDR5",
+      "form": "ITX",
       "tier": "T4",
       "price": null
     },
@@ -1210,6 +1862,15 @@
       "socket": "LGA1851",
       "mem": "DDR5",
       "form": "ATX",
+      "tier": "T5",
+      "price": null
+    },
+    {
+      "id": "b860i",
+      "name": "B860I（ITX）",
+      "socket": "LGA1851",
+      "mem": "DDR5",
+      "form": "ITX",
       "tier": "T5",
       "price": null
     },
@@ -1275,6 +1936,46 @@
       "form": "ATX",
       "tier": "T8",
       "price": null
+    },
+    {
+      "id": "x99-d3",
+      "name": "X99（DDR3 魔改，二手）",
+      "socket": "LGA2011-3",
+      "mem": "DDR3",
+      "form": "ATX",
+      "tier": "T2",
+      "price": null,
+      "used": true
+    },
+    {
+      "id": "b85-itx",
+      "name": "B85 ITX（二手）",
+      "socket": "LGA1150",
+      "mem": "DDR3",
+      "form": "ITX",
+      "tier": "T1",
+      "price": null,
+      "used": true
+    },
+    {
+      "id": "h311-d3",
+      "name": "H311（DDR3 魔改，二手）",
+      "socket": "LGA1151",
+      "mem": "DDR3",
+      "form": "M-ATX",
+      "tier": "T1",
+      "price": null,
+      "used": true
+    },
+    {
+      "id": "a320-itx",
+      "name": "A320 ITX（二手）",
+      "socket": "AM4",
+      "mem": "DDR4",
+      "form": "ITX",
+      "tier": "T1",
+      "price": null,
+      "used": true
     }
   ],
   "mem": [
@@ -1357,6 +2058,24 @@
       "cap": 64,
       "sticks": 2,
       "price": null
+    },
+    {
+      "id": "d3-8x2-1600",
+      "name": "DDR3 1600 16GB（8G×2，二手）",
+      "mem": "DDR3",
+      "cap": 16,
+      "sticks": 2,
+      "price": null,
+      "used": true
+    },
+    {
+      "id": "d3-4x2-1600",
+      "name": "DDR3 1600 8GB（4G×2，二手）",
+      "mem": "DDR3",
+      "cap": 8,
+      "sticks": 2,
+      "price": null,
+      "used": true
     }
   ],
   "ssd": [
@@ -1436,6 +2155,22 @@
       "kind": "hdd",
       "cap": 8000,
       "price": null
+    },
+    {
+      "id": "sata-120g",
+      "name": "120GB SATA 固态（二手）",
+      "kind": "sata",
+      "cap": 120,
+      "price": null,
+      "used": true
+    },
+    {
+      "id": "sata-256g",
+      "name": "256GB SATA 固态（二手）",
+      "kind": "sata",
+      "cap": 256,
+      "price": null,
+      "used": true
     }
   ],
   "psu": [
@@ -1502,6 +2237,24 @@
       "level": "80Plus 白金",
       "atx3": true,
       "price": null
+    },
+    {
+      "id": "p400",
+      "name": "400W 铜牌（二手）",
+      "watt": 400,
+      "level": "80Plus 铜牌",
+      "atx3": false,
+      "price": null,
+      "used": true
+    },
+    {
+      "id": "p500c",
+      "name": "500W 铜牌",
+      "watt": 500,
+      "level": "80Plus 铜牌",
+      "atx3": false,
+      "price": null,
+      "used": true
     }
   ],
   "coolers": [
@@ -1539,6 +2292,70 @@
       "cap": 350,
       "kind": "aio",
       "price": null
+    },
+    {
+      "id": "air-tower2",
+      "name": "双热管塔式（二手）",
+      "cap": 110,
+      "kind": "air",
+      "price": null,
+      "used": true
+    },
+    {
+      "id": "air-down4",
+      "name": "四热管下压（二手）",
+      "cap": 130,
+      "kind": "air",
+      "price": null,
+      "used": true
+    },
+    {
+      "id": "thermalright-pa120-se",
+      "name": "利民 PA120 SE 双塔风冷",
+      "cap": 220,
+      "kind": "air",
+      "price": null,
+      "specific": true,
+      "heightMm": 155,
+      "physicalSource": "https://www.thermalright.com/product/peerless-assassin-120-se/",
+      "physicalVerified": "2026-11-29",
+      "physicalNote": "只采用 Peerless Assassin 120 SE 官方高度；散热能力沿用库内双塔风冷档位，不是额外认证。"
+    },
+    {
+      "id": "thermalright-axp90-x47",
+      "name": "利民 AXP90-X47 下压风冷",
+      "cap": 95,
+      "kind": "air",
+      "price": null,
+      "specific": true,
+      "heightMm": 47,
+      "physicalSource": "https://www.thermalright.com/product/axp90-x47/",
+      "physicalVerified": "2026-11-29",
+      "physicalNote": "官方高度按 32mm 散热片 + 15mm 风扇计算；仅适用对应薄扇配置。"
+    },
+    {
+      "id": "noctua-nh-d15",
+      "name": "猫头鹰 NH-D15 双塔风冷",
+      "cap": 220,
+      "kind": "air",
+      "price": null,
+      "specific": true,
+      "heightMm": 168,
+      "physicalSource": "https://www.noctua.at/en/products/nh-d15/specifications",
+      "physicalVerified": "2026-11-29",
+      "physicalNote": "采用当前官方规格页 168mm，不沿用旧版 165mm；散热能力沿用库内双塔风冷档位。"
+    },
+    {
+      "id": "coolermaster-hyper212-black",
+      "name": "酷冷至尊 Hyper 212 Black",
+      "cap": 150,
+      "kind": "air",
+      "price": null,
+      "specific": true,
+      "heightMm": 152,
+      "physicalSource": "https://www.coolermaster.com/en-us/products/hyper-212-black.html",
+      "physicalVerified": "2026-11-29",
+      "physicalNote": "型号 RR-S4KK-25SN-R1；散热能力沿用库内单塔风冷档位。"
     }
   ],
   "cases": [
@@ -1565,184 +2382,62 @@
       "name": "ATX 海景房",
       "form": "ATX",
       "price": null
+    },
+    {
+      "id": "coolermaster-nr200p",
+      "name": "酷冷至尊 NR200P（原版）",
+      "form": "ITX",
+      "price": null,
+      "specific": true,
+      "maxGpuMm": 330,
+      "maxCoolerMm": 153,
+      "psuForms": ["SFX", "SFX-L"],
+      "maxPsuMm": 130,
+      "physicalSource": "https://www.coolermaster.com/zh-tw/products/masterbox-nr200p.html",
+      "physicalVerified": "2026-11-29",
+      "physicalNote": "黑色 SKU MCB-NR200P-KGNN-S00。散热限高取随附钢侧板 155mm、玻璃侧板 153mm 中的较小值；竖装显卡时仅 76mm。显卡 330mm 含供电接头。"
+    },
+    {
+      "id": "jonsbo-d31-std",
+      "name": "乔思伯 D31 STD（标准版）",
+      "form": "M-ATX",
+      "price": null,
+      "specific": true,
+      "maxGpuMm": 330,
+      "maxCoolerMm": 168,
+      "psuForms": ["ATX", "SFX"],
+      "maxPsuMm": 220,
+      "physicalSource": "https://www.jonsbo.com/en/products/D31biaozhunban.html",
+      "physicalVerified": "2026-11-29",
+      "physicalNote": "非屏幕、非 Mesh 标准版。显卡 330–400mm 随电源方向与档位变化，本库保守取 330mm；330mm 含 PCI-E 挡板。"
+    },
+    {
+      "id": "fractal-north-chalk-tg",
+      "name": "分形工艺 North Chalk White TG",
+      "form": "ATX",
+      "price": null,
+      "specific": true,
+      "maxGpuMm": 300,
+      "maxCoolerMm": 145,
+      "psuForms": ["ATX"],
+      "maxPsuMm": 255,
+      "physicalSource": "https://www.fractal-design.com/products/cases/north-series/north/north-chalk-white-tg-clear/",
+      "physicalVerified": "2026-11-29",
+      "physicalNote": "标准 TG 版 FD-C-NOR1C-04。官方标准安装限长 355mm，装前置 360mm 冷排时降至 300mm；库内统一按更严格的 300mm 判断，避免误判兼容。"
+    },
+    {
+      "id": "lianli-o11-vision",
+      "name": "联力 O11 VISION（标准版）",
+      "form": "ATX",
+      "price": null,
+      "specific": true,
+      "maxGpuMm": 430,
+      "maxCoolerMm": 174,
+      "psuForms": ["ATX"],
+      "maxPsuMm": 232,
+      "physicalSource": "https://lian-li.com/zh-CN/product/o11-vision-/",
+      "physicalVerified": "2026-11-29",
+      "physicalNote": "标准版 O11VX 黑色；当前官方页规格为显卡 430mm、散热 174mm、ATX 电源 232mm 以下。"
     }
-  ],
-  "tierByAmount": {
-    "cpu": [
-      [
-        500,
-        "T1"
-      ],
-      [
-        800,
-        "T2"
-      ],
-      [
-        1200,
-        "T3"
-      ],
-      [
-        1700,
-        "T4"
-      ],
-      [
-        2300,
-        "T5"
-      ],
-      [
-        3000,
-        "T6"
-      ],
-      [
-        4200,
-        "T7"
-      ],
-      [
-        999999,
-        "T8"
-      ]
-    ],
-    "gpu": [
-      [
-        900,
-        "T1"
-      ],
-      [
-        1400,
-        "T2"
-      ],
-      [
-        2000,
-        "T3"
-      ],
-      [
-        2800,
-        "T4"
-      ],
-      [
-        3800,
-        "T5"
-      ],
-      [
-        5200,
-        "T6"
-      ],
-      [
-        7000,
-        "T7"
-      ],
-      [
-        999999,
-        "T8"
-      ]
-    ]
-  },
-  "specByAmount": {
-    "mb": [
-      [
-        600,
-        "A520M / H610M 入门"
-      ],
-      [
-        900,
-        "B650M / B760M 主流"
-      ],
-      [
-        1500,
-        "B650 / B760 大板"
-      ],
-      [
-        2200,
-        "B850 / B860"
-      ],
-      [
-        999999,
-        "X870E / Z890"
-      ]
-    ],
-    "ram": [
-      [
-        380,
-        "16GB DDR4（8G×2）"
-      ],
-      [
-        560,
-        "32GB DDR4（16G×2）"
-      ],
-      [
-        820,
-        "32GB DDR5 6000（16G×2）"
-      ],
-      [
-        1300,
-        "48GB DDR5"
-      ],
-      [
-        999999,
-        "64GB DDR5 及以上"
-      ]
-    ],
-    "ssd": [
-      [
-        280,
-        "500GB PCIe 3.0"
-      ],
-      [
-        480,
-        "1TB PCIe 4.0"
-      ],
-      [
-        820,
-        "2TB PCIe 4.0"
-      ],
-      [
-        1500,
-        "2TB PCIe 5.0 / 4TB"
-      ],
-      [
-        999999,
-        "4TB PCIe 5.0"
-      ]
-    ],
-    "psu": [
-      [
-        320,
-        "450–550W 铜牌"
-      ],
-      [
-        500,
-        "650W 金牌"
-      ],
-      [
-        700,
-        "750W 金牌"
-      ],
-      [
-        950,
-        "850W 金牌全模"
-      ],
-      [
-        999999,
-        "1000W 以上 金牌/白金"
-      ]
-    ],
-    "case": [
-      [
-        300,
-        "MATX 中塔 + 单塔风冷"
-      ],
-      [
-        550,
-        "ATX 中塔 + 双塔风冷"
-      ],
-      [
-        950,
-        "ATX 中塔 + 240 水冷"
-      ],
-      [
-        999999,
-        "海景房 + 360 水冷"
-      ]
-    ]
-  }
+  ]
 }
