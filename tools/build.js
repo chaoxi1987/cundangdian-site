@@ -638,6 +638,156 @@
     /* ---- 资源版本号：口径见文件上部 versionOf()（2026-11-15 方案 C）---- */
     var VERSION = versionOf(file);
 
+    /* ============ A5：site.css 按页拆块（2026-11-30） ============
+       site.css 271KB 全站单体一份，手机首屏光样式就压约 70KB（gzip 后）。
+       做法：沿「规则边界」把 site.css 切成连续小块（assets/css/site-cNN.css），
+       每页只链自己用得上的块；块之间、块内规则都保持原文件顺序，页内链接也按
+       原顺序输出 —— 级联结果与整份文件一致，视觉零变化。
+       「用得上」的口径（宁多勿少：漏样式比多下载严重）：
+       ① 选择器按逗号分组，任意一组的类名/ID 全部出现在本页标记里 → 用得上；
+       ② 没有类名/ID 的（body、[attr]、:root）→ 每页都带；
+       ③ 运行时 JS 会动态加的类（classList / className / 模板 class="…"）→ 当"每页都有"；
+       ④ @keyframes / @font-face 等不可拆的整块 → 每页都带；
+       ⑤ @media / @supports 里逐条拆，每条各自包回原查询条件（@media 可重复写，合并无副作用）。
+       完整 site.css 照旧输出（check 断言要用，也留回滚余地），页面不再整份链接。 */
+    var CSS_SPLIT = (function () {
+      var css = text('src/css/site.css') || '';
+      var tokRe = /\.([A-Za-z][\w-]*)|#([A-Za-z][\w-]*)/g;
+
+      /* 运行时 JS 动态类（只扫 src/js/：模板和数据里的类都会原样出现在页面标记里） */
+      var dyn = {};
+      Object.keys(file).forEach(function (p) {
+        if (!/^src\/js\/.*\.js$/.test(p)) return;
+        var js = text(p) || '';
+        function eat(s) { String(s || '').split(/\s+/).forEach(function (c) { if (c) dyn[c] = 1; }); }
+        js.replace(/classList\.(?:add|remove|toggle|replace|contains)\(([^)]*)\)/g, function (_, args) {
+          args.replace(/['"]([^'"]+)['"]/g, function (__, s) { eat(s); return ''; }); return '';
+        });
+        js.replace(/className\s*=\s*['"]([^'"]+)['"]/g, function (_, s) { eat(s); return ''; });
+        js.replace(/class="([^"]+)"|class='([^']+)'/g, function (_, a, b) { eat(a || b); return ''; });
+      });
+
+      /* 选择器 → 逗号分组后的 token 列表（类名裸名；id 带 #） */
+      function partsOf(sel) {
+        return String(sel).split(',').map(function (p) {
+          var toks = [], m; tokRe.lastIndex = 0;
+          while ((m = tokRe.exec(p))) toks.push(m[1] || ('#' + m[2]));
+          return toks;
+        });
+      }
+      /* 跳过注释/字符串的扫描。site.css 的注释里会写 { }（记录删掉的旧规则），
+         普通 indexOf 会数进注释里，把单元切进注释、产出非法 CSS。 */
+      function skipCmtStr(s, i) {
+        var n = s.length;
+        if (s[i] === '/' && s[i + 1] === '*') { var e = s.indexOf('*/', i + 2); return e < 0 ? n : e + 2; }
+        if (s[i] === '"' || s[i] === "'") {
+          var q = s[i], j = i + 1;
+          while (j < n && s[j] !== q) { if (s[j] === '\\') j++; j++; }
+          return j + 1;
+        }
+        return -1;
+      }
+      function nextReal(s, from, ch) {
+        var i = from, n = s.length;
+        while (i < n) {
+          var sk = skipCmtStr(s, i);
+          if (sk > i) { i = sk; continue; }
+          if (s[i] === ch) return i;
+          i++;
+        }
+        return -1;
+      }
+      function findClose(s, from) {
+        var i = from, depth = 0, n = s.length;
+        while (i < n) {
+          var sk = skipCmtStr(s, i);
+          if (sk > i) { i = sk; continue; }
+          if (s[i] === '{') depth++;
+          else if (s[i] === '}') { depth--; if (depth === 0) return i; }
+          i++;
+        }
+        return -1;
+      }
+
+      /* ---- 切单元 ---- */
+      var units = [];
+      function addUnit(t, parts) { units.push({ text: t, parts: parts }); }
+      function scanBody(body, wrap) {
+        var p2 = 0;
+        function tail(left) {
+          /* 尾巴只剩注释/空白就不产出空规则（空 @media 无意义，也免得拼回对比多噪声） */
+          return left.replace(/\/\*[\s\S]*?\*\//g, '').trim() ? (wrap || '') + left + (wrap ? '}' : '') : '';
+        }
+        while (p2 < body.length) {
+          var o = nextReal(body, p2, '{');
+          if (o < 0) { var t1 = tail(body.slice(p2)); if (t1) addUnit(t1, []); break; }
+          var sel = body.slice(p2, o).replace(/\/\*[\s\S]*?\*\//g, '').trim();
+          var c = findClose(body, o);
+          if (c < 0) { var t2 = tail(body.slice(p2)); if (t2) addUnit(t2, []); break; }
+          var parts = /^@/.test(sel) ? [[]] : partsOf(sel);
+          addUnit((wrap || '') + body.slice(p2, c + 1) + (wrap ? '}' : ''), parts);
+          p2 = c + 1;
+        }
+      }
+      var pos = 0;
+      while (pos < css.length) {
+        var open = nextReal(css, pos, '{');
+        if (open < 0) break;
+        var sel = css.slice(pos, open).replace(/\/\*[\s\S]*?\*\//g, '').trim();
+        var close = findClose(css, open);
+        if (close < 0) break;
+        if (/^@(media|supports)\b/i.test(sel)) {
+          /* 内部逐条拆，每条包回同样的查询头 */
+          scanBody(css.slice(open + 1, close), sel + '{');
+        } else {
+          addUnit(css.slice(pos, close + 1), /^@/.test(sel) ? [[]] : partsOf(sel));
+        }
+        pos = close + 1;
+      }
+
+      /* ---- 2026-11-30 二次改进：按「模板」出整份子集文件 ----
+         先试过把 site.css 切成 14 个连续小块、每页挑着链 —— 实测没用：各组规则
+         在文件里犬牙交错，一个 18KB 小块里只要有 1 条规则用得上就得整块加载，
+         结果每页还是全量，白多十几个请求。
+         现在改成：每个模板一份 site.css 的「有序子集」（assets/css/tpl-<模板>.css），
+         规则先后顺序与原文件逐条一致，页面只改链接文件名 —— 级联结果零变化，
+         每页下载量 = 该模板真正用到的规则量。跨模板重复的规则各存一份（体积换安全）。 */
+      function needsFor(html) {
+        var pageToks = {}, m;
+        var re1 = /class="([^"]*)"|class='([^']*)'/g;
+        while ((m = re1.exec(html))) {
+          String(m[1] || m[2] || '').split(/\s+/).forEach(function (c) { if (c) pageToks[c] = 1; });
+        }
+        var re2 = /id="([^"]*)"|id='([^']*)'/g;
+        while ((m = re2.exec(html))) pageToks['#' + String(m[1] || m[2] || '').trim()] = 1;
+        var need = {};
+        for (var i = 0; i < units.length; i++) {
+          var parts = units[i].parts;
+          for (var j = 0; j < parts.length; j++) {
+            var toks = parts[j], ok = true;
+            if (!toks.length) { need[i] = 1; break; }
+            for (var k = 0; k < toks.length; k++) {
+              var t = toks[k];
+              if (dyn[t] || pageToks[t]) continue;
+              ok = false; break;
+            }
+            if (ok) { need[i] = 1; break; }
+          }
+        }
+        return need;
+      }
+      /* 把 need 集（外加「谁都不认识」的兜底规则）渲染成一个样式文件，规则保持原顺序 */
+      function render(need, extra) {
+        var outText = '/* 由构建器从 src/css/site.css 生成的模板子集，不要手改；改样式请改 src/css/site.css。 */\n';
+        for (var i = 0; i < units.length; i++) {
+          if (need[i] || extra[i]) outText += units[i].text;
+        }
+        return outText;
+      }
+      return { unitCount: units.length, needsFor: needsFor, render: render };
+    })();
+    var TPL_NEEDS = {};   /* 模板名 -> { 单元号:1 }，页面生成时累积，最后统一出样式文件 */
+
     var ogImage = /^https?:/.test(C.ogImage) ? C.ogImage : ((C.domain || '') + '/' + C.ogImage.replace(/^\//, ''));
 
     /* ---- 自定义页面（2026-11-05 后台「新增页面」功能）：pages/custom/<slug>.md ----
@@ -1593,6 +1743,13 @@
         OG_TYPE: meta.ogType || 'website',
         OG_URL: esc(canonical || dir)
       }));
+      /* A5：样式按模板出「有序子集」，每页只链自己模板那一份（口径见 CSS_SPLIT 大注释）。
+         根路径取 v.ROOT —— 404 传 ROOT:'/' 覆盖了 rootFor() 的结果，必须跟着模板同一个值。 */
+      var cssNeeds = CSS_SPLIT.needsFor(full);
+      if (!TPL_NEEDS[tplName]) TPL_NEEDS[tplName] = {};
+      Object.keys(cssNeeds).forEach(function (u) { TPL_NEEDS[tplName][u] = 1; });
+      full = full.replace('<!--CSS-CHUNKS-->',
+        '<link rel="stylesheet" href="' + (v.ROOT != null ? v.ROOT : root) + 'assets/css/tpl-' + tplName + '.css?v=' + VERSION + '">');
       var leftover = (full.match(/\{\{[A-Z][A-Z0-9_]*\}\}/g) || []).filter(function (x, i, a) { return a.indexOf(x) === i; });
       if (leftover.length) {
         rep.errors.push(path + ' 里还有没替换的模板占位符：' + leftover.join(' ') +
@@ -3873,6 +4030,20 @@
     copyText('src/css/components.css', 'assets/css/components.css');
     copyText('src/css/palettes.css', 'assets/css/palettes.css');
     copyText('src/css/site.css', 'assets/css/site.css');
+    /* A5：每模板一份 site.css 的有序子集（口径见 CSS_SPLIT 大注释）。
+       「谁都不认识」的规则（类名全站页面不出现、JS 也不碰）不删：每份都带上，
+       万一哪天有脚本动态用了，不至于丢样式；量很小，换安心。 */
+    (function () {
+      var union = {};
+      Object.keys(TPL_NEEDS).forEach(function (t) {
+        Object.keys(TPL_NEEDS[t]).forEach(function (u) { union[u] = 1; });
+      });
+      var orphan = {};
+      for (var i = 0; i < CSS_SPLIT.unitCount; i++) if (!union[i]) orphan[i] = 1;
+      Object.keys(TPL_NEEDS).forEach(function (t) {
+        out('assets/css/tpl-' + t + '.css', CSS_SPLIT.render(TPL_NEEDS[t], orphan));
+      });
+    })();
     /* 图鉴样式只在 /dex/ 页加载，不塞进全站 bundle */
     copyText('src/css/dex.css', 'assets/css/dex.css');
     /* 中文图鉴说明所用数据集的上游 MIT 许可全文，随静态包一起发布。 */

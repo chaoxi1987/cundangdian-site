@@ -3677,6 +3677,83 @@ function nameNoindex(p){
   const siteJs = src['src/js/site.js'] || '';
   console.log('天气降级缓存兜底:', /（缓存）/.test(siteJs) && /24 \* 3600000/.test(siteJs)
     ? '通过（失败回退 24h 内缓存并标注）' : '失败：site.js 缺缓存兜底或标注');
+
+  /* 2026-11-30（优化计划 A5）：site.css 按模板出「有序子集」，页面只链自己模板那份，
+     不再整份引 site.css。乱序=级联会变，缺链接=裸奔，都是硬伤。 */
+  const tplFiles = Object.keys(out).filter(k => /^assets\/css\/tpl-[\w-]+\.css$/.test(k));
+  let noLink = 0, deadLink = 0, stillFull = 0, pageN = 0;
+  Object.keys(out).forEach(k => {
+    if (!/\.html$/.test(k)) return;
+    const html = out[k];
+    if (/http-equiv="refresh"/.test(html) || k === 'pokemon/index.html') return;
+    pageN++;
+    const m = /<link rel="stylesheet" href="[^"]*assets\/css\/(tpl-[\w-]+\.css)/.exec(html);
+    if (!m) noLink++;
+    else if (!out['assets/css/' + m[1]]) deadLink++;
+    if (/assets\/css\/site\.css\?v=/.test(html)) stillFull++;
+  });
+  console.log('模板样式链接:', (!noLink && !deadLink && tplFiles.length >= 10)
+    ? ('通过（' + pageN + ' 页 / ' + tplFiles.length + ' 份模板样式）')
+    : ('失败：缺链接 ' + noLink + ' 页 / 死链 ' + deadLink + ' 页 / 模板样式 ' + tplFiles.length + ' 份'));
+  console.log('页面不再整份引 site.css:', stillFull === 0 ? '通过' : ('失败：' + stillFull + ' 页仍整份引 site.css'));
+  const srcCss = src['src/css/site.css'] || '';
+  /* 有序子集核对：两边都拍平成（查询上下文 + 选择器 + 规则体）序列，
+     tpl 的序列必须是源序列的有序子序列 —— 规则不缺、不乱序（乱序=级联会变）。
+     扫描要跳过注释/字符串，注释里会写 { }（记录删掉的旧规则）。 */
+  function flatRules(text) {
+    const items = [], n = text.length;
+    function skip(i) {
+      if (text[i] === '/' && text[i + 1] === '*') { const e = text.indexOf('*/', i + 2); return e < 0 ? n : e + 2; }
+      if (text[i] === '"' || text[i] === "'") { let j = i + 1; while (j < n && text[j] !== text[i]) { if (text[j] === '\\') j++; j++; } return j + 1; }
+      return -1;
+    }
+    function close(from) {
+      let d = 0, i = from;
+      while (i < n) {
+        const sk = skip(i);
+        if (sk > i) { i = sk; continue; }
+        if (text[i] === '{') d++;
+        else if (text[i] === '}') { d--; if (!d) return i; }
+        i++;
+      }
+      return -1;
+    }
+    function scan(start, end, ctx) {
+      let p = start;
+      while (p < end) {
+        let o = p;
+        while (o < end) {
+          const sk = skip(o);
+          if (sk > o) { o = sk; continue; }
+          if (text[o] === '{') break;
+          o++;
+        }
+        if (o >= end) break;
+        const sel = text.slice(p, o).replace(/\/\*[\s\S]*?\*\//g, '').trim();
+        const c = close(o);
+        if (c < 0 || c > end) break;
+        if (/^@(media|supports)\b/i.test(sel)) scan(o + 1, c, ctx + '|' + sel.replace(/\s+/g, ' '));
+        else items.push(ctx + '|' + sel.replace(/\s+/g, ' ') + '|' + text.slice(o + 1, c).replace(/\s+/g, ' '));
+        p = c + 1;
+      }
+    }
+    scan(0, n, '');
+    return items;
+  }
+  const srcFlat = flatRules(srcCss);
+  let subsetBad = 0;
+  tplFiles.forEach(f => {
+    const t = (out[f] || '').replace(/^\/\* 由构建器[\s\S]*?\*\/\n/, '');
+    const it = flatRules(t);
+    let i = 0;
+    for (let k = 0; k < it.length; k++) {
+      while (i < srcFlat.length && srcFlat[i] !== it[k]) i++;
+      if (i >= srcFlat.length) { subsetBad++; break; }
+      i++;
+    }
+  });
+  console.log('模板样式为 site.css 有序子集:', subsetBad === 0
+    ? ('通过（' + tplFiles.length + ' 份全对上）') : ('失败：' + subsetBad + ' 份对不上源文件'));
 }
 console.log=__rawLog;
 console.log('验收汇总: 通过 '+__tally.ok+' 条 / 失败 '+__tally.fail+' 条 / 信息 '+__tally.info+' 条');
