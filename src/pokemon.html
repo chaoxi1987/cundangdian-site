@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="zh-CN" data-skin="violet">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>宝可梦游戏导航 - 同人游戏在线玩与资料站 - 存档点</title>
+    <meta name="description" content="存档点宝可梦游戏导航：精选中文向宝可梦同人游戏，浏览器直接玩、下载玩、在线对战，附本站1025只完整图鉴与优质中文资料站。只放链接，不托管游戏。" />
+    <meta name="keywords" content="宝可梦同人游戏,宝可梦在线玩,口袋妖怪改版,宝可梦图鉴,pokemon fan games,存档点" />
+    <link rel="canonical" href="https://www.cundangdian.com/pokemon/" />
+    <meta property="og:title" content="宝可梦游戏导航 - 同人游戏在线玩与资料站 - 存档点" />
+    <meta property="og:description" content="精选中文向宝可梦同人游戏与资料导航，浏览器直接玩、下载玩、在线对战，附1025只完整图鉴。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.cundangdian.com/pokemon/" />
+    <meta property="og:image" content="https://www.cundangdian.com/assets/img/og-default.png" />
+    <!-- 2026-11-21：这里原来是 `<link rel="icon" href="data:," />` —— 空占位，
+         故意把浏览器默认图标压掉，结果标签页上什么都没有（站长反馈「没有浏览器标签页的 logo」）。
+         现在换成自己画的精灵球：上和主站的像素风一致，图形区分开，一眼能认出是宝可梦专区。 -->
+    <link rel="icon" href="../assets/img/pokeball-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../assets/img/pokeball-16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="../assets/img/pokeball-192.png" />
+    <!-- 2026-11-19：字体本地化。原来这 3 行是 fonts.googleapis.com（Pres Start 2P /
+         ZCOOL QingKe HuangYou / Space Mono），国内经常连不上就退回 monospace，
+         像素风全失。主站早已用本地 FusionPixel，这里直接引 build 产出的那份。 -->
+    <link rel="stylesheet" href="../assets/css/font-face.css" />
+    <style>
+      :root{
+        --red:#e3350d;
+        --red-dark:#b32708;
+        --yellow:#ffcb05;
+        --blue:#2a75bb;
+        --blue-dark:#1d5a94;
+        --ink:#111111;
+        --paper:#f4f1e6;
+        --screen:#b8d97a;
+        --screen-2:#a4cc62;
+        --screen-ink:#20340f;
+        --green:#3fae4a;
+        --card:#fffdf4;
+        --outer:#f2c230;
+        --device-accent:#7dff6a;
+        --shadow:7px 7px 0 var(--ink);
+        --shadow-sm:5px 5px 0 var(--ink);
+        --border:3px solid var(--ink);
+      }
+      /* ===== SKIN 2: indigo violet + mustard yellow ===== */
+      html[data-skin="violet"]{
+        --red:#3d348b;
+        --red-dark:#2a2364;
+        --yellow:#f2c230;
+        --blue:#7678ed;
+        --blue-dark:#3d348b;
+        --screen:#f7d154;
+        --screen-2:#eebd2e;
+        --screen-ink:#2a2364;
+        --green:#3d348b;
+        --outer:#f2c230;
+        --device-accent:#f2c230;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{ --outer:#20222e; --paper:#ece7d6; --card:#fffdf4; }
+        html[data-skin="violet"]{ --outer:#17142b; }
+      }
+      /* ===== NIGHT MODE (SELECT key): dark shell, bright text, persisted ===== */
+      html[data-theme="night"]{
+        --outer:#101018;
+        --red:#7e1a12;
+        --red-dark:#4d0f08;
+        --screen:#3a5a24;
+        --screen-2:#2c471a;
+        --screen-ink:#eaf7c0;
+      }
+      html[data-theme="night"][data-skin="violet"]{
+        --red:#241f5e;
+        --red-dark:#171340;
+        --screen:#4a3f14;
+        --screen-2:#3a300d;
+        --screen-ink:#ffedb0;
+      }
+      html[data-theme="night"] body{
+        background-image:radial-gradient(rgba(255,255,255,.14) 1.5px, transparent 1.6px);
+      }
+      html[data-theme="night"] .hero-title{ text-shadow:3px 3px 0 rgba(0,0,0,.4); }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        background:var(--outer);
+        background-image:radial-gradient(rgba(17,17,17,.14) 1.5px, transparent 1.6px);
+        background-size:22px 22px;
+        font-family:"Space Mono", ui-monospace, monospace;
+        color:var(--ink);
+        padding:18px 12px 40px;
+      }
+      button, a.btn, input{ min-height:2.25rem; }
+      .px{ font-family:"Press Start 2P","ZCOOL QingKe HuangYou", monospace; }
+      :lang(zh) .px{ font-family:"ZCOOL QingKe HuangYou","Press Start 2P", monospace; letter-spacing:.04em; }
+
+      /* ============ DEVICE SHELL ============ */
+      .device{
+        max-width:1060px;
+        margin:0 auto;
+        background:var(--red);
+        border:4px solid var(--ink);
+        border-radius:14px;
+        box-shadow:12px 12px 0 var(--ink);
+        padding:18px clamp(12px,3vw,30px) 26px;
+      }
+      .topbar{
+        display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+        padding-bottom:14px;
+      }
+      .led{
+        width:16px;height:16px;border-radius:50%;
+        background:var(--device-accent);border:3px solid var(--ink);
+        box-shadow:0 0 10px var(--device-accent), 2px 2px 0 var(--ink);
+        flex:none;
+      }
+      .power-label{ font-size:9px; color:#fff; letter-spacing:.08em; }
+      .brand{
+        font-size:clamp(15px,3.4vw,24px);
+        color:#fff;
+        text-shadow:3px 3px 0 var(--ink);
+        line-height:1.3;
+        text-decoration:none;
+      }
+      .brand .hub{ color:var(--yellow); }
+      .domain-plate{
+        background:var(--yellow);
+        border:var(--border);
+        border-radius:6px;
+        box-shadow:var(--shadow-sm);
+        font-weight:700;
+        padding:7px 12px;
+        font-size:14px;
+        letter-spacing:.03em;
+      }
+      .topbar .spacer{ flex:1; }
+
+      /* toggles (language + skin share the chunky switch look) */
+      .toggle-group{ display:flex; flex-direction:column; gap:5px; }
+      .toggle-label{ font-size:9px; color:#fff; letter-spacing:.1em; }
+      .lang-toggle, .skin-toggle{
+        display:flex; gap:0;
+        border:var(--border);
+        border-radius:6px; overflow:hidden;
+        background:#fff;
+        box-shadow:var(--shadow-sm);
+      }
+      .lang-toggle button, .skin-toggle button{
+        font-family:inherit; font-weight:700; font-size:13px;
+        background:#fff; color:var(--ink);
+        border:0; padding:8px 13px; cursor:pointer;
+      }
+      .lang-toggle button + button, .skin-toggle button + button{ border-left:var(--border); }
+      .lang-toggle button[aria-pressed="true"], .skin-toggle button[aria-pressed="true"]{
+        background:var(--yellow); color:var(--ink);
+        box-shadow:inset 0 -5px 0 var(--ink);
+      }
+      .lang-toggle button:active, .skin-toggle button:active{ transform:translate(2px,2px); }
+      .sound-toggle{
+        display:flex; gap:0;
+        border:var(--border);
+        border-radius:6px; overflow:hidden;
+        background:#fff;
+        box-shadow:var(--shadow-sm);
+      }
+      .sound-toggle button{
+        font-family:inherit; font-weight:700; font-size:13px;
+        background:#fff; color:var(--ink);
+        border:0; padding:8px 13px; cursor:pointer;
+      }
+      .sound-toggle button + button{ border-left:var(--border); }
+      .sound-toggle button[aria-pressed="true"]{
+        background:var(--yellow); color:var(--ink);
+        box-shadow:inset 0 -5px 0 var(--ink);
+      }
+      .sound-toggle button:active{ transform:translate(2px,2px); }
+      .b-pending{ background:var(--ink); color:var(--yellow); margin-left:6px; }
+      .skin-dot{ display:inline-block; width:11px; height:11px; border:2px solid var(--ink); border-radius:3px; margin-right:6px; vertical-align:-1px; }
+      .dot-gba{ background:#e3350d; }
+      .dot-violet{ background:linear-gradient(135deg,#3d348b 55%, #f2c230 55%); }
+
+      .fan-ribbon{
+        background:var(--ink); color:#fff;
+        border:var(--border);
+        padding:9px 12px;
+        font-size:13px; font-weight:700;
+        display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+        margin-bottom:16px;
+        border-radius:6px;
+      }
+      .fan-ribbon .dot{ background:var(--yellow); color:var(--ink); padding:2px 8px; border:2px solid #fff; font-size:11px; }
+
+      /* ============ SEARCH BAR ============ */
+      .searchbar{
+        display:flex; gap:10px; flex-wrap:wrap;
+        margin-bottom:18px;
+      }
+      .search-field{
+        flex:1 1 260px; display:flex;
+        background:#fff; border:var(--border); border-radius:6px; overflow:hidden; box-shadow:var(--shadow-sm);
+      }
+      .search-field .mag{
+        display:flex; align-items:center; padding:0 4px 0 12px;
+        font-weight:700; font-size:16px; flex:none;
+      }
+      .search-field input{
+        flex:1; min-width:0; border:0; outline:none;
+        font-family:inherit; font-size:15px; font-weight:700; color:var(--ink);
+        background:transparent; padding:10px 8px;
+      }
+      .search-field input::placeholder{ color:rgba(17,17,17,.45); }
+      .search-go, .search-clear{
+        font-family:inherit; font-weight:700; font-size:13px; cursor:pointer;
+        border:var(--border); border-radius:6px; box-shadow:var(--shadow-sm);
+        padding:9px 16px; text-decoration:none; display:inline-flex; align-items:center;
+        transition:transform .06s, box-shadow .06s;
+      }
+      .search-go{ background:var(--ink); color:var(--yellow); }
+      .search-clear{ background:#fff; color:var(--ink); }
+      .search-go:active, .search-clear:active{ transform:translate(4px,4px); box-shadow:0 0 0 var(--ink); }
+
+      /* ============ SCREEN VIEWPORT ============ */
+      /* Invisible wrapper (display:contents) on every device — phone,
+         tablet and desktop all scroll the whole page, and the console
+         shell moves with the page. Nothing is fixed; nothing scrolls
+         inside the screen only. */
+      .screen-scroll{ display:contents; }
+
+      /* ============ SCREEN ============ */
+      .screen{
+        position:relative;
+        background:linear-gradient(180deg, var(--screen), var(--screen-2));
+        border:4px solid var(--ink);
+        border-radius:12px;
+        box-shadow:inset 0 0 0 4px rgba(17,17,17,.18), var(--shadow);
+        padding:clamp(18px,4vw,34px);
+        overflow:hidden;
+        color:var(--screen-ink);
+      }
+      .screen::after{
+        content:""; position:absolute; inset:0; pointer-events:none;
+        background:repeating-linear-gradient(0deg, rgba(20,40,10,.10) 0 2px, transparent 2px 5px);
+        mix-blend-mode:multiply;
+      }
+      .screen::before{
+        content:""; position:absolute; inset:0; pointer-events:none;
+        background:radial-gradient(120% 90% at 50% 0%, transparent 55%, rgba(20,40,10,.16));
+      }
+      .screen > *{ position:relative; z-index:1; }
+      .hero-kicker{ font-size:10px; letter-spacing:.06em; margin:0 0 12px; }
+      .hero-title{
+        margin:0 0 14px;
+        font-size:clamp(19px,4.6vw,36px);
+        line-height:1.45;
+        color:var(--screen-ink);
+        text-shadow:3px 3px 0 rgba(32,52,15,.28);
+      }
+      html[data-skin="violet"] .hero-title{ text-shadow:3px 3px 0 rgba(42,35,100,.25); }
+      .hero-sub{ font-size:15px; line-height:1.75; max-width:62ch; margin:0 0 18px; font-weight:700; }
+      .hero-more{ margin:-4px 0 18px; font-size:12.5px; line-height:1.7; max-width:62ch; }
+      .hero-more summary{ display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:var(--screen-ink); font-weight:700; list-style:none; }
+      .hero-more summary::-webkit-details-marker{ display:none; }
+      .hero-more summary::before{ content:"＋"; font-family:"FusionPixel","Courier New",monospace; }
+      .hero-more[open] summary::before{ content:"－"; }
+      .hero-more p{ margin:8px 0 0; font-size:13px; line-height:1.7; }
+      .hero-quick{ display:none; }
+      .hero-nav{ display:flex; flex-wrap:wrap; gap:10px; }
+      .chip{
+        display:inline-flex; align-items:center; gap:7px;
+        background:#fffdf4; color:var(--ink);
+        border:var(--border); border-radius:6px; box-shadow:4px 4px 0 var(--ink);
+        padding:8px 13px; font-size:13px; font-weight:700; text-decoration:none;
+        transition:transform .06s, box-shadow .06s;
+      }
+      .chip:active{ transform:translate(4px,4px); box-shadow:0 0 0 var(--ink); }
+      .chip .sq{ width:11px; height:11px; border:2px solid var(--ink); border-radius:2px; flex:none; }
+
+      /* ============ SECTIONS ============ */
+      main{ margin-top:30px; }
+      section{ margin-bottom:38px; scroll-margin-top:16px; }
+      .sec-head{
+        display:flex; align-items:stretch; gap:0; flex-wrap:wrap;
+        margin-bottom:8px;
+      }
+      .sec-num{
+        background:var(--ink); color:var(--yellow);
+        border:var(--border);
+        border-radius:7px 0 0 7px;
+        display:flex; align-items:center; padding:8px 13px;
+        font-size:15px;
+      }
+      .sec-title{
+        background:#fff; border:var(--border); border-left:0;
+        border-radius:0 7px 7px 0;
+        box-shadow:var(--shadow-sm);
+        display:flex; align-items:center; padding:9px 16px;
+        font-size:clamp(13px,2.6vw,18px); line-height:1.4;
+        margin:0;
+      }
+      .sec-desc{ font-size:14px; line-height:1.7; margin:10px 2px 16px; max-width:70ch; font-weight:700; color:#fff; text-shadow:1.5px 1.5px 0 rgba(17,17,17,.45); }
+      .sec-count{
+        margin-left:auto; align-self:center;
+        background:var(--yellow); border:var(--border); border-radius:6px; box-shadow:var(--shadow-sm);
+        font-weight:700; font-size:12.5px; padding:6px 11px; color:var(--ink);
+      }
+
+      .grid{
+        display:grid; gap:20px;
+        grid-template-columns:repeat(auto-fill, minmax(228px, 1fr));
+      }
+
+      /* ============ SUBGROUP (Featured Blogs inside Pokédex & Resources) ============ */
+      .subgroup{ margin-top:24px; }
+      .subgroup-head{
+        display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+        margin-bottom:14px;
+      }
+      .subgroup-title{
+        background:var(--ink); color:var(--yellow);
+        border:var(--border); border-radius:6px; box-shadow:var(--shadow-sm);
+        padding:8px 14px; margin:0;
+        font-size:clamp(11px,2.2vw,14px); line-height:1.4;
+      }
+      .subgroup-note{
+        font-size:12.5px; font-weight:700; line-height:1.6;
+        color:#fff; text-shadow:1.5px 1.5px 0 rgba(17,17,17,.45);
+      }
+
+      /* ============ CARTRIDGE CARD ============ */
+      .cart{
+        background:var(--card);
+        border:var(--border);
+        border-radius:10px; overflow:hidden;
+        box-shadow:var(--shadow);
+        display:flex; flex-direction:column;
+        text-decoration:none; color:var(--ink);
+        transition:transform .07s, box-shadow .07s;
+      }
+      a.cart:hover{ transform:translate(-1px,-1px); box-shadow:8px 8px 0 var(--ink); }
+      a.cart:active{ transform:translate(7px,7px); box-shadow:0 0 0 var(--ink); }
+      .cart-top{
+        height:26px; border-bottom:var(--border);
+        background:repeating-linear-gradient(90deg, rgba(17,17,17,.28) 0 5px, transparent 5px 13px);
+        background-color:#d8d2c0;
+        position:relative; flex:none;
+      }
+      .cart-top::after{
+        content:""; position:absolute; left:50%; top:0; transform:translateX(-50%);
+        width:64px; height:12px; background:var(--card); border:3px solid var(--ink); border-top:0;
+      }
+      .cart-label{ padding:14px 14px 0; flex:1; display:flex; flex-direction:column; }
+      .stripe{ height:12px; border:var(--border); border-radius:3px; margin-bottom:12px; flex:none; }
+      .s-red{ background:var(--red); } .s-yellow{ background:var(--yellow); } .s-blue{ background:var(--blue); }
+      .cart-name{ font-size:14px; line-height:1.55; margin:0 0 4px; word-break:break-word; }
+      :lang(zh) .cart-name{ font-size:19px; }
+      .cart-sub{ font-size:11.5px; opacity:.62; font-weight:700; margin:0 0 8px; }
+      .cart-desc{ font-size:13.5px; line-height:1.65; margin:0 0 14px; }
+      .cart-foot{ margin-top:auto; padding:0 14px 14px; }
+      .badge{
+        display:inline-block; font-size:11px; font-weight:700;
+        border:2.5px solid var(--ink); border-radius:4px; padding:4px 8px; margin-bottom:10px;
+        letter-spacing:.02em;
+      }
+      .b-green{ background:var(--green); color:#fff; }
+      html[data-skin="violet"] .b-green{ color:var(--yellow); }
+      .b-yellow{ background:var(--yellow); color:var(--ink); }
+      .b-blue{ background:var(--blue); color:#fff; }
+      .b-white{ background:#fff; color:var(--ink); }
+      .b-red{ background:var(--red); color:#fff; }
+      html[data-skin="violet"] .b-red{ background:var(--ink); color:var(--yellow); }
+      .cart-linkrow{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+      .cart-domain{ font-size:12px; font-weight:700; text-decoration:underline; text-underline-offset:3px; word-break:break-all; }
+      .play-btn{
+        flex:none; background:var(--ink); color:var(--yellow);
+        font-size:11px; padding:7px 10px; border:2.5px solid var(--ink); border-radius:4px;
+      }
+      .cart-date{ font-size:12px; font-weight:700; margin-top:2px; }
+      .cart-cat{
+        display:inline-block; font-size:10.5px; font-weight:700;
+        border:2px solid var(--ink); border-radius:3px; background:#fff; padding:2px 7px; margin-bottom:8px;
+      }
+
+      /* ============ PAGE VIEW (category / search / sitemap) ============ */
+      .pagebar{
+        display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+        margin-bottom:20px;
+      }
+      .back-btn{
+        display:inline-flex; align-items:center; gap:8px;
+        background:#fff; color:var(--ink); text-decoration:none;
+        border:var(--border); border-radius:6px; box-shadow:var(--shadow-sm);
+        font-weight:700; font-size:13.5px; padding:9px 14px;
+        transition:transform .06s, box-shadow .06s;
+      }
+      .back-btn:active{ transform:translate(4px,4px); box-shadow:0 0 0 var(--ink); }
+      .pagebar .crumb{ color:#fff; font-weight:700; font-size:13px; text-shadow:1.5px 1.5px 0 rgba(17,17,17,.45); }
+      .pager-nav{ display:flex; gap:10px; flex-wrap:wrap; margin-top:26px; }
+      .empty-box{
+        background:#fff; border:var(--border); border-radius:10px; box-shadow:var(--shadow);
+        padding:22px; font-weight:700; font-size:14.5px; line-height:1.8;
+      }
+      .empty-box p{ margin:0 0 14px; }
+
+      /* ============ SITEMAP ============ */
+      .map-box{
+        background:#fff; border:var(--border); border-radius:10px; box-shadow:var(--shadow);
+        padding:20px;
+      }
+      .map-box h3{ font-size:13px; margin:22px 0 10px; line-height:1.5; }
+      .map-box h3:first-child{ margin-top:0; }
+      :lang(zh) .map-box h3{ font-size:17px; }
+      .map-box ul{ margin:0; padding-left:20px; font-size:13.5px; line-height:2; font-weight:700; }
+      .map-box a{ color:var(--blue-dark); }
+      html[data-skin="violet"] .map-box a{ color:#3d348b; }
+      .map-box .dom{ opacity:.6; font-size:12px; }
+      .map-xml{
+        margin-top:22px; border-top:3px solid var(--ink); padding-top:16px;
+      }
+      .map-xml pre{
+        background:var(--ink); color:#b8d97a;
+        border:var(--border); border-radius:6px; padding:14px; overflow-x:auto;
+        font-size:11.5px; line-height:1.6; margin:12px 0 0;
+        white-space:pre;
+      }
+      html[data-skin="violet"] .map-xml pre{ color:#f2c230; }
+
+      /* ============ POLICY / FOOTER ============ */
+      .policy{
+        background:#fff; border:var(--border); border-radius:10px; box-shadow:var(--shadow);
+        padding:18px; margin-top:6px;
+      }
+      .policy h2{ font-size:14px; margin:0 0 12px; line-height:1.5; }
+      :lang(zh) .policy h2{ font-size:19px; }
+      .policy ul{ margin:0; padding-left:20px; font-size:13.5px; line-height:1.8; }
+      .controls{
+        display:flex; align-items:flex-end; justify-content:space-between;
+        margin-top:28px; gap:16px; flex-wrap:wrap;
+      }
+      /* D-pad: ONE solid GBA-style cross. A single SVG plus-shape carries one
+         ink outline; its hard offset shadow is a drop-shadow that follows the
+         cross silhouette, so there are no per-key seams and no stray vertical
+         shadow line. The four buttons are invisible hit areas over the arms —
+         pressing any arm slides the whole cross into its shadow. */
+      .dpad{ position:relative; width:112px; height:112px; flex:none; }
+      .dpad-cross{
+        position:absolute; inset:0; width:100%; height:100%;
+        pointer-events:none;
+        filter:drop-shadow(5px 5px 0 var(--ink));
+        transition:transform .06s, filter .06s;
+      }
+      .dpad button:active ~ .dpad-cross{ transform:translate(5px,5px); filter:drop-shadow(0 0 0 var(--ink)); }
+      .dpad:has(> button:focus-visible) .dpad-cross{ outline:3px solid var(--yellow); outline-offset:2px; }
+      .cross-body{ fill:#2e2e2e; stroke:var(--ink); stroke-width:4; stroke-linejoin:round; }
+      .cross-mark{ fill:#171717; }
+      .cross-hub{ fill:#242424; stroke:var(--ink); stroke-width:3; }
+      .cross-dot{ fill:#4d4d4d; }
+      /* violet skin: mustard cross so the pad stands out on the indigo body */
+      html[data-skin="violet"] .cross-body{ fill:var(--yellow); }
+      html[data-skin="violet"] .cross-mark{ fill:rgba(42,35,100,.5); }
+      html[data-skin="violet"] .cross-hub{ fill:#eebd2e; }
+      html[data-skin="violet"] .cross-dot{ fill:var(--red-dark); }
+      .dpad button{
+        position:absolute; background:transparent; border:0; box-shadow:none;
+        cursor:pointer; padding:0;
+      }
+      .dpad .up{ left:38px; top:0; width:36px; height:42px; }
+      .dpad .down{ left:38px; bottom:0; width:36px; height:42px; }
+      .dpad .left{ left:0; top:38px; width:42px; height:36px; }
+      .dpad .right{ right:0; top:38px; width:42px; height:36px; }
+      .startsel{ display:flex; gap:12px; align-items:center; }
+      .pill-btn{
+        background:#2b2b2b; color:#fff; border:3px solid var(--ink);
+        box-shadow:4px 4px 0 var(--ink); border-radius:999px;
+        font-family:inherit; font-size:11px; font-weight:700; letter-spacing:.08em;
+        padding:8px 16px; cursor:pointer; transform:rotate(-14deg);
+        transition:transform .06s, box-shadow .06s;
+      }
+      .pill-btn:active{ transform:rotate(-14deg) translate(4px,4px); box-shadow:0 0 0 var(--ink); }
+      .ab{ display:flex; gap:14px; align-items:flex-start; }
+      .ab .wrap{ text-align:center; }
+      .ab button{
+        width:58px; height:58px; border-radius:50%;
+        border:3.5px solid var(--ink); box-shadow:5px 5px 0 var(--ink);
+        font-family:"Press Start 2P", monospace; font-size:16px; color:#fff;
+        cursor:pointer; transition:transform .06s, box-shadow .06s;
+      }
+      .ab button:active{ transform:translate(5px,5px); box-shadow:0 0 0 var(--ink); }
+      .ab .btn-b{ background:var(--blue-dark); margin-top:16px; }
+      .ab .btn-a{ background:var(--red-dark); background-color:#8f1d04; }
+      /* violet skin: controls switch to mustard / white so they never blend into the indigo body */
+      html[data-skin="violet"] .ab .btn-a{ background:var(--yellow); background-color:var(--yellow); color:var(--red-dark); }
+      html[data-skin="violet"] .ab .btn-b{ background:#fff; background-color:#fff; color:var(--red-dark); }
+      html[data-skin="violet"] .pill-btn{ background:var(--yellow); color:var(--red-dark); }
+      .ab .lbl{ font-size:10px; font-weight:700; color:#fff; margin-top:7px; letter-spacing:.1em; }
+      /* control captions: what each physical key actually does */
+      .dpad-wrap{ text-align:center; flex:none; }
+      .dpad-lbl, .pill-lbl{ font-size:10px; font-weight:700; color:#fff; margin-top:8px; letter-spacing:.06em; line-height:1.5; }
+      .selwrap{ text-align:center; }
+      .pill-btn[aria-pressed="true"]{ background:var(--yellow); color:var(--ink); }
+      html[data-skin="violet"] .pill-btn[aria-pressed="true"]{ background:#fff; color:var(--red-dark); }
+      footer{
+        margin-top:26px; border-top:3px solid var(--ink);
+        padding-top:14px; font-size:12.5px; line-height:1.8; color:#fff; font-weight:700;
+      }
+      footer a{ color:var(--yellow); }
+      .foot-nav{ display:flex; flex-wrap:wrap; gap:6px 14px; margin-bottom:10px; font-size:13px; }
+      .foot-nav a{ text-decoration:underline; text-underline-offset:3px; }
+
+      /* ============ TABLET ONLY (561–1024px): compact cards, more per row ============ */
+      @media (min-width:561px) and (max-width:1024px){
+        section{ margin-bottom:30px; }
+        .sec-desc{ font-size:13px; margin:8px 2px 12px; }
+        .grid{ grid-template-columns:repeat(auto-fill, minmax(168px, 1fr)); gap:14px; }
+        .cart{ box-shadow:5px 5px 0 var(--ink); }
+        a.cart:hover{ box-shadow:6px 6px 0 var(--ink); }
+        a.cart:active{ transform:translate(5px,5px); box-shadow:0 0 0 var(--ink); }
+        .cart-top{ height:18px; }
+        .cart-top::after{ width:48px; height:9px; }
+        .cart-label{ padding:10px 10px 0; }
+        .stripe{ height:8px; margin-bottom:8px; }
+        .cart-name{ font-size:11px; line-height:1.45; }
+        :lang(zh) .cart-name{ font-size:15px; }
+        .cart-sub{ font-size:10px; margin-bottom:6px; }
+        .cart-desc{ font-size:12px; line-height:1.5; margin-bottom:10px; }
+        .cart-foot{ padding:0 10px 10px; }
+        .badge{ font-size:10px; padding:3px 6px; margin-bottom:7px; border-width:2px; }
+        .cart-domain{ font-size:11px; }
+        .play-btn{ font-size:9px; padding:5px 7px; }
+        .cart-date{ font-size:11px; }
+        .cart-cat{ font-size:9.5px; padding:2px 5px; margin-bottom:6px; }
+      }
+      @media (max-width:560px){
+        .device{ box-shadow:8px 8px 0 var(--ink); padding:12px 12px 14px; }
+        .grid{ grid-template-columns:1fr 1fr; gap:14px; }
+        .cart-desc{ font-size:12.5px; }
+        .cart-name{ font-size:11.5px; }
+        :lang(zh) .cart-name{ font-size:16px; }
+        .controls{ justify-content:center; }
+        .searchbar{ gap:8px; }
+        .sec-count{ margin-left:0; margin-top:10px; }
+      }
+      @media (max-width:380px){ .grid{ grid-template-columns:1fr; } }
+
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        *{ transition:none !important; }
+      }
+    
+      .topbar .backhome{
+        font-size:12px; color:var(--yellow); text-decoration:none;
+        padding:6px 10px; border:2px solid var(--ink); border-radius:6px;
+        background:rgba(17,17,17,.35); box-shadow:2px 2px 0 var(--ink); white-space:nowrap;
+      }
+      .topbar .backhome:hover{ background:var(--yellow); color:var(--ink); }
+
+      /* ==== 2026-11-19 字体本地化 + 桌面布局（照 monsterplayhub.html） ==== */
+      body{
+        font-family:"Source Han Sans SC","Noto Sans CJK SC","Noto Sans SC",
+          "PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+        font-size:17px;
+      }
+      .px{ font-family:"FusionPixel","Courier New",monospace; letter-spacing:0; }
+      /* :lang(zh) 的那条权重更高，必须单独盖掉，否则中文还是走旧字族 */
+      :lang(zh) .px{ font-family:"FusionPixel","Courier New",monospace; letter-spacing:0; }
+      /* 屏幕键盘的 A / B 圆钮也写死了 Press Start 2P，一并换掉 */
+      .ab button{ font-family:"FusionPixel","Courier New",monospace; }
+
+      .device{ max-width:1240px; padding:20px clamp(16px,2.5vw,32px) 30px; }
+      .grid{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:28px; }
+      .cart-label{ padding:22px 20px 0; }
+      .stripe{ margin-bottom:16px; }
+      .cart-name{ font-size:24px; line-height:1.7; letter-spacing:.02em; margin:0 0 10px; }
+      :lang(zh) .cart-name{ font-size:24px; }
+      .cart-sub{ font-size:14px; line-height:1.75; margin:0 0 12px; }
+      .cart-desc{ font-size:18px; line-height:1.85; margin:0 0 20px; }
+      .cart-foot{ padding:0 20px 20px; }
+      .badge{ font-size:13px; padding:5px 9px; margin-bottom:12px; }
+      .cart-domain{ font-size:14px; }
+      .play-btn{ font-size:15px; padding:9px 14px; min-height:44px; }
+      .cart-date{ font-size:14px; }
+      .cart-cat{ font-size:12px; padding:3px 8px; margin-bottom:10px; }
+      .sec-desc{ font-size:17px; line-height:1.8; margin:10px 2px 18px; }
+      .hero-sub{ font-size:17px; line-height:1.8; }
+      .subgroup-title{ font-size:20px; }
+
+      /* 平板：两列 */
+      @media (min-width:561px) and (max-width:1024px){
+        section{ margin-bottom:34px; }
+        .sec-desc{ font-size:16px; margin:10px 2px 16px; }
+        .grid{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px; }
+        .cart{ box-shadow:5px 5px 0 var(--ink); }
+        a.cart:hover{ box-shadow:6px 6px 0 var(--ink); }
+        a.cart:active{ transform:translate(5px,5px); box-shadow:0 0 0 var(--ink); }
+        .cart-top{ height:20px; }
+        .cart-top::after{ width:52px; height:10px; }
+        .cart-label{ padding:18px 16px 0; }
+        .stripe{ height:10px; margin-bottom:14px; }
+        .cart-name{ font-size:21px; line-height:1.7; margin-bottom:10px; }
+        :lang(zh) .cart-name{ font-size:21px; }
+        .cart-sub{ font-size:13px; line-height:1.7; margin-bottom:10px; }
+        .cart-desc{ font-size:17px; line-height:1.85; margin-bottom:16px; }
+        .cart-foot{ padding:0 16px 16px; }
+        .badge{ font-size:12px; padding:4px 7px; margin-bottom:9px; }
+        .cart-domain{ font-size:14px; }
+        .play-btn{ font-size:15px; padding:9px 14px; min-height:44px; }
+        .cart-date{ font-size:14px; }
+        .cart-cat{ font-size:12px; }
+      }
+      /* 平板横屏 / 小笔记本：回到三列 */
+      @media (min-width:861px) and (max-width:1024px){
+        .grid{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px; }
+      }
+      /* 首屏大标题：参考页是英文（一行放得下），我们这句中文 20 个字，
+         用 DEMO 原来的 clamp(19px,4.6vw,36px) 会在 600–1000 这段折成孤字
+         （"里。"单独一行）。改成按视口宽度连续变化，各处都能压成一行。 */
+      .hero-title{ font-size:clamp(19px, 3.2vw, 48px); line-height:1.6; }
+      .brand{ font-size:clamp(16px, 2.4vw, 36px); }
+      /* 手机端：原样重贴 DEMO 那一段，避免被上面的基础规则盖掉。
+         真正的手机卡片样式在 MOBILE_CSS 里（带 !important），排在这段之后。 */
+      @media (max-width:560px){
+        .device{ box-shadow:8px 8px 0 var(--ink); padding:12px 12px 14px; }
+        .grid{ grid-template-columns:1fr 1fr; gap:14px; }
+        .cart-desc{ font-size:12.5px; }
+        .cart-name{ font-size:11.5px; }
+        :lang(zh) .cart-name{ font-size:16px; }
+        .controls{ justify-content:center; }
+        .searchbar{ gap:8px; }
+        .sec-count{ margin-left:0; margin-top:10px; }
+      }
+      @media (max-width:380px){ .grid{ grid-template-columns:1fr; } }
+
+      /* ==== 2026-11-21 搜索 / 收藏 / 分享 ==== */
+      .searchbar{ display:flex; gap:10px; flex-wrap:wrap; margin:0 0 18px; }
+      .search-field{ flex:1 1 260px; display:flex; align-items:center;
+        background:#fff; border:var(--border); border-radius:6px;
+        box-shadow:4px 4px 0 var(--ink); overflow:hidden; }
+      .search-field .mag{ flex:none; padding:0 4px 0 12px; font-size:16px; font-weight:700; }
+      .search-field input{ flex:1; min-width:0; border:0; outline:none; background:transparent;
+        font-family:inherit; font-size:15px; font-weight:700; color:var(--ink); padding:10px 8px; }
+      .search-field input::placeholder{ color:rgba(17,17,17,.45); }
+      .search-clear{ flex:none; margin:0 8px 0 0; width:26px; height:26px; padding:0;
+        display:flex; align-items:center; justify-content:center; cursor:pointer;
+        border:2px solid var(--ink); border-radius:5px; background:#fff;
+        color:var(--ink); font-size:15px; font-weight:700; font-family:inherit;
+        line-height:1; }
+      .search-clear:hover{ background:var(--yellow); }
+      .search-clear[hidden]{ display:none; }
+      .search-note{ flex:1 1 100%; font-size:13px; font-weight:700; color:var(--ink);
+        background:var(--yellow); border:var(--border); border-radius:6px;
+        padding:8px 12px; box-shadow:3px 3px 0 var(--ink); }
+      .search-note[hidden]{ display:none; }
+      .cart[hidden]{ display:none; }
+
+      /* 收藏星：卡片右上角，压在 .cart-top 的花纹上 */
+      a.cart{ position:relative; }
+      .fav-star{ position:absolute; top:4px; right:4px; z-index:2;
+        width:24px; height:24px; display:flex; align-items:center; justify-content:center;
+        font-size:15px; line-height:1; cursor:pointer; user-select:none;
+        color:transparent; -webkit-text-stroke:1.4px var(--ink);
+        background:rgba(255,253,244,.9); border:2px solid var(--ink); border-radius:5px;
+        transition:transform .06s, background .12s; }
+      .fav-star:hover{ transform:translateY(-1px); background:var(--yellow); }
+      .fav-star.on{ color:var(--yellow); -webkit-text-stroke:1.4px var(--ink); background:var(--ink); }
+
+      /* 我的收藏 / 最近看过 */
+      .local-wrap{ margin:0 0 20px; display:none; }
+      .local-wrap.has{ display:block; }
+      .local-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; }
+      .local-panel{ background:#fff; border:var(--border); border-radius:8px;
+        box-shadow:4px 4px 0 var(--ink); padding:12px 14px; }
+      .local-panel h3{ margin:0 0 8px; font-size:14px; font-weight:700; display:flex;
+        align-items:center; gap:8px; }
+      .local-panel h3 .en{ font-size:11px; opacity:.6; }
+      .local-list{ display:flex; flex-wrap:wrap; gap:7px; }
+      .local-item{ display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+        background:var(--paper); color:var(--ink); border:2px solid var(--ink);
+        border-radius:5px; padding:5px 9px; font-size:12.5px; font-weight:700;
+        max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .local-item:hover{ background:var(--yellow); }
+      .local-empty{ font-size:12.5px; color:rgba(17,17,17,.5); font-weight:700; }
+
+      /* 分享按钮 + 弹层 */
+      .hero-actions{ display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 0; }
+      .hero-act{ font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;
+        border:var(--border); border-radius:6px; box-shadow:4px 4px 0 var(--ink);
+        padding:8px 14px; background:var(--yellow); color:var(--ink);
+        display:inline-flex; align-items:center; gap:7px;
+        transition:transform .06s, box-shadow .06s; }
+      .hero-act:active{ transform:translate(3px,3px); box-shadow:0 0 0 var(--ink); }
+      .share-backdrop{ position:fixed; inset:0; z-index:90; display:none;
+        align-items:center; justify-content:center; padding:16px;
+        background:rgba(17,17,17,.55); }
+      .share-backdrop.show{ display:flex; }
+      .share-menu{ width:min(400px, 100%); max-height:86vh; overflow:auto;
+        background:var(--paper); border:var(--border); border-radius:10px;
+        box-shadow:var(--shadow); padding:16px 16px 18px; }
+      .share-menu__head{ display:flex; align-items:center; justify-content:space-between;
+        gap:10px; margin-bottom:4px; }
+      .share-menu__title{ margin:0; font-size:16px; font-weight:700; }
+      .share-close{ width:28px; height:28px; flex:none; cursor:pointer; font-family:inherit;
+        font-size:16px; font-weight:700; border:2px solid var(--ink); border-radius:5px;
+        background:#fff; color:var(--ink); line-height:1; }
+      .share-close:hover{ background:var(--yellow); }
+      .share-group{ font-size:11px; font-weight:700; letter-spacing:.06em; opacity:.55;
+        margin:14px 0 7px; }
+      .share-row{ display:flex; align-items:center; gap:10px; width:100%; cursor:pointer;
+        font-family:inherit; font-size:14px; font-weight:700; text-align:left; text-decoration:none;
+        background:#fff; color:var(--ink); border:2px solid var(--ink); border-radius:6px;
+        padding:10px 12px; margin-bottom:8px; }
+      .share-row:hover{ background:var(--yellow); }
+      .share-row .go{ margin-left:auto; font-size:12px; opacity:.55; }
+      .share-qr{ text-align:center; margin:6px 0 2px; }
+      .share-qr img{ width:170px; height:170px; box-sizing:content-box;
+        image-rendering:pixelated;
+        border:2px solid var(--ink); border-radius:6px; background:#fff; padding:6px; }
+      .share-qr p{ margin:6px 0 0; font-size:12px; font-weight:700; opacity:.7; }
+      .share-tip{ font-size:11.5px; line-height:1.6; opacity:.62; margin:10px 0 0; }
+      @media (max-width:560px){
+        .local-grid{ grid-template-columns:1fr; }
+        .fav-star{ width:22px; height:22px; font-size:14px; }
+      }
+
+ 
+      /* 手机端紧凑单列列表 */
+      @media (max-width:560px){
+        .hero-title{ font-size:22px !important; line-height:1.4 !important; margin-bottom:10px !important; }
+        .hero-sub{ font-size:14px !important; line-height:1.65 !important; margin-bottom:12px !important; }
+        .hero-more{ margin:0 0 14px !important; font-size:12px !important; }
+        .hero-more p{ font-size:12.5px !important; line-height:1.65 !important; }
+        .hero-quick{ display:block !important; margin:0 0 16px !important; }
+        .hero-quick__label{ display:block; margin:0 0 8px; color:var(--screen-ink); font-size:11px; line-height:1.4; }
+        .hero-quick__grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .hero-quick__item{ display:flex; flex-direction:column; justify-content:center; gap:2px; min-height:54px; padding:8px 10px; background:#fffdf4; color:var(--ink); border:var(--border); border-radius:6px; box-shadow:3px 3px 0 var(--ink); text-decoration:none; }
+        .hero-quick__item:active{ transform:translate(3px,3px); box-shadow:0 0 0 var(--ink); }
+        .hero-quick__item:focus-visible{ outline:3px solid var(--yellow); outline-offset:3px; }
+        .hero-quick__name{ font-size:13px; line-height:1.3; font-weight:800; }
+        .hero-quick__domain{ font-size:10.5px; line-height:1.3; opacity:.65; word-break:break-all; }
+        .hero-nav{ gap:8px !important; }
+        .hero-nav .chip{ font-size:12px !important; padding:7px 10px !important; box-shadow:3px 3px 0 var(--ink); }
+        .hero-actions{ margin-top:12px !important; }
+        .grid{ grid-template-columns:1fr !important; gap:8px !important; }
+        a.cart{ display:flex !important; flex-direction:row !important; align-items:center !important;
+          gap:10px; padding:9px 12px; min-height:0; border-radius:8px; box-shadow:2px 2px 0 var(--ink); }
+        .cart-top{ display:none !important; }
+        .cart-label{ padding:0 !important; flex:1; min-width:0; display:block !important; }
+        .stripe{ float:left; width:5px; height:34px; margin:0 10px 0 0; border-radius:3px; }
+        .cart-name{ font-size:14px !important; line-height:1.35 !important; margin:0 0 2px !important; }
+        .cart-sub{ display:none !important; }
+        .cart-desc{ font-size:11px !important; line-height:1.4 !important; margin:0 !important;
+          display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
+        .cart-foot{ padding:0 !important; margin:0 !important; flex:none; display:flex !important; flex-direction:column !important; align-items:flex-end !important; gap:4px !important; }
+        .badge, .cart-cat, .cart-date{ display:none !important; }
+        .cart-lang{ display:inline-flex !important; margin:0 !important; padding:2px 4px !important; font-size:9px !important; line-height:1.2 !important; }
+        .cart-linkrow{ display:flex !important; flex-direction:row !important; align-items:center !important; gap:8px !important; }
+        .cart-domain{ font-size:11px !important; line-height:1.25 !important; max-width:96px !important; }
+        .play-btn{ font-size:12px !important; padding:8px 10px !important; min-height:44px !important; display:inline-flex !important; align-items:center !important; justify-content:center !important; }
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="device">
+      <div class="topbar">
+        <span class="led" aria-hidden="true"></span>
+        <span class="power-label px">POWER</span>
+        <a class="brand px" href="./">宝可梦<span class="hub">专区</span></a>
+        <a class="backhome px" href="../index.html">‹ 返回存档点首页</a>
+        <span class="domain-plate">cundangdian.com/pokemon</span>
+        <span class="spacer"></span>
+        <div class="toggle-group">
+          <span class="toggle-label px">皮肤</span>
+          <div class="skin-toggle" role="group" aria-label="皮肤">
+            <button type="button" id="skin-gba" aria-pressed="false"><span class="skin-dot dot-gba" aria-hidden="true"></span>GBA 红</button>
+            <button type="button" id="skin-violet" aria-pressed="true"><span class="skin-dot dot-violet" aria-hidden="true"></span>靛紫</button>
+          </div>
+        </div>
+      </div>
+      <div class="fan-ribbon">
+        <span class="dot px">同人 · 非官方</span>
+        <span>非官方同人导航站 — 与任天堂、Creatures Inc.、GAME FREAK inc. 无关。</span>
+      </div>
+      <div class="screen-scroll">
+        <div class="screen" id="heroScreen">
+          <p class="hero-kicker px">▶ 插入卡带 · 按下开始</p>
+          <h1 class="hero-title px">打开就能玩的宝可梦同人游戏，都在这里。</h1>
+          <p class="hero-sub">浏览器直玩、下载玩、在线对战，配 1025 只图鉴。中文可玩为主，下载与账号要求都会标明；本站只放官方链接。</p>
+          <nav class="hero-quick" aria-label="快速进入">
+            <span class="hero-quick__label px">快速进入</span>
+            <div class="hero-quick__grid">
+              <a class="hero-quick__item" href="https://pokerogue.net/" target="_blank" rel="noopener noreferrer">
+                <span class="hero-quick__name">PokéRogue</span>
+                <span class="hero-quick__domain">pokerogue.net</span>
+              </a>
+              <a class="hero-quick__item" href="https://pokebonk.com/" target="_blank" rel="noopener noreferrer">
+                <span class="hero-quick__name">宝可梦肉鸽</span>
+                <span class="hero-quick__domain">pokebonk.com</span>
+              </a>
+              <a class="hero-quick__item" href="https://pokemon-world.net/" target="_blank" rel="noopener noreferrer">
+                <span class="hero-quick__name">宝可梦世界</span>
+                <span class="hero-quick__domain">pokemon-world.net</span>
+              </a>
+              <a class="hero-quick__item" href="../dex/">
+                <span class="hero-quick__name">本站图鉴</span>
+                <span class="hero-quick__domain">cundangdian.com/dex</span>
+              </a>
+            </div>
+          </nav>
+          <details class="hero-more">
+            <summary>这个站怎么用</summary>
+            <p>存档点出品的宝可梦游戏导航。浏览器直接玩、下载玩、在线对战，配本站 1025 只完整图鉴。中文可玩为主，英文和西语条目已标明；需要下载、需要账号的都标得清清楚楚。本站只放链接，每个游戏都住在它自己的官方页面上。个别大作首次打开要下一个几十兆的资源，卡片上会写明。</p>
+          </details>
+          <nav class="hero-nav" aria-label="分区导航"><a class="chip" href="#sec-play">浏览器直接玩</a><a class="chip" href="#sec-download">下载玩</a><a class="chip" href="#sec-online">在线对战 / 联机</a><a class="chip" href="#sec-dex">图鉴 / 资料</a><a class="chip" href="#sec-news">新闻 / 更新</a></nav>
+          <div class="hero-actions">
+            <button type="button" class="hero-act px" id="btnShare">↗ 分享这个站</button>
+          </div>
+        </div>
+        <div class="searchbar" role="search">
+          <div class="search-field">
+            <span class="mag" aria-hidden="true">🔍</span>
+            <input type="search" id="searchInput" placeholder="搜站名、域名或简介" autocomplete="off" aria-label="搜索收录的宝可梦站点" />
+            <button type="button" class="search-clear" id="searchClear" aria-label="清空搜索" hidden>×</button>
+          </div>
+          <p class="search-note" id="searchNote" hidden></p>
+        </div>
+        <section class="local-wrap" id="localWrap" aria-label="我的收藏与最近浏览">
+          <div class="local-grid">
+            <div class="local-panel">
+              <h3>★ 我收藏的 <span class="en">MY FAVORITES</span></h3>
+              <div class="local-list" id="favList"></div>
+              <p class="local-empty" id="favEmpty">还没有收藏。点卡片右上角的星星就能存下来，存在你自己的浏览器里，不上传。</p>
+            </div>
+            <div class="local-panel">
+              <h3>⏱ 最近看过 <span class="en">RECENT</span></h3>
+              <div class="local-list" id="lastList"></div>
+              <p class="local-empty" id="lastEmpty">点开过的站会出现在这里，最多记 8 条。</p>
+            </div>
+          </div>
+        </section>
+        <main id="catalog">
+<section class="sec" id="sec-play"><div class="sec-head"><span class="sec-num px">01</span><h2 class="sec-title px">浏览器直接玩</h2><span class="sec-count">12 条链接</span></div><p class="sec-desc">不用下载、不用安装。点开卡片，就在当前标签页里玩。中文可玩为主，英文和西语条目会单独标明。</p><div class="grid"><a class="cart" href="https://pokerogue.net/" target="_blank" rel="noopener noreferrer" data-url="https://pokerogue.net/" data-sec="浏览器直接玩" data-name="PokéRogue" data-domain="pokerogue.net" data-desc="肉鸽 roguelike，无限随机闯关，保证你想再来一局。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-red"></div><h3 class="cart-name px">PokéRogue</h3><p class="cart-desc">肉鸽 roguelike，无限随机闯关，保证你想再来一局。</p></div><div class="cart-foot"><span class="badge b-green">▶ 直接玩</span><span class="badge b-white cart-lang">英文</span><span class="badge b-yellow">首次打开要下 7 MB 资源，等十几秒</span><div class="cart-linkrow"><span class="cart-domain">pokerogue.net</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pokebonk.com/" target="_blank" rel="noopener noreferrer" data-url="https://pokebonk.com/" data-sec="浏览器直接玩" data-name="宝可梦肉鸽" data-domain="pokebonk.com" data-desc="快节奏肉鸽小游戏，打开就开打，游戏本体可切中文。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-yellow"></div><h3 class="cart-name px">宝可梦肉鸽</h3><p class="cart-sub">PokéBonk</p><p class="cart-desc">快节奏肉鸽小游戏，打开就开打，游戏本体可切中文。</p></div><div class="cart-foot"><span class="badge b-green">▶ 直接玩</span><span class="badge b-white cart-lang">英文</span><div class="cart-linkrow"><span class="cart-domain">pokebonk.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pokemon-world.net/" target="_blank" rel="noopener noreferrer" data-url="https://pokemon-world.net/" data-sec="浏览器直接玩" data-name="宝可梦世界" data-domain="pokemon-world.net" data-desc="在线 2D 像素 MMO，抓宠、道馆、组队副本和玩家交易都有，浏览器直接开，注册一个免费账号即可。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-blue"></div><h3 class="cart-name px">宝可梦世界</h3><p class="cart-sub">Pokémon World</p><p class="cart-desc">在线 2D 像素 MMO，抓宠、道馆、组队副本和玩家交易都有，浏览器直接开，注册一个免费账号即可。</p></div><div class="cart-foot"><span class="badge b-green">▶ 直接玩</span><div class="cart-linkrow"><span class="cart-domain">pokemon-world.net</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pokeisaac.com/" target="_blank" rel="noopener noreferrer" data-url="https://pokeisaac.com/" data-sec="浏览器直接玩" data-name="宝可梦以撒" data-domain="pokeisaac.com" data-desc="宝可梦外壳的以撒式肉鸽，房间随机生成，几百种道具与技能叠加，一把十分钟。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-red"></div><h3 class="cart-name px">宝可梦以撒</h3><p class="cart-sub">PokéIsaac</p><p class="cart-desc">宝可梦外壳的以撒式肉鸽，房间随机生成，几百种道具与技能叠加，一把十分钟。</p></div><div class="cart-foot"><span class="badge b-green">▶ 直接玩</span><span class="badge b-white cart-lang">英文</span><div class="cart-linkrow"><span class="cart-domain">pokeisaac.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://www.pokeclicker.com/" target="_blank" rel="noopener noreferrer" data-url="https://www.pokeclicker.com/" data-sec="浏览器直接玩" data-name="PokéClicker 点击冒险" data-domain="pokeclicker.com" data-desc="放置点击类，挂机收金币、开地图、抓满全图鉴，关掉网页也在涨进度，适合边干别的边玩。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-yellow"></div><h3 class="cart-name px">PokéClicker 点击冒险</h3><p class="cart-sub">PokéClicker</p><p class="cart-desc">放置点击类，挂机收金币、开地图、抓满全图鉴，关掉网页也在涨进度，适合边干别的边玩。</p></div><div class="cart-foot"><span class="badge b-green">▶ 直接玩</span><div class="cart-linkrow"><span class="cart-domain">pokeclicker.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://poke-merge.xyz/" target="_blank" rel="noopener noreferrer" data-url="https://poke-merge.xyz/" data-sec="浏览器直接玩" data-name="PokeMerge 合成" data-domain="poke-merge.xyz" data-desc="合成玩法，两只相同的宝可梦合成更强的，从初代一路合到传说，界面简洁，手机也能玩。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-blue"></div><h3 class="cart-name px">PokeMerge 合成</h3><p class="cart-sub">PokeMerge</p><p class="cart-desc">合成玩法，两只相同的宝可梦合成更强的，从初代一路合到传说，界面简洁，手机也能玩。</p></div><div class="cart-foot"><span class="badge b-green">▶ 直接玩</span><div class="cart-linkrow"><span class="cart-domain">poke-merge.xyz</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://gba.suilang.net/" target="_blank" rel="noopener noreferrer" data-url="https://gba.suilang.net/" data-sec="浏览器直接玩" data-name="GBA 中文改版模拟器" data-domain="gba.suilang.net" data-desc="浏览器直接玩 60+ 款 GBA 中文改版（究极绿宝石、漆黑的魅影、白金光、解放等），自带倍速、即时存档、云端存档码，手机 / 电脑适配，国内开发者项目。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-red"></div><h3 class="cart-name px">GBA 中文改版模拟器</h3><p class="cart-desc">浏览器直接玩 60+ 款 GBA 中文改版（究极绿宝石、漆黑的魅影、白金光、解放等），自带倍速、即时存档、云端存档码，手机 / 电脑适配，国内开发者项目。</p></div><div class="cart-foot"><span class="badge b-green">▶ 直接玩</span><div class="cart-linkrow"><span class="cart-domain">gba.suilang.net</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pokeidlemmo.com/" target="_blank" rel="noopener noreferrer" data-url="https://pokeidlemmo.com/" data-sec="浏览器直接玩" data-name="PokeIdleMMO" data-domain="pokeidlemmo.com" data-desc="浏览器放置类 MMO，关都 + 丰缘地图，道馆、PVP、捕捉传说宝可梦，自带简体中文，无需加速器。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-yellow"></div><h3 class="cart-name px">PokeIdleMMO</h3><p class="cart-desc">浏览器放置类 MMO，关都 + 丰缘地图，道馆、PVP、捕捉传说宝可梦，自带简体中文，无需加速器。</p></div><div class="cart-foot"><span class="badge b-green">▶ 直接玩</span><div class="cart-linkrow"><span class="cart-domain">pokeidlemmo.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pokesurvivor.com/" target="_blank" rel="noopener noreferrer" data-url="https://pokesurvivor.com/" data-sec="浏览器直接玩" data-name="宝可梦幸存者" data-domain="pokesurvivor.com" data-desc="浏览器里的生物生存游戏，966 只原创生物，经典无尽模式加三张十分钟远征图，四槽位自动攻击、遗物和共鸣配装，支持多人开房间联机。官网为西语界面；中文托管版 pokesurvivor.pro/zh 由第三方维护，不是官网。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-blue"></div><h3 class="cart-name px">宝可梦幸存者</h3><p class="cart-sub">Poké Survivor</p><p class="cart-desc">浏览器里的生物生存游戏，966 只原创生物，经典无尽模式加三张十分钟远征图，四槽位自动攻击、遗物和共鸣配装，支持多人开房间联机。官网为西语界面；中文托管版 pokesurvivor.pro/zh 由第三方维护，不是官网。</p></div><div class="cart-foot"><span class="badge b-green">▶ 直接玩</span><span class="badge b-white cart-lang">西语</span><div class="cart-linkrow"><span class="cart-domain">pokesurvivor.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://www.pokemonblazeonline.com/" target="_blank" rel="noopener noreferrer" data-url="https://www.pokemonblazeonline.com/" data-sec="浏览器直接玩" data-name="Pokémon Blaze Online" data-domain="pokemonblazeonline.com" data-desc="带持久世界的同人 MMO，有关都、丰缘、神奥和一个原创地区，收录九代精灵，支持交易、组队副本和玩家对战；原生支持简体中文，浏览器直接注册开玩，也有 Windows/Mac/Linux/安卓/iOS 客户端，账号进度互通。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-red"></div><h3 class="cart-name px">Pokémon Blaze Online</h3><p class="cart-desc">带持久世界的同人 MMO，有关都、丰缘、神奥和一个原创地区，收录九代精灵，支持交易、组队副本和玩家对战；原生支持简体中文，浏览器直接注册开玩，也有 Windows/Mac/Linux/安卓/iOS 客户端，账号进度互通。</p></div><div class="cart-foot"><span class="badge b-green">▶ 直接玩</span><div class="cart-linkrow"><span class="cart-domain">pokemonblazeonline.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pdmn.fr/zh/" target="_blank" rel="noopener noreferrer" data-url="https://pdmn.fr/zh/" data-sec="浏览器直接玩" data-name="PDMN 不可思议迷宫" data-domain="pdmn.fr" data-desc="宝可梦不可思议迷宫的同人重制，随机迷宫、伙伴系统、剧情完整，浏览器在线畅玩，有官方中文页面。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-yellow"></div><h3 class="cart-name px">PDMN 不可思议迷宫</h3><p class="cart-desc">宝可梦不可思议迷宫的同人重制，随机迷宫、伙伴系统、剧情完整，浏览器在线畅玩，有官方中文页面。</p></div><div class="cart-foot"><span class="badge b-green">▶ 直接玩</span><div class="cart-linkrow"><span class="cart-domain">pdmn.fr</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pokedive.com/zh/" target="_blank" rel="noopener noreferrer" data-url="https://pokedive.com/zh/" data-sec="浏览器直接玩" data-name="PokéDive" data-domain="pokedive.com" data-desc="浏览器里的合作探险同人游戏，和好友一起潜水探索、收集宝可梦，支持多人联机，中文界面。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-blue"></div><h3 class="cart-name px">PokéDive</h3><p class="cart-desc">浏览器里的合作探险同人游戏，和好友一起潜水探索、收集宝可梦，支持多人联机，中文界面。</p></div><div class="cart-foot"><span class="badge b-green">▶ 直接玩</span><div class="cart-linkrow"><span class="cart-domain">pokedive.com</span><span class="play-btn px">打开</span></div></div></a></div></section>
+<section class="sec" id="sec-download"><div class="sec-head"><span class="sec-num px">02</span><h2 class="sec-title px">下载玩</h2><span class="sec-count">6 条链接</span></div><p class="sec-desc">完整体量的同人游戏，装在自己机器上玩。这一区每张卡都需要下载，海外长篇作可在同人社区找中文汉化补丁。</p><div class="grid"><a class="cart" href="https://www.rebornevo.com/" target="_blank" rel="noopener noreferrer" data-url="https://www.rebornevo.com/" data-sec="下载玩" data-name="Pokémon Reborn 重生" data-domain="rebornevo.com" data-desc="剧情向同人作，舞台是庞大的衰败都市。又长又难，口碑极高。有玩家中文汉化补丁，可在同人社区获取。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-red"></div><h3 class="cart-name px">Pokémon Reborn 重生</h3><p class="cart-desc">剧情向同人作，舞台是庞大的衰败都市。又长又难，口碑极高。有玩家中文汉化补丁，可在同人社区获取。</p></div><div class="cart-foot"><span class="badge b-yellow">▼ 需要下载</span><div class="cart-linkrow"><span class="cart-domain">rebornevo.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://www.pokemonrejuvenation.com/" target="_blank" rel="noopener noreferrer" data-url="https://www.pokemonrejuvenation.com/" data-sec="下载玩" data-name="Pokémon Rejuvenation 复苏" data-domain="pokemonrejuvenation.com" data-desc="长篇剧情同人作，故事和难度都拉满，和 Reborn 同一个团队。有玩家中文汉化补丁，可在同人社区获取。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-yellow"></div><h3 class="cart-name px">Pokémon Rejuvenation 复苏</h3><p class="cart-desc">长篇剧情同人作，故事和难度都拉满，和 Reborn 同一个团队。有玩家中文汉化补丁，可在同人社区获取。</p></div><div class="cart-foot"><span class="badge b-yellow">▼ 需要下载</span><div class="cart-linkrow"><span class="cart-domain">pokemonrejuvenation.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://p-insurgence.com/" target="_blank" rel="noopener noreferrer" data-url="https://p-insurgence.com/" data-sec="下载玩" data-name="Pokémon Insurgence" data-domain="p-insurgence.com" data-desc="全新 Torren 地区的单机剧情作，特色是 Delta 变种、装甲精灵、秘密基地和在线交换；自带简单/普通/困难三档，还有 Nuzlocke、单队、铁人、随机等挑战模式。有玩家中文汉化补丁，可在同人社区获取。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-blue"></div><h3 class="cart-name px">Pokémon Insurgence</h3><p class="cart-desc">全新 Torren 地区的单机剧情作，特色是 Delta 变种、装甲精灵、秘密基地和在线交换；自带简单/普通/困难三档，还有 Nuzlocke、单队、铁人、随机等挑战模式。有玩家中文汉化补丁，可在同人社区获取。</p></div><div class="cart-foot"><span class="badge b-yellow">▼ 需要下载</span><div class="cart-linkrow"><span class="cart-domain">p-insurgence.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pokemonzfangame.com/" target="_blank" rel="noopener noreferrer" data-url="https://pokemonzfangame.com/" data-sec="下载玩" data-name="Pokémon Z" data-domain="pokemonzfangame.com" data-desc="背景设在 X/Y 三百年前的卡洛斯大战，围绕终极武器和原创剧情展开，12 个道馆，收录 1–9 代精灵、地区形态、原创假精灵和同人 Mega 进化，通关后还有后续内容。有玩家中文汉化补丁，可在同人社区获取。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-red"></div><h3 class="cart-name px">Pokémon Z</h3><p class="cart-desc">背景设在 X/Y 三百年前的卡洛斯大战，围绕终极武器和原创剧情展开，12 个道馆，收录 1–9 代精灵、地区形态、原创假精灵和同人 Mega 进化，通关后还有后续内容。有玩家中文汉化补丁，可在同人社区获取。</p></div><div class="cart-foot"><span class="badge b-yellow">▼ 需要下载</span><div class="cart-linkrow"><span class="cart-domain">pokemonzfangame.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://aldrine.itch.io/pokemon-unchosen" target="_blank" rel="noopener noreferrer" data-url="https://aldrine.itch.io/pokemon-unchosen" data-sec="下载玩" data-name="Pokémon Unchosen" data-domain="aldrine.itch.io" data-desc="视角反过来，你是没被主角选走的那只精灵；战斗参考最终幻想战略版和 Dofus 的战棋玩法，400 多招全部重制，除推图打 Boss 外还有采集、挖矿等生活技能，目前为下载 demo。有玩家中文汉化补丁，可在同人社区获取。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-yellow"></div><h3 class="cart-name px">Pokémon Unchosen</h3><p class="cart-desc">视角反过来，你是没被主角选走的那只精灵；战斗参考最终幻想战略版和 Dofus 的战棋玩法，400 多招全部重制，除推图打 Boss 外还有采集、挖矿等生活技能，目前为下载 demo。有玩家中文汉化补丁，可在同人社区获取。</p></div><div class="cart-foot"><span class="badge b-yellow">▼ 需要下载</span><span class="badge b-yellow">可能需要自备网络环境</span><div class="cart-linkrow"><span class="cart-domain">aldrine.itch.io</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://bbs.pokefans.xyz/" target="_blank" rel="noopener noreferrer" data-url="https://bbs.pokefans.xyz/" data-sec="下载玩" data-name="宝可饭堂社区" data-domain="bbs.pokefans.xyz" data-desc="国内最大宝可梦同人发布社区，ESS 自制同人、GBA 改版发布，大量中文自制游戏下载（宝可梦寻猎、苍域衡境等）。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-blue"></div><h3 class="cart-name px">宝可饭堂社区</h3><p class="cart-desc">国内最大宝可梦同人发布社区，ESS 自制同人、GBA 改版发布，大量中文自制游戏下载（宝可梦寻猎、苍域衡境等）。</p></div><div class="cart-foot"><span class="badge b-yellow">▼ 需要下载</span><div class="cart-linkrow"><span class="cart-domain">bbs.pokefans.xyz</span><span class="play-btn px">打开</span></div></div></a></div></section>
+<section class="sec" id="sec-online"><div class="sec-head"><span class="sec-num px">03</span><h2 class="sec-title px">在线对战 / 联机</h2><span class="sec-count">6 条链接</span></div><p class="sec-desc">和真人一起玩、和真人对战。这一区都需要注册一个免费账号，选的是国内直连、原生中文的平台。</p><div class="grid"><a class="cart" href="https://china.psim.us/" target="_blank" rel="noopener noreferrer" data-url="https://china.psim.us/" data-sec="在线对战 / 联机" data-name="Pokémon Showdown 国服镜像（PSCN）" data-domain="china.psim.us" data-desc="国内镜像对战平台，官方现已内置简体中文，不用脚本汉化，国内直连，国内赛事、团赛都在这里；也可访问国际版，现已支持原生中文。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-red"></div><h3 class="cart-name px">Pokémon Showdown 国服镜像（PSCN）</h3><p class="cart-desc">国内镜像对战平台，官方现已内置简体中文，不用脚本汉化，国内直连，国内赛事、团赛都在这里；也可访问国际版，现已支持原生中文。</p></div><div class="cart-foot"><span class="badge b-blue">● 需要账号</span><div class="cart-linkrow"><span class="cart-domain">china.psim.us</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pokemonshowdown.com/" target="_blank" rel="noopener noreferrer" data-url="https://pokemonshowdown.com/" data-sec="在线对战 / 联机" data-name="Pokémon Showdown 国际版" data-domain="pokemonshowdown.com" data-desc="官方对战模拟器本体，规则和分级跟主机对战同步，天梯人最多，支持原生中文界面，配队器可以直接导入导出。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-yellow"></div><h3 class="cart-name px">Pokémon Showdown 国际版</h3><p class="cart-desc">官方对战模拟器本体，规则和分级跟主机对战同步，天梯人最多，支持原生中文界面，配队器可以直接导入导出。</p></div><div class="cart-foot"><span class="badge b-blue">● 需要账号</span><div class="cart-linkrow"><span class="cart-domain">pokemonshowdown.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pokemmo.com/en/" target="_blank" rel="noopener noreferrer" data-url="https://pokemmo.com/en/" data-sec="在线对战 / 联机" data-name="PokeMMO" data-domain="pokemmo.com" data-desc="客户端原生简体中文的老牌跨地区 MMO，五个地区可跨世代往返，和其他玩家组队、交易、对战，免费注册下载，社区一直有人在线。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-blue"></div><h3 class="cart-name px">PokeMMO</h3><p class="cart-desc">客户端原生简体中文的老牌跨地区 MMO，五个地区可跨世代往返，和其他玩家组队、交易、对战，免费注册下载，社区一直有人在线。</p></div><div class="cart-foot"><span class="badge b-blue">● 需要账号</span><div class="cart-linkrow"><span class="cart-domain">pokemmo.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://www.pokemonvortex.org/" target="_blank" rel="noopener noreferrer" data-url="https://www.pokemonvortex.org/" data-sec="在线对战 / 联机" data-name="Pokémon Vortex 漩涡" data-domain="pokemonvortex.org" data-desc="浏览器 MMORPG，纯网页不用装，抓宠、战斗、地图探索和交易一条龙，运营了很多年的老站，免费注册。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-red"></div><h3 class="cart-name px">Pokémon Vortex 漩涡</h3><p class="cart-desc">浏览器 MMORPG，纯网页不用装，抓宠、战斗、地图探索和交易一条龙，运营了很多年的老站，免费注册。</p></div><div class="cart-foot"><span class="badge b-blue">● 需要账号</span><div class="cart-linkrow"><span class="cart-domain">pokemonvortex.org</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pokemonrevolution.net/" target="_blank" rel="noopener noreferrer" data-url="https://pokemonrevolution.net/" data-sec="在线对战 / 联机" data-name="Pokémon Revolution Online" data-domain="pokemonrevolution.net" data-desc="大型在线 MMO，四个地区、完整剧情、可和其他玩家组队挑战道馆和联盟，客户端和网页都能进，有中文社区。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-yellow"></div><h3 class="cart-name px">Pokémon Revolution Online</h3><p class="cart-desc">大型在线 MMO，四个地区、完整剧情、可和其他玩家组队挑战道馆和联盟，客户端和网页都能进，有中文社区。</p></div><div class="cart-foot"><span class="badge b-blue">● 需要账号</span><div class="cart-linkrow"><span class="cart-domain">pokemonrevolution.net</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pokemon-world-online.com/" target="_blank" rel="noopener noreferrer" data-url="https://pokemon-world-online.com/" data-sec="在线对战 / 联机" data-name="Pokémon World Online" data-domain="pokemon-world-online.com" data-desc="老牌网页 MMO，注册即玩不用下载，抓宠、PVP、公会战都有，服务器稳定，适合低配置电脑。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-blue"></div><h3 class="cart-name px">Pokémon World Online</h3><p class="cart-desc">老牌网页 MMO，注册即玩不用下载，抓宠、PVP、公会战都有，服务器稳定，适合低配置电脑。</p></div><div class="cart-foot"><span class="badge b-blue">● 需要账号</span><div class="cart-linkrow"><span class="cart-domain">pokemon-world-online.com</span><span class="play-btn px">打开</span></div></div></a></div></section>
+<section class="sec" id="sec-dex"><div class="sec-head"><span class="sec-num px">04</span><h2 class="sec-title px">图鉴 / 资料</h2><span class="sec-count">9 条链接</span></div><p class="sec-desc">本站自建 1025 只完整图鉴（九代、每只独立页），同时把最好的中文资料站和本站姊妹站指给你。</p><div class="grid"><a class="cart" href="../dex/index.html" target="_blank" rel="noopener noreferrer" data-url="../dex/index.html" data-sec="图鉴 / 资料" data-name="本站完整图鉴 · 1025 只" data-domain="cundangdian.com/dex" data-desc="本站自建 — 九代 1025 只宝可梦，每只独立页面：种族值、属性、进化链和招式表。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-red"></div><h3 class="cart-name px">本站完整图鉴 · 1025 只</h3><p class="cart-sub">SavePoint Pokédex</p><p class="cart-desc">本站自建 — 九代 1025 只宝可梦，每只独立页面：种族值、属性、进化链和招式表。</p></div><div class="cart-foot"><span class="badge b-white">▦ 资料</span><div class="cart-linkrow"><span class="cart-domain">cundangdian.com/dex</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://monsterplayhub.com/" target="_blank" rel="noopener noreferrer" data-url="https://monsterplayhub.com/" data-sec="图鉴 / 资料" data-name="精灵游乐场" data-domain="monsterplayhub.com" data-desc="存档点出品的姊妹站，精选宝可梦同人游戏与资料导航。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-yellow"></div><h3 class="cart-name px">精灵游乐场</h3><p class="cart-sub">姊妹站</p><p class="cart-desc">存档点出品的姊妹站，精选宝可梦同人游戏与资料导航。</p></div><div class="cart-foot"><span class="badge b-white">▦ 资料</span><span class="badge b-yellow">本站出品</span><div class="cart-linkrow"><span class="cart-domain">monsterplayhub.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://wiki.52poke.com/" target="_blank" rel="noopener noreferrer" data-url="https://wiki.52poke.com/" data-sec="图鉴 / 资料" data-name="神奇宝贝百科 52Poké Wiki" data-domain="wiki.52poke.com" data-desc="中文最全面的宝可梦百科，精灵、招式、特性、道具、进化链、动画人物、地区和活动都有条目，精灵页带种族值、能力值范围和习得表，查资料首选中文站。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-blue"></div><h3 class="cart-name px">神奇宝贝百科 52Poké Wiki</h3><p class="cart-desc">中文最全面的宝可梦百科，精灵、招式、特性、道具、进化链、动画人物、地区和活动都有条目，精灵页带种族值、能力值范围和习得表，查资料首选中文站。</p></div><div class="cart-foot"><span class="badge b-white">▦ 资料</span><div class="cart-linkrow"><span class="cart-domain">wiki.52poke.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pokedex.starllow.com/" target="_blank" rel="noopener noreferrer" data-url="https://pokedex.starllow.com/" data-sec="图鉴 / 资料" data-name="宝可梦中文图鉴站" data-domain="pokedex.starllow.com" data-desc="轻量化简体中文图鉴，种族值、进化链、招式查询，页面干净，适合快速查阅。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-red"></div><h3 class="cart-name px">宝可梦中文图鉴站</h3><p class="cart-desc">轻量化简体中文图鉴，种族值、进化链、招式查询，页面干净，适合快速查阅。</p></div><div class="cart-foot"><span class="badge b-white">▦ 资料</span><div class="cart-linkrow"><span class="cart-domain">pokedex.starllow.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://www.pokeleaf.com/" target="_blank" rel="noopener noreferrer" data-url="https://www.pokeleaf.com/" data-sec="图鉴 / 资料" data-name="口袋叶子" data-domain="pokeleaf.com" data-desc="专门做口袋妖怪改版的中文博客 — 改版发布、版本更新和游玩攻略。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-yellow"></div><h3 class="cart-name px">口袋叶子</h3><p class="cart-sub">PokéLeaf</p><p class="cart-desc">专门做口袋妖怪改版的中文博客 — 改版发布、版本更新和游玩攻略。</p></div><div class="cart-foot"><span class="badge b-white">▦ 资料</span><div class="cart-linkrow"><span class="cart-domain">pokeleaf.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://www.serebii.net/" target="_blank" rel="noopener noreferrer" data-url="https://www.serebii.net/" data-sec="图鉴 / 资料" data-name="Serebii 资料站" data-domain="serebii.net" data-desc="全球最全的英文资料站，每一代精灵的全部数据、活动情报、招式表都在，更新比任何中文站都快，看不懂也能照着数字查。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-blue"></div><h3 class="cart-name px">Serebii 资料站</h3><p class="cart-desc">全球最全的英文资料站，每一代精灵的全部数据、活动情报、招式表都在，更新比任何中文站都快，看不懂也能照着数字查。</p></div><div class="cart-foot"><span class="badge b-white">▦ 资料</span><div class="cart-linkrow"><span class="cart-domain">serebii.net</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://pokemondb.net/" target="_blank" rel="noopener noreferrer" data-url="https://pokemondb.net/" data-sec="图鉴 / 资料" data-name="Pokémon Database 图鉴" data-domain="pokemondb.net" data-desc="结构清晰的英文图鉴库，种族值、属性克制、招式、进化都有独立页面，排版干净适合查数据。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-red"></div><h3 class="cart-name px">Pokémon Database 图鉴</h3><p class="cart-desc">结构清晰的英文图鉴库，种族值、属性克制、招式、进化都有独立页面，排版干净适合查数据。</p></div><div class="cart-foot"><span class="badge b-white">▦ 资料</span><div class="cart-linkrow"><span class="cart-domain">pokemondb.net</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://www.smogon.com/" target="_blank" rel="noopener noreferrer" data-url="https://www.smogon.com/" data-sec="图鉴 / 资料" data-name="Smogon 对战社区" data-domain="smogon.com" data-desc="竞技对战的规则制定方，分级标准、配队分析、努力值分配全在这，想打 Showdown 天梯先来这里抄作业。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-yellow"></div><h3 class="cart-name px">Smogon 对战社区</h3><p class="cart-desc">竞技对战的规则制定方，分级标准、配队分析、努力值分配全在这，想打 Showdown 天梯先来这里抄作业。</p></div><div class="cart-foot"><span class="badge b-white">▦ 资料</span><div class="cart-linkrow"><span class="cart-domain">smogon.com</span><span class="play-btn px">打开</span></div></div></a><a class="cart" href="https://bulbapedia.bulbagarden.net/" target="_blank" rel="noopener noreferrer" data-url="https://bulbapedia.bulbagarden.net/" data-sec="图鉴 / 资料" data-name="Bulbapedia 维基" data-domain="bulbapedia.bulbagarden.net" data-desc="英文宝可梦百科，条目最细，连每部动画的每一集、每个道具的来历都有，中文 wiki 没有的内容这里基本都有。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-blue"></div><h3 class="cart-name px">Bulbapedia 维基</h3><p class="cart-desc">英文宝可梦百科，条目最细，连每部动画的每一集、每个道具的来历都有，中文 wiki 没有的内容这里基本都有。</p></div><div class="cart-foot"><span class="badge b-white">▦ 资料</span><div class="cart-linkrow"><span class="cart-domain">bulbapedia.bulbagarden.net</span><span class="play-btn px">打开</span></div></div></a></div></section>
+<section class="sec" id="sec-news"><div class="sec-head"><span class="sec-num px">05</span><h2 class="sec-title px">新闻 / 更新</h2><span class="sec-count">3 条链接</span></div><p class="sec-desc">我们关注的中文新闻源。每条只有标题、链接和收录日期 — 全文和发布日期都在来源站点上，我们不抄正文。</p><div class="grid"><a class="cart" href="https://www.pokemon.cn/" target="_blank" rel="noopener noreferrer" data-url="https://www.pokemon.cn/" data-sec="新闻 / 更新" data-name="宝可梦中国官网" data-domain="pokemon.cn" data-desc="任天堂/The Pokémon Company 中文官网，游戏、动画、卡牌 TCG、线下大师赛和周边活动的一手消息，资讯最权威。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-red"></div><h3 class="cart-name px">宝可梦中国官网</h3><p class="cart-desc">任天堂/The Pokémon Company 中文官网，游戏、动画、卡牌 TCG、线下大师赛和周边活动的一手消息，资讯最权威。</p></div><div class="cart-foot"><span class="badge b-red">▸ 新闻源</span><div class="cart-date">收录于 2026-11-21</div><div class="cart-linkrow"><span class="cart-domain">pokemon.cn</span><span class="play-btn px">去看</span></div></div></a><a class="cart" href="https://52poke.com/" target="_blank" rel="noopener noreferrer" data-url="https://52poke.com/" data-sec="新闻 / 更新" data-name="神奇宝贝部落格 52Poké" data-domain="52poke.com" data-desc="2005 年至今的老牌中文社区，主页翻译整理外站新作消息、动画和卡牌动态，附带讨论区；和神奇宝贝百科同属一个社区。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-yellow"></div><h3 class="cart-name px">神奇宝贝部落格 52Poké</h3><p class="cart-desc">2005 年至今的老牌中文社区，主页翻译整理外站新作消息、动画和卡牌动态，附带讨论区；和神奇宝贝百科同属一个社区。</p></div><div class="cart-foot"><span class="badge b-red">▸ 新闻源</span><div class="cart-date">收录于 2026-11-21</div><div class="cart-linkrow"><span class="cart-domain">52poke.com</span><span class="play-btn px">去看</span></div></div></a><a class="cart" href="https://www.pmcenter.cn/" target="_blank" rel="noopener noreferrer" data-url="https://www.pmcenter.cn/" data-sec="新闻 / 更新" data-name="口袋中心 Pokémon Center" data-domain="pmcenter.cn" data-desc="国内老牌口袋妖怪论坛（Discuz），改版、同人、金手指和求助帖都在这，至今每天有新帖。"><div class="cart-top"></div><span class="fav-star" role="button" tabindex="0" aria-label="收藏" title="收藏">★</span><div class="cart-label"><div class="stripe s-blue"></div><h3 class="cart-name px">口袋中心 Pokémon Center</h3><p class="cart-desc">国内老牌口袋妖怪论坛（Discuz），改版、同人、金手指和求助帖都在这，至今每天有新帖。</p></div><div class="cart-foot"><span class="badge b-red">▸ 新闻源</span><div class="cart-date">收录于 2026-11-21</div><div class="cart-linkrow"><span class="cart-domain">pmcenter.cn</span><span class="play-btn px">去看</span></div></div></a></div></section>
+        </main>
+        <div class="policy">
+          <h2 class="px">这个站怎么运作</h2>
+          <ul>
+            <li>同人、非官方。本站不使用官方 Pokémon 标志与视觉形象；宝可梦及各游戏名称归其各自权利方与作者所有。</li>
+            <li>只放链接 — 本站不托管任何游戏、ROM 或文件。每张卡片都指向项目自己的官方页面。</li>
+            <li>链接定期检查。项目下架或链接失效，卡片立即移除。</li>
+            <li>新闻只放标题、链接和收录日期 — 全文和发布日期永远在来源站点上看。</li>
+            <li>收藏和最近浏览只存在你自己的浏览器里（localStorage），不上传、不追踪。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="share-backdrop" id="shareBackdrop" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+        <div class="share-menu">
+          <div class="share-menu__head">
+            <h2 class="share-menu__title px" id="shareTitle">分享宝可梦专区</h2>
+            <button type="button" class="share-close" id="shareClose" aria-label="关闭分享窗口">×</button>
+          </div>
+          <p class="share-group px">直接分享</p>
+          <a class="share-row" id="rowWeibo" href="#" target="_blank" rel="noopener noreferrer nofollow">
+            <span>微博</span><span class="go">新窗口打开 ›</span>
+          </a>
+          <button type="button" class="share-row" id="rowCopy">
+            <span>复制链接</span><span class="go" id="copyState">按一下复制</span>
+          </button>
+          <p class="share-group px">扫码打开</p>
+          <div class="share-qr">
+            <img src="../assets/img/pokemon-qr.png" width="170" height="170" alt="宝可梦专区二维码，用微信或相机扫一扫打开" loading="lazy" />
+            <p>微信 / 小红书 / 相机 扫一扫</p>
+          </div>
+          <p class="share-tip">小红书没有网页分享入口，所以这里给的是二维码和复制链接。<br />复制的链接是当前页地址，别人打开会直接落在宝可梦专区。</p>
+        </div>
+      </div>
+      <!-- 2026-11-22：去掉 aria-hidden="true"。原来整块被标成装饰，可里面 5 个都是能按的
+           按钮，屏幕阅读器会读成「有按钮但不可见」，键盘还会 Tab 进去看不见的东西。
+           十字键是真功能（见页面末尾 JS 的 data-dpad 那段），不该对辅助技术隐藏。 -->
+      <div class="controls">
+        <div class="dpad-wrap"><div class="dpad">
+          <button type="button" class="up" data-dpad="up" aria-label="向上滚动一屏"></button><button type="button" class="left" data-dpad="left" aria-label="上一个分区"></button>
+          <button type="button" class="right" data-dpad="right" aria-label="下一个分区"></button><button type="button" class="down" data-dpad="down" aria-label="向下滚动一屏"></button>
+          <svg class="dpad-cross" viewBox="0 0 112 112" aria-hidden="true"><path class="cross-body" d="M41 3h30v35h38v36H71v35H41V74H3V38h38Z"/><circle class="cross-hub" cx="56" cy="56" r="12"/><circle class="cross-dot" cx="56" cy="56" r="4.5"/></svg>
+        </div><div class="dpad-lbl">◀ ▶ 切分区 · ▲ ▼ 滚动</div></div>
+        <div class="startsel"><div class="selwrap"><button type="button" class="pill-btn" id="btn-theme" aria-pressed="false">SELECT</button><div class="pill-lbl">日夜</div></div></div>
+      </div>
+      <footer>
+        <span>宝可梦专区 · 存档点（cundangdian.com）— 非官方同人游戏导航，只放链接，不托管任何游戏或 ROM。</span><br />
+        <span>整理于 2026-11-27。</span>
+      </footer>
+    </div>
+
+    <script>
+    (function(){
+      var root=document.documentElement, SK='pph-skin', TH='pph-theme';
+      function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+      function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+      function skin(s){root.setAttribute('data-skin',s);
+        var a=document.getElementById('skin-gba'), b=document.getElementById('skin-violet');
+        if(a)a.setAttribute('aria-pressed', s==='gba'?'true':'false');
+        if(b)b.setAttribute('aria-pressed', s==='violet'?'true':'false');}
+      skin(get(SK)==='gba'?'gba':'violet');
+      var g=document.getElementById('skin-gba'), v=document.getElementById('skin-violet');
+      if(g)g.onclick=function(){set(SK,'gba');skin('gba')};
+      if(v)v.onclick=function(){set(SK,'violet');skin('violet')};
+      var th=document.getElementById('btn-theme');
+      if(th)th.onclick=function(){var n=root.getAttribute('data-theme')==='night';
+        root.setAttribute('data-theme',n?'day':'night');th.setAttribute('aria-pressed',n?'false':'true')};
+    })();
+    </script>
+    <script>
+    /* ===== 2026-11-21：搜索 / 收藏 / 最近浏览 / 分享 =====
+       全部读卡片的 data-* 属性，页面里不再存一份数据。
+       收藏与最近浏览写 localStorage，键 pph-local-v1（与参考站同一套存法），
+       只在本机、不上传。localStorage 被禁用时全部降级成「不报错但也不记」。 */
+    (function(){
+      var LS='pph-local-v1', MAXRECENT=8;
+      var $=function(s){return document.querySelector(s)};
+      var cards=[].slice.call(document.querySelectorAll('#catalog a.cart'));
+      function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+      /* ---------- 本地存储 ---------- */
+      var store={fav:[],recent:[]};
+      function load(){
+        try{var o=JSON.parse(localStorage.getItem(LS)||'{}');
+          store.fav=Array.isArray(o.fav)?o.fav:[];
+          store.recent=Array.isArray(o.recent)?o.recent:[];}catch(e){store={fav:[],recent:[]}}
+      }
+      function save(){try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
+      load();
+
+      /* ---------- 搜索 ---------- */
+      var si=$('#searchInput'), sc=$('#searchClear'), sn=$('#searchNote');
+      function hay(c){
+        return ((c.getAttribute('data-name')||'')+' '+
+                (c.getAttribute('data-domain')||'')+' '+
+                (c.getAttribute('data-desc')||'')).toLowerCase();
+      }
+      function applyFilter(){
+        var q=(si&&si.value||'').trim().toLowerCase(), hit=0;
+        cards.forEach(function(c){
+          var ok=!q||hay(c).indexOf(q)>-1;
+          c.hidden=!ok; if(ok)hit++;
+        });
+        if(sc)sc.hidden=!q;
+        if(sn){
+          if(q&&!hit){sn.hidden=false;sn.textContent='没有叫「'+q+'」的站。换个词试试，比如「肉鸽」「对战」「图鉴」。';}
+          else if(q){sn.hidden=false;sn.textContent='匹配 '+hit+' 个站。';}
+          else{sn.hidden=true;}
+        }
+      }
+      if(si){
+        si.addEventListener('input',applyFilter);
+        si.addEventListener('search',applyFilter);
+      }
+      if(sc)sc.addEventListener('click',function(){
+        if(si){si.value='';si.focus();}applyFilter();
+      });
+
+      /* ---------- 收藏 ---------- */
+      function isFav(u){return store.fav.indexOf(u)>-1}
+      function paintStars(){
+        cards.forEach(function(c){
+          var s=c.querySelector('.fav-star');
+          if(!s)return;
+          var on=isFav(c.getAttribute('data-url'));
+          s.classList.toggle('on',on);
+          s.setAttribute('aria-label',on?'取消收藏':'收藏');
+          s.title=on?'取消收藏':'收藏';
+        });
+      }
+      /* 用 DOM 建节点，不拼 HTML 字符串 —— 拼字符串会在源码里留下半截 href 片段，
+         构建期的站内链接检查器会把它当成断链（这次正是踩了）。
+         这里每个 chip 都是 createElement + textContent，天然免疫注入。 */
+      function chip(u){
+        var c=null;
+        cards.forEach(function(k){if(k.getAttribute('data-url')===u)c=k});
+        if(!c)return null;
+        var a=document.createElement('a');
+        a.className='local-item';
+        a.href=u;
+        a.target='_blank';
+        a.rel='noopener noreferrer';
+        a.title=c.getAttribute('data-name')||u;
+        a.textContent=c.getAttribute('data-name')||u;
+        return a;
+      }
+      function fillList(box, urls, limit){
+        if(!box)return 0;
+        box.textContent='';
+        var n=0;
+        urls.slice(0, limit).forEach(function(u){
+          var el=chip(u);
+          if(el){box.appendChild(el);n++;}
+        });
+        return n;
+      }
+      function renderLocal(){
+        var fl=$('#favList'), ll=$('#lastList'), fe=$('#favEmpty'), le=$('#lastEmpty'), wrap=$('#localWrap');
+        if(!fl||!ll)return;
+        var nf=fillList(fl, store.fav, 999);
+        var nl=fillList(ll, store.recent, MAXRECENT);
+        fl.style.display=nf?'flex':'none'; fe.hidden=!!nf;
+        ll.style.display=nl?'flex':'none'; le.hidden=!!nl;
+        if(wrap)wrap.classList.toggle('has', !!(nf||nl));
+      }
+      cards.forEach(function(c){
+        var s=c.querySelector('.fav-star');
+        if(!s)return;
+        function toggle(ev){
+          ev.preventDefault(); ev.stopPropagation();
+          var u=c.getAttribute('data-url'), i=store.fav.indexOf(u);
+          if(i>-1)store.fav.splice(i,1); else store.fav.push(u);
+          save(); paintStars(); renderLocal();
+        }
+        s.addEventListener('click',toggle);
+        s.addEventListener('keydown',function(ev){
+          if(ev.key==='Enter'||ev.key===' '||ev.key==='Spacebar')toggle(ev);
+        });
+        /* 最近浏览：点整张卡才记，点星星不记 */
+        c.addEventListener('click',function(){
+          var u=c.getAttribute('data-url');
+          store.recent=[u].concat(store.recent.filter(function(x){return x!==u})).slice(0,MAXRECENT);
+          save();
+        });
+      });
+      paintStars(); renderLocal();
+
+      /* ---------- 分享 ---------- */
+      var back=$('#shareBackdrop'), openBtn=$('#btnShare'), closeBtn=$('#shareClose');
+      var wb=$('#rowWeibo'), cp=$('#rowCopy'), cps=$('#copyState');
+      var PAGE='https://www.cundangdian.com/pokemon/';
+      var TITLE='宝可梦专区 · 存档点 — 打开就能玩的宝可梦同人游戏';
+      function openShare(){
+        if(!back)return;
+        back.hidden=false; back.classList.add('show');
+        if(wb)wb.href='https://service.weibo.com/share/share.php?url='+encodeURIComponent(PAGE)+'&title='+encodeURIComponent(TITLE);
+        if(cps)cps.textContent='按一下复制';
+        if(closeBtn)closeBtn.focus();
+      }
+      function closeShare(){
+        if(!back)return;
+        back.classList.remove('show'); back.hidden=true;
+        if(openBtn)openBtn.focus();
+      }
+      if(openBtn)openBtn.addEventListener('click',openShare);
+      if(closeBtn)closeBtn.addEventListener('click',closeShare);
+      if(back)back.addEventListener('click',function(ev){if(ev.target===back)closeShare()});
+      document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&back&&!back.hidden)closeShare()});
+      if(cp)cp.addEventListener('click',function(){
+        var done=function(){if(cps)cps.textContent='已复制 ✓'};
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(PAGE).then(done,function(){fallback()});
+        }else fallback();
+        function fallback(){
+          var ta=document.createElement('textarea');
+          ta.value=PAGE; ta.style.position='fixed'; ta.style.opacity='0';
+          document.body.appendChild(ta); ta.select();
+          try{document.execCommand('copy');done()}catch(e){if(cps)cps.textContent='请手动复制地址栏'}
+          document.body.removeChild(ta);
+        }
+      });
+    })();
+    </script>
+    <script>
+    /* ===== 2026-11-22：十字键接上真功能 =====
+       站长原话：「网站下面那个十字键功能没用」。
+       原来这四个按钮是空壳：没有 data-dpad、没有 aria-label，全站 JS 里也没有任何一行绑它们
+       （search 过 .up / .left / data-dpad / dpad，命中 0 次）。原因是照搬 DEMO 时，DEMO 那套
+       cycleCategory() 走 hash 路由（分类靠地址栏井号切换），正式版改成静态锚点 sec-xxx 了，
+       逻辑接不上就被删掉，按钮却留着 —— 于是「有按键、没反应」。
+
+       这里按正式版现有结构重写，不引 DEMO 的路由：
+         ▲ ▼  窗口滚动约 75% 视口高度（平滑），和 DEMO 的 scrollPage() 同一口径
+         ◀ ▶  跳到上/下一个分区，到头绕回；分区顺序就是页面上那排 chip 的顺序
+       四个按钮都补了 aria-label，键盘 Tab 过去也有可见焦点框（CSS 里 :focus-visible 那条本来就有）。 */
+    (function(){
+      var SECS=[].slice.call(document.querySelectorAll('.sec[id^="sec-"]'));
+      if(!SECS.length)return;
+      /* 平滑滚到某个分区。用 getBoundingClientRect + scrollY 算绝对位置，
+         比取 el.offsetTop 稳（分区外面还有 .device 内边距与 topbar）。 */
+      /* 滚动：自己补间，补间期间必须先把 CSS 的平滑滚动关掉。
+         🔴 真正的根因（2026-11-22 查了很久才找到）：样式表里有一条
+            html{ scroll-behavior:smooth; }
+         它让**所有**程序化滚动都变成平滑动画。于是补间里每 16ms 调一次
+         window.scrollTo() 时，每一次都被当成「启动一个新的平滑动画」，
+         几十个动画互相打断、谁也走不到终点 —— 表现就是「点一下动、再点一下不动」，
+         而且 console 里调用记录、参数全都正常，光看代码绝对看不出来。
+         所以：进补间前把 html 的 scroll-behavior 设成 auto，结束再还原。
+         这样补间才是「我算好每帧位置」而不是「我请求浏览器再帮我平滑一次」。 */
+      var animTimer = 0, savedSB = '';
+      /* 系统开了「减少动效」就别做动画，直接跳（CSS 里本来也有这条媒体查询，这里跟着走） */
+      var noMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function ease(t){ return t < 0.5 ? 2*t*t : -1 + (4 - 2*t)*t; }  /* easeInOutQuad */
+      function scrollToY(target){
+        var root = document.documentElement;
+        var maxY = Math.max(0, root.scrollHeight - window.innerHeight);
+        var endY = Math.max(0, Math.min(maxY, Math.round(target)));
+        var startY = window.pageYOffset;
+        var dist = endY - startY;
+        if (Math.abs(dist) < 1) return;
+        if (noMotion) { window.scrollTo(0, endY); return; }
+        if (animTimer) { clearInterval(animTimer); animTimer = 0; root.style.scrollBehavior = savedSB; }
+        savedSB = root.style.scrollBehavior || '';
+        root.style.scrollBehavior = 'auto';   /* 关键：不然每帧都变成新的平滑动画 */
+        var dur = Math.min(450, Math.max(180, Math.abs(dist) * 0.5));
+        var t0 = Date.now();
+        animTimer = setInterval(function(){
+          var p = Math.min(1, (Date.now() - t0) / dur);
+          window.scrollTo(0, startY + dist * ease(p));
+          if (p >= 1) {
+            clearInterval(animTimer);
+            animTimer = 0;
+            root.style.scrollBehavior = savedSB;   /* 还原，别影响页面其它平滑行为 */
+          }
+        }, 16);
+      }
+      function goTo(sec){
+        scrollToY(sec.getBoundingClientRect().top + window.pageYOffset - 12);
+      }
+      function scrollPage(dir){
+        scrollToY(window.pageYOffset + dir * Math.round(window.innerHeight * 0.75));
+      }
+      /* 找当前在视口顶部的那个分区：取最后一个「顶边还没滚出视口」的，
+         这样滚到两区分界处不会来回跳。 */
+      function currentIdx(){
+        var best=0;
+        SECS.forEach(function(s,i){
+          if(s.getBoundingClientRect().top<=140)best=i;
+        });
+        return best;
+      }
+      function cycle(dir){
+        var n=(currentIdx()+dir+SECS.length)%SECS.length;
+        goTo(SECS[n]);
+      }
+      [].slice.call(document.querySelectorAll('[data-dpad]')).forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var d=btn.getAttribute('data-dpad');
+          if(d==='up')scrollPage(-1);
+          else if(d==='down')scrollPage(1);
+          else if(d==='left')cycle(-1);
+          else if(d==='right')cycle(1);
+        });
+      });
+    })();
+    </script>
+
+  <script charset="UTF-8" id="LA_COLLECT" src="https://sdk.51.la/js-sdk-pro.min.js"></script><script>LA.init({id:"3RuSFg2hfHQvzinp",ck:"3RuSFg2hfHQvzinp"});</script>
+  </body>
+</html>
