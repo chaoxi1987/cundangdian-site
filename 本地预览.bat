@@ -1,21 +1,21 @@
 @echo off
-chcp 65001 >nul
+chcp 936 >nul
 setlocal
 cd /d "%~dp0"
 
 echo.
 echo ============================================
-echo   本地预览
+echo   ����Ԥ��
 echo ============================================
 echo.
-echo 会在 http://127.0.0.1:8080 起一个本地服务，
-echo 用它看才准：直接双击 html 打开时，404 页和一些相对路径是错的。
+echo ���� http://127.0.0.1:8080 ��һ�����ط���
+echo ��������׼��ֱ��˫�� html ��ʱ��404 ҳ��һЩ���·���Ǵ��ġ�
 echo.
-echo 关掉这个窗口就等于关掉服务。
+echo �ص�������ھ͵��ڹص�����
 echo.
 
 if not exist "dist\index.html" (
-  echo [停] 没找到 dist\index.html，先去「生成网站.html」点一次生成。
+  echo [ͣ] û�ҵ� dist\index.html����ȥ��������վ.html����һ�����ɡ�
   echo.
   pause
   exit /b 1
@@ -44,8 +44,8 @@ if not errorlevel 1 (
   goto done
 )
 
-echo [停] 这台机器上没找到 Python 或 Node，装一个再用这个 bat。
-echo      或者直接双击 dist\index.html 凑合看（404 页会没样式）。
+echo [ͣ] ��̨������û�ҵ� Python �� Node��װһ��������� bat��
+echo      ����ֱ��˫�� dist\index.html �պϿ���404 ҳ��û��ʽ����
 echo.
 pause
 

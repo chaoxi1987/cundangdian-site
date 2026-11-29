@@ -1,27 +1,47 @@
 > 这是给「接手写代码的人」看的 git 约定。看不懂就跳过，不影响站点运行。
 
+## 现状（2026-11-13）
+
+| 项 | 状态 |
+|---|---|
+| 仓库 | 有 `.git`，只有 2 次提交（最后一次是 2026-11-04 的 init） |
+| 远程仓库 | **没有**（`git remote -v` 为空）。`备份到仓库.bat` 双击会提示失败 |
+| 工作区 | **不干净**，300+ 个文件改过没提交 |
+| 结论 | **这个仓库现在不能当备份用**，一切只在本机 |
+
+> 项目执行包里那条「不 commit」，约束的是**帮站长干活的人别擅自替他提交**，不是禁止站长自己备份。
+> 真要备份，先按 `../上传说明-宝塔小白版.md` 第 9 节配一个**私有**远程仓库。
+
 ## 入库 / 不入库
 
 | 目录 | 入库？ | 说明 |
 |---|---|---|
-| `sites.json` / `config.json` / `data/` | ✅ | 内容本身，必须入库，这是整个站的数据 |
+| `data/`（8 个 JSON + `dex/`） | ✅ | 内容本身，必须入库，这是整个站的数据 |
 | `src/` | ✅ | 模板、样式、脚本、字体 |
-| `tools/` | ✅ | 构建器 |
-| `posts/` `pages/` | ✅ | 文章与固定页 |
+| `tools/` | ✅ | 构建器（`build.js` / `validate.js` / `md.js` / `icons.js`） |
+| `content/` `pages/` | ✅ | 文章与固定页（`content/` 原名 `posts/`，2026-11-05 改名） |
 | `_verify/` | ✅（除 `shots/`） | 自检脚本，改完要跑 |
-| `docs/` | ✅ | 文档与预览图 |
-| `dist/` | ❌ | 每次构建重新生成，2MB，入库会让 diff 爆炸 |
+| `docs/` | ✅ | 文档 |
+| `网站版本/` | ✅ | 每期交付的整包备份 |
+| `dist/` | ❌ | 每次构建重新生成，**现在 47MB / 2482 文件**，入库会让 diff 爆炸 |
 | `dist-*.zip` | ❌ | 交付包，一次性产物 |
-| `backup/` | ❌ | 后台每次保存的快照，体积大 |
+| `backup/` | ❌ | 后台每次保存的快照 |
+
+> 根目录的 `config.json` 已删除，现行配置在 `data/config.json`；`consoles.json` 是后台遗留读写的一份旧副本，改配置请改 `data/`。
 
 ## 提交前必做
 
 ```powershell
-node _verify\build.cjs   # 期望：错误 0 警告 3 文件 144
-node _verify\check.cjs   # 期望：0 失败
+cd F:\AI\网站          # 注意：从工作区根目录跑，不是从 网站项目\ 里
+node _verify\build.cjs   # 期望：错误 0 警告 2 文件 2482
+node _verify\check.cjs   # 期望：验收汇总 通过 139 条 / 失败 0 条 / 信息 10 条
 ```
 
-两个都绿了再 commit。
+两个都绿了再 commit。**看完末尾汇总再判断，不要用 `tail` 截输出**（`check.cjs` 的失败项会写在中间，末尾只给汇总）。
+
+- 想跳过约 20 秒的外链巡检：`$env:SKIP_LINKCHECK="1"; node _verify\build.cjs`
+- 固定那 2 条警告（222 站提醒、3 个第三方资源站）**不是故障**，别去消。
+- 新写的中文文案缺字：先 `python _verify/font_subset.py`，**不许为躲缺字改文案**。
 
 ## 分支约定（一个人用可以不管）
 
@@ -31,8 +51,10 @@ node _verify\check.cjs   # 期望：0 失败
 ## 回滚
 
 ```powershell
-git log --oneline            # 找目标提交
-git checkout <hash> -- sites.json   # 只回滚数据文件
+git log --oneline                    # 找目标提交
+git checkout <hash> -- data/sites.json   # 只回滚数据文件
 ```
 
 或者整个回到某个版本：`git revert <hash>`（保留历史）或 `git reset --hard <hash>`（丢弃之后的提交，慎用）。
+
+**注意**：`git reset --hard` 会连带删掉 `dist/` 之外你没提交的全部改动。真要回退一期的成果，优先用 `网站版本/` 里的 zip 或 `backup/` 里的快照，别动 git。

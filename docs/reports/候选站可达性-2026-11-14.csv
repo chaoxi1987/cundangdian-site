@@ -1,0 +1,35 @@
+﻿候选站,归类,结果,状态码,网址,备注
+游戏陀螺,独立文化,正常,200,https://www.youxituoluo.com/,
+GameRes 游资网,独立文化,正常,200,https://www.gameres.com/,
+GameLook,独立文化,异常,ERR,https://www.gamelook.com.cn/,ECONNREFUSED
+IndieDB,独立文化,正常,200,https://www.indiedb.com/,
+Game Developer,独立文化,403,403,https://www.gamedeveloper.com/,
+Rock Paper Shotgun,独立文化,异常,TIMEOUT,https://www.rockpapershotgun.com/,超过 8 秒没响应
+TIGSource,独立文化,403,403,https://forums.tigsource.com/,
+落日间,独立文化,异常,ERR,https://luorijian.com/,ENOTFOUND
+Polygon,独立文化,异常,ERR,https://www.polygon.com/,ECONNRESET
+天翼云游戏,云端游戏,正常,200,https://c.play.cn/,
+腾讯 START,云端游戏,正常,200,https://start.qq.com/,
+GeForce NOW,云端游戏,正常,200,https://www.nvidia.com/en-us/geforce-now/,
+Amazon Luna,云端游戏,正常,302,https://luna.amazon.com/,
+now.gg,云端游戏,正常,200,https://now.gg/,
+CloudMoon,云端游戏,正常,200,https://web.cloudmoonapp.com/,
+育碧商城,游戏商城,正常,302,https://store.ubisoft.com/,
+EA 官网,游戏商城,正常,200,https://www.ea.com/,
+Game Jolt,游戏商城,正常,200,https://gamejolt.com/,
+IndieGala,游戏商城,正常,200,https://www.indiegala.com/,
+Microsoft Store,游戏商城,403,403,https://apps.microsoft.com/,
+WinGameStore,游戏商城,正常,200,https://www.wingamestore.com/,
+AllKeyShop,折扣信息,正常,301,https://www.allkeyshop.com/,
+eShop-Prices,折扣信息,正常,200,https://eshop-prices.com/,
+SavyGamer,折扣信息,异常,ERR,https://www.savygamer.com/,ENOTFOUND
+GameBillet,折扣信息,403,403,https://www.gamebillet.com/,
+Reddit GameDeals,折扣信息,异常,TIMEOUT,https://www.reddit.com/r/GameDeals/,超过 8 秒没响应
+3DM 论坛,综合论坛,正常,200,https://bbs.3dmgame.com/,
+游侠论坛,综合论坛,正常,200,https://game.ali213.net/,
+V2EX,综合论坛,异常,TIMEOUT,https://www.v2ex.com/,超过 8 秒没响应
+Steam 社区,综合论坛,异常,TIMEOUT,https://steamcommunity.com/,超过 8 秒没响应
+Reddit 游戏版,综合论坛,异常,TIMEOUT,https://www.reddit.com/r/gaming/,超过 8 秒没响应
+StrategyWiki,攻略与资料,403,403,https://strategywiki.org/,
+GameFAQs,攻略与资料,异常,TIMEOUT,https://gamefaqs.gamespot.com/,超过 8 秒没响应
+GamePressure,攻略与资料,正常,301,https://guides.gamepressure.com/,

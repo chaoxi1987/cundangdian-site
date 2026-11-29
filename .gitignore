@@ -18,3 +18,26 @@ desktop.ini
 
 # ── 依赖（本项目没有，留着防手滑）──
 node_modules/
+
+# ── 部署与发布包（体积大，服务器上有一份就够）──
+/网站版本/
+
+# ── 一次性数据快照与采集缓存（不参与构建）──
+/_verify/_scrape/
+/_verify/_fontsrc/fp12.zip
+/_verify/_fontsrc/_fp12.ttf
+/_verify/_fontsrc/_chars.tmp.txt
+/_verify/_bak_pokemon_beforeevo/
+/_verify/_bak_pokemon_beforeflavor/
+/_verify/_deals/
+/_verify/_covers_preview/
+/_verify/_hhimg/
+/_verify/ref/
+
+# ── 本地发现的后台凭据（绝不能进仓库）──
+/资料.txt
+*_credentials*
+
+# ── 手工备份快照（*.bak、*.bak-日期，不入库）──
+*.bak
+*.bak-*

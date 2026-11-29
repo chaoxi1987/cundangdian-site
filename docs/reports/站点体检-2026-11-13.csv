@@ -1,0 +1,223 @@
+﻿站点,分类,当前status,当前access,结果,状态码,跳数,耗时ms,网址,最终网址
+游民星空,games,seed,cn-ok,正常,200,0,316,https://www.gamersky.com/,https://www.gamersky.com/
+3DM,games,seed,cn-ok,正常,200,0,229,https://www.3dmgame.com/,https://www.3dmgame.com/
+游侠网,games,seed,cn-ok,正常,200,0,178,https://www.ali213.net/,https://www.ali213.net/
+52PK 游戏网,games,seed,cn-ok,正常,200,0,71,https://www.52pk.com,https://www.52pk.com
+二柄,games,seed,cn-ok,正常,200,1,556,https://www.diershoubing.com/,https://diershoubing.com/
+SteamDB 发售表,games,seed,unknown,拦截,403,0,668,https://steamdb.info/upcoming/,https://steamdb.info/upcoming/
+IGN 新游,games,seed,unknown,正常,200,0,1364,https://www.ign.com/upcoming/games,https://www.ign.com/upcoming/games
+IGN 中国,games,seed,cn-ok,正常,200,0,943,https://www.ign.com.cn/,https://www.ign.com.cn/
+4Gamer,games,seed,unknown,正常,200,0,19032,https://www.4gamer.net/,https://www.4gamer.net/
+游戏时光,games,seed,cn-ok,正常,200,0,183,https://www.vgtime.com/,https://www.vgtime.com/
+新浪游戏,games,seed,cn-ok,正常,200,0,123,https://games.sina.com.cn/,https://games.sina.com.cn/
+网易游戏,games,seed,cn-ok,正常,200,0,182,https://play.163.com/,https://play.163.com/
+腾讯游戏频道,games,seed,cn-ok,正常,200,0,97,https://news.qq.com/ch/games,https://news.qq.com/ch/games
+机核,games,seed,cn-ok,正常,200,0,361,https://www.gcores.com/,https://www.gcores.com/
+游研社,games,seed,cn-ok,正常,200,0,188,https://www.yystv.cn/,https://www.yystv.cn/
+indienova,games,seed,cn-ok,正常,200,0,225,https://indienova.com/,https://indienova.com/
+触乐,games,seed,cn-ok,正常,200,0,252,https://www.chuapp.com/,https://www.chuapp.com/
+游戏葡萄,games,seed,cn-ok,正常,200,0,367,https://youxiputao.com/,https://youxiputao.com/
+Eurogamer,games,review,cn-ok,正常,200,0,345,https://www.eurogamer.net/,https://www.eurogamer.net/
+Fami通,games,review,cn-ok,正常,200,0,2242,https://www.famitsu.com/,https://www.famitsu.com/
+Metacritic,games,review,cn-ok,正常,200,0,641,https://www.metacritic.com/,https://www.metacritic.com/
+游戏茶馆,games,review,cn-ok,正常,200,0,1213,https://www.youxichaguan.com/,https://www.youxichaguan.com/
+4399,games,seed,cn-ok,正常,200,0,95,https://www.4399.com/,https://www.4399.com/
+7k7k,games,seed,cn-ok,正常,200,0,124,https://www.7k7k.com/,https://www.7k7k.com/
+17yy,games,seed,cn-ok,正常,200,1,62,https://www.17yy.com/,http://www.17yy.com/
+itch.io 网页游戏,games,seed,proxy,超时,TIMEOUT,0,40559,https://itch.io/games/platform-web,https://itch.io/games/platform-web
+Poki,games,seed,cn-ok,正常,200,1,921,https://poki.com/,https://poki.com/zh
+CrazyGames,games,seed,cn-ok,正常,200,0,767,https://www.crazygames.com/,https://www.crazygames.com/
+2144小游戏,games,review,cn-ok,正常,200,0,64,https://www.2144.cn/,https://www.2144.cn/
+游侠小游戏,games,review,cn-ok,正常,200,0,166,https://u.ali213.net/,https://u.ali213.net/
+MC.js,games,review,cn-ok,正常,200,0,1257,https://classic.minecraft.net/,https://classic.minecraft.net/
+Y8,games,review,cn-ok,正常,200,1,4318,https://www.y8.com/,https://zh.y8.com/
+Friv,games,review,cn-ok,正常,200,0,1145,https://www.friv.com/,https://www.friv.com/
+Armor Games,games,review,cn-ok,正常,200,0,683,https://armorgames.com/,https://armorgames.com/
+Miniclip,games,review,cn-ok,正常,200,0,581,https://www.miniclip.com/,https://www.miniclip.com/
+腾讯先锋云游戏,games,seed,cn-ok,正常,200,0,181,https://gamer.qq.com/,https://gamer.qq.com/
+网易云游戏,games,seed,cn-ok,正常,200,0,125,https://cg.163.com/,https://cg.163.com/
+咪咕快游,games,seed,cn-ok,连不上,EPROTO,0,4779,https://www.migufun.com/,https://www.migufun.com/
+格来云游戏,games,seed,cn-ok,正常,200,0,122,https://www.gloud.cn/,https://www.gloud.cn/
+TapTap 云玩,games,seed,cn-ok,正常,200,0,235,https://www.taptap.cn/cloud,https://www.taptap.cn/cloud
+顺网云电脑,games,seed,cn-ok,正常,200,0,123,https://www.shunwang.com/,https://www.shunwang.com/
+达龙云电脑,games,seed,cn-ok,正常,200,0,119,https://www.dalongyun.com/,https://www.dalongyun.com/
+Xbox 云游戏,games,seed,unknown,正常,200,0,1653,https://www.xbox.com/zh-CN/play,https://www.xbox.com/zh-CN/play
+Boosteroid,games,review,cn-ok,正常,200,0,2322,https://boosteroid.com/,https://boosteroid.com/
+Shadow,games,review,cn-ok,正常,200,1,865,https://shadow.tech/,https://shadow.tech/us/
+Blacknut,games,review,cn-ok,正常,200,1,1533,https://www.blacknut.com/,https://www.blacknut.com/zh-cn
+NetBoom,games,review,cn-ok,正常,200,0,662,https://www.netboom.com/,https://www.netboom.com/
+Steam,deals,seed,unknown,超时,TIMEOUT,0,40868,https://store.steampowered.com/,https://store.steampowered.com/
+Epic 游戏商城,deals,seed,cn-ok,拦截,403,0,520,https://store.epicgames.com/zh-CN/,https://store.epicgames.com/zh-CN/
+WeGame,deals,seed,cn-ok,正常,200,1,194,https://www.wegame.com.cn/,https://www.wegame.com.cn/home/
+杉果,deals,seed,cn-ok,正常,200,0,274,https://www.sonkwo.cn/,https://www.sonkwo.cn/
+方块游戏,deals,seed,cn-ok,正常,200,0,367,https://www.cubejoy.com/,https://www.cubejoy.com/
+GOG,deals,seed,cn-ok,正常,200,1,1749,https://www.gog.com/,https://www.gog.com/zh/
+凤凰游戏,deals,seed,cn-ok,正常,200,0,213,https://www.fhyx.com/,https://www.fhyx.com/
+Xbox PC,deals,seed,cn-ok,正常,200,2,1781,https://www.xbox.com/zh-CN/games/all-games/pc,"https://www.xbox.com/zh-CN/games/all-games/pc?PlayWith=PC,CloudGaming,XboxPlayAnywhere"
+战网 Battle.net,deals,seed,cn-ok,正常,200,2,1726,https://www.blizzard.com/zh-cn/apps/battle.net/desktop,https://download.battle.net/zh-tw/desktop
+Fanatical,deals,seed,cn-ok,正常,200,1,964,https://www.fanatical.com/,https://www.fanatical.com/en/
+Humble Bundle,deals,seed,cn-ok,正常,200,0,1306,https://www.humblebundle.com/,https://www.humblebundle.com/
+GreenManGaming,deals,seed,cn-ok,正常,200,0,617,https://www.greenmangaming.com/,https://www.greenmangaming.com/
+SteamDB,deals,seed,cn-ok,拦截,403,0,617,https://steamdb.info/,https://steamdb.info/
+IsThereAnyDeal,deals,seed,cn-ok,正常,200,0,1109,https://isthereanydeal.com/,https://isthereanydeal.com/
+gg.deals,deals,seed,cn-ok,拦截,403,0,851,https://gg.deals/,https://gg.deals/
+Epic 免费游戏,deals,seed,cn-ok,拦截,403,0,529,https://store.epicgames.com/zh-CN/free-games,https://store.epicgames.com/zh-CN/free-games
+PS Plus 会免,deals,seed,cn-ok,正常,200,0,847,https://www.playstation.com/zh-hans-cn/ps-plus/,https://www.playstation.com/zh-hans-cn/ps-plus/
+其乐,deals,seed,cn-ok,正常,200,0,63,https://keylol.com/,https://keylol.com/
+小黑盒,deals,seed,cn-ok,正常,200,0,201,https://www.xiaoheihe.cn/,https://www.xiaoheihe.cn/
+PSPrices,deals,seed,unknown,拦截,403,0,739,https://psprices.com/,https://psprices.com/
+Deku Deals,deals,seed,unknown,拦截,403,0,657,https://www.dekudeals.com/,https://www.dekudeals.com/
+大促星空,deals,seed,cn-ok,正常,200,0,90,https://www.gamersky.com/steamsale/,https://www.gamersky.com/steamsale/
+CnGal 打折中的游戏,deals,seed,cn-ok,正常,200,0,93,https://www.cngal.org/discount,https://www.cngal.org/discount
+CheapShark,deals,review,cn-ok,正常,200,0,755,https://www.cheapshark.com/,https://www.cheapshark.com/
+游民星空·攻略,community,seed,cn-ok,正常,200,0,137,https://www.gamersky.com/handbook/,https://www.gamersky.com/handbook/
+3DM·攻略,community,seed,cn-ok,正常,200,0,248,https://www.3dmgame.com/gl/,https://www.3dmgame.com/gl/
+游侠·专题,community,seed,cn-ok,正常,200,2,303,https://www.ali213.net/zhuanti/,https://www.ali213.net/zt/
+灰机 wiki,community,seed,cn-ok,拦截,403,0,75,https://huijiwiki.com/,https://huijiwiki.com/
+BWIKI,community,seed,cn-ok,正常,200,1,380,https://wiki.biligame.com/,https://wiki.biligame.com/wiki/%E9%A6%96%E9%A1%B5
+PCGamingWiki,community,seed,cn-ok,拦截,403,0,669,https://www.pcgamingwiki.com/,https://www.pcgamingwiki.com/
+MapGenie,community,seed,unknown,正常,200,0,567,https://mapgenie.io/,https://mapgenie.io/
+MobyGames,community,seed,cn-ok,拦截,403,0,979,https://www.mobygames.com/,https://www.mobygames.com/
+IGDB,community,seed,cn-ok,拦截,403,0,247,https://www.igdb.com/,https://www.igdb.com/
+TCRF,community,seed,cn-ok,拦截,403,0,1921,https://tcrf.net/,https://tcrf.net/
+GameKee,community,seed,cn-ok,正常,200,0,192,https://www.gamekee.com/,https://www.gamekee.com/
+萌娘百科,community,seed,cn-ok,拦截,403,0,638,https://zh.moegirl.org.cn/,https://zh.moegirl.org.cn/
+GameWikiStation,community,seed,cn-ok,正常,200,0,632,https://gamewikistation.com/zh-cn/,https://gamewikistation.com/zh-cn/
+17173,community,seed,cn-ok,正常,200,0,93,https://www.17173.com/,https://www.17173.com/
+奶牛关,community,seed,cn-ok,正常,200,0,289,https://cowlevel.net/,https://cowlevel.net/
+NGA 玩家社区,community,seed,cn-ok,拦截,403,0,148,https://bbs.nga.cn/,https://bbs.nga.cn/
+A9VG 电玩部落,community,seed,cn-ok,正常,200,0,622,https://www.a9vg.com/,https://www.a9vg.com/
+单机游戏吧,community,seed,cn-ok,拦截,403,0,85,https://tieba.baidu.com/f?kw=%E5%8D%95%E6%9C%BA%E6%B8%B8%E6%88%8F,https://tieba.baidu.com/f?kw=%E5%8D%95%E6%9C%BA%E6%B8%B8%E6%88%8F
+口袋叶子,community,seed,cn-ok,正常,200,0,77,https://pokeleaf.com/,https://pokeleaf.com/
+红警 DIY 论坛,community,seed,cn-ok,正常,200,0,1418,https://www.ra2diy.com/,https://www.ra2diy.com/
+Stage1st,community,seed,cn-ok,正常,200,0,164,https://stage1st.com/,https://stage1st.com/
+TapTap,community,seed,cn-ok,正常,200,0,185,https://www.taptap.cn/,https://www.taptap.cn/
+远景论坛,community,seed,cn-ok,正常,200,0,119,https://bbs.pcbeta.com/,https://bbs.pcbeta.com/
+IT天空,community,seed,cn-ok,正常,200,0,204,https://www.itsk.com/,https://www.itsk.com/
+无忧启动,community,seed,cn-ok,正常,200,0,123,https://www.wuyou.net/,https://www.wuyou.net/
+电玩巴士,retro,seed,cn-ok,正常,200,0,254,https://www.tgbus.com/,https://www.tgbus.com/
+Retro Game Corps,retro,seed,cn-ok,拦截,403,0,650,https://www.retrogamecorps.com/,https://www.retrogamecorps.com/
+Retro Handhelds,retro,seed,cn-ok,正常,200,0,1070,https://retrohandhelds.gg/,https://retrohandhelds.gg/
+开源掌机吧,retro,seed,cn-ok,正常,200,0,267,https://tieba.baidu.com/f?kw=%E5%BC%80%E6%BA%90%E6%8E%8C%E6%9C%BA,https://tieba.baidu.com/f?kw=%E5%BC%80%E6%BA%90%E6%8E%8C%E6%9C%BA
+模拟地带,retro,seed,cn-ok,正常,200,0,783,https://disland.emu-zone.org/,https://disland.emu-zone.org/
+掌机圈,retro,seed,cn-ok,正常,200,0,236,https://zhangjiquan.com/,https://zhangjiquan.com/
+任天堂香港官网,retro,seed,cn-ok,正常,200,1,475,https://www.nintendo.com.hk/,https://www.nintendo.com/hk/
+RetroHandheldHQ（英文）,retro,seed,cn-ok,正常,200,0,1409,https://retrohandheldhq.com/posts/,https://retrohandheldhq.com/posts/
+Steam Deck,retro,seed,cn-ok,正常,200,0,1017,https://www.steamdeck.com/zh-cn/,https://www.steamdeck.com/zh-cn/
+Anbernic,retro,seed,cn-ok,正常,200,0,1101,https://anbernic.com/,https://anbernic.com/
+Retroid,retro,seed,cn-ok,正常,200,0,884,https://www.goretroid.com/,https://www.goretroid.com/
+AYN,retro,seed,cn-ok,正常,200,0,652,https://www.ayntec.com/,https://www.ayntec.com/
+Powkiddy,retro,seed,cn-ok,正常,200,0,714,https://powkiddy.com/,https://powkiddy.com/
+单游仓鼠,games,seed,cn-ok,正常,200,0,1488,https://danyoucangshu.xyz/,https://danyoucangshu.xyz/
+游戏 360,games,seed,cn-ok,正常,200,0,504,https://youxi360.net/roms,https://youxi360.net/roms
+gamer520,games,seed,cn-ok,正常,200,1,1156,https://gamer520.com/,https://www.gamer520.com/
+CnCNet,retro,seed,unknown,正常,200,0,700,https://cncnet.org/,https://cncnet.org/
+OpenRA,retro,seed,unknown,正常,200,0,242,https://www.openra.net/,https://www.openra.net/
+OpenTTD,retro,seed,cn-ok,正常,200,0,852,https://www.openttd.org/,https://www.openttd.org/
+OpenRCT2,retro,seed,cn-ok,正常,200,0,1061,https://openrct2.io/,https://openrct2.io/
+DevilutionX,retro,seed,unknown,超时,TIMEOUT,0,40745,https://github.com/diasurgical/devilutionX,https://github.com/diasurgical/devilutionX
+OpenMW,retro,seed,cn-ok,拦截,403,0,896,https://openmw.org/,https://openmw.org/
+DOSBox-X,retro,review,cn-ok,正常,200,0,180,https://dosbox-x.com/,https://dosbox-x.com/
+Virtual Consoles,retro,review,cn-ok,正常,200,0,1847,https://virtualconsoles.com/,https://virtualconsoles.com/
+eXoDOS,retro,review,cn-ok,正常,200,0,952,https://www.retro-exo.com/,https://www.retro-exo.com/
+MAME,retro,review,cn-ok,正常,200,0,811,https://www.mamedev.org/,https://www.mamedev.org/
+86Box,retro,review,cn-ok,正常,200,0,820,https://86box.net/,https://86box.net/
+DOSBox Staging,retro,review,cn-ok,正常,200,0,205,https://www.dosbox-staging.org/,https://www.dosbox-staging.org/
+WinUAE,retro,review,cn-ok,正常,200,0,1255,https://www.winuae.net/,https://www.winuae.net/
+RetroArch,retro,seed,unknown,正常,200,0,706,https://www.retroarch.com/,https://www.retroarch.com/
+PPSSPP,retro,seed,cn-ok,正常,200,0,1669,https://www.ppsspp.org/,https://www.ppsspp.org/
+PCSX2,retro,seed,cn-ok,正常,200,0,995,https://pcsx2.net/,https://pcsx2.net/
+EmuDeck,retro,seed,cn-ok,正常,200,0,189,https://www.emudeck.com/,https://www.emudeck.com/
+Dolphin,retro,seed,cn-ok,正常,200,1,2553,https://dolphin-emu.org/,https://cn.dolphin-emu.org/?cr=cn
+Mesen,retro,seed,cn-ok,正常,200,0,1851,https://www.mesen.ca/,https://www.mesen.ca/
+mGBA,retro,seed,cn-ok,正常,200,0,863,https://mgba.io/,https://mgba.io/
+RPCS3,retro,seed,cn-ok,拦截,403,0,1046,https://rpcs3.net/,https://rpcs3.net/
+DOSBox,retro,seed,cn-ok,连不上,ECONNRESET,0,6688,https://www.dosbox.com/,https://www.dosbox.com/
+ScummVM,retro,seed,cn-ok,正常,200,0,925,https://www.scummvm.org/,https://www.scummvm.org/
+Moonlight,retro,seed,unknown,正常,200,0,1714,https://moonlight-stream.org/,https://moonlight-stream.org/
+Sunshine,retro,seed,unknown,超时,TIMEOUT,0,41758,https://github.com/LizardByte/Sunshine,https://github.com/LizardByte/Sunshine
+Parsec,retro,seed,unknown,正常,200,0,564,https://parsec.app/,https://parsec.app/
+muOS,retro,seed,cn-ok,正常,200,0,198,https://muos.dev/,https://muos.dev/
+ROCKNIX,retro,seed,cn-ok,正常,200,0,269,https://rocknix.org/,https://rocknix.org/
+Knulli,retro,seed,cn-ok,正常,200,0,210,https://knulli.org/,https://knulli.org/
+ArkOS,retro,seed,unknown,超时,TIMEOUT,0,40551,https://github.com/christianhaitian/arkos,https://github.com/christianhaitian/arkos
+Batocera,retro,seed,cn-ok,正常,200,0,1023,https://batocera.org/,https://batocera.org/
+MinUI,retro,seed,unknown,超时,TIMEOUT,0,41272,https://github.com/shauninman/MinUI,https://github.com/shauninman/MinUI
+Onion OS,retro,seed,proxy,正常,200,0,232,https://onionui.github.io/,https://onionui.github.io/
+哇酷开发者社区,retro,seed,cn-ok,正常,200,0,171,https://www.whycan.com/,https://www.whycan.com/
+全志在线,retro,seed,cn-ok,正常,200,0,110,https://bbs.aw-ol.com/,https://bbs.aw-ol.com/
+Balena Etcher,retro,seed,cn-ok,正常,200,0,911,https://etcher.balena.io/,https://etcher.balena.io/
+Handhelds Wiki（英文）,retro,seed,cn-ok,拦截,403,0,716,https://handhelds.wiki/,https://handhelds.wiki/
+CPU 天梯图,hardware,seed,cn-ok,正常,200,0,51,https://cpu.bmcx.com/,https://cpu.bmcx.com/
+显卡天梯图,hardware,seed,cn-ok,正常,200,0,50,https://www.mydrivers.com/zhuanti/tianti/gpu/,https://www.mydrivers.com/zhuanti/tianti/gpu/
+京东装机大师,hardware,seed,cn-ok,正常,200,0,226,https://diy.jd.com/,https://diy.jd.com/
+中关村在线 DIY,hardware,seed,cn-ok,正常,200,0,144,https://diy.zol.com.cn/,https://diy.zol.com.cn/
+CPU-Monkey,hardware,seed,cn-ok,拦截,403,0,850,https://www.cpu-monkey.com/,https://www.cpu-monkey.com/
+太平洋 DIY,hardware,seed,cn-ok,正常,200,0,68,https://diy.pconline.com.cn/,https://diy.pconline.com.cn/
+PCPartPicker,hardware,seed,cn-ok,拦截,403,0,577,https://pcpartpicker.com/,https://pcpartpicker.com/
+超能网,hardware,seed,cn-ok,正常,200,0,131,https://www.expreview.com/,https://www.expreview.com/
+Chiphell,hardware,seed,cn-ok,正常,200,0,174,https://www.chiphell.com/,https://www.chiphell.com/
+快科技,hardware,seed,cn-ok,正常,200,0,27,https://www.mydrivers.com/,https://www.mydrivers.com/
+电脑报,hardware,seed,cn-ok,正常,200,0,309,https://www.cpcw.com/,https://www.cpcw.com/
+Tom's Hardware,hardware,seed,cn-ok,正常,200,0,613,https://www.tomshardware.com/,https://www.tomshardware.com/
+异次元软件世界,hardware,seed,cn-ok,正常,200,0,73,https://www.iplaysoft.com/,https://www.iplaysoft.com/
+小众软件,hardware,seed,cn-ok,正常,200,0,223,https://www.appinn.com/,https://www.appinn.com/
+IT 之家,hardware,seed,cn-ok,正常,200,0,49,https://www.ithome.com/,https://www.ithome.com/
+天极网,hardware,seed,cn-ok,正常,200,0,297,https://www.yesky.com/,https://www.yesky.com/
+泡泡网,hardware,seed,cn-ok,正常,200,0,397,https://www.pcpop.com/,https://www.pcpop.com/
+什么值得买,hardware,seed,cn-ok,正常,200,0,869,https://www.smzdm.com/,https://www.smzdm.com/
+装机堂,hardware,seed,cn-ok,正常,200,0,166,https://www.zhuangjitang.com/,https://www.zhuangjitang.com/
+HardwareRK,hardware,seed,cn-ok,正常,200,0,836,https://hardwarerk.com/zh-CN,https://hardwarerk.com/zh-CN
+装机天下·电脑硬件评测,hardware,seed,cn-ok,正常,200,0,318,https://www.dnpz.net/diannaoyingjian/diannaoyingjianpingce/,https://www.dnpz.net/diannaoyingjian/diannaoyingjianpingce/
+微软 Win11 下载,hardware,seed,cn-ok,正常,200,0,2784,https://www.microsoft.com/zh-cn/software-download/windows11,https://www.microsoft.com/zh-cn/software-download/windows11
+Ventoy,hardware,seed,cn-ok,正常,200,0,106,https://www.ventoy.net/cn/,https://www.ventoy.net/cn/
+Rufus,hardware,seed,cn-ok,正常,200,0,214,https://rufus.ie/,https://rufus.ie/
+装个机,hardware,seed,cn-ok,正常,200,0,856,https://zhuangit.ababtools.com/guide/windows,https://zhuangit.ababtools.com/guide/windows
+Apple macOS,hardware,seed,cn-ok,正常,200,2,370,https://www.apple.com/cn/macos/,https://www.apple.com.cn/os/macos/
+微 PE,hardware,seed,cn-ok,正常,200,0,88,https://www.wepe.com.cn/,https://www.wepe.com.cn/
+优启通,hardware,seed,cn-ok,正常,200,0,105,https://www.uqitong.com/,https://www.uqitong.com/
+DiskGenius,hardware,seed,cn-ok,正常,200,0,108,https://www.diskgenius.cn/,https://www.diskgenius.cn/
+UUP Dump,hardware,seed,cn-ok,正常,200,0,840,https://uupdump.net/,https://uupdump.net/
+FirPE,hardware,seed,cn-ok,正常,200,0,77,https://firpe.cn/,https://firpe.cn/
+Edgeless,hardware,seed,cn-ok,正常,200,0,183,https://www.edgeless.top/,https://www.edgeless.top/
+NTLite,hardware,seed,cn-ok,正常,200,1,1482,https://www.ntlite.com/,https://ntlite.com/
+NVIDIA 驱动,hardware,seed,cn-ok,正常,200,0,113,https://www.nvidia.cn/geforce/drivers/,https://www.nvidia.cn/geforce/drivers/
+AMD 驱动,hardware,seed,cn-ok,正常,200,1,1565,https://www.amd.com/zh-hans/support,https://www.amd.com/zh-cn/support/download/drivers.html
+DirectX,hardware,seed,cn-ok,正常,200,0,10688,https://www.microsoft.com/zh-cn/download/details.aspx?id=35,https://www.microsoft.com/zh-cn/download/details.aspx?id=35
+VC++ 运行库,hardware,seed,cn-ok,正常,200,1,797,https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist,https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170
+Dism++,hardware,seed,cn-ok,正常,200,0,192,https://www.chuyu.me/,https://www.chuyu.me/
+软媒魔方,hardware,seed,cn-ok,正常,200,0,129,https://mofang.ruanmei.com/,https://mofang.ruanmei.com/
+3DMark,hardware,seed,unknown,正常,200,0,621,https://www.3dmark.com/,https://www.3dmark.com/
+GPU-Z,hardware,seed,unknown,正常,200,0,717,https://www.techpowerup.com/gpuz/,https://www.techpowerup.com/gpuz/
+CPU-Z,hardware,seed,unknown,正常,200,0,719,https://www.cpuid.com/softwares/cpu-z.html,https://www.cpuid.com/softwares/cpu-z.html
+HWiNFO,hardware,seed,unknown,拦截,403,0,634,https://www.hwinfo.com/,https://www.hwinfo.com/
+Cinebench,hardware,seed,unknown,正常,200,0,421,https://www.maxon.net/en/cinebench,https://www.maxon.net/en/cinebench
+FurMark,hardware,seed,unknown,正常,200,0,698,https://geeks3d.com/furmark/,https://geeks3d.com/furmark/
+TechPowerUp,hardware,seed,cn-ok,正常,200,0,1283,https://www.techpowerup.com/,https://www.techpowerup.com/
+图吧工具箱,hardware,seed,cn-ok,正常,200,0,157,https://www.tbtool.cn/,https://www.tbtool.cn/
+PassMark,hardware,seed,cn-ok,正常,200,0,902,https://www.cpubenchmark.net/,https://www.cpubenchmark.net/
+游戏加加,hardware,seed,cn-ok,正常,200,1,237,https://www.gamepp.com/,https://gamepp.com/
+Playnite,hardware,seed,unknown,正常,200,0,711,https://playnite.link/,https://playnite.link/
+LaunchBox,hardware,seed,unknown,正常,200,0,1133,https://www.launchbox-app.com/,https://www.launchbox-app.com/
+SteamGridDB,hardware,seed,unknown,正常,200,0,848,https://www.steamgriddb.com/,https://www.steamgriddb.com/
+Special K,hardware,seed,unknown,正常,200,1,428,https://special-k.info/,https://www.special-k.info/
+DS4Windows,hardware,seed,unknown,正常,200,0,924,https://ds4windows.com/,https://ds4windows.com/
+x360ce,hardware,seed,unknown,正常,200,1,1470,https://x360ce.com/,https://www.x360ce.com/
+手柄测试,hardware,seed,unknown,正常,200,1,1984,https://gamepad-tester.com/,https://hardwaretester.com/gamepad
+ReShade,hardware,seed,cn-ok,服务端错,503,0,5633,https://reshade.me/,https://reshade.me/
+OBS Studio,hardware,seed,cn-ok,正常,200,0,690,https://obsproject.com/,https://obsproject.com/
+驱动之家 CPU 性能天梯图,hardware,seed,cn-ok,正常,200,0,40,https://www.mydrivers.com/zhuanti/tianti/cpu/index.html,https://www.mydrivers.com/zhuanti/tianti/cpu/index.html
+风灵月影,games,seed,cn-ok,正常,200,0,1286,https://flingtrainer.com/,https://flingtrainer.com/
+WeMod,games,seed,unknown,正常,200,1,1904,https://www.wemod.com/,https://www.wemod.com/zh
+Cheat Engine,games,seed,unknown,拦截,403,0,658,https://cheatengine.org/,https://cheatengine.org/
+Mod Organizer 2,games,seed,unknown,正常,200,0,225,https://www.modorganizer.org/,https://www.modorganizer.org/
+Nexus Mods,games,seed,cn-ok,拦截,403,0,172,https://www.nexusmods.com/,https://www.nexusmods.com/
+3DM Mod 站,games,seed,cn-ok,正常,200,0,216,https://mod.3dmgame.com/,https://mod.3dmgame.com/
+ModDB,games,seed,cn-ok,拦截,403,0,588,https://www.moddb.com/,https://www.moddb.com/
+Thunderstore,games,seed,cn-ok,正常,200,0,642,https://thunderstore.io/,https://thunderstore.io/
+网易 UU 加速器,games,seed,cn-ok,正常,200,0,127,https://uu.163.com/,https://uu.163.com/
+雷神加速器,games,seed,cn-ok,正常,200,0,212,https://www.leigod.com/,https://www.leigod.com/
+Steam++,games,seed,cn-ok,正常,200,0,51,https://steampp.net/,https://steampp.net/
+奇游加速器,games,seed,cn-ok,正常,200,0,496,https://www.qiyou.cn/,https://www.qiyou.cn/
+迅游加速器,games,seed,cn-ok,正常,200,0,96,https://www.xunyou.com/,https://www.xunyou.com/
+r2modman,games,review,cn-ok,正常,200,0,1146,https://r2modman.com/,https://r2modman.com/

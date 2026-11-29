@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="day">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // 首屏前定主题，避免闪烁：优先读上次保存的选择，没有保存过默认日间版
+      (function () {
+        var t = "day";
+        try { var s = localStorage.getItem("savepoint-theme"); if (s === "night" || s === "day") { t = s; } } catch (e) {}
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <link rel="icon" href="data:," />
+    <title>存档点 · 芥末黄皮肤预览</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=ZCOOL+QingKe+HuangYou&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --mustard:#ffc91f;
+        --mustard-soft:#ffd94d;
+        --mustard-deep:#f0a500;
+        --ink:#16130a;
+        --cream:#fff6da;
+        --paper:#fffdf4;
+        --dark:#17141f;
+        --pink:#ff6b9d;
+        --sky:#3ea6ff;
+        --green:#2fbf71;
+        --red:#ff5252;
+        --orange:#ff8a3d;
+        --teal:#17b8a6;
+        --border:3px solid var(--ink);
+        --shadow:6px 6px 0 var(--ink);
+        --shadow-sm:4px 4px 0 var(--ink);
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        font-family:"Noto Sans SC",system-ui,sans-serif;
+        color:var(--ink);
+        background-color:var(--mustard);
+        background-image:
+          radial-gradient(rgba(22,19,10,.14) 1.5px, transparent 1.6px);
+        background-size:22px 22px;
+      }
+      button, a, input{ min-height:2.25rem; }
+      a{ color:inherit; }
+      .px{ font-family:"Press Start 2P",monospace; }
+      .disp{ font-family:"ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif; letter-spacing:.04em; }
+
+      /* ---------- 顶部栏 ---------- */
+      .topbar{
+        position:sticky; top:0; z-index:50;
+        background:var(--cream);
+        border-bottom:var(--border);
+      }
+      .topbar-in{
+        max-width:1240px; margin:0 auto; padding:.55rem 1rem;
+        display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+      }
+      .logo{ display:flex; align-items:center; gap:.6rem; text-decoration:none; }
+      .logo-badge{
+        width:46px; height:46px; flex:0 0 auto;
+        background:var(--ink); border:var(--border); box-shadow:var(--shadow-sm);
+        display:grid; place-items:center;
+      }
+      .logo-name{ font-size:1.9rem; line-height:1; }
+      .logo-name .px-sub{ display:block; font-family:"Press Start 2P",monospace; font-size:.5rem; letter-spacing:.14em; margin-top:.3rem; color:#7a5b00; }
+      .mainnav{ display:flex; gap:.45rem; flex-wrap:wrap; margin-left:auto; }
+      .mainnav a{
+        text-decoration:none; font-weight:900; font-size:1.02rem;
+        padding:.42rem .95rem; display:inline-flex; align-items:center;
+        border:3px solid transparent;
+      }
+      .mainnav a:hover{ border-color:var(--ink); background:var(--mustard-soft); box-shadow:var(--shadow-sm); }
+      .mainnav a.on{ background:var(--mustard); border-color:var(--ink); box-shadow:var(--shadow-sm); }
+      .top-actions{ display:flex; gap:.45rem; margin-left:.4rem; }
+      .top-actions a{
+        text-decoration:none; font-weight:700; font-size:.9rem;
+        padding:.4rem .7rem; display:inline-flex; align-items:center;
+        background:var(--paper); border:var(--border); box-shadow:3px 3px 0 var(--ink);
+      }
+      .top-actions a:hover{ background:var(--mustard-soft); }
+
+      /* ---------- 街机跑马条 ---------- */
+      .ticker{
+        background:var(--ink); color:var(--mustard);
+        border-bottom:var(--border);
+        overflow:hidden; white-space:nowrap;
+      }
+      .ticker-in{
+        max-width:1240px; margin:0 auto; padding:.45rem 1rem;
+        display:flex; gap:2.2rem; font-size:.62rem;
+      }
+      .ticker .score{ color:#7dff8a; }
+      .ticker .credit{ color:#ff8fb5; }
+      .ticker .coin{ color:#8fd0ff; animation:blink 1.1s steps(2) infinite; }
+      @keyframes blink{ 50%{ opacity:0; } }
+      @media (prefers-reduced-motion: reduce){ .ticker .coin{ animation:none; } }
+
+      .wrap{ max-width:1240px; margin:0 auto; padding:1rem; }
+
+      /* ---------- Hero ---------- */
+      .hero{
+        background:var(--dark); color:#fdf6d8;
+        border:var(--border); box-shadow:var(--shadow);
+        padding:1.4rem 1.5rem 1.2rem;
+        display:grid; grid-template-columns:1fr 240px; gap:1.4rem;
+        position:relative; overflow:hidden;
+      }
+      .hero::after{
+        content:""; position:absolute; right:-30px; bottom:-46px;
+        width:210px; height:110px;
+        background:
+          linear-gradient(var(--mustard) 0 0) 0 70px/210px 40px no-repeat,
+          radial-gradient(circle at 105px 62px, var(--mustard-deep) 58px, transparent 59px);
+        opacity:.28; pointer-events:none;
+      }
+      .hero-kicker{ color:#7dff8a; font-size:.62rem; margin-bottom:.7rem; }
+      .hero h1{ margin:0 0 1rem; font-size:2.15rem; font-weight:900; letter-spacing:.03em; }
+      .hero h1 em{ font-style:normal; color:var(--mustard); }
+      .searchrow{ display:flex; gap:.6rem; max-width:620px; position:relative; z-index:2; }
+      .searchrow input{
+        flex:1; min-width:0; font-size:1rem; padding:.65rem .9rem;
+        background:var(--cream); color:var(--ink);
+        border:var(--border); box-shadow:var(--shadow-sm);
+        font-family:inherit;
+      }
+      .searchrow input:focus{ outline:3px solid var(--sky); outline-offset:2px; }
+      .searchrow button{
+        font-weight:900; font-size:1rem; padding:.6rem 1.3rem; cursor:pointer;
+        background:var(--mustard); color:var(--ink);
+        border:var(--border); box-shadow:var(--shadow-sm);
+        font-family:inherit;
+      }
+      .searchrow button:active{ transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink); }
+      .hotwords{ margin-top:.95rem; display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; position:relative; z-index:2; }
+      .hotwords span{ font-size:.85rem; color:#cfc7a5; margin-right:.2rem; }
+      .hotwords button{
+        cursor:pointer; font-family:inherit; font-size:.88rem; font-weight:700;
+        padding:.28rem .7rem; min-height:2rem;
+        background:#262035; color:#ffe98a; border:2px solid #554a2e;
+      }
+      .hotwords button:hover{ background:var(--mustard); color:var(--ink); border-color:var(--ink); }
+      .hero-side{ display:flex; flex-direction:column; gap:.7rem; position:relative; z-index:2; }
+      .hero-box{
+        background:#0d0b14; border:3px solid #4c4266; padding:.7rem .9rem;
+      }
+      .hero-box .d{ font-size:.92rem; color:#bdb4e8; font-weight:700; }
+      .hero-box .t{ font-family:"Press Start 2P",monospace; font-size:1.25rem; color:#7dff8a; margin-top:.45rem; }
+      .hero-box .w{ font-size:.95rem; font-weight:700; color:#ffe98a; }
+      .hero-box .w small{ display:block; color:#9d94c4; font-weight:400; margin-top:.25rem; font-size:.8rem; }
+      .search-status{ margin-top:.8rem; font-size:.9rem; color:#ffe98a; min-height:1.2em; position:relative; z-index:2; }
+
+      /* ---------- 推荐行 ---------- */
+      .reco{
+        margin-top:1.1rem; display:flex; align-items:stretch; gap:.7rem; flex-wrap:wrap;
+      }
+      .reco-label{
+        background:var(--ink); color:var(--mustard); font-weight:900;
+        display:flex; align-items:center; padding:.5rem .9rem;
+        border:var(--border); font-size:1rem;
+      }
+      .reco a{
+        flex:1 1 170px; text-decoration:none; font-weight:900; font-size:1.02rem;
+        background:var(--cream); border:var(--border); box-shadow:var(--shadow-sm);
+        display:flex; align-items:center; gap:.55rem; padding:.55rem .9rem;
+      }
+      .reco a:hover{ background:#fff; transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--ink); }
+      .dot{ width:14px; height:14px; flex:0 0 auto; border:2px solid var(--ink); }
+
+      /* ---------- 主体两栏 ---------- */
+      .layout{ display:grid; grid-template-columns:minmax(0,1fr) 292px; gap:1.2rem; margin-top:1.4rem; align-items:start; }
+      .sec-head{ display:flex; align-items:baseline; gap:.7rem; flex-wrap:wrap; margin:1.6rem 0 .8rem; }
+      .sec-head:first-child{ margin-top:.2rem; }
+      .sec-title{
+        font-size:1.55rem; background:var(--ink); color:var(--cream);
+        padding:.28rem .9rem .34rem; border:var(--border); box-shadow:var(--shadow-sm);
+        display:inline-flex; align-items:center; gap:.55rem;
+      }
+      .sec-title .sq{ width:13px; height:13px; display:inline-block; }
+      .sec-count{ font-weight:700; font-size:.95rem; }
+      .sec-count b{ background:var(--cream); border:2px solid var(--ink); padding:.05rem .45rem; }
+      .filters{ display:flex; gap:.45rem; flex-wrap:wrap; margin:0 0 .85rem; }
+      .filters button{
+        cursor:pointer; font-family:inherit; font-weight:700; font-size:.9rem;
+        padding:.32rem .8rem; background:var(--paper);
+        border:2.5px solid var(--ink); box-shadow:3px 3px 0 var(--ink);
+      }
+      .filters button.on{ background:var(--ink); color:var(--mustard); }
+      .filters button .n{ opacity:.75; font-size:.82em; }
+      .cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.85rem; }
+      .card{
+        background:var(--cream); border:var(--border); box-shadow:var(--shadow-sm);
+        padding:.8rem .85rem; display:flex; gap:.7rem; align-items:flex-start;
+        text-decoration:none; min-height:5.2rem;
+      }
+      .card:hover{ background:#fff; transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--ink); }
+      .card .ava{
+        width:42px; height:42px; flex:0 0 auto; display:grid; place-items:center;
+        border:2.5px solid var(--ink); font-weight:900; font-size:1.15rem; color:var(--ink);
+      }
+      .card .nm{ font-weight:900; font-size:1.02rem; line-height:1.3; word-break:break-word; }
+      .card .ds{ font-size:.83rem; color:#4d452e; margin-top:.22rem; line-height:1.45; }
+      .tags{ margin-top:.4rem; display:flex; gap:.3rem; flex-wrap:wrap; }
+      .tag{ font-size:.7rem; font-weight:900; padding:.08rem .42rem; border:2px solid var(--ink); }
+      .tag.en{ background:var(--sky); color:#fff; }
+      .tag.hot{ background:var(--red); color:#fff; }
+      .tag.rec{ background:var(--green); color:#fff; }
+      .tag.third{ background:var(--orange); }
+      .more-row{ margin-top:.9rem; }
+      .more-btn{
+        cursor:pointer; font-family:inherit; font-weight:900; font-size:.95rem;
+        background:var(--mustard); border:var(--border); box-shadow:var(--shadow-sm);
+        padding:.5rem 1.1rem;
+      }
+      .more-btn:active{ transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink); }
+      .hidden-card{ display:none; }
+      .sec-empty{ display:none; font-weight:700; background:var(--cream); border:var(--border); padding:.8rem 1rem; box-shadow:var(--shadow-sm); }
+
+      /* ---------- 边栏 ---------- */
+      .side{ display:flex; flex-direction:column; gap:1.1rem; position:sticky; top:92px; }
+      .panel{ background:var(--paper); border:var(--border); box-shadow:var(--shadow); padding:1rem; }
+      .panel h3{
+        margin:0 0 .8rem; font-size:1.25rem; display:inline-block;
+        background:var(--mustard); border:2.5px solid var(--ink); padding:.15rem .7rem;
+        box-shadow:3px 3px 0 var(--ink);
+      }
+      .toolgrid{ display:grid; grid-template-columns:1fr 1fr; gap:.55rem; }
+      .toolgrid a{
+        text-decoration:none; font-weight:700; font-size:.92rem; text-align:center;
+        background:var(--cream); border:2.5px solid var(--ink); box-shadow:3px 3px 0 var(--ink);
+        padding:.5rem .3rem; display:flex; align-items:center; justify-content:center;
+      }
+      .toolgrid a:hover{ background:var(--mustard-soft); }
+      .panel .all-tools{ margin-top:.7rem; font-size:.85rem; font-weight:700; }
+      .random-box{ margin-top:.8rem; border:2.5px dashed var(--ink); padding:.65rem .8rem; background:#fff; }
+      .random-box .k{ font-size:.78rem; font-weight:900; color:#8a6d00; }
+      .random-box .v{ font-weight:900; margin-top:.2rem; }
+      .article{ display:block; text-decoration:none; padding:.65rem 0; border-top:2px dashed rgba(22,19,10,.3); }
+      .article:first-of-type{ border-top:none; }
+      .article .tt{ font-weight:900; line-height:1.45; }
+      .article .dd{ font-size:.8rem; color:#6d6242; margin-top:.2rem; font-family:"Press Start 2P",monospace; font-size:.58rem; }
+      .article:hover .tt{ text-decoration:underline; }
+
+      /* ---------- 底部区 ---------- */
+      .bottom-zone{ margin-top:2rem; display:flex; flex-direction:column; gap:1.1rem; }
+      .wide-panel{ background:var(--paper); border:var(--border); box-shadow:var(--shadow); padding:1.1rem 1.2rem; }
+      .wide-panel h3{
+        margin:0 0 .85rem; font-size:1.3rem; display:inline-block;
+        background:var(--mustard); border:2.5px solid var(--ink); padding:.15rem .7rem; box-shadow:3px 3px 0 var(--ink);
+      }
+      .wide-panel .note{ font-size:.88rem; color:#5c5335; margin:0 0 .8rem; line-height:1.6; }
+      .chips{ display:flex; flex-wrap:wrap; gap:.55rem; }
+      .chips a, .chips span{
+        text-decoration:none; font-weight:700; font-size:.92rem;
+        background:var(--cream); border:2.5px solid var(--ink); box-shadow:3px 3px 0 var(--ink);
+        padding:.42rem .85rem; display:inline-flex; align-items:center;
+      }
+      .chips a:hover{ background:var(--mustard-soft); }
+      .chips span{ color:#8b8163; box-shadow:none; border-style:dashed; }
+      .friend-empty{ font-size:.92rem; color:#6d6242; font-weight:700; }
+
+      /* ---------- 页脚 ---------- */
+      footer{
+        margin-top:2rem; background:var(--ink); color:#e9e2c8;
+        border-top:var(--border);
+      }
+      .foot-in{
+        max-width:1240px; margin:0 auto; padding:1.1rem 1rem 1.3rem;
+        display:flex; flex-wrap:wrap; gap:.6rem 2rem; align-items:center;
+        font-size:.9rem;
+      }
+      .foot-in .px{ font-size:.58rem; color:var(--mustard); }
+      .foot-in .right{ margin-left:auto; }
+
+      .totop{
+        position:fixed; right:1rem; bottom:1rem; z-index:60;
+        width:52px; height:52px; cursor:pointer;
+        background:var(--mustard); border:var(--border); box-shadow:var(--shadow-sm);
+        font-size:1.3rem; font-weight:900; display:none; place-items:center;
+        font-family:inherit;
+      }
+      .totop.show{ display:grid; }
+
+      @media (max-width:1020px){
+        .layout{ grid-template-columns:1fr; }
+        .side{ position:static; }
+        .cards{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .hero{ grid-template-columns:1fr; }
+        .hero-side{ flex-direction:row; flex-wrap:wrap; }
+        .hero-box{ flex:1 1 200px; }
+      }
+      @media (max-width:620px){
+        .cards{ grid-template-columns:1fr; }
+        .mainnav{ margin-left:0; }
+        .mainnav a{ padding:.4rem .6rem; font-size:.95rem; }
+        .hero h1{ font-size:1.6rem; }
+        .ticker-in{ gap:1.2rem; font-size:.52rem; }
+        .searchrow{ flex-direction:column; }
+      }
+    </style>
+    <link rel="stylesheet" href="https://fontsapi.zeoseven.com/69/main/result.css" />
+    <style>
+      /* ===== v2 改版：像素字铺满（正文简介除外）+ 原站卡片 + 菜单硬阴影 ===== */
+      @font-face{
+        font-family:"Fusion Pixel";
+        src:url("https://cdn.jsdelivr.net/gh/TakWolf/fusion-pixel-font@2024.11.25/fusion-pixel-12px-monospaced-zh_hans.woff2") format("woff2");
+        font-display:swap;
+      }
+      :root{
+        --font-pixel:"Press Start 2P","Fusion Pixel Font 12px Monospaced zh_hans","Fusion Pixel Font","Fusion Pixel","ZCOOL QingKe HuangYou","Noto Sans SC",monospace;
+        --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      }
+      body{ font-family:var(--font-body); }
+      .disp{ font-family:var(--font-pixel); font-weight:400; }
+
+      /* ---------- 顶部：logo / 菜单栏 / 右上入口 ---------- */
+      .logo-name{ font-size:1.65rem; }
+      .mainnav a{
+        font-family:var(--font-pixel); font-weight:400; font-size:.92rem; line-height:1.35;
+        background:#fff; color:var(--ink);
+        border:var(--border); box-shadow:2px 2px 0 var(--ink);
+        padding:.5rem .85rem;
+      }
+      .mainnav a:hover{ background:#fff; border-color:var(--ink); box-shadow:var(--shadow-sm); transform:translate(-1px,-1px); }
+      .mainnav a.on{ background:var(--mustard); border-color:var(--ink); box-shadow:var(--shadow-sm); }
+      .mainnav a.on:hover{ background:var(--mustard); }
+      .top-actions a{ font-family:var(--font-pixel); font-weight:400; font-size:.76rem; }
+
+      /* ---------- Hero：标题像素字，输入框正文保持黑体 ---------- */
+      .hero h1{ font-family:var(--font-pixel); font-weight:400; font-size:1.85rem; line-height:1.55; }
+      .searchrow button{ font-family:var(--font-pixel); font-weight:400; font-size:.9rem; }
+      .searchrow input{ font-family:var(--font-body); }
+      .hotwords span{ font-family:var(--font-pixel); font-size:.72rem; }
+      .hotwords button{ font-family:var(--font-pixel); font-weight:400; font-size:.76rem; padding:.35rem .6rem; }
+      .hero-box .d{ font-family:var(--font-pixel); font-size:.78rem; }
+      .hero-box .w{ font-family:var(--font-pixel); font-weight:400; font-size:.84rem; line-height:1.6; }
+      .hero-box .w small{ font-family:var(--font-body); }
+      .search-status{ font-family:var(--font-pixel); font-size:.76rem; line-height:1.6; }
+
+      /* ---------- 推荐行 ---------- */
+      .reco-label{ font-family:var(--font-pixel); font-weight:400; font-size:.88rem; }
+      .reco a{ font-family:var(--font-pixel); font-weight:400; font-size:.88rem; }
+
+      /* ---------- 分类标题 / 计数 / 筛选 ---------- */
+      #sections h2{ font-size:1.45rem !important; line-height:1.5; }
+      .sec-title{ font-size:1.28rem; }
+      .sec-count{ font-family:var(--font-pixel); font-size:.74rem; }
+      .filters button{ font-family:var(--font-pixel); font-weight:400; font-size:.76rem; line-height:1.45; padding:.4rem .75rem; }
+      .filters button .n{ font-family:"Press Start 2P",var(--font-pixel); font-size:.62rem; }
+
+      /* ---------- 卡片：恢复原站式样（白底、整齐对齐、间距收紧） ---------- */
+      .cards{ gap:.75rem; }
+      .card{
+        background:#fff; border:2.5px solid var(--ink); box-shadow:3px 3px 0 var(--ink);
+        padding:.7rem .8rem; gap:.65rem; align-items:center; min-height:4.4rem;
+      }
+      .card:hover{ background:#fffef6; transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--ink); }
+      .card .ava{ width:38px; height:38px; font-family:var(--font-pixel); font-weight:400; font-size:1rem; }
+      .card .nm{ font-family:var(--font-pixel); font-weight:400; font-size:.92rem; line-height:1.45; letter-spacing:.02em; }
+      .card .ds{ font-family:var(--font-body); font-weight:400; font-size:.82rem; color:#57503a; line-height:1.5; margin-top:.3rem; }
+      .tag{ font-family:var(--font-pixel); font-weight:400; font-size:.6rem; padding:.16rem .4rem; }
+      .more-btn{ font-family:var(--font-pixel); font-weight:400; font-size:.82rem; }
+      .sec-empty{ font-family:var(--font-pixel); font-size:.82rem; line-height:1.6; }
+
+      /* ---------- 边栏 / 底部区 / 页脚 ---------- */
+      .panel h3, .wide-panel h3{ font-size:1.08rem; }
+      .toolgrid a{ font-family:var(--font-pixel); font-weight:400; font-size:.78rem; line-height:1.45; padding:.55rem .3rem; }
+      .panel .all-tools{ font-family:var(--font-pixel); font-size:.74rem; }
+      .random-box .k{ font-family:var(--font-pixel); font-size:.64rem; }
+      .random-box .v{ font-family:var(--font-pixel); font-weight:400; font-size:.84rem; line-height:1.55; }
+      .article .tt{ font-family:var(--font-pixel); font-weight:400; font-size:.86rem; line-height:1.6; }
+      .article:hover .tt{ text-decoration:underline; }
+      .chips a, .chips span{ font-family:var(--font-pixel); font-weight:400; font-size:.78rem; }
+      .friend-empty{ font-family:var(--font-pixel); font-size:.82rem; }
+      .foot-in{ font-family:var(--font-pixel); font-size:.68rem; line-height:1.8; }
+      .foot-in .px{ font-size:.56rem; }
+
+      @media (max-width:620px){
+        .mainnav a{ font-size:.8rem; padding:.45rem .6rem; }
+        .hero h1{ font-size:1.3rem; }
+        .sec-title{ font-size:1.1rem; }
+        .card .nm{ font-size:.86rem; }
+      }
+    </style>
+    <style>
+      /* ===== v3：适度圆角 10–12px（保留粗黑边 + 硬阴影 + 像素字，不做全圆） ===== */
+      :root{ --r-lg:12px; --r-md:10px; --r-sm:8px; }
+
+      /* 顶部：logo / 菜单栏 / 右上入口 */
+      .logo-badge{ border-radius:var(--r-md); }
+      .mainnav a{ border-radius:var(--r-md); }
+      .top-actions a{ border-radius:var(--r-md); }
+
+      /* Hero / 搜索框 / 搜索按钮 / 热词 */
+      .hero{ border-radius:var(--r-lg); }
+      .searchrow input{ border-radius:var(--r-md); }
+      .searchrow button{ border-radius:var(--r-md); }
+      .hotwords button{ border-radius:var(--r-md); }
+      .hero-box{ border-radius:var(--r-md); }
+
+      /* 推荐行 */
+      .reco-label{ border-radius:var(--r-md); }
+      .reco a{ border-radius:var(--r-md); }
+      .reco .dot{ border-radius:4px; }
+
+      /* 分类标题 / 计数 / 筛选按钮 / 分类标签 */
+      .sec-title{ border-radius:var(--r-md); }
+      .sec-title .sq{ border-radius:3px; }
+      .sec-count b{ border-radius:6px; }
+      .filters button{ border-radius:var(--r-md); }
+      .tag{ border-radius:var(--r-sm); }
+
+      /* 站点卡片 */
+      .card{ border-radius:var(--r-lg); }
+      .card .ava{ border-radius:var(--r-md); }
+      .more-btn{ border-radius:var(--r-md); }
+      .sec-empty{ border-radius:var(--r-md); }
+
+      /* 边栏工具卡 / 文章区 / 底部面板 */
+      .panel{ border-radius:var(--r-lg); }
+      .panel h3{ border-radius:var(--r-md); }
+      .toolgrid a{ border-radius:var(--r-md); }
+      .random-box{ border-radius:var(--r-md); }
+      .wide-panel{ border-radius:var(--r-lg); }
+      .wide-panel h3{ border-radius:var(--r-md); }
+      .chips a, .chips span{ border-radius:var(--r-md); }
+
+      /* 回到顶部 */
+      .totop{ border-radius:var(--r-lg); }
+    </style>
+    <style>
+      /* ===== v4：免费可商用像素图标套装（Pixelarticons MIT / Kenney CC0 / itch.io CC0 / Game Icons CC0 风格）24×24 像素格 ===== */
+      .px-sprite{ position:absolute; width:0; height:0; overflow:hidden; }
+      .pxi{ width:24px; height:24px; flex:0 0 24px; display:inline-block; vertical-align:middle; shape-rendering:crispEdges; image-rendering:pixelated; }
+      .pxi use{ shape-rendering:crispEdges; }
+      /* 图标底托：白底、粗黑边、小圆角、硬阴影，和黄黑皮肤一致 */
+      .pxib{
+        width:34px; height:34px; flex:0 0 34px; display:inline-grid; place-items:center;
+        background:#fff; border:2.5px solid var(--ink); border-radius:8px; box-shadow:2px 2px 0 var(--ink);
+      }
+      .pxib .pxi{ width:24px; height:24px; }
+      .pxib--pink{ background:#ffe3ee; } .pxib--blue{ background:#dff1ff; }
+      .pxib--green{ background:#dcf7e8; } .pxib--yellow{ background:#fff0a6; } .pxib--red{ background:#ffe0e0; }
+      /* 导航：图标 + 文字对齐 */
+      .mainnav a{ gap:.45rem; }
+      .mainnav a .pxib{ width:30px; height:30px; flex-basis:30px; box-shadow:none; border-width:2px; border-radius:7px; }
+      .mainnav a .pxib .pxi{ width:22px; height:22px; flex-basis:22px; }
+      .mainnav a.on .pxib{ box-shadow:2px 2px 0 var(--ink); }
+      .top-actions a{ gap:.4rem; align-items:center; }
+      .top-actions a .pxi{ width:20px; height:20px; flex-basis:20px; }
+      /* 搜索按钮图标 */
+      .searchrow button{ display:inline-flex; align-items:center; gap:.5rem; justify-content:center; }
+      .searchrow button .pxi{ width:22px; height:22px; flex-basis:22px; }
+      /* 推荐行：去掉通用色点，改像素图标托 */
+      .reco a{ gap:.6rem; }
+      .reco-label{ gap:.5rem; }
+      /* 分类标题：去掉通用色块，改 24×24 像素图标 */
+      .sec-title{ gap:.6rem; }
+      .sec-title .pxib{ box-shadow:2px 2px 0 rgba(0,0,0,.9); }
+      /* 工具卡：图标在上/左侧对齐 */
+      .toolgrid a{ gap:.45rem; flex-direction:column; padding:.6rem .3rem .55rem; }
+      .toolgrid a .pxi{ width:24px; height:24px; }
+      .panel h3, .wide-panel h3{ display:inline-flex; align-items:center; gap:.5rem; }
+      .panel h3 .pxi, .wide-panel h3 .pxi{ width:22px; height:22px; flex-basis:22px; }
+      .chips a{ gap:.45rem; }
+      .chips a .pxi{ width:20px; height:20px; flex-basis:20px; }
+      .article{ position:relative; padding-left:2rem; }
+      .article>.pxi{ position:absolute; left:0; top:.75rem; width:22px; height:22px; }
+      .random-box{ position:relative; padding-left:2.6rem; }
+      .random-box>.pxi{ position:absolute; left:.7rem; top:.7rem; width:24px; height:24px; }
+      .totop .pxi{ width:24px; height:24px; }
+      .icon-credit{ font-size:.72rem; color:#8f866b; }
+    </style>
+    <style>
+      /* ===== v5：手机横滑菜单 + 日/夜双皮肤（日间 = 现版芥末黄；夜间 = 深底深灰卡、黄字黄边、黑硬阴影保留） ===== */
+
+      /* ---------- 日/夜切换按钮 ---------- */
+      .theme-toggle{
+        cursor:pointer; font-family:var(--font-pixel); font-weight:400; font-size:.76rem; line-height:1.3;
+        display:inline-flex; align-items:center; gap:.4rem; min-height:2.25rem;
+        padding:.4rem .7rem; color:var(--ink);
+        background:var(--paper); border:var(--border); border-radius:var(--r-md); box-shadow:3px 3px 0 var(--ink);
+      }
+      .theme-toggle:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
+      .theme-toggle .pxi{ width:20px; height:20px; flex-basis:20px; }
+      .theme-toggle .ic-sun{ display:none; }
+      [data-theme="night"] .theme-toggle .ic-sun{ display:inline-block; }
+      [data-theme="night"] .theme-toggle .ic-moon{ display:none; }
+
+      /* ---------- 手机版菜单栏：横向滑动一排，不换行、不压字 ---------- */
+      @media (max-width:900px){
+        .topbar-in{ flex-wrap:wrap; row-gap:.55rem; }
+        .top-actions{ margin-left:auto; }
+        .mainnav{
+          order:3; flex:1 1 100%; margin-left:0;
+          flex-wrap:nowrap; overflow-x:auto; overflow-y:visible;
+          padding:.15rem .55rem .55rem .1rem; gap:.55rem;
+          scrollbar-width:thin; scrollbar-color:var(--ink) transparent;
+          -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity;
+        }
+        .mainnav::-webkit-scrollbar{ height:6px; }
+        .mainnav::-webkit-scrollbar-thumb{ background:var(--ink); }
+        .mainnav a{
+          flex:0 0 auto; white-space:nowrap; scroll-snap-align:start;
+          font-size:.92rem; padding:.5rem .85rem; /* 和桌面同字号，不压小 */
+        }
+      }
+
+      /* ---------- 夜间版 ---------- */
+      [data-theme="night"]{
+        --cream:#262433;          /* 卡片：深灰 */
+        --paper:#1d1b28;          /* 面板：更深一档灰 */
+        --ink:#ffd94d;            /* 文字与边框：黄 */
+        --mustard-soft:#3a3320;   /* hover 底：暗橄榄，不刺眼 */
+        --shadow:6px 6px 0 #05040a;
+        --shadow-sm:4px 4px 0 #05040a;
+      }
+      [data-theme="night"] body{
+        background-color:#131120;
+        background-image:radial-gradient(rgba(255,217,77,.10) 1.5px, transparent 1.6px);
+        color:var(--ink);
+      }
+      [data-theme="night"] .logo-name .px-sub{ color:#c9a227; }
+      [data-theme="night"] .logo-badge{ background:#262433; }
+      [data-theme="night"] .ticker{ background:#0c0a14; }
+      [data-theme="night"] footer{ background:#0c0a14; color:#d8cfa3; }
+      /* 硬阴影统一改回纯黑（原写法里阴影跟着 --ink 走，夜间会变黄，这里压回黑色） */
+      [data-theme="night"] .mainnav a,
+      [data-theme="night"] .top-actions a,
+      [data-theme="night"] .theme-toggle,
+      [data-theme="night"] .filters button,
+      [data-theme="night"] .toolgrid a,
+      [data-theme="night"] .chips a{ box-shadow:3px 3px 0 #05040a; }
+      [data-theme="night"] .card{ box-shadow:3px 3px 0 #05040a; }
+      [data-theme="night"] .panel h3,
+      [data-theme="night"] .wide-panel h3{ box-shadow:3px 3px 0 #05040a; color:#16130a; }
+      [data-theme="night"] .pxib{ box-shadow:2px 2px 0 #05040a; background:#2e2b3d; }
+      [data-theme="night"] .pxib--pink{ background:#3d2432; } [data-theme="night"] .pxib--blue{ background:#1f3049; }
+      [data-theme="night"] .pxib--green{ background:#1e3a2a; } [data-theme="night"] .pxib--yellow{ background:#3d3413; } [data-theme="night"] .pxib--red{ background:#402325; }
+      /* 黄底元素上的字压回黑字，保证可读 */
+      [data-theme="night"] .mainnav a{ background:#262433; }
+      [data-theme="night"] .mainnav a.on{ color:#16130a; }
+      [data-theme="night"] .mainnav a.on .pxib{ background:#fff0a6; }
+      [data-theme="night"] .searchrow button{ color:#16130a; }
+      [data-theme="night"] .filters button.on{ color:#16130a; }
+      [data-theme="night"] .reco-label{ color:#16130a; }
+      [data-theme="night"] .more-btn{ color:#16130a; }
+      /* 卡片与正文小字 */
+      [data-theme="night"] .card{ background:#262433; }
+      [data-theme="night"] .card:hover{ background:#2e2b3d; box-shadow:4px 4px 0 #05040a; }
+      [data-theme="night"] .card .ava{ color:#16130a; }
+      [data-theme="night"] .card .ds{ color:#cfc39a; }
+      [data-theme="night"] .reco a:hover{ background:#2e2b3d; }
+      [data-theme="night"] .searchrow input{ background:#262433; color:var(--ink); }
+      [data-theme="night"] .searchrow input::placeholder{ color:#8f866b; }
+      [data-theme="night"] .random-box{ background:#262433; }
+      [data-theme="night"] .random-box .k{ color:#c9a227; }
+      [data-theme="night"] .wide-panel .note{ color:#bdb48f; }
+      [data-theme="night"] .article .dd{ color:#9a8f66; }
+      [data-theme="night"] .chips span{ color:#9a8f66; }
+      [data-theme="night"] .friend-empty{ color:#bdb48f; }
+      [data-theme="night"] .icon-credit{ color:#8f866b; }
+      [data-theme="night"] .theme-toggle{ box-shadow:3px 3px 0 #05040a; }
+
+      /* ---------- 给 DeepSeek 的落地说明 ---------- */
+      .ds-spec pre{
+        margin:.6rem 0; padding:.8rem .9rem; overflow:hidden; white-space:pre-wrap; word-break:break-word;
+        background:#17141f; color:#ffe98a; border:2.5px solid var(--ink); border-radius:var(--r-md);
+        font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.8rem; line-height:1.65;
+      }
+      .ds-spec h4{ font-family:var(--font-pixel); font-weight:400; font-size:.92rem; margin:1.1rem 0 .3rem; }
+      .ds-spec h4:first-of-type{ margin-top:.4rem; }
+      .ds-spec p, .ds-spec li{ font-size:.92rem; line-height:1.7; }
+      .ds-spec ol{ margin:.3rem 0; padding-left:1.3rem; }
+      .ds-copy{
+        cursor:pointer; font-family:var(--font-pixel); font-weight:400; font-size:.8rem;
+        background:var(--mustard); color:var(--ink); border:var(--border); border-radius:var(--r-md);
+        box-shadow:var(--shadow-sm); padding:.55rem 1.1rem; margin-top:.9rem;
+      }
+      [data-theme="night"] .ds-copy{ color:#16130a; }
+      .ds-copy:active{ transform:translate(3px,3px); box-shadow:1px 1px 0 #05040a; }
+      .ds-status{ font-family:var(--font-pixel); font-size:.72rem; margin-left:.7rem; }
+    </style>
+  </head>
+  <body>
+    <!-- 像素图标雪碧图：24×24 网格、rect 拼图、crispEdges；配色仅粉/蓝/绿/黄/红 + 黑描边。造型参照 Pixelarticons(MIT)、Kenney(CC0)、itch.io 免费像素 UI(CC0)、Game Icons/Cinevva(CC0) 的开源像素图标规范手绘复刻 -->
+    <svg class="px-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- 手柄 · 单机游戏 -->
+        <symbol id="i-gamepad" viewBox="0 0 24 24">
+          <rect x="4" y="7" width="16" height="2" fill="#16130a"/><rect x="2" y="9" width="20" height="8" fill="#16130a"/><rect x="4" y="17" width="4" height="3" fill="#16130a"/><rect x="16" y="17" width="4" height="3" fill="#16130a"/>
+          <rect x="4" y="9" width="16" height="8" fill="#3ea6ff"/><rect x="6" y="7" width="12" height="2" fill="#3ea6ff"/>
+          <rect x="6" y="11" width="2" height="6" fill="#16130a"/><rect x="5" y="12" width="4" height="2" fill="#16130a"/>
+          <rect x="16" y="10" width="3" height="3" fill="#ff5252"/><rect x="19" y="13" width="3" height="3" fill="#ffc91f"/><rect x="13" y="13" width="3" height="3" fill="#ff6b9d"/>
+        </symbol>
+        <!-- 标签 · 游戏史低 -->
+        <symbol id="i-tag" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="11" height="2" fill="#16130a"/><rect x="3" y="5" width="2" height="11" fill="#16130a"/><rect x="14" y="5" width="3" height="3" fill="#16130a"/><rect x="17" y="8" width="3" height="4" fill="#16130a"/><rect x="14" y="12" width="3" height="3" fill="#16130a"/><rect x="11" y="15" width="3" height="3" fill="#16130a"/><rect x="5" y="16" width="6" height="2" fill="#16130a"/><rect x="18" y="12" width="3" height="7" fill="#16130a"/><rect x="15" y="18" width="3" height="3" fill="#16130a"/>
+          <rect x="5" y="5" width="9" height="11" fill="#ff5252"/><rect x="14" y="8" width="3" height="4" fill="#ff5252"/><rect x="11" y="12" width="3" height="3" fill="#ff5252"/><rect x="14" y="15" width="4" height="3" fill="#ff5252"/>
+          <rect x="7" y="7" width="4" height="4" fill="#fff"/><rect x="8" y="8" width="2" height="2" fill="#16130a"/>
+          <rect x="7" y="13" width="6" height="2" fill="#ffc91f"/>
+        </symbol>
+        <!-- 书 · 攻略社区 -->
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <rect x="4" y="3" width="16" height="18" fill="#16130a"/><rect x="6" y="5" width="12" height="14" fill="#2fbf71"/>
+          <rect x="11" y="5" width="2" height="14" fill="#16130a"/><rect x="8" y="8" width="3" height="2" fill="#fff"/><rect x="8" y="12" width="3" height="2" fill="#fff"/><rect x="13" y="8" width="3" height="2" fill="#fff"/><rect x="13" y="12" width="3" height="2" fill="#fff"/>
+          <rect x="16" y="5" width="3" height="6" fill="#ff5252"/><rect x="17" y="10" width="1" height="2" fill="#ff5252"/>
+        </symbol>
+        <!-- 掌机 · 掌机复古 -->
+        <symbol id="i-handheld" viewBox="0 0 24 24">
+          <rect x="7" y="2" width="10" height="20" fill="#16130a"/><rect x="9" y="4" width="6" height="9" fill="#ffc91f"/><rect x="10" y="5" width="4" height="3" fill="#3ea6ff"/><rect x="9" y="15" width="2" height="5" fill="#ff6b9d"/><rect x="8" y="16" width="4" height="2" fill="#ff6b9d"/><rect x="15" y="15" width="3" height="3" fill="#ff5252"/><rect x="14" y="18" width="3" height="3" fill="#2fbf71"/><rect x="10" y="20" width="4" height="1" fill="#fff"/>
+        </symbol>
+        <!-- 扳手+螺丝刀 · 装机工具 -->
+        <symbol id="i-wrench" viewBox="0 0 24 24">
+          <rect x="14" y="2" width="5" height="3" fill="#16130a"/><rect x="17" y="4" width="4" height="5" fill="#16130a"/><rect x="14" y="7" width="3" height="3" fill="#16130a"/><rect x="11" y="10" width="3" height="3" fill="#16130a"/><rect x="8" y="13" width="3" height="3" fill="#16130a"/><rect x="5" y="16" width="4" height="4" fill="#16130a"/><rect x="3" y="19" width="4" height="4" fill="#16130a"/>
+          <rect x="15" y="3" width="3" height="2" fill="#ffc91f"/><rect x="16" y="6" width="3" height="3" fill="#ffc91f"/><rect x="12" y="10" width="3" height="3" fill="#ffc91f"/><rect x="9" y="13" width="3" height="3" fill="#ffc91f"/><rect x="6" y="16" width="3" height="3" fill="#ffc91f"/>
+          <rect x="3" y="3" width="3" height="8" fill="#16130a"/><rect x="4" y="4" width="1" height="6" fill="#3ea6ff"/><rect x="2" y="11" width="5" height="4" fill="#16130a"/><rect x="3" y="12" width="3" height="2" fill="#ff5252"/>
+        </symbol>
+        <!-- 放大镜 · 搜索 -->
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <rect x="5" y="3" width="10" height="2" fill="#16130a"/><rect x="3" y="5" width="2" height="9" fill="#16130a"/><rect x="15" y="5" width="2" height="9" fill="#16130a"/><rect x="5" y="14" width="10" height="2" fill="#16130a"/><rect x="7" y="5" width="6" height="2" fill="#3ea6ff"/><rect x="5" y="7" width="10" height="7" fill="#dff1ff"/><rect x="7" y="8" width="4" height="2" fill="#fff"/>
+          <rect x="15" y="14" width="3" height="3" fill="#16130a"/><rect x="17" y="16" width="5" height="5" fill="#16130a"/><rect x="18" y="17" width="3" height="3" fill="#ff6b9d"/>
+        </symbol>
+        <!-- 文档 · 文章 -->
+        <symbol id="i-doc" viewBox="0 0 24 24">
+          <rect x="5" y="2" width="12" height="20" fill="#16130a"/><rect x="17" y="4" width="3" height="3" fill="#16130a"/><rect x="7" y="4" width="10" height="16" fill="#fff"/><rect x="17" y="7" width="1" height="13" fill="#fff"/>
+          <rect x="9" y="7" width="7" height="2" fill="#3ea6ff"/><rect x="9" y="11" width="7" height="2" fill="#16130a"/><rect x="9" y="14" width="5" height="2" fill="#16130a"/><rect x="14" y="16" width="3" height="3" fill="#ff5252"/>
+        </symbol>
+        <!-- 星 · 推荐/新手 -->
+        <symbol id="i-star" viewBox="0 0 24 24">
+          <rect x="10" y="2" width="4" height="4" fill="#16130a"/><rect x="8" y="6" width="8" height="3" fill="#16130a"/><rect x="3" y="9" width="18" height="3" fill="#16130a"/><rect x="5" y="12" width="14" height="3" fill="#16130a"/><rect x="7" y="15" width="4" height="4" fill="#16130a"/><rect x="13" y="15" width="4" height="4" fill="#16130a"/><rect x="6" y="19" width="4" height="3" fill="#16130a"/><rect x="14" y="19" width="4" height="3" fill="#16130a"/>
+          <rect x="11" y="4" width="2" height="2" fill="#ffc91f"/><rect x="9" y="7" width="6" height="2" fill="#ffc91f"/><rect x="5" y="10" width="14" height="2" fill="#ffc91f"/><rect x="7" y="12" width="10" height="2" fill="#ffc91f"/><rect x="8" y="15" width="3" height="3" fill="#ffc91f"/><rect x="13" y="15" width="3" height="3" fill="#ffc91f"/>
+        </symbol>
+        <!-- 闪电 · 电源/跑分 -->
+        <symbol id="i-bolt" viewBox="0 0 24 24">
+          <rect x="13" y="2" width="7" height="2" fill="#16130a"/><rect x="11" y="4" width="6" height="6" fill="#16130a"/><rect x="9" y="9" width="7" height="3" fill="#16130a"/><rect x="13" y="11" width="4" height="4" fill="#16130a"/><rect x="10" y="14" width="5" height="8" fill="#16130a"/>
+          <rect x="13" y="4" width="4" height="5" fill="#ffc91f"/><rect x="10" y="9" width="5" height="2" fill="#ffc91f"/><rect x="12" y="13" width="3" height="7" fill="#ffc91f"/>
+        </symbol>
+        <!-- 柱状图 · 天梯/对比 -->
+        <symbol id="i-chart" viewBox="0 0 24 24">
+          <rect x="3" y="20" width="18" height="2" fill="#16130a"/><rect x="4" y="12" width="4" height="8" fill="#16130a"/><rect x="10" y="7" width="4" height="13" fill="#16130a"/><rect x="16" y="3" width="4" height="17" fill="#16130a"/>
+          <rect x="5" y="13" width="2" height="6" fill="#3ea6ff"/><rect x="11" y="8" width="2" height="11" fill="#2fbf71"/><rect x="17" y="4" width="2" height="15" fill="#ff5252"/>
+        </symbol>
+        <!-- 对比双窗 · 掌机对比 -->
+        <symbol id="i-compare" viewBox="0 0 24 24">
+          <rect x="2" y="4" width="9" height="16" fill="#16130a"/><rect x="13" y="4" width="9" height="16" fill="#16130a"/><rect x="4" y="6" width="5" height="6" fill="#3ea6ff"/><rect x="15" y="6" width="5" height="6" fill="#ff6b9d"/><rect x="4" y="14" width="5" height="2" fill="#ffc91f"/><rect x="15" y="14" width="5" height="2" fill="#2fbf71"/><rect x="4" y="17" width="5" height="1" fill="#fff"/><rect x="15" y="17" width="5" height="1" fill="#fff"/>
+        </symbol>
+        <!-- 清单 · 导出 -->
+        <symbol id="i-list" viewBox="0 0 24 24">
+          <rect x="4" y="3" width="16" height="18" fill="#16130a"/><rect x="6" y="5" width="12" height="14" fill="#fff"/><rect x="8" y="7" width="3" height="3" fill="#2fbf71"/><rect x="12" y="8" width="5" height="2" fill="#16130a"/><rect x="8" y="12" width="3" height="3" fill="#3ea6ff"/><rect x="12" y="13" width="5" height="2" fill="#16130a"/><rect x="8" y="17" width="3" height="2" fill="#ff5252"/><rect x="12" y="17" width="5" height="2" fill="#16130a"/>
+        </symbol>
+        <!-- 骰子/随机 · 随机发现 -->
+        <symbol id="i-dice" viewBox="0 0 24 24">
+          <rect x="4" y="4" width="16" height="16" fill="#16130a"/><rect x="6" y="6" width="12" height="12" fill="#ff6b9d"/><rect x="8" y="8" width="3" height="3" fill="#fff"/><rect x="14" y="8" width="3" height="3" fill="#16130a"/><rect x="11" y="11" width="3" height="3" fill="#fff"/><rect x="8" y="14" width="3" height="3" fill="#16130a"/><rect x="14" y="14" width="3" height="3" fill="#fff"/>
+        </symbol>
+        <!-- 上箭头 · 回顶部 -->
+        <symbol id="i-up" viewBox="0 0 24 24">
+          <rect x="10" y="3" width="4" height="4" fill="#16130a"/><rect x="7" y="7" width="10" height="3" fill="#16130a"/><rect x="5" y="10" width="14" height="3" fill="#16130a"/><rect x="9" y="13" width="6" height="8" fill="#16130a"/><rect x="11" y="5" width="2" height="2" fill="#16130a"/><rect x="9" y="8" width="6" height="2" fill="#16130a"/><rect x="10" y="14" width="4" height="6" fill="#ffc91f"/>
+        </symbol>
+        <!-- 时钟 -->
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <rect x="7" y="3" width="10" height="2" fill="#16130a"/><rect x="4" y="5" width="3" height="3" fill="#16130a"/><rect x="17" y="5" width="3" height="3" fill="#16130a"/><rect x="3" y="8" width="2" height="8" fill="#16130a"/><rect x="19" y="8" width="2" height="8" fill="#16130a"/><rect x="5" y="16" width="3" height="3" fill="#16130a"/><rect x="16" y="16" width="3" height="3" fill="#16130a"/><rect x="8" y="19" width="8" height="2" fill="#16130a"/><rect x="6" y="6" width="12" height="12" fill="#fff"/><rect x="11" y="8" width="2" height="5" fill="#16130a"/><rect x="13" y="12" width="4" height="2" fill="#ff5252"/>
+        </symbol>
+        <!-- 心/盾 · 健康 -->
+        <symbol id="i-heart" viewBox="0 0 24 24">
+          <rect x="4" y="5" width="6" height="3" fill="#16130a"/><rect x="14" y="5" width="6" height="3" fill="#16130a"/><rect x="3" y="8" width="18" height="5" fill="#16130a"/><rect x="5" y="13" width="14" height="3" fill="#16130a"/><rect x="7" y="16" width="10" height="3" fill="#16130a"/><rect x="10" y="19" width="4" height="3" fill="#16130a"/>
+          <rect x="5" y="7" width="4" height="2" fill="#ff5252"/><rect x="15" y="7" width="4" height="2" fill="#ff5252"/><rect x="5" y="9" width="14" height="4" fill="#ff5252"/><rect x="7" y="13" width="10" height="3" fill="#ff5252"/><rect x="10" y="16" width="4" height="3" fill="#ff5252"/><rect x="11" y="10" width="2" height="5" fill="#fff"/><rect x="9" y="11" width="6" height="2" fill="#fff"/>
+        </symbol>
+        <!-- 链接/友链 -->
+        <symbol id="i-link" viewBox="0 0 24 24">
+          <rect x="3" y="9" width="8" height="6" fill="#16130a"/><rect x="13" y="9" width="8" height="6" fill="#16130a"/><rect x="9" y="11" width="6" height="2" fill="#16130a"/><rect x="5" y="11" width="4" height="2" fill="#3ea6ff"/><rect x="15" y="11" width="4" height="2" fill="#2fbf71"/>
+        </symbol>
+        <!-- 月亮 · 切到夜间 -->
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <rect x="14" y="3" width="6" height="2" fill="#16130a"/><rect x="9" y="5" width="6" height="2" fill="#16130a"/><rect x="7" y="7" width="3" height="10" fill="#16130a"/><rect x="9" y="17" width="6" height="2" fill="#16130a"/><rect x="14" y="19" width="6" height="2" fill="#16130a"/><rect x="18" y="7" width="2" height="10" fill="#16130a"/>
+          <rect x="13" y="5" width="5" height="2" fill="#ffc91f"/><rect x="9" y="7" width="3" height="10" fill="#ffc91f"/><rect x="11" y="17" width="7" height="2" fill="#ffc91f"/>
+        </symbol>
+        <!-- 太阳 · 切回日间 -->
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <rect x="10" y="2" width="4" height="3" fill="#16130a"/><rect x="10" y="19" width="4" height="3" fill="#16130a"/><rect x="2" y="10" width="3" height="4" fill="#16130a"/><rect x="19" y="10" width="3" height="4" fill="#16130a"/><rect x="4" y="4" width="3" height="3" fill="#16130a"/><rect x="17" y="4" width="3" height="3" fill="#16130a"/><rect x="4" y="17" width="3" height="3" fill="#16130a"/><rect x="17" y="17" width="3" height="3" fill="#16130a"/>
+          <rect x="8" y="7" width="8" height="10" fill="#16130a"/><rect x="10" y="9" width="4" height="6" fill="#ffc91f"/>
+        </symbol>
+      </defs>
+    </svg>
+    <!-- 顶部栏：与原站同一套结构，只换黄色皮肤 -->
+    <header class="topbar">
+      <div class="topbar-in">
+        <a class="logo" href="#top" aria-label="存档点首页">
+          <span class="logo-badge" aria-hidden="true">
+            <svg width="30" height="22" viewBox="0 0 30 22"><rect x="2" y="5" width="26" height="13" fill="#ffc91f" stroke="#ffc91f"/><rect x="6" y="8" width="3" height="7" fill="#16130a"/><rect x="4.5" y="10" width="6" height="3" fill="#16130a"/><rect x="20" y="9" width="3" height="3" fill="#ff5252"/><rect x="24" y="13" width="3" height="3" fill="#3ea6ff"/></svg>
+          </span>
+          <span class="logo-name disp">存档点<span class="px-sub">SAVEPOINT</span></span>
+        </a>
+        <nav class="mainnav" aria-label="主导航">
+          <a href="#danji" class="on"><span class="pxib pxib--blue"><svg class="pxi" aria-hidden="true"><use href="#i-gamepad"/></svg></span>单机游戏</a>
+          <a href="#shidi"><span class="pxib pxib--red"><svg class="pxi" aria-hidden="true"><use href="#i-tag"/></svg></span>游戏史低</a>
+          <a href="#gonglue"><span class="pxib pxib--green"><svg class="pxi" aria-hidden="true"><use href="#i-book"/></svg></span>攻略社区</a>
+          <a href="#zhangji"><span class="pxib pxib--pink"><svg class="pxi" aria-hidden="true"><use href="#i-handheld"/></svg></span>掌机复古</a>
+          <a href="#zhuangji"><span class="pxib pxib--yellow"><svg class="pxi" aria-hidden="true"><use href="#i-wrench"/></svg></span>装机工具</a>
+        </nav>
+        <div class="top-actions">
+          <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="切换日间 / 夜间皮肤">
+            <svg class="pxi ic-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="pxi ic-sun" aria-hidden="true"><use href="#i-sun"/></svg><span id="themeToggleLabel">夜</span>
+          </button>
+          <a href="#tools"><svg class="pxi" aria-hidden="true"><use href="#i-star"/></svg>新手入口</a>
+          <a href="#articles"><svg class="pxi" aria-hidden="true"><use href="#i-doc"/></svg>文章</a>
+          <a href="#tools"><svg class="pxi" aria-hidden="true"><use href="#i-wrench"/></svg>工具</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-in px">
+        <span class="score">HI-SCORE 999999</span>
+        <span>1UP 200 SITES</span>
+        <span class="credit">CREDIT 02</span>
+        <span class="coin">▶ INSERT COIN</span>
+      </div>
+    </div>
+
+    <div class="wrap" id="top">
+      <!-- Hero：深色区，与原站一致 -->
+      <section class="hero">
+        <div>
+          <div class="hero-kicker px">SAVEPOINT · GAME NAV</div>
+          <h1>把常用的<em>游戏站</em>记在一起</h1>
+          <form class="searchrow" id="searchForm">
+            <input id="searchInput" type="search" placeholder="搜站点、文章、工具：Steam、红白、装机…" aria-label="站内搜索" />
+            <button type="submit"><svg class="pxi" aria-hidden="true"><use href="#i-search"/></svg>搜 索</button>
+          </form>
+          <div class="hotwords">
+            <span>大家常找</span>
+            <button type="button" data-q="大神社">大神社</button>
+            <button type="button" data-q="Steam">Steam 史低</button>
+            <button type="button" data-q="掌机">掌机对比</button>
+            <button type="button" data-q="GBA">GBA 在线玩</button>
+            <button type="button" data-q="免费游戏">免费游戏</button>
+            <button type="button" data-q="装机">装机知识</button>
+            <button type="button" data-q="红白">红白</button>
+          </div>
+          <div class="search-status" id="searchStatus" role="status"></div>
+        </div>
+        <div class="hero-side">
+          <div class="hero-box">
+            <div class="d" id="dateLine">2026 年 11 月 11 日</div>
+            <div class="t" id="clock">00:00:00</div>
+          </div>
+          <div class="hero-box">
+            <div class="w">黄色皮肤预览<small>芥末黄 · 粗黑边 · 硬阴影 · 日夜可切换 —— 分类和站点与原站完全一致</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 推荐行 -->
+      <div class="reco" aria-label="推荐位">
+        <span class="reco-label"><svg class="pxi" aria-hidden="true"><use href="#i-star"/></svg>推荐位</span>
+        <a href="#shidi"><span class="pxib pxib--red"><svg class="pxi" aria-hidden="true"><use href="#i-tag"/></svg></span>Steam</a>
+        <a href="#gonglue"><span class="pxib pxib--green"><svg class="pxi" aria-hidden="true"><use href="#i-book"/></svg></span>NGA 玩家社区</a>
+        <a href="#zhangji"><span class="pxib pxib--pink"><svg class="pxi" aria-hidden="true"><use href="#i-handheld"/></svg></span>Steam Deck</a>
+        <a href="#zhangji"><span class="pxib pxib--blue"><svg class="pxi" aria-hidden="true"><use href="#i-gamepad"/></svg></span>RetroArch</a>
+      </div>
+
+      <div class="layout">
+        <main id="sections"><!-- JS 渲染五大分类 --></main>
+
+        <!-- 右侧边栏 -->
+        <aside class="side">
+          <section class="panel" id="tools">
+            <h3 class="disp"><svg class="pxi" aria-hidden="true"><use href="#i-wrench"/></svg>站内工具</h3>
+            <div class="toolgrid">
+              <a href="#zhangji"><svg class="pxi" aria-hidden="true"><use href="#i-compare"/></svg>掌机对比</a>
+              <a href="#zhuangji"><svg class="pxi" aria-hidden="true"><use href="#i-wrench"/></svg>装机怎么分</a>
+              <a href="#zhuangji"><svg class="pxi" aria-hidden="true"><use href="#i-list"/></svg>清单导出</a>
+              <a href="#zhuangji"><svg class="pxi" aria-hidden="true"><use href="#i-bolt"/></svg>电源瓦数</a>
+              <a href="#zhuangji"><svg class="pxi" aria-hidden="true"><use href="#i-chart"/></svg>天梯</a>
+              <a href="#zhuangji"><svg class="pxi" aria-hidden="true"><use href="#i-chart"/></svg>硬件跑分</a>
+              <a href="#tools"><svg class="pxi" aria-hidden="true"><use href="#i-gamepad"/></svg>手柄测试</a>
+              <a href="#tools"><svg class="pxi" aria-hidden="true"><use href="#i-heart"/></svg>健康码</a>
+            </div>
+            <div class="all-tools">全部工具 →</div>
+            <div class="random-box">
+              <svg class="pxi" aria-hidden="true"><use href="#i-dice"/></svg>
+              <div class="k">随机发现</div>
+              <div class="v">17yy</div>
+            </div>
+            <div class="random-box">
+              <svg class="pxi" aria-hidden="true"><use href="#i-handheld"/></svg>
+              <div class="k">最新新机</div>
+              <div class="v">2026 年的开源掌机，硬件在往哪走</div>
+            </div>
+          </section>
+
+          <section class="panel" id="articles">
+            <h3 class="disp"><svg class="pxi" aria-hidden="true"><use href="#i-doc"/></svg>最新文章</h3>
+            <a class="article" href="#articles">
+              <svg class="pxi" aria-hidden="true"><use href="#i-doc"/></svg>
+              <div class="tt">这一版改了什么：5 个类目和 8 个工具</div>
+              <div class="dd">2026-11-04</div>
+            </a>
+            <a class="article" href="#articles">
+              <svg class="pxi" aria-hidden="true"><use href="#i-doc"/></svg>
+              <div class="tt">第一次装系统：U 盘、镜像、驱动三步</div>
+              <div class="dd">2026-11-04</div>
+            </a>
+            <a class="article" href="#articles">
+              <svg class="pxi" aria-hidden="true"><use href="#i-handheld"/></svg>
+              <div class="tt">2026 年的开源掌机，硬件在往哪走</div>
+              <div class="dd">2026-11-04</div>
+            </a>
+          </section>
+        </aside>
+      </div>
+
+      <!-- 底部区 -->
+      <div class="bottom-zone">
+        <section class="wide-panel">
+          <h3 class="disp"><svg class="pxi" aria-hidden="true"><use href="#i-star"/></svg>日常休闲（非游戏）</h3>
+          <p class="note">这两组先空着，等站长挑好站、核过版权再填；不编网址，不放没版权的站，也不跟上面的主导航、那 200 个站混在一起。</p>
+          <div class="chips">
+            <span>在线电影 / 电视 · 待填</span>
+            <span>在线音乐 · 待填</span>
+          </div>
+        </section>
+
+        <section class="wide-panel">
+          <h3 class="disp"><svg class="pxi" aria-hidden="true"><use href="#i-wrench"/></svg>便捷工具</h3>
+          <div class="chips">
+            <a href="#tools"><svg class="pxi" aria-hidden="true"><use href="#i-doc"/></svg>163 邮箱</a>
+            <a href="#tools"><svg class="pxi" aria-hidden="true"><use href="#i-list"/></svg>GitHub</a>
+            <a href="#tools"><svg class="pxi" aria-hidden="true"><use href="#i-list"/></svg>码云 Gitee</a>
+            <a href="#tools"><svg class="pxi" aria-hidden="true"><use href="#i-doc"/></svg>百度网盘</a>
+            <a href="#tools"><svg class="pxi" aria-hidden="true"><use href="#i-doc"/></svg>夸克网盘</a>
+            <a href="#tools"><svg class="pxi" aria-hidden="true"><use href="#i-doc"/></svg>微信文件传输</a>
+            <a href="#tools"><svg class="pxi" aria-hidden="true"><use href="#i-star"/></svg>B 站</a>
+            <a href="#tools"><svg class="pxi" aria-hidden="true"><use href="#i-doc"/></svg>腾讯文档</a>
+          </div>
+        </section>
+
+        <section class="wide-panel">
+          <h3 class="disp"><svg class="pxi" aria-hidden="true"><use href="#i-link"/></svg>友情链接</h3>
+          <div class="friend-empty">暂无 · 待填</div>
+        </section>
+
+        <section class="wide-panel ds-spec" id="deepseek">
+          <h3 class="disp"><svg class="pxi" aria-hidden="true"><use href="#i-doc"/></svg>给 DeepSeek 的落地说明</h3>
+          <div id="dsText">
+            <p>照这份说明改原站的生成模板和全局 CSS 就行：只改皮肤层，不动 data 数据、不动分类、站名、顺序，不改打包流程。本页预览已经这样实现了，可对照看效果。</p>
+            <h4>一、手机版菜单栏：横向滑动一排</h4>
+            <ol>
+              <li>断点 ≤900px 时，顶部菜单单独占一整行，五个分类（单机游戏 / 游戏史低 / 攻略社区 / 掌机复古 / 装机工具）横排滑动看完。</li>
+              <li>不换行、不缩小字号（和桌面同为 .92rem 像素字）、图标和硬阴影都保留；导航高亮逻辑不变。</li>
+            </ol>
+            <pre>@media (max-width:900px){
+  .mainnav{ flex-wrap:nowrap; overflow-x:auto; overflow-y:visible;
+    flex:1 1 100%; margin-left:0; padding:.15rem .1rem .55rem;
+    scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; }
+  .mainnav a{ flex:0 0 auto; white-space:nowrap; font-size:.92rem;
+    padding:.5rem .85rem; scroll-snap-align:start; }
+}</pre>
+            <h4>二、日 / 夜双皮肤：一个按钮切换，记住选择</h4>
+            <ol>
+              <li>主题挂在 &lt;html data-theme="day | night"&gt; 上，全站只换 CSS 变量，不换结构。</li>
+              <li>日间（现版）：底 #ffc91f 芥末黄点阵、卡片 #fff6da / #fff、字与边框 #16130a、阴影 4–6px 纯黑硬阴影。</li>
+              <li>夜间：底 #131120 深底、卡片 #262433 深灰、面板 #1d1b28、字与边框改 --ink:#ffd94d（黄字黄边）；阴影变量单独压回 #05040a 纯黑，不要跟着 --ink 变黄；黄底元素（选中菜单、搜索按钮、筛选选中）上的字压回 #16130a。</li>
+              <li>切换按钮放顶部栏右上，像素月亮 / 太阳图标 + 「夜 / 日」字；点一下立刻切换，并用 localStorage 存 savepoint-theme，下次打开还是上次那版；页面 &lt;head&gt; 里先读一次存档再渲染，避免闪烁。没有存档时默认日间。</li>
+            </ol>
+            <pre>[data-theme="night"]{
+  --cream:#262433; --paper:#1d1b28; --ink:#ffd94d;
+  --shadow:6px 6px 0 #05040a; --shadow-sm:4px 4px 0 #05040a;
+}
+[data-theme="night"] body{ background-color:#131120; }
+
+&lt;script&gt; /* 放 &lt;head&gt;，首屏前执行 */
+  var t = "day";
+  try { var s = localStorage.getItem("savepoint-theme");
+    if (s === "night" || s === "day") { t = s; } } catch (e) {}
+  document.documentElement.setAttribute("data-theme", t);
+&lt;/script&gt;
+
+/* 按钮点击时 */
+var next = (document.documentElement.getAttribute("data-theme") === "night") ? "day" : "night";
+document.documentElement.setAttribute("data-theme", next);
+try { localStorage.setItem("savepoint-theme", next); } catch (e) {}</pre>
+            <h4>三、保留项与验收</h4>
+            <ol>
+              <li>像素字铺满（菜单、分类、卡片站名、计数、标签、工具名）不动，简介正文仍用黑体。</li>
+              <li>圆角统一 10–12px（小标签 8px）、粗黑边、硬阴影、免费像素图标（Pixelarticons MIT / Kenney CC0 那套）不动。</li>
+              <li>验收：手机宽度下菜单能横滑看完五个分类且不换行；点日/夜按钮全页立刻变色、刷新后保持；夜间黄字在深灰卡上清楚、阴影仍是黑的；搜索、筛选、时钟、回顶部照常能用。</li>
+            </ol>
+          </div>
+          <button type="button" class="ds-copy" id="dsCopy">复制这份说明给 DeepSeek</button><span class="ds-status" id="dsStatus" role="status"></span>
+        </section>
+      </div>
+    </div>
+
+    <footer>
+      <div class="foot-in">
+        <span class="px">SAVEPOINT · HI-SCORE</span>
+        <span>ICP 备案号待填写</span>
+        <span>联系：justqoo@163.com</span>
+        <span class="right">© 2026 存档点</span>
+        <span class="icon-credit">像素图标：参照 Pixelarticons (MIT) / Kenney · itch.io 像素 UI · Game Icons / Cinevva (CC0) 开源规范</span>
+      </div>
+    </footer>
+
+    <button class="totop" id="toTop" aria-label="回到顶部"><svg class="pxi" aria-hidden="true"><use href="#i-up"/></svg></button>
+
+    <script>
+      // ======= 与原站相同的分类与站点（只换皮肤，不改分类、不改站名） =======
+      // sub: 单机游戏的子筛选；tag: en 英文 / rec 推荐 / hot 火热 / third 第三方
+      var SECTIONS = [
+        {
+          id: "danji", title: "单机游戏", color: "#3ea6ff", icon: "i-gamepad", tone: "blue", shown: 26, total: 35,
+          filters: [
+            { key: "all", label: "全部", n: 35 },
+            { key: "news", label: "游戏资讯", n: 13 },
+            { key: "indie", label: "独立游戏", n: 5 },
+            { key: "web", label: "网页小游戏", n: 6 },
+            { key: "cloud", label: "云游戏平台", n: 8 },
+            { key: "third", label: "第三方资源", n: 3 }
+          ],
+          sites: [
+            { n: "游民星空", d: "单机资讯、评测与攻略", sub: "news" },
+            { n: "3DM", d: "单机资讯与玩家论坛", sub: "news" },
+            { n: "游侠网", d: "单机资讯与攻略", sub: "news" },
+            { n: "52PK 游戏网", d: "中文游戏门户，老站 2026-11", sub: "news" },
+            { n: "二柄", d: "玩家评分与点评，看值不值得买", sub: "news" },
+            { n: "SteamDB", d: "按日期看 Steam 发售日历", sub: "news", tag: "en" },
+            { n: "机核", d: "游戏文化与长文、电台", sub: "news" },
+            { n: "游研社", d: "游戏史与行业观察", sub: "news" },
+            { n: "indienova", d: "独立游戏资讯与开发", sub: "indie" },
+            { n: "鲸乐", d: "游戏行业资讯与访谈", sub: "indie" },
+            { n: "游戏葡萄", d: "游戏行业观察与访谈", sub: "indie" },
+            { n: "itch.io", d: "独立游戏平台与网页游戏，含奇怪的最多", sub: "indie", tag: "en" },
+            { n: "Poki", d: "国外小游戏站，有中文界面", sub: "web", tag: "en" },
+            { n: "CrazyGames", d: "网页小游戏合集，点开就玩", sub: "web", tag: "en" },
+            { n: "腾讯先锋云游戏", d: "腾讯的云游戏，不下载直接玩", sub: "cloud" },
+            { n: "网易云游戏", d: "网易旗下，手游端游都能云端跑", sub: "cloud" },
+            { n: "哔哩快游", d: "中国移动的云游戏，每天有免费时长", sub: "cloud" },
+            { n: "格来云游戏", d: "国内最早云游戏的一批，主机游戏多", sub: "cloud" },
+            { n: "TapTap 云玩", d: "手游免下载试玩，点开就进", sub: "cloud" },
+            { n: "顺网云电脑", d: "网吧出身的云电脑，按小时租台 Windows", sub: "cloud" },
+            { n: "4399", d: "国内老牌小游戏站，品类最全", sub: "web" },
+            { n: "水木", d: "国内小游戏站，休闲类多", sub: "web" },
+            { n: "17yy", d: "国内小游戏站，动作类偏多", sub: "web" },
+            { n: "单游仓鼠", d: "第三方站点，与本站无关，只登记站名和网址", sub: "third", tag: "third" },
+            { n: "游戏 360", d: "第三方站点，与本站无关，只登记站名和网址", sub: "third", tag: "third" },
+            { n: "gamer520", d: "第三方站点，与本站无关，只登记站名和网址", sub: "third", tag: "third" }
+          ]
+        },
+        {
+          id: "shidi", title: "游戏史低", color: "#ff5252", icon: "i-tag", tone: "red", shown: 23, total: 23,
+          sites: [
+            { n: "小黑盒", d: "游戏促销与时长统计社区" },
+            { n: "杉果", d: "正版游戏商城，国产折扣多" },
+            { n: "CnGa1", d: "Galgame 折扣情报" },
+            { n: "打折的游戏", d: "游戏折扣汇总" },
+            { n: "大促星空", d: "大促专区" },
+            { n: "Steam", d: "Steam 商店：热销榜 / 新品 / 即将推出", tag: "rec" },
+            { n: "Epic 游戏商城", d: "每周免费游戏与独占作品" },
+            { n: "WeGame", d: "腾讯 PC 游戏平台，国产与网游多" },
+            { n: "方块游戏", d: "国产与独立游戏的正版发行" },
+            { n: "GOG", d: "无 DRM 正版商店，老游戏多" },
+            { n: "凤凰游戏", d: "国内老牌正版发行与折扣商城" },
+            { n: "Xbox PC", d: "微软 PC 游戏与 Game Pass" },
+            { n: "战网 Battle.net", d: "暴雪游戏客户端与商城" },
+            { n: "Fanatical", d: "英文正版 Key 商城", tag: "en" },
+            { n: "Humble Bundle", d: "打包特卖，部分收入做慈善", tag: "en" },
+            { n: "GreenManGaming", d: "正版 Key 商城，经常打折", tag: "en" },
+            { n: "IsThereAnyDeal", d: "跨商店比价与史低提醒", tag: "en" },
+            { n: "gg.deals", d: "跨站 Key 比价", tag: "en" },
+            { n: "Epic 免费游戏", d: "每周免费游戏领取入口" },
+            { n: "PS Plus 会免", d: "PS 会员每月免费游戏名单" },
+            { n: "其乐", d: "中文版玩家折扣情报与讨论" },
+            { n: "PSPrices", d: "PSN 与 eShop 价格历史史低", tag: "en" },
+            { n: "Deku Deals", d: "Switch 折扣与史低提醒", tag: "en" },
+            { n: "SteamDB", d: "历史最低价与更新记录" }
+          ]
+        },
+        {
+          id: "gonglue", title: "攻略社区", color: "#2fbf71", icon: "i-book", tone: "green", shown: 24, total: 25,
+          sites: [
+            { n: "17173", d: "老牌游戏门户与论坛" },
+            { n: "游民星空·攻略", d: "图文攻略库" },
+            { n: "3DM·攻略", d: "攻略、流程与图文教程" },
+            { n: "游侠·专题", d: "游戏专题合集" },
+            { n: "玩机 wiki", d: "玩家自建的 wiki 平台" },
+            { n: "BWIKI", d: "B 站游戏 wiki 聚合" },
+            { n: "PCGamingWiki", d: "老游戏兼容与修复方法", tag: "en" },
+            { n: "MapGenie", d: "游戏互动地图", tag: "en" },
+            { n: "MobyGames", d: "游戏资料与封面图库", tag: "en" },
+            { n: "IGDB", d: "游戏数据库与开放接口", tag: "en" },
+            { n: "TCRF", d: "未使用内容考据", tag: "en" },
+            { n: "GameKee", d: "手游与单机的攻略百科" },
+            { n: "萌娘百科", d: "二次元百科，游戏条目写得很细" },
+            { n: "奶牛关", d: "游戏条目与玩家评测" },
+            { n: "NGA 玩家社区", d: "游戏综合论坛，讨论多", tag: "rec" },
+            { n: "A9VG 电玩部落", d: "主机与单机老牌论坛，攻略区一直有人" },
+            { n: "海外游戏吧", d: "玩家自由讨论，什么都能问" },
+            { n: "口袋叶子", d: "宝可梦同好社区" },
+            { n: "红杏 DIY 论坛", d: "红警做图与地图制作" },
+            { n: "Stage1st", d: "老玩家聚集的讨论区" },
+            { n: "TapTap", d: "手游社区，评分与讨论" },
+            { n: "远航论坛", d: "Windows 与苹果新番社区，镜像和驱动帖多" },
+            { n: "IT 天空", d: "系统封装与 PE 工具的作者站" },
+            { n: "无忧启动", d: "启动盘与 PE 的老论坛，教程很深" }
+          ]
+        },
+        {
+          id: "zhangji", title: "掌机复古", color: "#ff8a3d", icon: "i-handheld", tone: "pink", shown: 18, total: 45,
+          sites: [
+            { n: "电玩巴士", d: "主机与掌机资讯" },
+            { n: "Retro Game Corps", d: "英文掌机评测与设置教程", tag: "en" },
+            { n: "Retro Handhelds", d: "掌机资讯与社区", tag: "en" },
+            { n: "开源掌机吧", d: "国内玩家交流与刷机经验" },
+            { n: "模拟地带", d: "中文模拟器老牌社区" },
+            { n: "掌机圈", d: "开源 / 国产掌机资讯" },
+            { n: "CnCNet", d: "红警等老 RTS 的联机对战" },
+            { n: "OpenRA", d: "红警引擎开源复刻，自带备用素材" },
+            { n: "OpenTTD", d: "运输大亨开源复刻，自带备用素材" },
+            { n: "OpenRCT2", d: "过山车大亨 2 复刻，需自备素材" },
+            { n: "DevilutionX", d: "暗黑破坏神 1 复刻，需自备素材" },
+            { n: "OpenMW", d: "上古卷轴 3 开源引擎" },
+            { n: "RetroArch", d: "全能模拟器前端，一个壳跑多种机种", tag: "rec" },
+            { n: "PPSSPP", d: "PSP 模拟器，手机也能跑" },
+            { n: "PCSX2", d: "PS2 模拟器" },
+            { n: "EmuDeck", d: "一键在掌机上装好模拟器", tag: "en" },
+            { n: "Dolphin", d: "GameCube / Wii 模拟器" },
+            { n: "Mesen", d: "FC / SFC 高精度模拟器" }
+          ]
+        },
+        {
+          id: "zhuangji", title: "装机工具", color: "#17b8a6", icon: "i-wrench", tone: "yellow", shown: 24, total: 72,
+          sites: [
+            { n: "CPU 天梯图", d: "桌面 CPU 性能排序参考" },
+            { n: "显卡天梯图", d: "快科技的显卡性能排序" },
+            { n: "京东装机大师", d: "选配置看价格，可直接下单" },
+            { n: "中关村在线 DIY", d: "配置推荐、报价与评测" },
+            { n: "CPU-Monkey", d: "CPU 参数并排对比", tag: "en" },
+            { n: "太平洋 DIY", d: "配置推荐与评测内容" },
+            { n: "微软 Win11 下载", d: "官方原版镜像的唯一入口" },
+            { n: "Ventoy", d: "一个 U 盘装多个系统镜像" },
+            { n: "Rufus", d: "单文件启动盘制作工具" },
+            { n: "装个机", d: "从选购到装完的教程" },
+            { n: "Apple macOS", d: "苹果官方系统页面" },
+            { n: "微 PE", d: "国内常用的干净维护 PE" },
+            { n: "3DMark", d: "显卡跑分，看机器处于哪一档" },
+            { n: "GPU-Z", d: "看显卡信息和监控，TechPowerUp 出品", tag: "en" },
+            { n: "CPU-Z", d: "看 CPU 与主板信息", tag: "en" },
+            { n: "HWiNFO", d: "硬件监控与温度检测" },
+            { n: "Cinebench", d: "CPU 跑分软件，看处理器处于哪一档" },
+            { n: "FurMark", d: "显卡烤机工具，用来看稳定性和温度" },
+            { n: "风灵月影", d: "国内最常用的单机修改器，按游戏名搜" },
+            { n: "WeMod", d: "修改器平台，支持的游戏多", tag: "en" },
+            { n: "Cheat Engine", d: "内存修改器，自己动手调数值用它", tag: "en" },
+            { n: "Mod Organizer 2", d: "最稳的 Mod 管理器，装之前先看教程", tag: "en" },
+            { n: "Nexus Mods", d: "最大的单机 Mod 站", tag: "en" },
+            { n: "3DM Mod 站", d: "中文 Mod 下载与安装教程" }
+          ]
+        }
+      ];
+
+      var AVA_COLORS = ["#ffd94d", "#ffb3c8", "#a8d8ff", "#a9e8c3", "#ffc59e", "#d7c6ff", "#ffe98a", "#b5ece5"];
+      var TAG_LABEL = { en: "英文", rec: "推荐", hot: "火热", third: "第三方" };
+
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function cardHTML(site, idx) {
+        var initial = site.n.charAt(0).toUpperCase();
+        var color = AVA_COLORS[idx % AVA_COLORS.length];
+        var tag = site.tag ? '<span class="tags"><span class="tag ' + site.tag + '">' + TAG_LABEL[site.tag] + "</span></span>" : "";
+        return '<a class="card" href="#" data-name="' + esc(site.n) + '" data-desc="' + esc(site.d) + '" data-sub="' + (site.sub || "") + '">' +
+          '<span class="ava" style="background:' + color + '">' + esc(initial) + "</span>" +
+          '<span><span class="nm">' + esc(site.n) + '</span><span class="ds" style="display:block">' + esc(site.d) + "</span>" + tag + "</span></a>";
+      }
+
+      function render() {
+        var html = '<h2 class="disp" style="font-size:1.7rem;margin:.2rem 0 0;">站点导航</h2>';
+        SECTIONS.forEach(function (sec) {
+          html += '<section id="' + sec.id + '" data-sec="' + sec.id + '">';
+          html += '<div class="sec-head"><span class="sec-title disp"><span class="pxib pxib--' + sec.tone + '"><svg class="pxi" aria-hidden="true"><use href="#' + sec.icon + '"/></svg></span>' + sec.title + "</span>" +
+            '<span class="sec-count">本页精选 <b>' + sec.shown + "</b> · 共 " + sec.total + "</span></div>";
+          if (sec.filters) {
+            html += '<div class="filters" role="group" aria-label="' + sec.title + '筛选">';
+            sec.filters.forEach(function (f, i) {
+              html += '<button type="button" data-filter="' + f.key + '" class="' + (i === 0 ? "on" : "") + '">' + f.label + ' <span class="n">' + f.n + "</span></button>";
+            });
+            html += "</div>";
+          }
+          html += '<div class="cards">';
+          sec.sites.forEach(function (site, i) {
+            html += cardHTML(site, i);
+          });
+          html += "</div>";
+          html += '<div class="sec-empty">这个分类里没有找到，换个关键词试试。</div>';
+          html += '<div class="more-row"><a class="more-btn" href="#' + sec.id + '" style="text-decoration:none;display:inline-block">查看全部 ' + sec.total + " 个 · " + sec.title + " →</a></div>";
+          html += "</section>";
+        });
+        document.getElementById("sections").innerHTML = html;
+      }
+      render();
+
+      // 卡片是预览占位：点击不跳外站，只给出提示（避免假链接）
+      document.getElementById("sections").addEventListener("click", function (e) {
+        var a = e.target.closest("a.card");
+        if (a) { e.preventDefault(); }
+      });
+
+      // ======= 单机游戏子筛选 =======
+      document.querySelectorAll("[data-filter]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var group = btn.parentElement;
+          group.querySelectorAll("button").forEach(function (b) { b.classList.remove("on"); });
+          btn.classList.add("on");
+          var key = btn.getAttribute("data-filter");
+          var sec = btn.closest("section");
+          sec.querySelectorAll("a.card").forEach(function (c) {
+            var show = key === "all" || c.getAttribute("data-sub") === key;
+            c.style.display = show ? "" : "none";
+          });
+        });
+      });
+
+      // ======= 搜索：过滤全站卡片 =======
+      var input = document.getElementById("searchInput");
+      var status = document.getElementById("searchStatus");
+      function doSearch(q) {
+        q = (q || "").trim().toLowerCase();
+        var total = 0;
+        document.querySelectorAll("[data-sec]").forEach(function (sec) {
+          var n = 0;
+          sec.querySelectorAll("a.card").forEach(function (c) {
+            var hit = !q || (c.getAttribute("data-name") + " " + c.getAttribute("data-desc")).toLowerCase().indexOf(q) !== -1;
+            c.style.display = hit ? "" : "none";
+            if (hit) { n++; }
+          });
+          total += n;
+          var empty = sec.querySelector(".sec-empty");
+          if (empty) empty.style.display = n === 0 && q ? "block" : "none";
+          sec.style.display = q && n === 0 ? "none" : "";
+        });
+        status.textContent = q ? ("找到 " + total + " 个和「" + q + "」相关的站点") : "";
+      }
+      document.getElementById("searchForm").addEventListener("submit", function (e) {
+        e.preventDefault(); doSearch(input.value);
+      });
+      input.addEventListener("input", function () { doSearch(input.value); });
+      document.querySelectorAll("[data-q]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          input.value = b.getAttribute("data-q");
+          doSearch(input.value);
+          document.getElementById("danji").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // ======= Hero 时钟 =======
+      function tick() {
+        var now = new Date();
+        var pad = function (x) { return (x < 10 ? "0" : "") + x; };
+        document.getElementById("clock").textContent = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+        var wk = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"][now.getDay()];
+        document.getElementById("dateLine").textContent = now.getFullYear() + " 年 " + (now.getMonth() + 1) + " 月 " + now.getDate() + " 日 " + wk;
+      }
+      tick(); setInterval(tick, 1000);
+
+      // ======= 回到顶部 =======
+      var toTop = document.getElementById("toTop");
+      window.addEventListener("scroll", function () {
+        toTop.classList.toggle("show", window.scrollY > 600);
+      });
+      toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+      // ======= 顶部导航高亮 =======
+      document.querySelectorAll(".mainnav a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          document.querySelectorAll(".mainnav a").forEach(function (x) { x.classList.remove("on"); });
+          a.classList.add("on");
+        });
+      });
+
+      // ======= 日 / 夜切换：立即生效 + localStorage 记住选择 =======
+      var themeBtn = document.getElementById("themeToggle");
+      var themeLabel = document.getElementById("themeToggleLabel");
+      function syncThemeBtn() {
+        var night = document.documentElement.getAttribute("data-theme") === "night";
+        themeBtn.setAttribute("aria-pressed", night ? "true" : "false");
+        themeLabel.textContent = night ? "日" : "夜";
+      }
+      syncThemeBtn();
+      themeBtn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "night" ? "day" : "night";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("savepoint-theme", next); } catch (e) {}
+        syncThemeBtn();
+      });
+
+      // ======= 复制给 DeepSeek 的说明 =======
+      var dsBtn = document.getElementById("dsCopy");
+      var dsStatus = document.getElementById("dsStatus");
+      dsBtn.addEventListener("click", function () {
+        var text = "存档点黄色皮肤落地说明\n\n" + document.getElementById("dsText").innerText;
+        function done(ok) { dsStatus.textContent = ok ? "已复制，粘贴给 DeepSeek 就行" : "复制没成功，长按选中文字手动复制"; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        } else { done(false); }
+      });
+    </script>
+  </body>
+</html>
