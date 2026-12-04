@@ -25,54 +25,68 @@
   },
   "analytics": {
     "provider": "51la",
-    "id": "3RuSFg2hfHQvzinp"
+    "id": "3RuSFg2hfHQvzinp",
+    "outlinkEventId": "outlink"
   },
   "quickLinks": [
     {
       "name": "163 邮箱",
       "url": "https://mail.163.com/",
-      "orb": "teal"
+      "orb": "teal",
+      "track": "quick/163-mail",
+      "desc": "收发邮件"
     },
     {
       "name": "GitHub",
       "url": "https://github.com/",
-      "orb": "sky"
+      "orb": "sky",
+      "track": "quick/github",
+      "desc": "开源项目与代码"
     },
     {
       "name": "码云 Gitee",
       "url": "https://gitee.com/",
-      "orb": "coral"
+      "orb": "coral",
+      "track": "quick/gitee",
+      "desc": "国内代码托管"
     },
     {
       "name": "百度网盘",
       "url": "https://pan.baidu.com/",
-      "orb": "yellow"
+      "orb": "yellow",
+      "track": "quick/baidu-netdisk",
+      "desc": "网盘文件与分享"
     },
     {
       "name": "夸克网盘",
       "url": "https://pan.quark.cn/",
-      "orb": "mint"
+      "orb": "mint",
+      "track": "quick/quark-netdisk",
+      "desc": "网盘存储与备份"
     },
     {
       "name": "微信文件传输",
       "url": "https://filehelper.weixin.qq.com/",
-      "orb": "grape"
-    },
-    {
-      "name": "B 站",
-      "url": "https://www.bilibili.com/",
-      "orb": "coral"
+      "orb": "grape",
+      "track": "quick/weixin-filehelper",
+      "desc": "手机电脑传文件"
     },
     {
       "name": "腾讯文档",
       "url": "https://docs.qq.com/",
-      "orb": "sky"
+      "orb": "sky",
+      "track": "quick/tencent-docs",
+      "desc": "在线文档协作"
     }
   ],
   "postCategories": [
     {
       "id": "news",
       "name": "硬件观察"
+    },
+    {
+      "id": "retro-news",
+      "name": "掌机与复刻情报"
     },
     {
       "id": "guide",
@@ -116,6 +130,7 @@
     "卡带": "cartridge",
     "老游戏": "retro-game",
     "游戏史": "game-history",
+    "宝可梦": "pokemon",
     "情怀": "nostalgia",
     "通关记录": "playthrough"
   },

@@ -20,7 +20,7 @@
     if (!box) return;
     var c = C();
     c.ads = c.ads || { enabled: false, provider: '', snippets: {} };
-    c.analytics = c.analytics || { provider: '', id: '' };
+    c.analytics = c.analytics || { provider: '', id: '', outlinkEventId: '' };
     c.redirects = c.redirects || {};
     c.postCategories = c.postCategories || [];
     c.postTags = c.postTags || {};
@@ -123,21 +123,25 @@
         : '三个资源站（gamer520 / 单游仓鼠 / 游戏 360）现在挂在单机游戏末尾，站长已拍板保留。' +
           '接广告联盟前建议先取消勾选，审核期看到资源站风险自负。') + '</p>' +
 
-      '<h3 class="adm-sub">访问统计（默认关）</h3>' +
+      '<h3 class="adm-sub">访问统计</h3>' +
       '<div class="adm-grid3">' +
         '<label class="adm-field"><span>服务商</span><select class="inp" id="fAnProvider">' +
-          [['', '不开'], ['baidu', '百度统计'], ['umami', 'Umami'], ['cloudflare', 'Cloudflare']].map(function (x) {
+          [['', '不开'], ['51la', '51LA'], ['baidu', '百度统计'], ['umami', 'Umami'], ['cloudflare', 'Cloudflare']].map(function (x) {
             return '<option value="' + x[0] + '"' + (c.analytics.provider === x[0] ? ' selected' : '') + '>' + x[1] + '</option>';
           }).join('') + '</select></label>' +
         field('analytics.id', '站点 ID', c.analytics.id) +
+        field('analytics.outlinkEventId', '站外点击事件标识（51LA）', c.analytics.outlinkEventId, 'outlink') +
       '</div>' +
-      '<p class="adm-hint">开了统计之后，统计代码只出现在正文页面，分类页和工具页不挂。</p>' +
+      '<p class="adm-hint">页面访问统计按服务商配置加载；51LA 的站外点击事件要另外在后台「事件管理 → 代码埋点事件」创建。' +
+        '这里填 outlink 后，站点卡和首页便捷入口会统一上报，cat 记分类、site 记入口；留空则只统计访问，不发送点击事件。' +
+        '修改现有统计配置前请先保留原站点 ID。</p>' +
 
       '<h3 class="adm-sub">快捷入口（首页那一排自用链接）</h3>' +
       '<p class="adm-hint">显示名的第一个字会做成小方块图标，所以名字尽量把中文放前面（「码云 Gitee」显示「码」）。最多 12 个，超过会排两行以上。</p>' +
-      '<table class="adm-table"><thead><tr><th style="width:150px">显示名</th><th>链接</th><th style="width:104px">底色</th><th style="width:36px"></th></tr></thead><tbody>' +
+      '<table class="adm-table"><thead><tr><th style="width:140px">显示名</th><th>用途说明</th><th>链接</th><th style="width:104px">底色</th><th style="width:36px"></th></tr></thead><tbody>' +
         (c.quickLinks || []).map(function (q, i) {
           return '<tr><td><input class="inp" data-ql="name" data-i="' + i + '" value="' + esc(q.name) + '"></td>' +
+            '<td><input class="inp" data-ql="desc" data-i="' + i + '" value="' + esc(q.desc || '') + '" maxlength="24" placeholder="例如：收发邮件"></td>' +
             '<td><input class="inp mono" data-ql="url" data-i="' + i + '" value="' + esc(q.url) + '"></td>' +
             '<td><select class="inp" data-ql="orb" data-i="' + i + '">' +
               ['teal', 'yellow', 'mint', 'sky', 'coral', 'grape'].map(function (o) {
@@ -339,7 +343,7 @@
     var aq = $('#addQuick');
     if (aq) aq.addEventListener('click', function () {
       ADM.snapshot('新增快捷入口');
-      C().quickLinks.push({ name: '新入口', url: 'https://', orb: 'teal' });
+      C().quickLinks.push({ name: '新入口', desc: '', url: 'https://', orb: 'teal' });
       render();
     });
 

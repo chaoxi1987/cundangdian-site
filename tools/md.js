@@ -176,7 +176,7 @@
      状态、价格层级和手机端辅助信息都在构建期静态输出，不依赖 JS。 */
   var TABLE_COLUMN_CLASS = {
     '#': 'col-index', '游戏': 'col-name', '版本': 'col-version', '区服': 'col-region',
-    '到手价': 'col-price', '折后价': 'col-price', '截止': 'col-deadline', '备注': 'col-note'
+    '到手价': 'col-price', '折后价': 'col-price', '参照价': 'col-price', '截止': 'col-deadline', '备注': 'col-note'
   };
   var TABLE_TAG_CLASS = {
     '新史低': 'tag--new', '非史低': 'tag--normal', '平史低': 'tag--low',
@@ -266,6 +266,10 @@
           rows.push(splitRow(lines[i])); i++;
         }
         if (isDealTable) html.push('<p class="table-swipe-hint">← 左右滑动查看完整表格 →</p>');
+        /* 2026-12-01：四列以上的普通文章表格在手机上容易被压成逐字折行，
+           加横滑类和提示；桌上的普通两列表格仍按原样式完整显示。 */
+        var isWideTable = !isDealTable && head.length >= 4;
+        if (isWideTable) html.push('<p class="table-swipe-hint">← 左右滑动查看完整表格 →</p>');
         /* 普通文章里的纯数字列加语义类，避免手机上把 153、36.4 这类数字逐字折行。
            只在该列所有数据单元格都是数字时启用，不影响型号、说明等文字列。 */
         var numericCols = head.map(function (_, n) {
@@ -277,8 +281,10 @@
           return numericCols[n] ? ((headClasses[n] ? headClasses[n] + ' ' : '') + 'col-num') : headClasses[n];
         }
         var dealTableClass = 'deal-table' + (headClasses.indexOf('col-deadline') > -1 ? ' deal-table--dated' : '');
-        var t = '<div class="table-wrap' + (isDealTable ? ' deal-table-wrap' : '') + '"><table' +
-          (isDealTable ? ' class="' + dealTableClass + '"' : '') + '>' +
+        var tableWrapClass = isDealTable ? ' deal-table-wrap' : (isWideTable ? ' table-wide' : '');
+        var tableTagClass = isDealTable ? ' class="' + dealTableClass + '"' :
+          (isWideTable ? ' class="table-wide"' : '');
+        var t = '<div class="table-wrap' + tableWrapClass + '"><table' + tableTagClass + '>' +
           (isDealTable ? '<colgroup>' + headClasses.map(function (name) {
             return '<col' + (name ? ' class="' + name + '"' : '') + '>';
           }).join('') + '</colgroup>' : '') + '<thead><tr>';

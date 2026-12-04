@@ -31,6 +31,9 @@ THEMES = {
     # 卡带拾录：紫（老游戏 / 情怀）
     'cartridge': dict(bg=(242, 234, 250), line=(228, 216, 242), accent=(126, 68, 168),
                       dark=(84, 42, 116), note=(124, 104, 148)),
+    # 掌机与复刻情报：琥珀棕（新机 / 复刻 / 模拟器 / 同人）
+    'retro-news': dict(bg=(248, 240, 226), line=(238, 226, 204), accent=(150, 96, 34),
+                       dark=(104, 62, 20), note=(128, 108, 92)),
 }
 
 # 当前绘制用的一组颜色，由 use_theme() 切换（保持老函数签名不变）
@@ -378,6 +381,33 @@ def art_h700(d, x, y):
     d.rectangle([x + 284, y + 254, x + 360, y + 266], fill=MINT_LINE)
 
 
+def art_retro(d, x, y):
+    """卡带 + 掌机 + 小窗口 = 复刻情报：老卡带、新机、模拟器同人。
+    右缘停在 x+410：调用处 x=730，730+410=1140 < 1187 内边框。"""
+    # 左：竖插卡带
+    box(d, x + 0, y + 50, 120, 200)
+    d.rectangle([x + 20, y + 78, x + 100, y + 126], fill=MINT_LINE)
+    d.rectangle([x + 20, y + 142, x + 84, y + 150], fill=TEAL)
+    d.rectangle([x + 20, y + 162, x + 70, y + 168], fill=MINT_LINE)
+    for i in range(5):
+        d.rectangle([x + 14 + i * 20, y + 216, x + 26 + i * 20, y + 242], fill=TEAL_DARK)
+    # 中：掌机
+    box(d, x + 156, y + 80, 170, 140)
+    d.rectangle([x + 180, y + 104, x + 302, y + 176], fill=MINT_LINE)
+    d.rectangle([x + 188, y + 112, x + 294, y + 168], fill=TEAL)
+    # 十字键
+    d.rectangle([x + 170, y + 186, x + 198, y + 196], fill=TEAL)
+    d.rectangle([x + 178, y + 178, x + 190, y + 204], fill=TEAL)
+    # 两颗按键
+    d.rectangle([x + 286, y + 182, x + 298, y + 194], fill=TEAL)
+    d.rectangle([x + 300, y + 174, x + 312, y + 186], fill=TEAL)
+    # 右：模拟器小窗口（三条标题栏）
+    box(d, x + 346, y + 60, 64, 150)
+    for i in range(3):
+        d.rectangle([x + 360, y + 84 + i * 34, x + 396 - i * 12, y + 94 + i * 34], fill=MINT_LINE)
+    d.rectangle([x + 360, y + 178, x + 384, y + 198], fill=TEAL_DARK)
+
+
 if __name__ == "__main__":
     """按分类主题色重画全部题图。
 
@@ -411,6 +441,12 @@ if __name__ == "__main__":
          '正版 · 补丁 · 开源重制三条路', art_redalert),
         ('news',      'post-h700-system-map.png', 'H700',    '四条路线怎么选',
          'Linux · 安卓 · 移植', art_h700),
+        # 2026-11-30：《掌机与复刻情报 01》，归 retro-news（琥珀棕）
+        ('retro-news', 'post-2026-11-30-retro-news-01.png', '复刻情报', '掌机 · 复刻 · 模拟器 · 同人',
+         '2026 年 11 月 30 日 · 共 24 条', art_retro),
+        # 2026-12-04：《掌机与复刻情报 02》，同一套像素语言，只换日期与条数
+        ('retro-news', 'post-2026-12-04-retro-news-02.png', '复刻情报', '掌机 · 复刻 · 模拟器 · 同人',
+         '2026 年 12 月 4 日 · 共 23 条', art_retro),
     ]
 
     only = sys.argv[1] if len(sys.argv) > 1 else None

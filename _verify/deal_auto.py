@@ -58,6 +58,37 @@ STORE_FILE = os.path.join(OUT_DIR, "pc-stores.json")
 UPLOAD_ROOT = os.path.join(PROJ, "网站版本")
 HOME = os.path.join(DIST, "index.html")
 
+# 采集白名单以 _deploy.py 为准（那边是闸门的唯一口径）。这里只 import 常量，
+# 用于把「采集数据」和「站点页面」分开；拿不到时退回同值副本，宁可多拦一轮。
+DEAL_OK_FILES = {
+    "c/deals/index.html",
+    "week/index.html",
+    "week/pc/index.html",
+    "rss.xml",
+}
+DEAL_OK_PREFIX = ("assets/deal-covers/",)
+
+# 内容页（文章正文 / 列表 / 分类 / 标签）由改文章、跨天自动生成的提醒引起，
+# 不是采集数据，也不该参与采集闸门；列在清单里告知，但不自动传。
+RE_CONTENT_PAGE = re.compile(r"^blog/.*\.html$")
+
+
+def deal_whitelist():
+    try:
+        sys.path.insert(0, HERE)
+        import _deploy
+        return set(_deploy.DEAL_OK_FILES), tuple(_deploy.DEAL_OK_PREFIX)
+    except Exception:
+        return set(DEAL_OK_FILES), DEAL_OK_PREFIX
+
+
+def is_deal_file(rel, ok_files, ok_prefix):
+    if rel in ok_files:
+        return True
+    return any(rel.startswith(p) and rel.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))
+               for p in ok_prefix)
+
+
 # 页面用像素字体渲染的主要是中日韩文字与全角标点；拉丁字母 / 数字 /
 # 常见符号即便字库没收录也会回退系统字体，不至于变豆腐块。只盯这几段，
 # 免得每轮新游戏名里一个 é 就重跑字库、白把 ?v= 又改一遍。
@@ -214,7 +245,7 @@ def restore_data(tag):
     return src
 
 
-def write_manifest(folder, changed, removed, size, digest, ver, notes):
+def write_manifest(folder, changed, removed, other, size, digest, ver, notes):
     os.makedirs(folder, exist_ok=True)
     for rel in changed:
         src = os.path.join(DIST, rel.replace("/", os.sep))
@@ -231,6 +262,13 @@ def write_manifest(folder, changed, removed, size, digest, ver, notes):
     lines += ["  + " + p for p in changed] or ["  （无）"]
     lines += ["", "【服务器上要删掉的旧文件】%d 个" % len(removed)]
     lines += ["  - " + p for p in removed] or ["  （无）"]
+    if other:
+        lines += [
+            "",
+            "【本轮另有页面变化（不自动传）】%d 个" % len(other),
+        ]
+        lines += ["  · " + p for p in other]
+        lines += ["  这些是文章页 / 列表页，属内容轮；自动部署只动采集数据，内容请按整包手动发布。"]
     lines += [
         "",
         "【怎么传】把上面「+」的文件按原路径覆盖到站点根目录；「-」的文件在服务器上删掉。",
@@ -338,16 +376,35 @@ def main():
     if rc != 0:
         return fail(tag, pre, "build.cjs 失败")
 
-    rc, chk = run(["node", os.path.join("_verify", "check.cjs")], "验收")
+    # 2026-12-02：站点涨到 2802 文件后，check.cjs 默认堆会在验收中途 OOM
+    # （v8::Isolate::ReportExternalAllocationLimitReached，退出码 134）。
+    # 手动跑一直带 8G 堆；自动链 11-30 起每晚都栽在这里、回滚掉新价格，这里补齐。
+    rc, chk = run(["node", os.path.join("_verify", "check.cjs")], "验收",
+                  {"NODE_OPTIONS": "--max-old-space-size=8192"})
     if rc != 0 or "有断言没过" in chk:
         return fail(tag, pre, "check.cjs 没全绿")
 
     post = fingerprints()
     changed = sorted(k for k in post if k not in pre or pre[k][1] != post[k][1])
     removed = sorted(k for k in pre if k not in post)
+    ok_files, ok_prefix = deal_whitelist()
+    upload_changed, page_changed = [], []
+    for p in changed:
+        if is_deal_file(p, ok_files, ok_prefix) or not RE_CONTENT_PAGE.match(p):
+            upload_changed.append(p)
+        else:
+            page_changed.append(p)
+    upload_removed, page_removed = [], []
+    for p in removed:
+        if is_deal_file(p, ok_files, ok_prefix) or not RE_CONTENT_PAGE.match(p):
+            upload_removed.append(p)
+        else:
+            page_removed.append(p)
+    other = page_changed + page_removed
     size, digest, ver = home_info()
     say("")
-    say("  dist 变化：新增/改动 %d 个，删除 %d 个" % (len(changed), len(removed)))
+    say("  dist 变化：待上传 %d 个 / 页面变化 %d 个 / 删除 %d 个"
+        % (len(upload_changed), len(other), len(upload_removed) + len(page_removed)))
 
     if not changed and not removed:
         msg = "OK 但无变化：数据没变，dist 逐字节一致，不用上传"
@@ -355,17 +412,26 @@ def main():
         logline(msg + "（首页 %s B / %s / ?v=%s）" % (size, digest, ver))
         return 0
 
+    if other:
+        notes.append("另有 %d 个页面变化（文章/列表页，属内容轮）：%s%s，不自动传"
+                     % (len(other), other[0], " 等" if len(other) > 1 else ""))
+
     folder = os.path.join(UPLOAD_ROOT, "待上传-" + tag)
-    write_manifest(folder, changed, removed, size, digest, ver, notes)
+    write_manifest(folder, upload_changed, upload_removed, other, size, digest, ver, notes)
     say("  待上传目录 -> %s" % folder)
-    for p in changed[:12]:
+    for p in upload_changed[:12]:
         say("    + " + p)
-    if len(changed) > 12:
-        say("    … 还有 %d 个，见清单" % (len(changed) - 12))
-    for p in removed[:8]:
+    if len(upload_changed) > 12:
+        say("    … 还有 %d 个，见清单" % (len(upload_changed) - 12))
+    for p in upload_removed[:8]:
         say("    - 服务器需删除 " + p)
-    msg = ("OK：待上传 %d 个 / 删除 %d 个 / 首页 %s B / %s… / ?v=%s"
-           % (len(changed), len(removed), size, digest, ver))
+    for p in other[:8]:
+        say("    · 页面变化（不自动传）" + p)
+    if len(other) > 8:
+        say("    … 另有 %d 个页面变化，见清单" % (len(other) - 8))
+    msg = ("OK：待上传 %d 个 / 页面变化 %d 个 / 删除 %d 个 / 首页 %s B / %s… / ?v=%s"
+           % (len(upload_changed), len(other), len(upload_removed) + len(page_removed),
+              size, digest, ver))
     say("  " + msg)
     logline(msg)
     logline("待上传目录 " + folder)

@@ -10,9 +10,30 @@
       "order": 1,
       "homeCard": true,
       "subs": [
-        "在线玩老游戏",
-        "宝可梦在线玩",
-        "网页小游戏"
+        {
+          "name": "在线玩老游戏",
+          "intro": "打开网页就能玩，不用安装模拟器。"
+        },
+        {
+          "name": "宝可梦在线玩",
+          "intro": "宝可梦同人游戏与在线专题站。",
+          "link": {
+            "href": "pokemon",
+            "label": "宝可梦专区",
+            "icon": "gb",
+            "desc": "同人游戏与图鉴入口，只收官方链接。"
+          }
+        },
+        {
+          "name": "网页小游戏",
+          "intro": "休闲小游戏合集，适合随手开一局。"
+        }
+      ],
+      "homeTools": [
+        {
+          "label": "宝可梦专区 · 同人游戏",
+          "href": "pokemon/index.html"
+        }
       ],
       "intro": "不用装模拟器，浏览器打开就能玩。云游戏在「单机游戏」里。",
       "tools": [],
@@ -27,9 +48,9 @@
       "leadNote": "想马上玩，先开这四个",
       "homeLead": [
         "panzijie-football",
-        "classicgamezone",
-        "ggemu",
-        "8090game"
+        "nes-heheda",
+        "dos-lol",
+        "classicgamezone"
       ],
       "homeLast": [
         "yikm"
@@ -44,35 +65,69 @@
       "order": 2,
       "homeCard": true,
       "subs": [
-        "资讯社区",
-        "模拟器与游戏合集",
+        {
+          "name": "资讯社区",
+          "intro": "看新闻、聊机型，先了解玩家都在关注什么。"
+        },
+        {
+          "name": "模拟器与游戏合集",
+          "intro": "模拟器介绍、游戏 ROM 与复古资源入口。"
+        },
         {
           "name": "工具",
+          "home": false,
           "link": {
             "href": "emulators",
-            "label": "掌机模拟器总表"
+            "label": "掌机模拟器总表",
+            "icon": "chip",
+            "desc": "按机种查常见模拟器与官方链接。"
           },
-          "preview": 10,
-          "previewLabel": "展开更多工具"
+          "preview": 11,
+          "previewLabel": "展开更多工具",
+          "intro": "固件、串流和刷机工具，按用途选用。"
         },
-        "厂商"
+        {
+          "name": "厂商",
+          "home": false,
+          "intro": "掌机与开源掌机厂商的官方入口。"
+        }
       ],
-      "intro": "「模拟器与游戏合集」是资料和资源，「工具」是模拟器、串流和刷机，厂商官网单独一组。",
+      "intro": "先看玩家资讯和实用资料，模拟器、固件串流与厂商官网保留在分类页，不占首页推荐。",
       "tools": [
         "handheld"
       ],
+      "homeTools": [
+        {
+          "label": "掌机数据库",
+          "href": "tools/handheld/"
+        },
+        {
+          "label": "掌机模拟器总表",
+          "href": "emulators/"
+        },
+        {
+          "label": "掌机与复刻情报",
+          "href": "blog/c/retro-news/"
+        }
+      ],
       "postCats": [
+        "retro-news",
         "news",
         "guide"
       ],
       "lead": [
         "tgbus",
-        "retroarch",
-        "mgba",
-        "muos"
+        "tieba-handheld",
+        "handhelds-wiki",
+        "whycan"
       ],
-      "leadNote": "掌机入门先看这几个",
-      "homeLead": [],
+      "leadNote": "先看资讯、机型资料与玩家经验",
+      "homeLead": [
+        "tgbus",
+        "tieba-handheld",
+        "zhangjiquan",
+        "disland"
+      ],
       "homeLast": []
     },
     {
@@ -84,12 +139,30 @@
       "order": 3,
       "homeCard": true,
       "subs": [
-        "单机大站",
-        "游戏攻略站",
-        "折扣情报站",
-        "游戏辅助",
-        "云端游戏",
-        "第三方资源"
+        {
+          "name": "单机大站",
+          "intro": "游戏新闻、评测和攻略的综合入口。"
+        },
+        {
+          "name": "游戏攻略站",
+          "intro": "查攻略、找讨论，集中看社区与资料站。"
+        },
+        {
+          "name": "折扣情报站",
+          "intro": "查史低、比价格，买前先看真实折扣。"
+        },
+        {
+          "name": "游戏辅助",
+          "intro": "查数据、找工具，辅助游戏与硬件检查。"
+        },
+        {
+          "name": "云端游戏",
+          "intro": "不装游戏本体的云游戏平台入口。"
+        },
+        {
+          "name": "第三方资源",
+          "intro": "备份与资源站，仅作导航，与本站无关。"
+        }
       ],
       "intro": "资讯、攻略、史低、修改器都在这里；末尾第三方资源是备份站，与本站无关。",
       "tools": [],
@@ -107,9 +180,7 @@
         "ali213",
         "site"
       ],
-      "homeLast": [
-        "gamer520"
-      ]
+      "homeLast": []
     },
     {
       "id": "hardware",
@@ -120,10 +191,22 @@
       "order": 4,
       "homeCard": true,
       "subs": [
-        "选机装机",
-        "系统与驱动",
-        "性能与画面",
-        "游戏工具"
+        {
+          "name": "选机装机",
+          "intro": "查硬件行情与攒机方案，先定配置再下单。"
+        },
+        {
+          "name": "系统与驱动",
+          "intro": "系统安装与驱动支持，只用官方镜像。"
+        },
+        {
+          "name": "性能与画面",
+          "intro": "查跑分、看帧数，判断实际性能与画质。"
+        },
+        {
+          "name": "游戏工具",
+          "intro": "游戏库、手柄映射、画面增强与录屏串流工具。"
+        }
       ],
       "intro": "按装机流程排：选机 → 系统驱动 → 跑分测画面 → 游戏工具。系统只用微软官方镜像。",
       "tools": [
@@ -140,11 +223,17 @@
         "zhuangit"
       ],
       "leadNote": "装机先开这四页",
+      "homeTools": [
+        {
+          "label": "装机向导",
+          "href": "tools/build/"
+        }
+      ],
       "homeLead": [
+        "tbtool",
         "cpu-tier",
         "gpu-tier",
-        "jd-diy",
-        "zol-diy"
+        "jd-diy"
       ],
       "homeLast": []
     }

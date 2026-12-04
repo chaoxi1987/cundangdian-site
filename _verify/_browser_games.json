@@ -1,0 +1,50 @@
+[
+ {
+  "id": "4399",
+  "name": "4399",
+  "url": "https://www.4399.com/",
+  "desc": "国内老牌小游戏站，品类最全",
+  "sub": "网页小游戏",
+  "lang": "zh"
+ },
+ {
+  "id": "poki",
+  "name": "Poki",
+  "url": "https://poki.com/",
+  "desc": "国外休闲小游戏站，有中文界面",
+  "sub": "网页小游戏",
+  "lang": "zh"
+ },
+ {
+  "id": "2144",
+  "name": "2144小游戏",
+  "url": "https://www.2144.cn/",
+  "desc": "中文网页小游戏合集，打开就能玩",
+  "sub": "网页小游戏",
+  "lang": "zh"
+ },
+ {
+  "id": "ali213-web",
+  "name": "游侠小游戏",
+  "url": "https://u.ali213.net/",
+  "desc": "游侠网的小游戏分站，免安装",
+  "sub": "网页小游戏",
+  "lang": "zh"
+ },
+ {
+  "id": "mcjs",
+  "name": "MC.js",
+  "url": "https://classic.minecraft.net/",
+  "desc": "浏览器里玩 Minecraft 经典版",
+  "sub": "网页小游戏",
+  "lang": "en"
+ },
+ {
+  "id": "y8",
+  "name": "Y8",
+  "url": "https://zh.y8.com/",
+  "desc": "老牌小游戏站，分类多、加载快",
+  "sub": "网页小游戏",
+  "lang": "en"
+ }
+]

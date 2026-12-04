@@ -1,4 +1,4 @@
-const fs=require('fs'), path=require('path');
+const fs=require('fs'), path=require('path'), vm=require('vm');
 const SRC=require('path').resolve(__dirname,'..');
 
 /* 2026-11-09：验收汇总器（本轮实锤修「假绿」）
@@ -43,9 +43,12 @@ function withCats(json) {
 let r=mod.build(src);
 const normalReport=r.report;
 console.log('正常:', r.report.errors.length===0?'通过':'失败', '站点',r.report.stats.sites);
-console.log('正常构建警告分级:', normalReport.warnings.length===0 &&
+/* 2026-12-02：过期清理按分区分别报（free/steam/third 都可能），以前只白名单了 steam，
+   非 steam 限免一过期就误判成构建警告。这里按同一条已知提醒放宽到三个分区。 */
+const knownExpired=normalReport.warnings.filter(w=>/^史低有过期条目已自动剔除：(?:free|steam|third) 剔掉 \d+ 条过期/.test(w));
+console.log('正常构建警告分级:', normalReport.warnings.length===knownExpired.length &&
   Array.isArray(normalReport.infos) && normalReport.infos.some(n=>/第三方资源站/.test(n))
-  ? '通过（0 条警告，第三方资源归入预期信息）'
+  ? '通过（仅保留 1 条已知过期史低提醒，第三方资源归入预期信息）'
   : '失败：正常构建仍有 ' + normalReport.warnings.length + ' 条警告，或预期信息未分流');
 
 // 1b) 故意制造异常，确认警告没有被一刀切掉
@@ -306,6 +309,66 @@ console.log('图鉴其他招式分组:', /data-dex-move-group data-move-method="
   ? '通过（训练等未单列方式归入其他招式，不再混称招式学习器）'
   : '失败：其他学习方式仍混入招式学习器或样本缺失');
 
+/* 2026-12-03：属性克制扩展——详情页本系进攻面 + 图鉴首页 18×18 全表。
+   先钉住防守面旧数据不被顺手改坏，再验新增部分。 */
+function dexChartRow(h,cls){
+  return (h.match(new RegExp('<div class="dex-chart__row"><span class="dex-chart__k dex-chart__k--'+cls+'">[\\s\\S]*?<\\/div>'))||[''])[0];
+}
+const pikaHtml=out['dex/025/index.html']||'';
+const pikaWeak=dexChartRow(pikaHtml,'weak'), pikaResist=dexChartRow(pikaHtml,'resist'), pikaImmune=dexChartRow(pikaHtml,'immune');
+console.log('图鉴皮卡丘防守面不变:', /data-t="ground"[\s\S]*?×2/.test(pikaWeak) &&
+  /data-t="electric"[\s\S]*?×½/.test(pikaResist) && /data-t="flying"[\s\S]*?×½/.test(pikaResist) &&
+  /data-t="steel"[\s\S]*?×½/.test(pikaResist) && /class="dex-chart__v ui">—</.test(pikaImmune)
+  ? '通过（地面 ×2；电／飞行／钢 ×½；免疫为空，与旧数据一致）'
+  : '失败：皮卡丘防守面与既有数据不一致');
+
+function dexAtkBlock(h){
+  const s=h.indexOf('<div class="dex-atk">');
+  const e=s>=0?h.indexOf('</section>',s):-1;
+  return s>=0&&e>s?h.slice(s,e):'';
+}
+const pikaAtk=dexAtkBlock(pikaHtml);
+const zardAtk=dexAtkBlock(out['dex/006/index.html']||'');
+const atkRows=h=>(h.match(/class="dex-atk__row"/g)||[]).length;
+console.log('图鉴本系进攻面:',
+  atkRows(pikaAtk)===1 && /dex-atk__m--double">×2<\/b>[\s\S]*?data-t="water"/.test(pikaAtk) &&
+  /dex-atk__m--half">×½<\/b>[\s\S]*?data-t="grass"/.test(pikaAtk) &&
+  /dex-atk__m--zero">×0<\/b>[\s\S]*?data-t="ground"/.test(pikaAtk) &&
+  atkRows(zardAtk)===2 && !/×4/.test(zardAtk) &&
+  /<span class="dex-type" data-t="fire">火<\/span>/.test(zardAtk) && /data-t="flying">飞行<\/span>/.test(zardAtk)
+  ? '通过（皮卡丘单行列 ×2／×½／×0；喷火龙双属性拆两行，未叠成 ×4）'
+  : '失败：本系进攻面缺失、分组错误或双属性被错误合并');
+
+const articunoWeak=dexChartRow(out['dex/144/index.html']||'','weak');
+const gengarImmune=dexChartRow(out['dex/092/index.html']||'','immune');
+console.log('图鉴属性倍率边界:', /data-t="rock"[\s\S]*?×4/.test(articunoWeak) &&
+  /data-t="normal"[\s\S]*?×0/.test(gengarImmune)
+  ? '通过（急冻鸟被岩石 ×4；耿鬼对一般 ×0）'
+  : '失败：双属性叠加或免疫的倍率展示不正确');
+
+const dexIndexHtml=out['dex/index.html']||'';
+const matrixTable=((dexIndexHtml.match(/<table class="dex-matrix__table">([\s\S]*?)<\/table>/)||['',''])[1]);
+const matrixBody=((matrixTable.match(/<tbody>([\s\S]*?)<\/tbody>/)||['',''])[1]);
+const matrixRows=matrixBody.split('</tr>').filter(r=>/<tr>/.test(r));
+const matrixBad=matrixRows.filter(r=>(r.match(/<td/g)||[]).length!==18);
+const matrixCols=(matrixTable.match(/<th scope="col"/g)||[]).length;
+const matrixRowHeads=(matrixTable.match(/<th scope="row"/g)||[]).length;
+console.log('图鉴 18×18 属性全表:', matrixRows.length===18 && matrixBad.length===0 &&
+  matrixCols===19 && matrixRowHeads===18 &&
+  /<details class="dex-matrix">/.test(dexIndexHtml) && !/<details class="dex-matrix" open/.test(dexIndexHtml) &&
+  /<summary>18 攻击属性 × 18 防守属性/.test(dexIndexHtml) &&
+  /不含特性、道具、太晶化、特殊招式与天气/.test(dexIndexHtml) &&
+  /dex-matrix__wrap[^>]*role="region"[^>]*tabindex="0"/.test(dexIndexHtml) &&
+  /\.dex-matrix__wrap\s*\{[\s\S]*?overflow-x:\s*auto/.test(dexCss) &&
+  !/dex-matrix__table/.test(out['dex/gen2/index.html']||'')
+  ? '通过（默认收起；表体 18 行 × 18 列；横滑区可聚焦；只在 /dex/ 出现）'
+  : '失败：全表行列数不对、默认展开，或复制到了其他世代页');
+
+console.log('图鉴全表收录边界:', /<loc>https:\/\/www\.cundangdian\.com\/dex\/<\/loc>/.test(out['sitemap.xml']) &&
+  !/\/dex\/type\//.test(out['sitemap.xml']) && !/\/dex\/gen2\//.test(out['sitemap.xml'])
+  ? '通过（sitemap 仍只有 /dex/，未新增 /dex/type/ 或其他世代页）'
+  : '失败：新增了可索引图鉴 URL 或 sitemap 边界被破坏');
+
 console.log('OG 标签:', /og:image/.test(out['index.html'])?'有':'没有');
 console.log('ICP 占位:', /ICP 备案号待填写/.test(out['index.html'])?'显示占位':'没显示');
 
@@ -433,6 +496,21 @@ console.log('目录链接带 index.html:', noIdx.length?('还有 '+noIdx.length+
   console.log('首页日常休闲页签:', leisureTab===1?'通过（1 颗，只在首页）':('异常 '+leisureTab+' 颗'));
   console.log('分类页保留顶栏 tab:', catTabs===expectCard?('通过（'+catTabs+' 个）'):('只剩 '+catTabs+' 个'));
   console.log('分类页文章入口:', catBlogTab===1?'通过（相对路径正确）':'文章页签相对路径不对');
+
+  /* 2026-12-04：文章区显示名改成「读档」；地址 /blog/ 与分类 slug 不动。 */
+  const blogName=out['blog/index.html']||'';
+  const namePost=Object.keys(out).find(p=>/^blog\/[^/]+\/index\.html$/.test(p) && !/http-equiv="refresh"/.test(out[p]||''));
+  const nameCat=out['blog/c/deals/index.html']||'';
+  const nameMiss=[];
+  if(!/<h1 class="blog-hero__title" id="blog-title">读档<\/h1>/.test(blogName))nameMiss.push('列表 H1');
+  if(!/<title>读档 - 装机、掌机与老游戏长文/.test(blogName))nameMiss.push('列表标题');
+  if(!/<a class="topbar__link topbar__link--blog[^"]*" href="[^"]*blog\/(?:index\.html)?">读档<\/a>/.test(home||''))nameMiss.push('顶栏');
+  if(!/<a class="tab tab--blog"[^>]*aria-label="读档区"/.test(home||''))nameMiss.push('页签');
+  if(!/<span>读档<\/span>/.test(home||''))nameMiss.push('手机底栏');
+  if(!/<a href="[^"]*blog\/(?:index\.html)?">读档<\/a>/.test(out[namePost]||''))nameMiss.push('文章面包屑');
+  if(!/<a href="[^"]*blog\/(?:index\.html)?">读档<\/a>/.test(nameCat))nameMiss.push('分类面包屑');
+  if(!/"name":"读档"/.test(out[namePost]||''))nameMiss.push('文章 JSON-LD');
+  console.log('文章区显示名「读档」:', nameMiss.length?('失败：'+nameMiss.join(' / ')):'通过（列表 / 顶栏 / 底栏 / 面包屑 / JSON-LD）');
 
   /* 2026-11-28：旧断言只检查「首页有 1 颗」，没有检查其他页面不能出现，
      所以工具页、文章页、图鉴页等 1048 个无效 #g-leisure 长期漏检。
@@ -723,19 +801,22 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
     :('组 '+groupIds.join(',')+' / 按钮条 '+barGroups.join(',')));
   console.log('二级按钮是页内筛选 button:', (home.match(/class="chip chip--yellow[^"]*" type="button" data-sub-filter="[^"]+"/g)||[]).length>0
     ?'通过':'失败：二级按钮不是 data-sub-filter');
-  const retroBar=(home.match(/data-cat="retro"[\s\S]*?<\/nav>/)||[''])[0];
-  console.log('固件附录已转正为筛选:', /data-sub-filter="工具"/.test(retroBar)&&!/附录|noFilter/.test(retroBar)
-    ?'通过':'失败：掌机复古仍缺「工具」筛选');
+  /* 2026-12-01：首页实用入口行已撤掉；这里仍然精确取 chip 条那条 nav，避免以后
+     组内再加什么 nav 时又误取到。 */
+  const retroBar=(home.match(/data-cat="retro"[\s\S]*?<nav class="filter-row cat-subs cat-subs--group"[\s\S]*?<\/nav>/)||[''])[0];
+  console.log('专业工具退出首页但分类保留:', /data-sub-filter="工具"/.test(out['c/retro/index.html'])&&
+    !/data-sub-filter="工具"/.test(retroBar)
+    ?'通过（首页不占推荐位，分类页仍可筛选）':'失败：专业工具首页或分类页状态不对');
   const retroOrder=(retroBar.match(/data-sub-filter="([^"]+)"/g)||[]).map(m=>(m.match(/data-sub-filter="([^"]+)"/)||[])[1]);
-  console.log('掌机复古二级顺序:', retroOrder.join('、')==='资讯社区、模拟器与游戏合集、工具、厂商'
+  console.log('掌机复古首页二级顺序:', retroOrder.join('、')==='资讯社区、模拟器与游戏合集'
     ?'通过':'失败：'+retroOrder.join('、'));
   const playHome=(home.match(/<section class="site-group"[\s\S]*?data-cat="playonline"[\s\S]*?<\/section>/)||[''])[0];
   const playHomeSub=(playHome.match(/<a class="site-card[^"]*"[^>]*data-sub="在线玩老游戏"[^>]*>/)||[''])[0];
   const playCat=out['c/playonline/index.html']||'';
   const playCatSub=(playCat.match(/<section class="sub-group" data-sub-group="在线玩老游戏"[\s\S]*?<a class="site-card[^"]*"[^>]*>/)||[''])[0];
-  console.log('足球小将居在线玩老游戏首位:',
-    /data-sid="panzijie-football"/.test(playHomeSub)&&/data-sid="panzijie-football"/.test(playCatSub)
-      ?'通过（首页预览与分类页）':'失败：首页或分类页未把 panzijie-football 放在该二级首位');
+  console.log('足球小将撤出首页但留在分类首位:',
+    !/data-sid="panzijie-football"/.test(home)&&/data-sid="panzijie-football"/.test(playCatSub)
+      ?'通过（首页不展示 / 分类页仍居该二级首位）':'失败：首页仍展示或分类页丢了该条目');
   console.log('每个分组都有一块网格:', scopes.length>=groupIds.length&&groupIds.every(id=>scopes.indexOf(id)>=0)
     ?('通过（'+scopes.length+' 块，含休闲区）'):(groupIds.length+' 组 / '+scopes.length+' 块'));
   console.log('分组标题是进分类页的链接:', /<a class="group-head" id="g-[a-z0-9-]+" href="[^"]*c\/[a-z0-9-]+\//.test(home)?'通过':'还是折叠标题');
@@ -780,7 +861,7 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
     const seg=homeSections.find(x=>x.indexOf('data-cat="'+c.id+'"')>=0); if(!seg)return;
     (c.subs||[]).forEach(sb=>{
       const name=typeof sb==='string'?sb:(sb&&sb.name);
-      if(!name||(sb&&sb.noFilter))return;
+      if(!name||(sb&&sb.noFilter)||(sb&&sb.home===false))return;
       const total=sd.sites.filter(s=>s.cat===c.id&&(s.sub||'')===name).length;
       if(!total)return;
       const want=Math.min(4,total);
@@ -789,8 +870,8 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
       if(got!==want)subShort.push(c.name+'/'+name+' 只有 '+got+'（应 '+want+'）');
     });
   });
-  console.log('首页每个二级恰好预览 4 条:', subShort.length
-    ?('失败：'+subShort.join('；')):'通过（不足 4 条则全部展示）');
+  console.log('首页默认展示的二级预览数量:', subShort.length
+    ?('失败：'+subShort.join('；')):'通过（home:false 不占首页；不足 4 条则全部展示）');
   const catCountBad=[];
   sd.categories.forEach(c=>{
     const h=out['c/'+c.id+'/index.html']||'', nav=(h.match(/<nav class="filter-row cat-subs[^"]*"[\s\S]*?<\/nav>/)||[''])[0];
@@ -806,7 +887,195 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
   const categoryJs=src['src/js/site.js'];
   console.log('分类搜索与二级筛选叠加:', /function renderCategoryScope/.test(categoryJs)&&/subOk && searchOk/.test(categoryJs)&&/renderCategoryScope\(groupId\)/.test(categoryJs)?'通过':'筛选逻辑不完整');
   const mobileCss=src['src/css/site.css'];
-  console.log('手机卡恢复紧凑徽标:', /data-short="第三方"/.test(home)&&/\.site-grid \.site-card__badge::after\s*\{\s*content:\s*attr\(data-short\)/.test(mobileCss)?'通过':'手机仍隐藏或没有短文案');
+  console.log('手机卡恢复紧凑徽标:', /data-short="第三方"/.test(home)&&/data-short="新"/.test(home)&&/\.site-grid \.site-card__badge::after\s*\{\s*content:\s*attr\(data-short\)/.test(mobileCss)?'通过':'手机仍隐藏或没有短文案');
+
+  /* 2026-11-30：导航信息层。新收只认真实 added；本周为空时整区不渲染。 */
+  const navCfg=JSON.parse(src['data/config.json']);
+  const quickHome=(home.match(/<section class="quickbar"[\s\S]*?<\/section>/)||[''])[0];
+  const quickUrls=[...quickHome.matchAll(/<a class="qlink[^"]*" href="([^"]+)"/g)].map(m=>m[1].replace(/\/+$/,''));
+  const leisureUrls=Object.values(navCfg.leisure||{}).flat().map(x=>String(x.url||'').replace(/\/+$/,''));
+  console.log('快捷入口说明与去重:', quickUrls.length===navCfg.quickLinks.length&&new Set(quickUrls).size===quickUrls.length&&
+    quickUrls.every(u=>leisureUrls.indexOf(u)<0)&&(quickHome.match(/class="qlink__desc"/g)||[]).length===quickUrls.length
+    ?'通过':'失败：快捷入口缺说明或与休闲区重复');
+  console.log('首页 READY 残留已移除:', !/boot-ready|>READY</.test(home)?'通过':'失败：仍有 READY');
+  const thirdCard=(home.match(/<a class="site-card[^"]*is-owner-pick[\s\S]*?<\/a>/)||[''])[0];
+  console.log('第三方卡面中性且组级免责保留:', /第三方资源站/.test(thirdCard)&&!/与本站无关/.test(thirdCard)&&
+    /第三方站点，与本站无关/.test(out['c/games/index.html'])?'通过':'失败：卡面长句或组级说明不对');
+  const navCatFiles=cats.map(c=>'c/'+c.id+'/index.html').filter(f=>out[f]);
+  const introMissing=navCatFiles.filter(f=>{
+    const c=cats.find(x=>f==='c/'+x.id+'/index.html');
+    return (c.subs||[]).some(sb=>typeof sb==='object'&&sb.intro&&!out[f].includes(sb.intro));
+  });
+  console.log('分类二级导语已输出:', introMissing.length?('缺：'+introMissing.join(',')):'通过');
+  console.log('二级导语随筛选隐藏:', /\$\$\('\.sub-head', scope\)/.test(src['src/js/site.js'])&&/h\.hidden = !!sub \|\| !!q/.test(src['src/js/site.js'])
+    ?'通过':'失败：导语可能在筛选后残留');
+  const pinBad=sd.categories.filter(c=>sd.sites.filter(s=>s.cat===c.id&&s.pin).length>2);
+  console.log('每类推荐最多两个:', pinBad.length?('超限：'+pinBad.map(c=>c.id).join(',')):'通过');
+  const adminLimit=/pickCount\(s\.cat\) >= 2/.test(src['src/js/admin/sites.js'])&&/data-sub-intro-i/.test(src['src/js/admin/cats.js'])&&/else c\.subs\[i\]\.name = v/.test(src['src/js/admin/cats.js']);
+  console.log('后台推荐限额与对象分组兼容:', adminLimit?'通过':'失败：后台约束或对象兼容缺失');
+  function navBuild(mutate){
+    const p={...src}; const d=withCats(p['data/sites.json']); mutate(d);
+    p['data/sites.json']=JSON.stringify(d); const rr=mod.build(p); const hh={}; rr.outputs.forEach(o=>{hh[o.path]=o.text||'';});
+    return {report:rr.report,home:hh['index.html']||''};
+  }
+  const pad=n=>String(n).padStart(2,'0');
+  const nowD=new Date(), todayStr=nowD.getFullYear()+'-'+pad(nowD.getMonth()+1)+'-'+pad(nowD.getDate());
+  const oldD=new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-20);
+  const oldStr=oldD.getFullYear()+'-'+pad(oldD.getMonth()+1)+'-'+pad(oldD.getDate());
+  const noNew=navBuild(d=>d.sites.forEach(s=>{delete s.added;}));
+  console.log('无真实日期不渲染本周新收:', !/class="new-sites"/.test(noNew.home)?'通过':'失败：空数据仍凑区块');
+  const dated=navBuild(d=>{d.sites.forEach(s=>{s.added=oldStr;});d.sites[0].added=todayStr;d.sites[0].pin=true;});
+  const datedId=JSON.parse(JSON.stringify(withCats(src['data/sites.json']))).sites[0].id;
+  const newSection=(dated.home.match(/<section class="new-sites"[\s\S]*?<\/section>/)||[''])[0];
+  console.log('本周新收只认本周 added:', (newSection.match(/class="new-sites__item"/g)||[]).length===1&&newSection.includes('data-sid="'+datedId+'"')
+    ?'通过':'失败：本周数量或日期范围不对');
+  console.log('本周新收是紧凑工具条:', !!newSection&&!/class="site-card(?: |")/.test(newSection)&&/class="new-sites__row"/.test(newSection)
+    ?'通过':'失败：本周新收又铺成大卡');
+  console.log('紧凑新收不被分组折叠逻辑隐藏:', /var groups = \$\$\('\.site-group'\)/.test(src['src/js/site.js'])
+    ?'通过':'失败：新收工具条仍被当作站点分组');
+  const datedCards=[...dated.home.matchAll(/<a class="site-card[^"]*"[\s\S]*?<\/a>/g)].map(m=>m[0]);
+  console.log('卡片主标记最多两个:', datedCards.every(card=>(card.match(/px-badge--(?:third|hot|promo|pick|new) site-card__badge/g)||[]).length<=2)
+    ?'通过':'失败：主标记超过两个');
+  const edgeBase=JSON.parse(JSON.stringify(withCats(src['data/sites.json']))).sites;
+  const edgeHomeIds=[...home.matchAll(/data-sid="([^"]+)"/g)].map(m=>m[1]).filter((id,i,a)=>a.indexOf(id)===i).slice(0,4);
+  const edgeSites=edgeHomeIds.map(id=>edgeBase.find(s=>s.id===id)).filter(Boolean);
+  /* 2026-12-02 修正：期望值按卡片真实新增日期算，不再用「今天减下标」推日期。
+     工具的入选条件是 added 落在本周一至今天、按日期倒序；下标推法在周二以后
+     会把真正一周前的卡片算进来（那时必然失败），顺序也和渲染顺序相反。 */
+  const edgeDates=[];
+  const edge=navBuild(d=>{
+    const fmt=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
+    const ago=n=>{const x=new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-n);return fmt(x);};
+    const weekStart=ago((nowD.getDay()+6)%7);
+    d.sites.forEach(s=>{s.added=ago(30);});
+    edgeSites.forEach((s,i)=>{
+      const target=d.sites.find(x=>x.id===s.id);
+      const added=[weekStart,ago(1),ago(13),ago(-1)][i];
+      target.added=added;
+      edgeDates.push({id:s.id,added});
+    });
+  });
+  const edgeSection=(edge.home.match(/<section class="new-sites"[\s\S]*?<\/section>/)||[''])[0];
+  const edgeIds=[...edgeSection.matchAll(/data-sid="([^"]+)"/g)].map(m=>m[1]);
+  const edgeNewIds=[...edgeSection.matchAll(/<a class="new-sites__item"[\s\S]*?<\/a>/g)]
+    .filter(m=>/class="new-sites__new"/.test(m[0])).map(m=>(m[0].match(/data-sid="([^"]+)"/)||[])[1]);
+  /* 周一至周日跨周执行都成立：本周一至今天的卡片按真实日期倒序入选，未来与上周日期不出现。 */
+  const fmtEdge=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
+  const edgeTodayStr=fmtEdge(nowD);
+  const edgeWeekStartStr=fmtEdge(new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-((nowD.getDay()+6)%7)));
+  const edgeExpected=edgeDates.filter(x=>x.added>=edgeWeekStartStr&&x.added<=edgeTodayStr)
+    .sort((a,b)=>a.added===b.added?0:(a.added<b.added?1:-1)).map(x=>x.id);
+  console.log('本周新收日期边界:', edgeIds.join(',')===edgeExpected.join(',')&&
+    edgeExpected.length>0&&edgeExpected.every(id=>edgeNewIds.includes(id))&&
+    !(edgeSites[3]&&edgeIds.includes(edgeSites[3].id))
+    ?'通过（本周一至今天；未来与上周日期不显示）':'失败：实际 '+edgeIds.join(',')+' / 新标 '+edgeNewIds.join(',')+'，应为 '+edgeExpected.join(','));
+  console.log('新徽标近 14 天规则:', /now - added < 14/.test(src['tools/build.js'])&&/added <= now/.test(src['tools/build.js'])
+    ?'通过':'失败：新徽标日期条件不完整');
+  const adminNav=/data-ql="desc"/.test(src['src/js/admin/settings.js'])&&/subNames\(target && target\.subs\)/.test(src['src/js/admin/sites.js'])&&
+    /var to = subName\(neighbor\)/.test(src['src/js/admin/cats.js']);
+  console.log('后台说明字段与对象分组保存链路:',adminNav?'通过':'失败：快捷说明或分组兼容链路缺失');
+  const badDate=navBuild(d=>{d.sites[0].added='2026-02-30';});
+  const tooMany=navBuild(d=>{const c=d.categories[0];d.sites.filter(s=>s.cat===c.id).slice(0,3).forEach(s=>{s.pin=true;});});
+  console.log('真实日期与推荐限额验收:', badDate.report.errors.some(e=>/added 不是真实日期/.test(e))&&tooMany.report.errors.some(e=>/最多 2 个/.test(e))
+    ?'通过':'失败：非法日期或超限推荐没拦住');
+  const retroHome=(home.match(/<section class="site-group" data-cat="retro"[\s\S]*?<\/section>/)||[''])[0];
+  const retroIds=[...retroHome.matchAll(/data-sid="([^"]+)"/g)].map(m=>m[1]);
+  const proRetro=['retroarch','mgba','muos','ppsspp','emudeck','nintendo-hk','anbernic','retroid'];
+  console.log('掌机首页只留实用推荐:', retroIds[0]==='tgbus'&&proRetro.every(id=>retroIds.indexOf(id)<0)
+    ?'通过（电玩巴士第一；模拟器、固件串流与厂商退出首页）':'失败：掌机首页仍含专业工具或厂商');
+  const hardwareHome=(home.match(/<section class="site-group" data-cat="hardware"[\s\S]*?<\/section>/)||[''])[0];
+  const hardwareIds=[...hardwareHome.matchAll(/data-sid="([^"]+)"/g)].map(m=>m[1]);
+  console.log('图吧工具箱硬件首页第一:', hardwareIds[0]==='tbtool'?'通过':'失败：图吧工具箱没有置顶');
+  const thirdHome=(home.match(/<section class="site-group" data-cat="games"[\s\S]*?<\/section>/)||[''])[0];
+  console.log('第三方资源正常露出:', ['youxi360','danyoucangshu','gamer520','jidiyouxi'].every(id=>thirdHome.includes('data-sid="'+id+'"'))
+    ?'通过':'失败：第三方资源被藏起或删掉');
+  /* 2026-12-01（站长）：首页每组垫在筛选按钮上的实用入口行整行撤掉，入口分散到顶栏、
+     侧栏站内工具、分类页子组头和新手页。这里不再查「入口齐全」，改为查「不再渲染」
+     以及四个原入口仍能从别处到达，防止撤行时把可发现性一起删掉。 */
+  const quickRows=(home.match(/class="cat-quicklinks"/g)||[]).length;
+  console.log('首页不再堆实用入口行:', quickRows===0?'通过':'失败：首页还有 '+quickRows+' 处实用入口行');
+  const reachOk=/href="tools\/handheld\//.test(home)&&/href="tools\/build\//.test(home)&&
+    /emulators\/index\.html/.test(out['start/index.html']||'')&&
+    /emulators\/index\.html/.test(out['c/retro/index.html']||'')&&
+    /retro-news/.test(out['blog/index.html']||'');
+  console.log('撤掉入口行后四个目标仍可达:', reachOk?'通过':'失败：有入口撤掉后变成孤岛');
+  const retroNews=out['blog/c/retro-news/index.html']||'';
+  const sitemap=out['sitemap.xml']||'';
+  /* 2026-12-04：栏目按写作对象重切，掌机趋势与 H700 地图从硬件观察迁入；
+     满 3 篇后按「至少两篇」的既有规则自动转正式列表，不再 noindex。 */
+  const retroPost=out['blog/2026-11-30-retro-news-01/index.html']||'';
+  const retroNewsPage=out['blog/c/news/index.html']||'';
+  const retroCover='assets/posts-images/post-2026-11-30-retro-news-01.webp';
+  const retroCatOk=retroNews.includes('2026-11-30-retro-news-01')&&
+    retroNews.includes('2026-12-04-retro-news-02')&&
+    retroNews.includes('2026-11-04-handheld-trend')&&retroNews.includes('2026-11-26-h700-system-map')&&
+    !retroNews.includes('第一期正在整理')&&!/name="robots" content="noindex/.test(retroNews)&&
+    sitemap.includes('/blog/c/retro-news/')&&
+    !retroNewsPage.includes('2026-11-04-handheld-trend')&&!retroNewsPage.includes('2026-11-26-h700-system-map');
+  console.log('复刻情报分类边界与列表:', retroCatOk&&/掌机与复刻情报 01：开源掌机新机、复刻重制与模拟器盘点/.test(retroPost)&&
+    !retroPost.includes('附：来源备忘')&&retroPost.includes(retroCover)
+    ?'通过（4 篇入库、已转正式列表；硬件观察只留装机）':'失败：分类归属、收录状态或文章内容不对');
+
+  /* 正文内容合同：23 个条目 / 24 条信息、三层结构、5 行新机表、来源与站内链接齐全；
+     时间口径和两条容易误读的发售状态必须保持修订后的写法。 */
+  const retroMiss=[];
+  const sections=[['一、先看三条'],['二、新机与固件（6 条）'],['三、复刻与模拟器（9 条）'],
+    ['四、同人与边角（5 条）'],['资料来源与免责'],['去哪看更多']];
+  sections.forEach(([h])=>{if(!retroPost.includes(h))retroMiss.push('缺章节 '+h);});
+  if(!retroPost.includes('23 个条目、24 条信息'))retroMiss.push('条目数/信息数不是 23/24');
+  if(!retroPost.includes('本期判断'))retroMiss.push('缺本期判断');
+  if(!retroPost.includes('国内渠道 / 人民币价'))retroMiss.push('新机表缺国内渠道列');
+  const newRows=(retroPost.match(/<tr>/g)||[]).length;
+  if(newRows!==6)retroMiss.push('新机表不是 5 行数据（含表头应 6 行）');
+  if(!retroPost.includes('11 月 10—30 日'))retroMiss.push('时间窗口未校正');
+  if(!retroPost.includes('官方计划首批 11 月 20 日')||!retroPost.includes('未见发货完成确认'))retroMiss.push('Retroid 计划发货口径丢失');
+  if(!retroPost.includes('下一批当时预计 11 月 19 日')||!retroPost.includes('当前补货状态待复核'))retroMiss.push('ModRetro 时效口径丢失');
+  ['GammaOS Pico v1.2.0','AppEmulon v1.0.0','DSperate v4.1.0','Pokémon Helix','Xak III'].forEach(k=>{if(!retroPost.includes(k))retroMiss.push('缺条目 '+k);});
+  const sourceLinks=(retroPost.match(/<a href="https?:\/\/[^"]+" target="_blank" rel="noopener noreferrer">/g)||[]).length;
+  if(sourceLinks<20)retroMiss.push('来源外链少于 20 条');
+  ['../../c/retro/index.html','../../tools/handheld/index.html','../../emulators/index.html','../2026-11-26-h700-system-map/index.html'].forEach(href=>{
+    if(!retroPost.includes('href="'+href+'"'))retroMiss.push('缺站内链接 '+href);
+  });
+  console.log('复刻情报正文内容合同:', retroMiss.length?'失败：'+retroMiss.join(' / ')
+    :'通过（23 个条目 / 24 条信息 / 6 节 / 5 款新机 / '+sourceLinks+' 条来源外链 / 4 个站内链接）');
+
+  /* 2026-12-04 第二期合同：22 个条目 / 23 条信息（国内动态 2 条 + GPD 边界说明）、
+     三条重点、3 行新机表；价格与数量口径的「待确认」必须保留，不能被后来的改稿抹平。 */
+  const retro2=out['blog/2026-12-04-retro-news-02/index.html']||'';
+  const retro2Miss=[];
+  const retro2Sections=['一、先看三条','二、国内动态（2 条）','三、新机与固件（4 条）','四、复刻与模拟器（11 条）',
+    '五、同人与边角（2 条）','资料来源与免责','去哪看更多'];
+  retro2Sections.forEach(h=>{if(!retro2.includes(h))retro2Miss.push('缺章节 '+h);});
+  if(!retro2.includes('22 个条目、23 条信息'))retro2Miss.push('条目数/信息数不是 22/23');
+  if(!retro2.includes('本期判断'))retro2Miss.push('缺本期判断');
+  if(!retro2.includes('国内渠道 / 人民币价'))retro2Miss.push('新机表缺国内渠道列');
+  const retro2Rows=(retro2.match(/<tr>/g)||[]).length;
+  if(retro2Rows!==4)retro2Miss.push('新机表不是 3 行数据（含表头应 4 行）');
+  if(!retro2.includes('11 月 26 日—12 月 4 日'))retro2Miss.push('时间窗口未校正');
+  if(!retro2.includes('陆续发货')||!retro2.includes('待确认'))retro2Miss.push('RG DDS 发货与价格口径丢失');
+  if(!retro2.includes('不是官方定价')||!retro2.includes('没有发售日'))retro2Miss.push('Taki Udon 目标价口径丢失');
+  if(!retro2.includes('数量口径')||!retro2.includes('16 款'))retro2Miss.push('Evercade 数量口径丢失');
+  if(!retro2.includes('汇率折算')||!retro2.includes('不作国行价'))retro2Miss.push('国内动态的汇率折算边界丢失');
+  if(!retro2.includes('不算游戏掌机')||!retro2.includes('掌上电脑'))retro2Miss.push('GPD 非掌机的边界说明丢失');
+  ['RG DDS','MANGMI Air X Pro','Taki Udon','GamerCard Compute','ROCKNIX 20261202','PortMaster',
+    'Evercade','Earthion','Manic Miner','Broken Sword','The Battle of Olympus','Alien Trilogy',
+    'Panzer Dragoon Zwei','Team Innocent','Azahar 2127.1','DeadorPocket',
+    '神偷','维罗妮卡','RG 47G1','KONKR Pocket Advance'].forEach(k=>{
+    if(!retro2.includes(k))retro2Miss.push('缺条目 '+k);
+  });
+  const retro2Links=(retro2.match(/<a href="https?:\/\/[^"]+" target="_blank" rel="noopener noreferrer">/g)||[]).length;
+  if(retro2Links<20)retro2Miss.push('来源外链少于 20 条');
+  ['../../c/retro/index.html','../../tools/handheld/index.html','../../emulators/index.html','../2026-11-30-retro-news-01/index.html'].forEach(href=>{
+    if(!retro2.includes('href="'+href+'"'))retro2Miss.push('缺站内链接 '+href);
+  });
+  if(!retro2.includes('assets/posts-images/post-2026-12-04-retro-news-02.webp'))retro2Miss.push('缺题图');
+  console.log('复刻情报第二期内容合同:', retro2Miss.length?'失败：'+retro2Miss.join(' / ')
+    :'通过（22 个条目 / 23 条信息 / 7 节 / 3 款新机 / '+retro2Links+' 条来源外链 / 4 个站内链接）');
+  const idx=JSON.parse(out['search-index.json']||'{}');
+  const localized=idx.sites.find(s=>s.u==='https://classicgamezone.com/zh-cn/game-series');
+  console.log('中文显示名且原名可搜:', localized&&localized.n==='经典游戏地带 ClassicGameZone'&&
+    /<span class="site-card__name">经典游戏地带<\/span>/.test(home)&&/title="ClassicGameZone（经典游戏地带）/.test(home)
+    ?'通过':'失败：中文显示名或原名搜索丢失');
 
   /* ③ 分类页也有 chip 条和作用域（只看 12 个游戏类目，工具/文章页本来就没分组） */
   const gameCatIds=cats.map(c=>c.id);
@@ -875,8 +1144,8 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
      旧断言拿 4 条 pin 去找 pin-tile/rec-slot，产物里当然一个都没有，长期误报 4 条。 */
   const pins=sd.sites.filter(s=>s.pin);
   const pinLogic=/} else if \(site\.pin\) \{/.test(src['tools/build.js']);
-  console.log('pin 字段仍用于首页排序:', pins.length>0&&pinLogic
-    ?('通过（'+pins.length+' 条 pin，逻辑在 build.js）'):'失败：pin 数据或排序逻辑丢了');
+  console.log('pin 字段仍用于推荐标:', pins.length>0&&pinLogic
+    ?('通过（'+pins.length+' 条 pin，每类最多 2 个）'):'失败：pin 数据或推荐标逻辑丢了');
   console.log('没填推广时整行推荐位不渲染:', !/class="rec-row"/.test(home)?'通过（当前 promos 为空）':'失败：空推广还画了推荐位');
 
   /* ⑥ 推广标：只认 config.promos[].promo，勾了带「推广」+ nofollow，不勾就干净 */
@@ -929,14 +1198,16 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
   console.log('本轮下线站点已移除:', removed.every(id=>!sd.sites.some(s=>s.id===id))?'通过':'失败：下线站点仍在数据中');
   const parsec=sd.sites.find(s=>s.id==='parsec');
   console.log('Parsec 归入硬件游戏工具:', parsec&&parsec.cat==='hardware'&&parsec.sub==='游戏工具'?'通过':'失败');
+  /* 2026-12-01：模拟器统一并入「模拟器与游戏合集」，工具只留固件/串流/杂项。
+     少数派模拟器（86Box/WinUAE/RPCS3/DOSBox-X）order 仍 ≥400，排在合集尾部折叠区。 */
   const moreIds=['86box','winuae','rpcs3','dosbox-x'];
   const moreSites=moreIds.map(id=>sd.sites.find(s=>s.id===id)).filter(Boolean);
-  console.log('四个少数派模拟器保留并退到折叠区:', moreSites.length===4&&moreSites.every(s=>s.sub==='工具'&&s.home===false&&s.order>=400)
+  console.log('四个少数派模拟器并入合集尾部:', moreSites.length===4&&moreSites.every(s=>s.sub==='模拟器与游戏合集'&&s.order>=400)
     ?'通过':'失败');
   const retroOut=out['c/retro/index.html']||'';
-  const toolGroup=(retroOut.match(/<section class="sub-group" data-sub-group="工具">[\s\S]*?<\/section>/)||[''])[0];
-  const toolFold=(toolGroup.split('class="sub-more"')[1]||'');
-  console.log('掌机工具折叠区渲染:', /展开更多工具（\d+ 个）/.test(toolGroup)&&moreIds.every(id=>toolFold.includes('data-sid="'+id+'"'))
+  const colGroup=(retroOut.match(/<section class="sub-group" data-sub-group="模拟器与游戏合集">[\s\S]*?<\/details>/)||[''])[0];
+  const colFold=(colGroup.split('class="sub-more"')[1]||'');
+  console.log('合集折叠区渲染:', moreIds.every(id=>colGroup.includes('data-sid="'+id+'"'))&&/展开全部 \d+ 个/.test(colFold)
     ?'通过':'失败：折叠区或四个站点缺失');
 }
 
@@ -1081,6 +1352,8 @@ function nameNoindex(p){
   if(/^blog\/tag\//.test(p)||/^blog\/c\//.test(p)) return false;
   /* 图鉴：只留 dex/index.html，其余 8 个世代列表 + 1025 只详情都该 noindex */
   if(/^dex\//.test(p) && p!=='dex/index.html') return false;
+  /* 2026-12-01：好站收藏还是「内容待更新」的空页，刻意 noindex 且不进 sitemap */
+  if(p==='favs/index.html') return false;
   return true;
 }
 
@@ -1126,7 +1399,9 @@ function nameNoindex(p){
     && !/^blog\/tag\//.test(p)
     && !/^blog\/c\//.test(p)
     /* 2026-11-20：图鉴除 dex/index.html 外全站 noindex，这里是刻意保留的 */
-    && !(/^dex\//.test(p) && p!=='dex/index.html'));
+    && !(/^dex\//.test(p) && p!=='dex/index.html')
+    /* 2026-12-01：favs 空页刻意 noindex，不受 live 开关影响 */
+    && p!=='favs/index.html');
   console.log('上线后正常页面不再有 noindex:', still.length?('还有：'+still.join('、')):'通过');
   console.log('上线后 robots 放行:', /Disallow/.test(h['robots.txt'])?'还封着':'通过');
   console.log('上线后构建仍 0 错:', r.report.errors.length===0?'通过':('有错：'+r.report.errors.join(' | ')));
@@ -1187,10 +1462,146 @@ function nameNoindex(p){
      2026-11-27：新增 2026-11-27-switch-black-friday-deals（黑五卡带与数字版好价），共 18 篇。
     2026-11-28：新增 2026-11-28-4l-gpu（4L 显卡兼容，硬件观察），共 19 篇。
     2026-11-28：新增 2026-11-28-metalslug-guide（合金弹头全系列，卡带拾录），共 20 篇。
+    2026-11-30：新增 2026-11-30-ns-deals（38 款卡带、51 款数字版与 37 条基准），共 21 篇。
+    2026-11-30：新增 2026-11-30-retro-news-01（掌机与复刻情报第一期），共 22 篇。
+    2026-11-30：新增 2026-11-30-pokemon-gs-cut（宝可梦金银 1997 试玩版考据），共 23 篇。
+    2026-12-02：新增 2026-12-02-ns-deals（40 款卡带、35 款数字版），共 24 篇。
+    2026-12-02：新增 2026-12-02-sd-cards（掌机存储卡怎么选，教学类），共 25 篇。
+    2026-12-03：新增 2026-12-03-pc-deals-guide（Steam 史低怎么看，新手攻略），共 26 篇。
+    2026-12-03 深夜：新增 2026-12-03-pal1-versions（仙剑一三版本区别，卡带拾录），共 27 篇。
+    2026-12-04：新增 2026-12-04-retro-news-02（掌机与复刻情报第二期），共 28 篇。
+    2026-12-04：新增 2026-12-04-memory-storage-review（存储行情半月复查，硬件观察），共 29 篇。
+    2026-12-04：新增 2026-12-04-ns-deals（29 款卡带、49 款数字版好价），共 30 篇。
     跳转页也占 blog/<slug>/index.html 一个名额，所以要按 meta refresh 排掉，只数真文章。 */
   const isPostRedirect=h=>/http-equiv="refresh"/.test(h||'');
   const pc=Object.keys(out).filter(p=>/^blog\/[^/]+\/index\.html$/.test(p)&&!isPostRedirect(out[p])).length;
-  console.log('文章数量恰好 20 篇:', pc===20?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
+  console.log('文章数量恰好 30 篇:', pc===30?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
+
+  /* 2026-11-30 金银废案：六节、四图、三处内链与事实边界必须同时保留。 */
+  const gs=out['blog/2026-11-30-pokemon-gs-cut/index.html']||'';
+  const gsMiss=[];
+  const gsSections=['1997 年的试玩版是什么','御三家九个位置，七个换了模样','100 只新兽，最后分成了三份','主角家原来不叫若叶镇','银版封面那只洛奇亚，当时还不存在','这批内容是怎么被翻出来的'];
+  gsSections.forEach(h=>{if(!gs.includes(h))gsMiss.push('缺章节 '+h);});
+  ['251 只','60 只经过小改或重绘','29 只改动后被放进后续世代','13 只彻底没用上','官方说法','那不是官方说法','本文不提供游戏本体与 ROM 下载']
+    .forEach(k=>{if(!gs.includes(k))gsMiss.push('缺口径 '+k);});
+  ['post-gs-cut-cover.webp','post-gs-cut-1.webp','post-gs-cut-2.webp','post-gs-cut-3.webp','post-gs-cut-4.webp']
+    .forEach(n=>{if(!gs.includes('assets/posts-images/'+n))gsMiss.push('缺图 '+n);});
+  ['../../dex/index.html','../2026-11-18-firered-cut-content/index.html','../c/cartridge/index.html']
+    .forEach(href=>{if(!gs.includes('href="'+href+'"'))gsMiss.push('缺内链 '+href);});
+  if((gs.match(/<img /g)||[]).length<5)gsMiss.push('正文四图或封面未生成');
+  if(gs.includes('老登像素迷'))gsMiss.push('正文出现不应有的品牌署名');
+  console.log('金银废案正文内容合同:',gsMiss.length?'失败：'+gsMiss.join(' / '):'通过（6 节 / 4 张正文图 / 3 个内链 / 60-29-13 口径）');
+
+  /* 2026-11-30 新好价文：真实行数与价格列语义必须同时保留，避免只验页面能打开。 */
+  const ns=out['blog/2026-11-30-ns-deals/index.html']||'';
+  const nsRows=[...ns.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map(m=>(m[1].match(/<tr>/g)||[]).length);
+  const nsOk=/<title>NS 好价：卡带 38 款、数字版 51 款/.test(ns)
+    && nsRows.join(',')==='38,5,37,28,23'
+    && (ns.match(/<table class="deal-table(?: |")/g)||[]).length===4
+    && (ns.match(/<col class="col-price">/g)||[]).length===4
+    && /posts-images\/ns-deals-20261130\.webp/.test(ns)
+    && /\.\.\/2026-11-27-switch-black-friday-deals\//.test(ns)
+    && !/附一：社交发布用|附二：来源备忘/.test(ns);
+  console.log('11-30 NS 好价文数据契约:', nsOk?'通过（38 卡带 / 5 到期分组 / 37 基准 / 28+23 数字版）':'失败（'+nsRows.join(',')+'）');
+
+  /* 2026-12-02 好价文：40 卡带 + 35 数字版两张表，附录不能漏进正文。 */
+  const nd=out['blog/2026-12-02-ns-deals/index.html']||'';
+  const ndRows=[...nd.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map(m=>(m[1].match(/<tr>/g)||[]).length);
+  const ndMiss=[];
+  if(!/NS 好价：卡带 40 款、数字版 35 款/.test(nd))ndMiss.push('标题');
+  if(ndRows.join(',')!=='40,35')ndMiss.push('行数 '+ndRows.join(','));
+  if((nd.match(/<table class="deal-table(?: |")/g)||[]).length!==2)ndMiss.push('表格数');
+  if((nd.match(/<col class="col-price">/g)||[]).length!==2)ndMiss.push('价格列');
+  ['posts-images/ns-deals-20261202.webp','../2026-11-30-ns-deals/','不构成购买建议','无关联声明']
+    .forEach(k=>{if(!nd.includes(k))ndMiss.push('缺 '+k);});
+  if(/附一：社交发布用|附二：来源备忘|待补/.test(nd))ndMiss.push('草稿残余');
+  console.log('12-02 NS 好价文数据契约:', ndMiss.length?('失败：'+ndMiss.join(' / ')+'（'+ndRows.join(',')+'）'):'通过（40 卡带 / 35 数字版 / 2 表 2 价格列）');
+
+  /* 2026-12-04 好价文：29 卡带 + 49 数字版两张表，附录不能漏进正文。 */
+  const n4=out['blog/2026-12-04-ns-deals/index.html']||'';
+  const n4Rows=[...n4.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map(m=>(m[1].match(/<tr>/g)||[]).length);
+  const n4Miss=[];
+  if(!/NS 好价：卡带 29 款、数字版 49 款/.test(n4))n4Miss.push('标题');
+  if(n4Rows.join(',')!=='29,49')n4Miss.push('行数 '+n4Rows.join(','));
+  if((n4.match(/<table class="deal-table(?: |")/g)||[]).length!==2)n4Miss.push('表格数');
+  if((n4.match(/<col class="col-price">/g)||[]).length!==2)n4Miss.push('价格列');
+  ['posts-images/ns-deals-20261204.webp','../2026-12-02-ns-deals/','不构成购买建议','无关联声明','页面未注明中文']
+    .forEach(k=>{if(!n4.includes(k))n4Miss.push('缺 '+k);});
+  if(/附一：社交发布用|附二：来源备忘|待补/.test(n4))n4Miss.push('草稿残余');
+  console.log('12-04 NS 好价文数据契约:', n4Miss.length?('失败：'+n4Miss.join(' / ')+'（'+n4Rows.join(',')+'）'):'通过（29 卡带 / 49 数字版 / 2 表 2 价格列）');
+
+  /* 2026-12-02 存储卡选购：三设备对照表、关键口径与两条内链必须同时保留。 */
+  const sd=out['blog/2026-12-02-sd-cards/index.html']||'';
+  const sdRows=[...sd.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map(m=>(m[1].match(/<tr>/g)||[]).length);
+  const sdMiss=[];
+  if(!/掌机存储卡怎么选：开源掌机、Switch、Switch 2 的卡不通用/.test(sd))sdMiss.push('标题');
+  if(sdRows.join(',')!=='3')sdMiss.push('对照表行数 '+sdRows.join(','));
+  ['microSD Express','存档在主机内存里','H2testw','post-sd-cards-markings.webp','2026-11-26-h700-system-map/','tools/handheld/']
+    .forEach(k=>{if(!sd.includes(k))sdMiss.push('缺 '+k);});
+  if(/整合包|网盘|待补|附一：/.test(sd))sdMiss.push('口径或草稿残余');
+  console.log('12-02 存储卡选购契约:', sdMiss.length?('失败：'+sdMiss.join(' / ')):'通过（3 行对照 / 三设备口径 / 卡面示意图 / 2 内链）');
+
+  /* 2026-12-04 存储行情半月复查：机构口径、两本账、四条做法与互链必须同留。 */
+  const mem=out['blog/2026-12-04-memory-storage-review/index.html']||'';
+  const memMiss=[];
+  if(!/存储价格半月再看：内存涨幅收窄，固态先进入下行通道/.test(mem))memMiss.push('标题');
+  ['内存：还在涨，想降价要等 2027 下半年以后','固态：比内存先一步松，但零售还没跳水',
+    '为什么两个标题会打架','落到装机上，四条做法','接着看'].forEach(h=>{
+    if(!mem.includes(h))memMiss.push('缺章节 '+h);
+  });
+  ['2026 年第四季度常规 DRAM 合约价环比上涨 10% 到 15%','2027 年第一季度环比上涨 3% 到 8%',
+    '从原来的 15% 到 20% 下修到 8% 到 13%','2027 年第一季度合约价环比下跌 0% 到 5%',
+    '2027 年下半年以后'].forEach(k=>{if(!mem.includes(k))memMiss.push('缺口径 '+k);});
+  ['../2026-11-22-budget-pc-1000/index.html','../2026-11-28-4l-gpu/index.html',
+    '../2026-12-02-sd-cards/index.html','../../tools/build/index.html'].forEach(href=>{
+    if(!mem.includes('href="'+href+'"'))memMiss.push('缺内链 '+href);
+  });
+  if(!mem.includes('assets/posts-images/post-memory-storage-review.webp'))memMiss.push('缺题图');
+  const memLinks=(mem.match(/<a href="https?:\/\/[^"]+" target="_blank" rel="noopener noreferrer">/g)||[]).length;
+  if(memLinks<4)memMiss.push('来源外链少于 4 条');
+  if(/草稿备注|发布前整段删除|互链待补/.test(mem))memMiss.push('草稿残余');
+  if(/上期/.test(mem))memMiss.push('残留上期引用（11-26 一文不上站）');
+  console.log('12-04 存储行情复查契约:', memMiss.length?('失败：'+memMiss.join(' / '))
+    :'通过（5 节 / 机构口径 / 4 内链 / '+memLinks+' 条来源外链）');
+
+  /* 2026-12-03 仙剑一三版本考据：三张实机图、三条内链与两条事实边界必须同留。 */
+  const pal=out['blog/2026-12-03-pal1-versions/index.html']||'';
+  const palMiss=[];
+  if(!/仙剑奇侠传三个版本有什么区别/.test(pal))palMiss.push('标题');
+  ['post-pal1-1.webp','post-pal1-2.webp','post-pal1-3.webp','post-pal1-cover.webp']
+    .forEach(n=>{if(!pal.includes('assets/posts-images/'+n))palMiss.push('缺图 '+n);});
+  ['../2026-11-20-jinyong-30years/index.html','../2026-11-21-sfc-36/index.html','../2026-11-18-firered-cut-content/index.html']
+    .forEach(href=>{if(!pal.includes('href="'+href+'"'))palMiss.push('缺内链 '+href);});
+  ['Win95 版的简体中文对应版本','防盗版一说没有资料能证明','本文不提供游戏本体与 ROM 下载']
+    .forEach(k=>{if(!pal.includes(k))palMiss.push('缺口径 '+k);});
+  if(pal.includes('老登像素迷'))palMiss.push('出现不应有的品牌署名');
+  console.log('仙剑一三版本考据契约:', palMiss.length?('失败：'+palMiss.join(' / ')):'通过（3 图 / 3 内链 / 两条事实边界）');
+
+  /* 好价格文会不断累积，历史快照提醒必须由构建器按发布日期自动加，不能靠人工逐篇维护。
+     这里按真实日期动态计算预期，避免跨月或跨年后验收本身失效。 */
+  const nowDate = new Date();
+  const todayNum = Date.UTC(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()) / 86400000;
+  const dateNum = value => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
+    return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86400000 : NaN;
+  };
+  const dealPosts = Object.keys(src).filter(p => /^content\/blog\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/.test(p)).map(p => {
+    const raw = src[p] || '';
+    const date = (/^日期:\s*(\d{4}-\d{2}-\d{2})\s*$/m.exec(raw) || [])[1] || '';
+    const cat = (/^分类:\s*(\S+)\s*$/m.exec(raw) || [])[1] || '';
+    return { slug: p.match(/^content\/blog\/(.+)\.md$/)[1], date, cat, age: todayNum - dateNum(date) };
+  }).filter(p => p.cat === 'deals');
+  const snapshotBad = dealPosts.filter(p => {
+    const html = out['blog/' + p.slug + '/index.html'] || '';
+    const shouldShow = isFinite(p.age) && p.age > 2;
+    const has = /data-deal-snapshot/.test(html);
+    return shouldShow !== has || (has && (!html.includes(p.date) || !html.includes('href="../../blog/c/deals/index.html"')));
+  }).map(p => p.slug + '(' + p.date + ')');
+  const nonDeal = out['blog/2026-11-28-4l-gpu/index.html'] || '';
+  console.log('好价文历史快照自动提醒:', dealPosts.length && !snapshotBad.length && !/data-deal-snapshot/.test(nonDeal)
+    && /now - published > 2/.test(src['tools/build.js'] || '')
+    ? '通过（超过两天显示，当前好价与非好价文不显示）'
+    : '失败：' + (snapshotBad.join('、') || '边界或非好价文状态不对'));
 }
 
 // 22) 2026-11-27：四条选机路径 + 状态分组 + 多比例 + 固件 + 滚动加载
@@ -1376,11 +1787,36 @@ function nameNoindex(p){
      图鉴/掌机库/装机向导的入口移到侧栏「站内工具」，首页不再有 tool-banner。 */
   const banners = (home.match(/class="tool-banner px-frame sel"/g) || []).length;
   if (banners !== 0) miss.push('首页不该再有等宽横卡，现在还有 ' + banners + ' 张');
+  /* 2026-12-01（站长）：宝可梦专区不像「本周推荐」，从首页窄条迁走。
+     窄条只留 ①PC史低 ②史低文章两行；首页实用入口行同日撤掉；
+     专区入口最终落在「点开即玩 · 宝可梦在线玩」组内第一张专题卡（站长点名：改成卡片，
+     不要再塞进标题行当小链接）。 */
   const stripRows = (home.match(/class="feature-strip__row[ "]/g) || []).length;
-  if (stripRows !== 3) miss.push('首页推荐窄条应是 3 条，现在是 ' + stripRows + ' 条');
-  const pokeStrip=(home.match(/<div class="feature-strip__row feature-strip__row--poko[\s\S]*?<\/div>/)||[''])[0];
-  if (!/href="pokemon\/(index\.html)?"/.test(pokeStrip)) miss.push('首页第三条窄条没链到宝可梦专区 /pokemon/');
-  if (!/href="dex\/(index\.html)?"/.test(pokeStrip)) miss.push('首页宝可梦窄条没直接链到图鉴 /dex/');
+  if (stripRows !== 2) miss.push('首页推荐窄条应是 2 条，现在是 ' + stripRows + ' 条');
+  if (/feature-strip__row--poko/.test(home)) miss.push('首页还留着宝可梦专区窄条');
+  if (/topbar__link--poko/.test(home)) miss.push('顶栏还留着宝可梦入口（已改挂点开即玩组内专题卡）');
+  const playCatPage=out['c/playonline/index.html']||'';
+  if (!/class="site-card site-card--hub[^"]*" href="\.\.\/\.\.\/pokemon\/(index\.html)?"[^>]*>[\s\S]{0,400}?site-card__name">宝可梦专区/.test(playCatPage))
+    miss.push('「点开即玩 · 宝可梦在线玩」组内缺宝可梦专区专题卡');
+  if (/class="sub-head__link[^"]*" href="[^"]*pokemon/.test(playCatPage))
+    miss.push('宝可梦专区还挂在子组标题行的小链接上');
+  /* 同一个专题卡机制也用在掌机复古 · 工具组的「掌机模拟器总表」 */
+  const retroCatPage=out['c/retro/index.html']||'';
+  if (!/class="site-card site-card--hub[^"]*" href="\.\.\/\.\.\/emulators\/(index\.html)?"/.test(retroCatPage))
+    miss.push('掌机复古 · 工具组缺掌机模拟器总表专题卡');
+  /* 2026-12-01：模拟器总表必须跟上数据——13 个模拟器一个不少，Dolphin 用国内能开的中文站，
+     不再出现老的 dolphin-emu.org / dosbox.com。重新分组后这页最容易再漂。 */
+  const emuPg=out['emulators/index.html']||'';
+  const emuNames=['mGBA','Mesen','RetroArch','PPSSPP','PCSX2','RPCS3','Dolphin','MAME','86Box','WinUAE','DOSBox Staging','DOSBox-X','ScummVM'];
+  const emuMiss=emuNames.filter(n=>!emuPg.includes('>'+n+'<'));
+  if (emuMiss.length) miss.push('模拟器总表缺模拟器：' + emuMiss.join('、'));
+  if (!/href="https:\/\/cn\.dolphin-emu\.org\/"/.test(emuPg)) miss.push('模拟器总表的 Dolphin 没换成官方中文站');
+  if (/href="https?:\/\/(www\.)?dolphin-emu\.org\//.test(emuPg)) miss.push('模拟器总表还链着国内打不开的 dolphin-emu.org');
+  if (/href="https?:\/\/(www\.)?dosbox\.com\//.test(emuPg)) miss.push('模拟器总表还链着老站 dosbox.com');
+  if ((emuPg.match(/<tr[ >]/g)||[]).length !== 14) miss.push('模拟器总表不是 13 行数据（含表头应 14 行）');
+  if (!/13 个常用模拟器/.test(emuPg)) miss.push('模拟器总表标题还是旧的 10 个');
+  if (!/\.prose \.table-wrap\.table-wide table\s*\{[^}]*min-width: 640px/.test(src['src/css/site.css']||''))
+    miss.push('页面型四列表格的手机横滑规则丢了（.prose .table-wrap.table-wide）');
   const pokePg=out['pokemon/index.html']||'';
   if(!/data-name="精灵游乐场"/.test(pokePg)) miss.push('宝可梦专区漏了精灵游乐场');
   if(!/href="https:\/\/pokesurvivor\.com\/"/.test(pokePg)) miss.push('宝可梦专区 PokeSurvivor 没统一到官网 .com');
@@ -1392,6 +1828,10 @@ function nameNoindex(p){
   const dexCards = (tp.match(/tool-card__title">宝可梦图鉴/g) || []).length;
   if (dexCards !== 1) miss.push('/tools/ 页图鉴卡不是恰好 1 张（' + dexCards + '）');
   if (out['tools/dex/index.html']) miss.push('生成了不该存在的 /tools/dex/ 页');
+  /* 2026-12-01：宝可梦专区迁到工具页，与图鉴相邻；必须是专题卡且指向 ../pokemon/ */
+  const pokeCards = (tp.match(/tool-card__title">宝可梦专区/g) || []).length;
+  if (pokeCards !== 1) miss.push('/tools/ 页宝可梦专区卡不是恰好 1 张（' + pokeCards + '）');
+  if (!/href="\.\.\/pokemon\/(index\.html)?"/.test(tp)) miss.push('/tools/ 页宝可梦专区没链到 ../pokemon/');
   /* 图鉴是独立子站，站内任何入口都不许拼成 /tools/dex/；搜索索引也要指到 dex/ */
   const keyPages = ['index.html','tools/index.html','c/games/index.html','c/deals/index.html',
     'c/community/index.html','c/retro/index.html','c/hardware/index.html',
@@ -1655,12 +2095,26 @@ function nameNoindex(p){
     if (!/<details class="deal-howto__more">/.test(pcPage)) miss.push('PC 页五条读法没有默认折叠');
   }
 
-  /* 2026-11-26：筛选排序是渐进增强。静态 HTML 必须仍保留三节完整数据，
-     桌面行和手机卡各一份；有真实历史金额时，徽标必须与 price/histLow 比较一致。 */
+  /* 2026-11-26：筛选排序是渐进增强。静态 HTML 必须仍保留三节完整数据。
+     2026-11-30：手机卡不再重复写进 HTML，只留隐藏容器，由 deals.js 从桌面行生成；
+     无脚本 / 生成失败时 CSS 保留完整表格，有真实历史金额时徽标仍与金额一致。 */
   const pcSections = (pcPage.match(/data-deal-section="(?:free|steam|third)"/g) || []).length;
   if (pcSections !== KEYS.length) miss.push('PC 页原始静态分节 ' + pcSections + ' 个，应为 ' + KEYS.length + ' 个');
   const pcCards = (pcPage.match(/class="deal-mitem(?: |")/g) || []).length;
-  if (pcCards !== pcWant) miss.push('PC 页手机卡 ' + pcCards + ' 张，应为 ' + pcWant + ' 张');
+  if (pcCards !== 0) miss.push('PC 页仍重复输出 ' + pcCards + ' 张静态手机卡，应只保留表格行');
+  const pcPopulated = KEYS.filter(k => (S[k] || []).length).length;
+  const pcCardLists = (pcPage.match(/class="deal-mcards"[^>]* hidden>/g) || []).length;
+  if (pcCardLists !== pcPopulated) miss.push('PC 页隐藏手机卡容器 ' + pcCardLists + ' 个，应为 ' + pcPopulated + ' 个');
+  if (/is-card-ready/.test(pcPage)) miss.push('PC 页静态 HTML 不应提前标记手机卡就绪');
+  const dealsJs = out['assets/js/deals.js'] || '';
+  if (!/function mobileCard\(row\)/.test(dealsJs) || !/classList\.add\('is-card-ready'\)/.test(dealsJs)) {
+    miss.push('PC 页缺手机卡生成或就绪切换链路');
+  }
+  const dealsCss = out['assets/css/tpl-deals.css'] || '';
+  if (!/\.deal-sec\.is-card-ready \.deal-table-wrap--pc \.deal-table/.test(dealsCss) ||
+      !/\.deal-mcards\[hidden\]/.test(dealsCss)) {
+    miss.push('PC 页缺无脚本表格回退或隐藏容器保护');
+  }
   if (!/<section class="deal-tools"[^>]* hidden>/.test(pcPage)) miss.push('PC 页筛选工具条没有默认隐藏（无 JS 时应保持静态阅读）');
   if (!/<section class="deal-sec deal-results"[^>]* hidden>/.test(pcPage)) miss.push('PC 页合并结果区没有默认隐藏');
   if (!/data-deal-result-body/.test(pcPage) || !/data-deal-result-cards/.test(pcPage)) miss.push('PC 页缺桌面/手机合并结果容器');
@@ -1715,6 +2169,112 @@ function nameNoindex(p){
   if (weekRows > 1 && !/价格更新于 \d+ 月 \d+ 日(?: \d{2}:\d{2}（北京时间）)? · 本周 \d+ 条/.test(weekPage)) miss.push('/week/ 页没写更新时间与条数');
   if (weekRows === 1 && /本周 \d+ 条/.test(weekPage)) miss.push('/week/ 页空清单却写了条数');
   if (/试采|已采|待接入/.test(weekPage)) miss.push('/week/ 页还留着内部采集口径');
+
+  const pcBytes = Buffer.byteLength(pcPage);
+  const pcGzip = require('zlib').gzipSync(Buffer.from(pcPage)).length;
+  console.log('史低 PC 页体积预算:', pcBytes <= 100 * 1024 && pcGzip <= 17 * 1024
+    ? '通过（' + pcBytes + ' B / gzip ' + pcGzip + ' B，手机卡重复 DOM 已移除）'
+    : '失败：史低 PC 页 ' + pcBytes + ' B / gzip ' + pcGzip + ' B，超过 100KB / 17KB 预算');
+
+  /* 用最小 DOM 替身执行真实 mobileCard()：特殊字符只作为文本，链接、折扣档位、
+     史低、截止徽标与 data-* 配对字段不能丢；无链接条目保持 div，不造空链接。 */
+  function dealNode(tag) {
+    var node = {
+      tagName: String(tag).toUpperCase(), className: '', attrs: {}, children: [], _text: '', hidden: false,
+      setAttribute: function (k, v) { this.attrs[k] = String(v); },
+      getAttribute: function (k) { return Object.prototype.hasOwnProperty.call(this.attrs, k) ? this.attrs[k] : null; },
+      appendChild: function (child) { this.children.push(child); return child; }
+    };
+    Object.defineProperty(node, 'textContent', {
+      get: function () { return this._text + this.children.map(function (x) { return x.textContent; }).join(''); },
+      set: function (v) { this._text = String(v); this.children = []; }
+    });
+    Object.defineProperty(node, 'attributes', {
+      get: function () { return Object.keys(this.attrs).map(function (k) { return { name: k, value: node.attrs[k] }; }); }
+    });
+    ['href','target','rel','title'].forEach(function (prop) {
+      Object.defineProperty(node, prop, {
+        get: function () { return this.getAttribute(prop) || ''; },
+        set: function (v) { this.setAttribute(prop, v); }
+      });
+    });
+    node.cloneNode = function () {
+      var copy = dealNode(this.tagName);
+      copy.className = this.className; copy._text = this._text; copy.hidden = this.hidden;
+      Object.keys(this.attrs).forEach(function (k) { copy.setAttribute(k, node.attrs[k]); });
+      this.children.forEach(function (child) { copy.appendChild(child.cloneNode()); });
+      return copy;
+    };
+    node.querySelector = function (selector) {
+      var self = this;
+      function match(el) {
+        if (selector.charAt(0) === '.') return (' ' + el.className + ' ').indexOf(' ' + selector.slice(1) + ' ') >= 0;
+        var attr = /^([a-z]+)?\[([\w-]+)(?:="([^"]*)")?\]$/i.exec(selector);
+        if (attr) return (!attr[1] || el.tagName === attr[1].toUpperCase()) && el.getAttribute(attr[2]) !== null &&
+          (attr[3] === undefined || el.getAttribute(attr[2]) === attr[3]);
+        return el.tagName === selector.toUpperCase();
+      }
+      function find(el) {
+        for (var i = 0; i < el.children.length; i++) {
+          if (match(el.children[i])) return el.children[i];
+          var found = find(el.children[i]);
+          if (found) return found;
+        }
+        return null;
+      }
+      return find(self);
+    };
+    return node;
+  }
+  function dealField(parent, className, text, field) {
+    var n = dealNode('span'); n.className = className; n.textContent = text;
+    if (field) n.setAttribute('data-field', field);
+    parent.appendChild(n); return n;
+  }
+  function dealSampleRow(hasLink) {
+    var row = dealNode('tr');
+    { ['data-deal-key','data-name','data-orig-name','data-store','data-price','data-cut','data-low-kind','data-free','data-until','data-heat'].forEach(function (k) {
+      row.setAttribute(k, { 'data-deal-key':'steam:0','data-name':'测试 <b>游戏</b>','data-orig-name':'元の名前','data-store':'Steam',
+        'data-price':'12','data-cut':'80','data-low-kind':'new','data-free':'0','data-until':'12-02 23:59','data-heat':'9' }[k]);
+    }); }
+    var name = dealNode('td'); name.setAttribute('data-field','name'); name.setAttribute('title','元の名前'); name.textContent='测试 <b>游戏</b>'; row.appendChild(name);
+    var price = dealNode('td'); price.setAttribute('data-field','price'); row.appendChild(price);
+    dealField(price,'deal-price__main','¥12.00');
+    var off = dealField(price,'deal-off deal-off--top'); dealField(off,'deal-off__v','-80%');
+    dealField(price,'deal-row__orig','原价 ¥60.00','orig');
+    var low = dealNode('td'); low.setAttribute('data-field','low'); row.appendChild(low);
+    dealField(low,'deal-low__badge deal-low__badge--new','新史低'); dealField(low,'deal-low__price','史低 ¥10.00');
+    var until = dealNode('td'); until.setAttribute('data-field','until'); until.textContent='12-02 23:59'; row.appendChild(until);
+    var ending = dealField(until,'deal-ending','即将结束'); ending.setAttribute('data-deal-ending',''); ending.hidden=true;
+    var src = dealNode('td'); src.setAttribute('data-field','src'); row.appendChild(src);
+    if (hasLink) { var a=dealNode('a'); a.setAttribute('href','https://example.com/game'); a.textContent='Steam'; src.appendChild(a); }
+    else src.textContent='商店页';
+    return row;
+  }
+  var dealCardBox = { document: { createElement: dealNode } };
+  var dealFnStart = dealsJs.indexOf('  function span(');
+  var dealFnEnd = dealsJs.indexOf('  /* 两阶段生成', dealFnStart);
+  if (dealFnStart < 0 || dealFnEnd < 0) miss.push('找不到手机卡生成函数');
+  else {
+    vm.runInNewContext(dealsJs.slice(dealFnStart, dealFnEnd), dealCardBox);
+    var sampleCard = dealCardBox.mobileCard(dealSampleRow(true));
+    var sampleText = sampleCard.textContent;
+    var plainCard = dealCardBox.mobileCard(dealSampleRow(false));
+    var freeRow = dealSampleRow(true);
+    freeRow.setAttribute('data-price', '0'); freeRow.setAttribute('data-free', '1');
+    var freeCard = dealCardBox.mobileCard(freeRow);
+    var badCard = false;
+    try { dealCardBox.mobileCard(dealNode('tr')); } catch (e) { badCard = true; }
+    if (sampleCard.tagName !== 'A' || sampleCard.getAttribute('href') !== 'https://example.com/game' ||
+        sampleCard.className !== 'deal-mitem deal-mitem--top' || sampleCard.getAttribute('title') !== '元の名前' ||
+        sampleCard.getAttribute('data-deal-key') !== 'steam:0' || sampleCard.getAttribute('data-low-kind') !== 'new' ||
+        sampleText.indexOf('测试 <b>游戏</b>') < 0 || sampleText.indexOf('-80%') < 0 ||
+        sampleText.indexOf('新史低 · ¥10.00') < 0 || sampleText.indexOf('12-02 23:59即将结束') < 0 ||
+        !sampleCard.querySelector('[data-deal-ending]') || plainCard.tagName !== 'DIV' ||
+        !/免费领取$/.test(freeCard.textContent) || !badCard) {
+      miss.push('手机卡字段、安全文本、链接或异常回退不符合契约');
+    }
+  }
 
   console.log('史低真实价格（data/deals.json → PC 清单页 / 首页单卡）:',
     miss.length ? ('缺：' + miss.slice(0, 6).join(' / ')) : '通过');
@@ -2143,16 +2703,15 @@ function nameNoindex(p){
     miss.length ? ('缺：' + miss.slice(0, 6).join(' / ')) : '通过');
 }
 
-/* ---- 2026-11-12（P1-0b）：文章区固定筛选；2026-11-17 扩到 5 类（加站务、卡带拾录） ---- */
+/* ---- 文章区分类筛选：数量与 ID 跟随 config，新增分类不漏验 ---- */
 {
   const blog = out['blog/index.html'] || '';
-  const chips = (blog.match(/data-blog-cat="(news|guide|deals|site|cartridge)"/g) || []).length;
-  /* 2026-11-17：分类从 config 读，加新类目时这里跟着数据走，不写死计数。
-     卡带拾录目前 0 篇，页面照样生成（noindex），筛选条也照样有按钮。 */
-  const want = ['news', 'guide', 'deals', 'site', 'cartridge'];
+  const blogCfg = JSON.parse(src['data/config.json']);
+  const want = blogCfg.postCategories.map(c => c.id);
+  const chips = (blog.match(/data-blog-cat="[^"]+"/g) || []).length;
   const missing = want.filter(c => !out['blog/c/' + c + '/index.html']);
-  console.log('文章区 5 类筛选按钮:', chips === 5 ? '通过' : ('失败：只找到 ' + chips + ' 个，应为 5'));
-  console.log('5 个文章分类页都生成:', missing.length ? ('失败：缺 ' + missing.join('/')) : '通过');
+  console.log('文章区分类筛选按钮:', chips === want.length ? '通过（' + chips + ' 类）' : ('失败：只找到 ' + chips + ' 个，应为 ' + want.length));
+  console.log('文章分类页都生成:', missing.length ? ('失败：缺 ' + missing.join('/')) : '通过（' + want.length + ' 个）');
   /* 筛选按钮的名字必须来自数据，不许在 build.js 里另写一套 */
   const names = want.map(c => {
     const m = new RegExp('data-blog-cat="' + c + '"[^>]*>([^<]+)').exec(blog);
@@ -2305,13 +2864,25 @@ function nameNoindex(p){
     2026-11-26：新增 2026-11-26-h700-system-map（H700 掌机系统地图，硬件观察），共 17 篇。
     2026-11-27：新增 2026-11-27-switch-black-friday-deals（黑五卡带与数字版好价），共 18 篇。
     2026-11-28：新增 2026-11-28-4l-gpu（4L 显卡兼容，硬件观察），共 19 篇。
-    2026-11-28：新增 2026-11-28-metalslug-guide（合金弹头全系列，卡带拾录），共 20 篇。 */
+    2026-11-28：新增 2026-11-28-metalslug-guide（合金弹头全系列，卡带拾录），共 20 篇。
+    2026-11-30：新增 2026-11-30-ns-deals（38 款卡带、51 款数字版与 37 条基准），共 21 篇。
+    2026-11-30：新增 2026-11-30-retro-news-01（掌机与复刻情报第一期），共 22 篇。
+    2026-12-02：新增 2026-12-02-ns-deals（40 款卡带、35 款数字版），共 24 篇。
+    2026-12-02：新增 2026-12-02-sd-cards（掌机存储卡怎么选，教学类），共 25 篇。
+    2026-12-03：新增 2026-12-03-pc-deals-guide（Steam 史低怎么看，新手攻略），共 26 篇。
+    2026-12-03 深夜：新增 2026-12-03-pal1-versions（仙剑一三版本区别，卡带拾录），共 27 篇。
+    2026-12-04：新增 2026-12-04-retro-news-02（掌机与复刻情报第二期），共 28 篇。
+    2026-12-04：新增 2026-12-04-memory-storage-review（存储行情半月复查，硬件观察），共 29 篇。
+    2026-12-04：新增 2026-12-04-ns-deals（29 款卡带、49 款数字版好价），共 30 篇。 */
   const wantPosts = ['2026-11-18-firered-cut-content', '2026-11-02-hello', '2026-11-19-build-hardware', '2026-11-04-handheld-trend',
     '2026-11-15-tools-manual', '2026-11-15-install-full', '2026-11-16-ns-ns2-deals', '2026-11-20-jinyong-30years',
     '2026-11-21-sfc-36', '2026-11-21-switch-deals', '2026-11-21-redalert-win11',
     '2026-11-22-site-rules', '2026-11-22-budget-pc-1000', '2026-11-23-dq-after-toriyama',
     '2026-11-25-switch-deals', '2026-11-26-ridge-racer-series', '2026-11-26-h700-system-map',
-    '2026-11-27-switch-black-friday-deals', '2026-11-28-4l-gpu', '2026-11-28-metalslug-guide'];
+    '2026-11-27-switch-black-friday-deals', '2026-11-28-4l-gpu', '2026-11-28-metalslug-guide', '2026-11-30-ns-deals',
+    '2026-11-30-retro-news-01', '2026-11-30-pokemon-gs-cut', '2026-12-02-ns-deals', '2026-12-02-sd-cards',
+    '2026-12-03-pc-deals-guide', '2026-12-03-pal1-versions', '2026-12-04-retro-news-02',
+    '2026-12-04-memory-storage-review', '2026-12-04-ns-deals'];
   const gonePosts = ['2026-11-04-changelog', '2026-11-04-indie-picking', '2026-11-03-handheld-screens',
     '2026-11-03-pc-build-guide', '2026-11-03-tools-compare'];
   const postMiss = [];
@@ -2320,8 +2891,8 @@ function nameNoindex(p){
   const blogIdx = out['blog/index.html'] || '';
   const listed = [...new Set((blogIdx.match(/blog\/(\d{4}-\d{2}-\d{2}-[a-z0-9-]+)\//g) || [])
     .map(x => x.replace(/^blog\//, '').replace(/\/$/, '')))].sort();
-  if (listed.join(',') !== [...wantPosts].sort().join(',')) postMiss.push('/blog/ 列表不是这 20 篇（' + listed.join(',') + '）');
-  console.log('文章 20 篇且旧页已清:', postMiss.length ? ('失败：' + postMiss.join(' / ')) : '通过');
+  if (listed.join(',') !== [...wantPosts].sort().join(',')) postMiss.push('/blog/ 列表不是这 ' + wantPosts.length + ' 篇（' + listed.join(',') + '）');
+  console.log('文章 ' + wantPosts.length + ' 篇且旧页已清:', postMiss.length ? ('失败：' + postMiss.join(' / ')) : '通过');
 
   /* ⑤ 文章分类白名单真的删了：后台加第 4 类要能出页，且后台有排序按钮。 */
   const ts = { ...src };
@@ -2456,11 +3027,9 @@ function nameNoindex(p){
     miss.length ? ('失败：' + miss.slice(0, 4).join(' / ')) : ('通过（' + catsDoc.categories.length + ' 个分类）'));
 }
 
-/* ---- 51LA 统计脚本（2026-11-22）---- */
-/* 站长接的 51LA：全站都算，只有图鉴不算（1034 页会把 PV 冲爆）。
-   这里同时验两头：
-   ① 首页、分类页、文章页、工具页、宝可梦页必须有且只有 1 处 LA_COLLECT；
-   ② 图鉴 1034 页必须一处都没有。 */
+/* ---- 51LA 统计脚本与站外点击事件（2026-11-30）---- */
+/* 页面访问和事件分析是两套开关：保留原站点 ID，只有配置了事件标识才开 autoTrack。
+   事件统一叫 outlink，分类和入口放在 cat / site 属性里；图鉴仍不挂统计。 */
 (function () {
   var mustHave = [
     'index.html',
@@ -2480,9 +3049,54 @@ function nameNoindex(p){
     miss.length ? ('失败：' + miss.slice(0, 4).join(' / ')) : ('通过（' + mustHave.length + ' 个页面）'));
 
   var dexKeys = Object.keys(out).filter(function (p) { return /^dex\//.test(p); });
-  var dexBad = dexKeys.filter(function (p) { return (out[p].match(/LA_COLLECT/g) || []).length > 0; });
-  console.log('图鉴页不带统计（' + dexKeys.length + ' 页一处都不能有）:',
-    dexBad.length ? ('失败：' + dexBad.length + ' 页带了统计，例如 ' + dexBad[0]) : ('通过（' + dexKeys.length + ' 页全干净）'));
+  var dexBad = dexKeys.filter(function (p) {
+    return /LA_COLLECT|data-la-event=|autoTrack:true/.test(out[p]);
+  });
+  console.log('图鉴页不带统计与点击事件（' + dexKeys.length + ' 页一处都不能有）:',
+    dexBad.length ? ('失败：' + dexBad.length + ' 页带了统计或事件，例如 ' + dexBad[0]) : ('通过（' + dexKeys.length + ' 页全干净）'));
+
+  var cfg = JSON.parse(src['data/config.json']);
+  var eventId = String(cfg.analytics.outlinkEventId || '');
+  var eventBad = mustHave.filter(function (p) {
+    /* 宝可梦专区是独立模板，只保留访问统计，没有站点卡点击监听。 */
+    if (p === 'pokemon/index.html') return false;
+    return !/autoTrack:true/.test(out[p]) || out[p].indexOf('data-la-event="' + eventId + '"') < 0;
+  });
+  console.log('51LA 点击事件配置:',
+    cfg.analytics.provider === '51la' && /^[A-Za-z0-9_-]{1,64}$/.test(eventId) && !eventBad.length
+      ? '通过（事件 ' + eventId + '，保留原访问统计 ID）'
+      : '失败：事件标识、autoTrack 或根元素属性不完整');
+
+  var home = out['index.html'];
+  var tracks = [];
+  var qRe = /<a class="qlink sel"[^>]*data-track="([^"]+)"/g, qm;
+  while ((qm = qRe.exec(home))) tracks.push(qm[1]);
+  var invalid = tracks.filter(function (t) { return !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(t); });
+  var duplicates = tracks.filter(function (t, i) { return tracks.indexOf(t) !== i; });
+  console.log('首页便捷入口点击标识:',
+    tracks.length === (cfg.quickLinks || []).length && tracks.length > 0 && !invalid.length && !duplicates.length
+      ? '通过（' + tracks.length + ' 个入口，合法且不重复）'
+      : '失败：入口数、格式或唯一性不符');
+
+  var clickJs = src['src/js/site.js'] || '';
+  var branches = ['baidu', 'umami', '51la'].every(function (p) {
+    return clickJs.indexOf("provider === '" + p + "'") >= 0;
+  }) && /window\.LA\.track\(laEvent,\s*\{\s*cat:\s*parts\[0\],\s*site:\s*parts\[1\]\s*\}\)/.test(clickJs);
+  console.log('站点卡点击兼容三种统计:', branches ? '通过（百度 / Umami / 51LA）' : '失败：统计分支缺失');
+
+  var adminJs = src['src/js/admin/settings.js'] || '';
+  console.log('后台保留 51LA 配置:', /\[\['', '不开'\], \['51la', '51LA'\]/.test(adminJs) &&
+    adminJs.indexOf("field('analytics.outlinkEventId'") >= 0
+    ? '通过（服务商与事件标识可编辑）' : '失败：后台缺 51LA 或事件字段');
+
+  var badCfg = JSON.parse(src['data/config.json']);
+  badCfg.analytics.outlinkEventId = 'out link';
+  var badSrc = Object.assign({}, src, { 'data/config.json': JSON.stringify(badCfg) });
+  var badBuild = mod.build(badSrc);
+  var rejected = badBuild.report.errors.some(function (e) { return /outlinkEventId 不合规/.test(e); });
+  var badHome = badBuild.outputs.find(function (o) { return o.path === 'index.html'; });
+  var noAuto = !badHome || !/autoTrack:true|data-la-event=/.test(badHome.text || '');
+  console.log('非法事件标识被拦截:', rejected && noAuto ? '通过（不输出残缺事件配置）' : '失败：非法配置未拦住');
 })();
 
 /* ---- 可收录页的 title / description 不能太短（2026-11-22 补 SEO）---- */
@@ -2722,10 +3336,11 @@ function nameNoindex(p){
   if (/p\.released \+ ' 上市'/.test(js)) miss.push('详情副标题仍把所有 released 写成上市');
   if (!/releaseLabel\(p\)/.test(js) || !/data-status/.test(js)) miss.push('预售/官宣文案或阶段筛选没接上');
   const page = out['tools/handheld/index.html'] || '';
-  const hhData = page.match(/window\.HH_DATA=([\s\S]*?)<\/script>/);
+  const hhSrc = page.match(/<script src="\.\.\/\.\.\/assets\/data\/handhelds\.js\?v=[a-z0-9]+" defer><\/script>/);
+  const hhPayload = (out['assets/data/handhelds.js'] || '').match(/window\.HH_DATA=([\s\S]*?);\n/);
   let injectedN = -1;
-  if (hhData) { try { injectedN = JSON.parse(hhData[1].replace(/;$/, '')).handhelds.length; } catch (_) {} }
-  if (injectedN !== hh.length) miss.push('页面内联机型数与源数据不一致');
+  if (hhPayload) { try { injectedN = JSON.parse(hhPayload[1]).handhelds.length; } catch (_) {} }
+  if (!hhSrc || injectedN !== hh.length) miss.push('掌机外部脚本缺失或机型数与源数据不一致');
   console.log('五款官方补录（来源 / 官宣 / 核验 / 状态 / 图片 / 文案）:',
     miss.length ? ('失败：' + miss.join(' / ')) : '通过（新增 5 台，阶段与官方证据逐条校验）');
 }
@@ -2751,11 +3366,34 @@ function nameNoindex(p){
       ('通过（三类平台文案一致，现有 ' + hh.filter(function (x) { return /Windows/i.test(String(x.os || '')); }).length + ' 台 Windows 可筛）'));
 }
 
-// 2026-11-23：工具页内联数据按需注入
-/* 原来 build.js 里一句 hwScript 把 HW_DATA（27 KB）和 HH_DATA（204 KB）
-   一起塞进每个工具页，五页乘下来 1,157,760 B，其中 904 KB 是白塞的：
-   key / pad / screen 三个脚本里 HW_DATA 和 HH_DATA 出现次数都是 0。
-   这里盯三件事：不该有的页不许有、该有的页必须有、总量不许回涨。 */
+/* 2026-12-03：工具页导语、来源说明与 ItemList 结构。
+   导语必须按实际卡序写（图鉴/专区 → 掌机/装机 → 测试 → 站外），
+   掌机与图鉴补「数据截至」，手柄键盘说明只读本机接口。 */
+{
+  const toolsPage = out['tools/index.html'] || '';
+  const said = /宝可梦图鉴和宝可梦专区/.test(toolsPage) &&
+    /掌机数据库、装机向导/.test(toolsPage) &&
+    /2026-11-25 补了首批 Windows 掌机/.test(toolsPage) &&
+    /2026-11-11 抓取/.test(toolsPage) &&
+    /Gamepad API/.test(toolsPage);
+  console.log('工具页导语与来源说明:', said
+    ? '通过（导语按实际卡序写；掌机与图鉴标明来源和截至日期；外设测试说明只读本机）'
+    : '失败：导语与实际卡序不一致，或来源／截至日期说明缺失');
+
+  const raw = (toolsPage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || ['', ''])[1];
+  let ld = null;
+  try { ld = JSON.parse(raw); } catch (e) {}
+  const items = ld && ld['@type'] === 'ItemList' && Array.isArray(ld.itemListElement) ? ld.itemListElement : [];
+  const urlOk = /^https:\/\/www\.cundangdian\.com\/(?:dex|pokemon|tools\/(?:handheld|build|screen|pad|key))\/$/;
+  console.log('工具页 ItemList:', items.length === 7 &&
+    items.every(function (x, i) { return x.position === i + 1 && urlOk.test(x.url) && x.name; })
+    ? '通过（7 条：图鉴、专区与五个站内工具，顺序和地址正确）'
+    : '失败：ItemList 条数、顺序或地址不正确');
+}
+
+// 2026-11-30（P1-3）：工具数据按需加载，掌机全库改为外部版本化脚本
+/* HW_DATA 仍按原样内联；HH_DATA 只投影前端实际字段并独立缓存。
+   这里同时盯住页面体积、字段契约、执行顺序与版本号，防止以后加字段时悄悄漏数据。 */
 {
   const pages = {
     build: out['tools/build/index.html'] || '',
@@ -2766,9 +3404,21 @@ function nameNoindex(p){
   };
   const miss = [];
   const bytes = function (s) { return Buffer.byteLength(s, 'utf8'); };
-  /* ① 用得上的必须有 */
+  const handheldSrc = pages.handheld.match(/<script src="(\.\.\/\.\.\/assets\/data\/handhelds\.js\?v=[a-z0-9]+)" defer><\/script>/);
+  const payloadFile = out['assets/data/handhelds.js'] || '';
+  const payloadMatch = payloadFile.match(/window\.HH_DATA=([\s\S]*?);\n/);
+  let payload = null;
+  if (payloadMatch) { try { payload = JSON.parse(payloadMatch[1]); } catch (_) {} }
+  const source = JSON.parse(src['data/handhelds.json'] || '{}');
+  const sourceRows = source.handhelds || [];
+  const fields = ['id', 'name', 'vendor', 'released', 'verified', 'soc', 'ram', 'screen',
+    'resolution', 'battery', 'os', 'url', 'form', 'cfw', 'img', 'weight', 'dimensions',
+    'panel', 'refresh', 'storage', 'hall', 'wifi', 'frozen', 'announced', 'status'];
+
+  /* ① 用得上的数据必须存在，且不能退回全量内联 */
   if (pages.build.indexOf('window.HW_DATA=') < 0) miss.push('装机向导页缺 HW_DATA');
-  if (pages.handheld.indexOf('window.HH_DATA=') < 0) miss.push('掌机页缺 HH_DATA');
+  if (!handheldSrc || !payload) miss.push('掌机页缺外部 HH_DATA 或数据脚本不是合法 JSON');
+  if (pages.handheld.indexOf('window.HH_DATA=') >= 0) miss.push('掌机页又把 HH_DATA 塞回 HTML');
   /* ② 用不上的不许有 */
   if (pages.build.indexOf('window.HH_DATA=') > -1) miss.push('装机向导页白塞了 HH_DATA');
   if (pages.handheld.indexOf('window.HW_DATA=') > -1) miss.push('掌机页白塞了 HW_DATA');
@@ -2777,19 +3427,49 @@ function nameNoindex(p){
       miss.push(k + ' 页白塞了数据（它的脚本一个都不读）');
     }
   });
-  /* ③ 总量护栏：五页加起来的内联数据不许超过 300 KB（当前约 205 KB） */
+  if (payload) {
+    const rows = payload.handhelds || [];
+    if (rows.length !== sourceRows.length) miss.push('外部掌机数据条数与源数据不一致');
+    rows.forEach(function (row, i) {
+      const original = sourceRows[i] || {};
+      if (row.id !== original.id) miss.push('第 ' + (i + 1) + ' 台掌机顺序或 ID 变了');
+      fields.forEach(function (k) {
+        if (JSON.stringify(row[k]) !== JSON.stringify(original[k])) {
+          miss.push(row.id + ' 的 ' + k + ' 与源数据不一致');
+        }
+      });
+      ['price', 'source', 'note'].forEach(function (k) {
+        if (Object.prototype.hasOwnProperty.call(row, k)) miss.push(row.id + ' 仍携带未使用的 ' + k);
+      });
+    });
+    if (Object.prototype.hasOwnProperty.call(payload, 'sources')) miss.push('外部掌机数据仍携带未使用的顶层 sources');
+    if (bytes(payloadFile) >= 200 * 1024) miss.push('掌机数据脚本超过 200 KB 护栏');
+    if (/<\/script/i.test(payloadFile)) miss.push('掌机数据脚本含未转义的 script 结束标签');
+    /* 前端以后新增字段时，这里会直接报错，逼构建投影同步跟上。 */
+    const hhJs = src['src/js/tools/handheld.js'] || '';
+    const fieldReads = hhJs.matchAll(/\b(?:h|p|r\.h)\.([A-Za-z_$][\w$]*)/g);
+    for (const match of fieldReads) {
+      if (fields.indexOf(match[1]) < 0) miss.push('handheld.js 读取了未投影字段 ' + match[1]);
+    }
+  }
+  /* ③ defer 必须先加载数据，再执行页面逻辑；HTML 与缓存 URL 都要有硬护栏 */
+  const dataAt = pages.handheld.indexOf(handheldSrc ? handheldSrc[1] : '__missing__');
+  const appAt = pages.handheld.indexOf('assets/js/tools/handheld.js?v=');
+  if (dataAt < 0 || appAt < 0 || dataAt > appAt) miss.push('掌机数据脚本没有排在 handheld.js 之前');
+  if (bytes(pages.handheld) >= 60 * 1024) miss.push('掌机页 HTML 超过 60 KB 瘦身护栏');
+  /* ④ 其余内联数据总量与生成器入口保持不变 */
   const inlineOf = function (s) {
     const m = s.match(/<script>window\.(?:HW|HH)_DATA=[\s\S]*?<\/script>/);
     return m ? bytes(m[0]) : 0;
   };
   const inlineTotal = Object.keys(pages).reduce(function (a, k) { return a + inlineOf(pages[k]); }, 0);
   if (inlineTotal > 300 * 1024) miss.push('五页内联数据合计 ' + Math.round(inlineTotal / 1024) + ' KB，超过 300 KB 护栏');
-  /* ④ build.js 里要有按需注入的函数，别再退回一句 hwScript 全塞 */
   const buildSrc = src['tools/build.js'] || '';
   if (!/function toolDataScript\(/.test(buildSrc)) miss.push('build.js 里没有 toolDataScript 按需注入函数');
-  console.log('工具页内联数据按需注入:',
+  console.log('工具页数据按需加载与掌机 HTML 瘦身:',
     miss.length ? ('缺：' + miss.join(' / ')) :
-      ('通过（五页合计 ' + Math.round(inlineTotal / 1024) + ' KB）'));
+      ('通过（掌机 HTML ' + Math.round(bytes(pages.handheld) / 1024) + ' KB / 数据脚本 ' +
+        Math.round(bytes(payloadFile) / 1024) + ' KB，其余内联 ' + Math.round(inlineTotal / 1024) + ' KB）'));
 }
 
 
@@ -2935,6 +3615,10 @@ function nameNoindex(p){
       css.indexOf('.kit-pick__clear[hidden]') < 0) miss.push('数量 / 清除按钮样式不完整');
   if (js.indexOf("sel.value = '';") < 0 || js.indexOf('其他选件和已填价格未改动') < 0 ||
       js.indexOf('optionCounts: optionCounts') < 0) miss.push('清除冲突会改其他选件或数量函数未导出');
+  if (js.indexOf('o.wzPhysicalNote = x.physicalNote') < 0 ||
+      js.indexOf('opt.title = [note, issue') < 0 || js.indexOf(".filter(Boolean).join('；');") < 0) {
+    miss.push('同步候选状态会覆盖具体 SKU 的规格备注');
+  }
 
   if (html.indexOf('id="k-physical-pending"') < 0 || html.indexOf('id="k-physical-list"') < 0 ||
       html.indexOf('k-physical-title') < 0) miss.push('页面缺物理数据待核对清单');
@@ -2968,9 +3652,15 @@ function nameNoindex(p){
       miss.push('物理规格核验日期非法：' + x.id);
     }
   });
-  if (physicalRecords < 8 || !hw.gpus.some(function (x) { return x.specific && x.lengthMm; }) ||
+  if (physicalRecords < 8 ||
+      !hw.gpus.some(function (x) { return x.specific && x.lengthMm; }) ||
       !hw.coolers.some(function (x) { return x.specific && x.heightMm; }) ||
       !hw.cases.some(function (x) { return x.specific && x.maxGpuMm; })) miss.push('首批真实物理 SKU 覆盖不足');
+  const physicalPsus = (hw.psu || []).filter(function (x) { return x.specific && x.form && x.lengthMm; });
+  if (physicalPsus.length < 2 || !physicalPsus.some(function (x) { return x.form === 'SFX'; }) ||
+      !physicalPsus.some(function (x) { return x.form === 'ATX'; })) {
+    miss.push('具体电源未同时覆盖 SFX / ATX 与限深字段');
+  }
   function positiveField(arr, key) {
     (arr || []).forEach(function (x) {
       if (Object.prototype.hasOwnProperty.call(x, key) && x[key] !== null && x[key] !== '') {
@@ -3057,6 +3747,75 @@ function nameNoindex(p){
     if (box.physicalChecks(st({ gpu: gpu5060, cooler: axp90, case: north })).some(function (x) { return x.hard; })) {
       miss.push('真实 SKU 合规组合被误判');
     }
+
+    /* 2026-11-30：具体电源按 Revision / 地区建卡；尺寸取沿机箱深度的一边。 */
+    const sf750 = byId(hw.psu, 'corsair-sf750-rps0205');
+    const sf1000 = byId(hw.psu, 'corsair-sf1000-rps0176');
+    const rm750cn = byId(hw.psu, 'corsair-rm750x-rps0199-cn');
+    const d31 = byId(hw.cases, 'jonsbo-d31-std'), generic750 = byId(hw.psu, 'p750');
+    if (!sf750 || sf750.watt !== 750 || sf750.form !== 'SFX' || sf750.lengthMm !== 100 ||
+        !sf750.connectors || sf750.connectors.pcie8pin !== 2 || sf750.connectors['12vhpwr'] !== 1 ||
+        !sf750.physicalNote || !/CP-9020284-CN/.test(sf750.physicalNote) || sf750.physicalVerified !== '2026-11-30') {
+      miss.push('SF750 RPS0205 CN 的型号 / 100mm 深度 / 线材数量或版本边界被改动');
+    }
+    if (!sf1000 || sf1000.watt !== 1000 || sf1000.form !== 'SFX' || sf1000.lengthMm !== 100 ||
+        !sf1000.connectors || sf1000.connectors.pcie8pin !== 4 || sf1000.connectors['12vhpwr'] !== 1 ||
+        !sf1000.physicalNote || !/RPS0176/.test(sf1000.physicalNote) || sf1000.physicalVerified !== '2026-11-30') {
+      miss.push('SF1000 RPS0176 的型号 / 100mm 深度 / 线材数量或版本边界被改动');
+    }
+    if (!rm750cn || rm750cn.watt !== 750 || rm750cn.form !== 'ATX' || rm750cn.lengthMm !== 160 ||
+        !rm750cn.connectors || rm750cn.connectors.pcie8pin !== 4 ||
+        Object.prototype.hasOwnProperty.call(rm750cn.connectors, '12vhpwr') ||
+        !rm750cn.physicalNote || !/CP-9020285-CN/.test(rm750cn.physicalNote) || rm750cn.physicalVerified !== '2026-11-30') {
+      miss.push('RM750x RPS0199 CN 的型号 / 160mm 深度 / 无原生 12VHPWR 边界被改动');
+    }
+    const sf750Nr = box.physicalChecks(st({ psu: sf750, case: nr }));
+    if (!nr || !sf750Nr || sf750Nr.some(function (x) { return x.hard || x.pending.length; })) {
+      miss.push('真实 SF750 + NR200P 合规组合未通过物理检查');
+    }
+    const rm750North = box.physicalChecks(st({ psu: rm750cn, case: north }));
+    if (!d31 || !rm750North || rm750North.some(function (x) { return x.hard || x.pending.length; })) {
+      miss.push('真实 RM750x CN + North 合规组合未通过物理检查');
+    }
+    checks = box.physicalChecks(st({ psu: rm750cn, case: nr }));
+    if (!checks.some(function (x) { return x.hard && x.hard.label === '电源规格不符'; })) {
+      miss.push('真实 ATX 电源 + 仅支持 SFX 的 NR200P 未判规格冲突');
+    }
+    const pcie3 = { id: 'gpu-pcie3', powerConnectors: { pcie8pin: 3 } };
+    checks = box.physicalChecks(st({ gpu: pcie3, psu: sf750 }));
+    if (!checks.some(function (x) { return x.hard && x.hard.label === '显卡供电接口不足'; })) {
+      miss.push('真实 SF750 两根 PCIe 8-pin 未判供电接口不足');
+    }
+    checks = box.physicalChecks(st({ gpu: pcie3, psu: sf1000 }));
+    if (checks.some(function (x) { return x.hard || x.pending.length; })) {
+      miss.push('真实 SF1000 四根 PCIe 8-pin 被误判');
+    }
+    const native12 = { id: 'gpu-native12', powerConnectors: { '12vhpwr': 1 } };
+    checks = box.physicalChecks(st({ gpu: native12, psu: sf750 }));
+    if (checks.some(function (x) { return x.hard || x.pending.length; })) {
+      miss.push('SF750 原生 12VHPWR 线未通过接口配对');
+    }
+    checks = box.physicalChecks(st({ gpu: native12, psu: rm750cn }));
+    if (checks.some(function (x) { return x.hard; }) ||
+        !checks.some(function (x) { return x.pending.indexOf('电源 12vhpwr 接口数量') >= 0; })) {
+      miss.push('RM750x CN 缺原生 12VHPWR 时未按待核对处理');
+    }
+    checks = box.physicalChecks(st({ psu: generic750, case: nr }));
+    if (checks.some(function (x) { return x.hard; }) || !checks.length) {
+      miss.push('通用 750W 电源被套用具体规格或误判冲突');
+    }
+
+    /* 刷新候选状态不能清空规格备注，也不能引用未定义的 option。 */
+    const noteOption = { value: 'gpu-ok', selected: false, disabled: false, wzBaseLabel: '测试显卡', wzPhysicalNote: '官方规格备注',
+      classList: { toggle: function () {} }, title: '' };
+    box.el = function () { return { options: [noteOption] }; };
+    box.optionCounts = function () { return { gpu: { available: 1, total: 1, pending: 0 } }; };
+    box.find = function (arr, id) { return arr.find(function (x) { return x.id === id; }); };
+    box.compatIssue = function () { return null; };
+    box.physicalIssue = function () { return { pending: false }; };
+    box.syncPickHelp = function () {};
+    box.syncOptionStates(st({ gpu: gpuOK }));
+    if (noteOption.title !== '官方规格备注') miss.push('刷新候选状态没有保留具体 SKU 规格备注');
   }
   console.log('装机选件数量与物理兼容:',
     miss.length ? ('缺：' + miss.join(' / ')) :
@@ -3083,6 +3842,10 @@ function nameNoindex(p){
     miss.push('清单阶段没有准确说明本机保存与不上传');
   }
   if (privacy.indexOf('`wz-checks-v1`') < 0 || privacy.indexOf('只存项目序号') < 0) miss.push('隐私说明缺清单存储键或数据范围');
+  /* 2026-12-01：存储键表从三列收成两列，有效期改写成表前一句话，手机上才不用横滑。
+     改回三列或者漏掉这句都会在这里报出来。 */
+  if (/\|\s*有效期\s*\|/.test(privacy)) miss.push('隐私说明的存储键表又变回三列了');
+  if (privacy.indexOf('直到你清理浏览器数据为止') < 0) miss.push('隐私说明丢了「都在本机，直到清理浏览器数据」的说明');
   if (budgetJs.indexOf('data-host-pool') < 0 || budgetJs.indexOf('data-monitor-reserved') < 0 ||
       budgetJs.indexOf("new CustomEvent('wz:budgetchange'") < 0) miss.push('预算页没有暴露主机预算池契约');
   if (js.indexOf('renderSummary(s, totalPrice(s), ck.bad);') < 0 ||
@@ -3310,7 +4073,7 @@ function nameNoindex(p){
     && siteJs.indexOf('连续单字词') >= 0
     && siteJs.indexOf('box.dataset.query = kw') >= 0
     && siteJs.indexOf('function syncBrowse(') >= 0
-    && siteJs.indexOf("'.feature-strip, .tool-banner, .rec-row, #recent, #site-list-title, .site-total, .site-group--leisure, .quickbar, #cat-more'") >= 0
+    && siteJs.indexOf("'.feature-strip, .tool-banner, .rec-row, #recent, #site-list-title, .site-total, .site-group--leisure, .new-sites, .quickbar, #cat-more'") >= 0
     && siteJs.indexOf('var nExtra = renderExtra(raw);') >= 0
     && !/\.slice\(0,\s*[68]\)/.test(siteJs)
     && !/nCat\s*\+\s*nSite\s*\+\s*nExtra/.test(siteJs)
@@ -3411,6 +4174,13 @@ function nameNoindex(p){
   });
   console.log('文章区顶栏只高亮文章:', currentBad.length ? ('失败：' + currentBad.slice(0, 5).join('、')) : '通过（' + blogPages.length + ' 个页面）');
 
+  /* 2026-12-02：文章读完要给出口，不能只剩「回到顶部」再找页签。 */
+  const backBad = postPages.filter(p => {
+    const h = out[p] || '';
+    return !/<nav class="post-back ui" aria-label="返回文章区">[\s\S]*?href="[^"]*blog\/(?:index\.html)?">← 回到全部文章<\/a>[\s\S]*?href="[^"]*blog\/c\/[^"]*">更多「[^」]+」文章<\/a>/.test(h);
+  });
+  console.log('文章底部返回文章区:', backBad.length ? ('失败：' + backBad.slice(0, 5).join('、')) : ('通过（' + postPages.length + ' 篇均有全部文章 / 同类两个出口）'));
+
   const uiCss = src['src/css/site.css'].replace(/\/\*[\s\S]*?\*\//g, '');
   const darkOk = ['teal', 'mustard'].every(name => new RegExp('html\\[data-theme="dark"\\]\\[data-palette="' + name + '"\\] \\.side-block > \\.label-tab[\\s\\S]{0,180}?background: var\\(--label\\) !important;[\\s\\S]{0,100}?color: var\\(--label-fg\\) !important;').test(uiCss));
   console.log('暗色青绿芥末黄侧栏用高对比标签色:', darkOk ? '通过（两套配色均使用 label / label-fg）' : '失败：仍有暗色低对比覆盖');
@@ -3436,6 +4206,18 @@ function nameNoindex(p){
     && /\.prose table:not\(\.deal-table\) \.col-num\s*\{\s*white-space: nowrap/.test(uiCss);
   console.log('文章手机数字列不折行:', numericColsOk ? '通过（纯数字列加 col-num，手机保持完整）' : '失败：数字列语义类或防折行样式缺失');
 
+  /* 2026-12-04：12-01 给页面模板加的通用收窄（.prose .table-wrap table）和 11-27 的史低表
+     700px 规则同特异性、位置更后，把好价文手机表格压成屏宽且滑不动。修复靠 .deal-table
+     专属选择器还原宽度；这里锁住「规则在、够宽、排在本区块通用规则之后」，防止再被盖掉。 */
+  const genericTableAt = uiCss.indexOf('.prose .table-wrap table {');
+  const dealTableAt = uiCss.indexOf('.prose .table-wrap table.deal-table {');
+  const dealMobileOk = dealTableAt > -1
+    && genericTableAt > -1
+    && dealTableAt > genericTableAt
+    && /\.prose \.table-wrap table\.deal-table \{\s*width: 700px; min-width: 700px; table-layout: fixed;/.test(uiCss)
+    && (out['assets/css/tpl-post.css'] || '').indexOf('.prose .table-wrap table.deal-table') > -1;
+  console.log('好价文手机表格保持 700px 可横滑:', dealMobileOk ? '通过（.deal-table 覆盖在通用收窄之后，文章子集已带上）' : '失败：通用收窄又把好价表压回屏宽');
+
   const compactPostOk = /<main class="page-wrap page-wrap--post post--compact"/.test(gpuPost)
     && /\.post--compact \.post-cover\s*\{[^}]*max-width: 960px/.test(uiCss)
     && /\.post--compact \.post-toc__list a\s*\{[^}]*font-size: 14px/.test(uiCss)
@@ -3455,10 +4237,10 @@ function nameNoindex(p){
   console.log('分类书架编号图标与数据一致:', shelfBad.length ? ('失败：' + shelfBad.join('、')) : '通过（' + cats.length + ' 个分类）');
 
   const home = out['index.html'] || '';
-  const bootOk = /class="boot-led"/.test(home) && /class="boot-ready ui">READY</.test(home)
+  const bootOk = /class="boot-led"/.test(home) && !/boot-ready|>READY</.test(home)
     && /class="clockbox__label ui">SYSTEM \/ 本机时间</.test(home)
     && /\.hero-topline \.home-hero__title \{ font-size: 34px/.test(uiCss);
-  console.log('首页开机状态屏保留搜索主操作:', bootOk ? '通过（就绪灯 / READY / 本机时间 / 桌面标题）' : '失败：开机状态结构不完整');
+  console.log('首页开机状态屏保留搜索主操作:', bootOk ? '通过（就绪灯 / 无 READY 残留 / 本机时间 / 桌面标题）' : '失败：开机状态结构不完整');
 
   const blogList = out['blog/index.html'] || '';
   console.log('卡带风格游玩时间文案保留:', /游玩时间/.test(blogList) ? '通过（未改成阅读时间）' : '失败：游玩时间文案丢失');
@@ -3754,6 +4536,30 @@ function nameNoindex(p){
   });
   console.log('模板样式为 site.css 有序子集:', subsetBad === 0
     ? ('通过（' + tplFiles.length + ' 份全对上）') : ('失败：' + subsetBad + ' 份对不上源文件'));
+}
+/* ---- 2026-12-01：页内锚点放行 + 隐私表手机适配（两处都容易被无意改回去） ---- */
+{
+  const anchorJs = out['assets/js/site.js'] || '';
+  const anchorOk = anchorJs.indexOf('return !!document.getElementById(id);') >= 0
+    && anchorJs.indexOf("if (!h || h === '#') return false;") >= 0
+    && /if \(!anchorOk\(\) \|\| isReload\)/.test(anchorJs);
+  console.log('页内锚点放行:', anchorOk
+    ? '通过（存在的目标才放行，刷新仍回顶部）'
+    : '失败：锚点白名单又只认 #g- / #tab- / #site-search，外链进 /start/#fc 会被拉回页首');
+
+  const privacyHtml = out['privacy/index.html'] || '';
+  const privacyTwoCol = privacyHtml.indexOf('>键名<') >= 0
+    && privacyHtml.indexOf('>作用<') >= 0
+    && privacyHtml.indexOf('>有效期<') < 0
+    && privacyHtml.indexOf('直到你清理浏览器数据为止') >= 0;
+  console.log('隐私说明存储键表:', privacyTwoCol
+    ? '通过（两列，有效期写在表前一句）'
+    : '失败：隐私说明又变成三列表，手机上要横滑才能看全');
+
+  const tplPage = out['assets/css/tpl-page.css'] || '';
+  console.log('页面表格手机收窄规则进入模板子集:', tplPage.indexOf('.prose .table-wrap table') >= 0
+    ? '通过（tpl-page.css 带上 .prose .table-wrap table）'
+    : '失败：模板子集没带上 .prose .table-wrap table，页面表格在手机上仍按 420px 撑开');
 }
 console.log=__rawLog;
 console.log('验收汇总: 通过 '+__tally.ok+' 条 / 失败 '+__tally.fail+' 条 / 信息 '+__tally.info+' 条');

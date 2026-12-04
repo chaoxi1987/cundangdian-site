@@ -40,7 +40,8 @@
       o.value = x.id;
       o.textContent = x.name + (p.meta ? ' · ' + p.meta(x) : '');
       o.wzBaseLabel = o.textContent;
-      if (x.physicalNote) o.title = x.physicalNote;
+      o.wzPhysicalNote = x.physicalNote || '';
+      if (o.wzPhysicalNote) o.title = o.wzPhysicalNote;
       sel.appendChild(o);
     });
   });
@@ -329,7 +330,9 @@
         opt.disabled = !!issue && !current;
         opt.classList.toggle('is-current-conflict', current);
         opt.textContent = opt.wzBaseLabel + (issue ? ' · ' + (current ? '当前不兼容' : issue.label) : '');
-        opt.title = (issue ? issue.detail : '') + (pending ? (issue ? '；' : '') + '物理数据缺失，需按商品详情核对' : '');
+        var note = opt.wzPhysicalNote ? opt.wzPhysicalNote.replace(/[。；;\s]+$/, '') : '';
+        opt.title = [note, issue ? issue.detail : '',
+          pending ? '物理数据缺失，需按商品详情核对' : ''].filter(Boolean).join('；');
       });
     });
     syncPickHelp(s, w, counts);

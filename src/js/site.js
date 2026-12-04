@@ -219,6 +219,7 @@
   var searchTerms = [];
   var searchUseTerms = false;
   var subSel = {};
+  var catCountFlashT = null;
 
   /* 搜索命中只在这里定义一次：热门词先按整串找，整库都没有时再按词组找。
      clipGroups() 与结果计数共用同一判断，避免「分组先按旧规则藏掉、卡片后来
@@ -535,13 +536,15 @@
     var empty = document.getElementById('empty-state');
     var counter = document.getElementById('result-count');
     var unit = document.getElementById('result-unit');
+    var lastCountShown = null;
+    var countFlashT = null;
     var browseParts = null;
     var hadSearchQuery = false;
     function syncBrowse(q) {
       /* 搜索时只保留搜索框和统一结果区；普通分类、横幅、休闲、快捷入口全部退场。
          记住原显隐状态，清空后恢复，尤其最近访问不能凭空出现。 */
       if (!browseParts) {
-        browseParts = $$('.feature-strip, .tool-banner, .rec-row, #recent, #site-list-title, .site-total, .site-group--leisure, .quickbar, #cat-more').map(function (el) {
+        browseParts = $$('.feature-strip, .tool-banner, .rec-row, #recent, #site-list-title, .site-total, .site-group--leisure, .new-sites, .quickbar, #cat-more').map(function (el) {
           return { el: el, hidden: el.hidden };
         });
       }
@@ -572,6 +575,17 @@
       if (counter) {
         counter.textContent = nExtra == null ? '…' : nExtra;
         if (counter.parentNode) counter.parentNode.hidden = !q || nExtra == null || nExtra === 0;
+      }
+      /* 2026-12-02：结果数变化时闪一帧（220ms 防抖），只提示变化，不打断输入。 */
+      if (q && nExtra != null && nExtra !== lastCountShown) {
+        lastCountShown = nExtra;
+        clearTimeout(countFlashT);
+        countFlashT = setTimeout(function () {
+          if (counter && counter.parentNode) flash(counter.parentNode, 'is-flash-count', 320);
+        }, 220);
+      } else if (!q) {
+        lastCountShown = null;
+        clearTimeout(countFlashT);
       }
       if (unit) unit.textContent = '个结果';
       if (!q) {
@@ -664,6 +678,7 @@
 
   /* ---------- 外链点击上报（只有开了统计才生效） ---------- */
   var provider = root.getAttribute('data-analytics') || '';
+  var laEvent = root.getAttribute('data-la-event') || '';
   if (provider) {
     document.addEventListener('click', function (ev) {
       var a = ev.target.closest ? ev.target.closest('a[data-track]') : null;
@@ -675,6 +690,11 @@
       try {
         if (provider === 'baidu' && window._hmt) window._hmt.push(['_trackEvent', '外链', parts[0], parts[1]]);
         else if (provider === 'umami' && window.umami) window.umami.track('outlink', { cat: parts[0], site: parts[1] });
+        /* 51LA：事件标识由构建器从 analytics.outlinkEventId 注入；SDK 的合法签名是
+           LA.track(事件标识, 属性对象)。统计失败不能影响链接本身跳转。 */
+        else if (provider === '51la' && laEvent && window.LA && typeof window.LA.track === 'function') {
+          window.LA.track(laEvent, { cat: parts[0], site: parts[1] });
+        }
       } catch (e) {}
     }, true);
   }
@@ -882,15 +902,24 @@
     });
     if (box) box.classList.toggle('is-searching', !!q || !!sub);
     if (clear) clear.hidden = !q;
-    if (status) {
-      if (q && !n) status.textContent = '没有匹配站点，换个关键词或清空筛选。';
-      else if (q && sub) status.textContent = '在「' + sub + '」中匹配 ' + n + ' 个站。';
-      else if (q) status.textContent = '匹配 ' + n + ' 个站。';
-      else if (sub) status.textContent = '本组 ' + n + ' 个站。';
-      else status.textContent = '共 ' + n + ' 个站。';
-    }
     var countEl = document.getElementById('cat-count');
     if (countEl) countEl.textContent = '共 ' + n + ' 个';
+    if (status) {
+      var statusTxt =
+        q && !n ? '没有匹配站点，换个关键词或清空筛选。' :
+        q && sub ? '在「' + sub + '」中匹配 ' + n + ' 个站。' :
+        q ? '匹配 ' + n + ' 个站。' :
+        sub ? '本组 ' + n + ' 个站。' :
+        '共 ' + n + ' 个站。';
+      var statusChanged = status.textContent !== statusTxt;
+      status.textContent = statusTxt;
+      /* 2026-12-02：筛选 / 搜索后计数闪一帧，提示「结果变了」。
+         输入时按 160ms 防抖，只在停顿后闪一次，不跟着每个按键闪。 */
+      if (statusChanged && (q || sub)) {
+        clearTimeout(catCountFlashT);
+        catCountFlashT = setTimeout(function () { flash(status, 'is-flash-count', 320); }, 160);
+      }
+    }
     return true;
   }
 
@@ -937,6 +966,11 @@
         var sub = b.getAttribute('data-sub-filter') || '';
         if (!applySub(groupId, sub)) return;
         writeTabHash(groupId, sub);
+        /* 2026-12-02：首页点 chip 后让组头闪一帧，视线知道这一组换了内容；
+           分类页没有 .site-group，由 renderCategoryScope 闪计数。 */
+        var scope = document.querySelector('[data-sub-scope="' + groupId + '"]');
+        var g = scope && scope.closest ? scope.closest('.site-group') : null;
+        if (g) flash(headOf(g), 'is-flash', 320);
       });
     });
   });
@@ -1056,9 +1090,16 @@
      只有带锚点的分类跳转（#g-XXX）才跳到那一组。 */
   (function () {
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+    /* 2026-12-01：白名单之外，页内任何真实存在的锚点也放行。
+       以前只认 #g- / #tab- / #site-search，外链进 /start/#fc 这种机种块
+       会被拉回顶部，块在下面但看不到。目标元素不存在时才回顶部。 */
     var anchorOk = function () {
       var h = location.hash || '';
-      return /^#g-/.test(h) || /^#tab-/.test(h) || /^#site-search$/.test(h);
+      if (!h || h === '#') return false;
+      if (/^#g-/.test(h) || /^#tab-/.test(h) || /^#site-search$/.test(h)) return true;
+      var id = h.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) {}
+      return !!document.getElementById(id);
     };
     if (!anchorOk() || isReload) {
       window.scrollTo(0, 0);

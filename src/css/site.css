@@ -242,6 +242,40 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
 /* 上面�?display:flex 会盖�?hidden 属性的 UA 样式，这里补回来 */
 .recent[hidden] { display: none; }
 
+/* 本周新收：2026-11-30 站长要求缩到「最近访问」同款工具条。
+   不再重复铺一整行大站点卡；最多 8 个紧凑入口，窄屏横向滑动。 */
+.new-sites {
+  display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+  margin: 0 0 12px; padding: 8px 10px; background: var(--card);
+}
+.new-sites[hidden] { display: none; }
+.new-sites__label {
+  margin: 0; flex: 0 0 auto; font-family: var(--font-body);
+  font-size: 12px; line-height: 1; color: var(--muted);
+  letter-spacing: .08em; white-space: nowrap;
+}
+.new-sites__row {
+  flex: 1 1 200px; min-width: 0; display: flex; gap: 6px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.new-sites__row::-webkit-scrollbar { display: none; }
+.new-sites__item {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 3px 8px 3px 3px; text-decoration: none;
+  color: var(--fg); background: var(--inset); font-size: 12px;
+  line-height: 1.2; white-space: nowrap;
+}
+.new-sites__item:hover, .new-sites__item:focus-visible { background: var(--hit-card); }
+.new-sites__ico {
+  width: 24px; height: 24px; display: grid; place-items: center; flex: 0 0 auto;
+  background: var(--accent); color: var(--accent-fg);
+  font-family: var(--font-pixel); font-size: 12px; line-height: 1;
+}
+.new-sites__new {
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px;
+  padding: 0 3px; background: var(--c-coral); color: #fff; font-size: 11px; line-height: 1;
+}
+
 /* 搜索 */
 .searchbar { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
 .searchbar .px-input-wrap { flex: 1; }
@@ -575,7 +609,9 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
   background: var(--orb-c, var(--accent)); color: #10141c;
   font-family: var(--font-pixel); font-size: 11px; line-height: 1;
 }
-.qlink__name { font-family: var(--font-body); font-size: 12px; line-height: 1; white-space: nowrap; }
+.qlink__text { display: flex; flex-direction: column; gap: 3px; }
+.qlink__name { font-family: var(--font-body); font-size: 12px; line-height: 1.1; white-space: nowrap; }
+.qlink__desc { font-family: var(--font-body); font-size: 11px; line-height: 1.2; color: var(--muted); white-space: nowrap; }
 /* 外链箭头：和类目卡的「站内」形成对照，点了是离开本站 */
 .qlink__out { font-size: 11px; line-height: 1; color: var(--muted); margin-left: -2px; }
 @media (max-width: 640px) {
@@ -589,6 +625,8 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
 .site-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 20px 4px; }
 .site-legend__note { font-size: 14px; color: var(--muted); }
 .site-list { display: grid; gap: 28px; }
+/* 2026-12-01：首页每组的实用入口行整行撤掉（组头 + 入口 + 筛选三层小字太乱），
+   宝可梦入口改挂顶栏。样式一并删除，后台 homeTools 数据保留但不再渲染。 */
 /* 一级分组标题（分类页的「复古专区导航」「折扣史低导航」）�?
    2026-11-03（v1.3）：36px �?24px。原�?brand / hero / group-head 全是 36px�?
    三个层级读起来一样大，页面像一整块没有主次。降�?24 后与 hero �?36 拉开�?
@@ -615,11 +653,16 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
   border-bottom: 2px dotted var(--divider);
 }
 .sub-head:first-child { margin-top: 0; }
-.sub-head__count { font-size: 12px; color: var(--muted); }
-.sub-head__note { font-size: 12px; color: var(--muted); margin-left: 4px; }
-/* 2026-11-05（MUSE 执行文件 3.5）：二级标题上的延伸页链接 */
-.sub-head__link { margin: 0 10px 0 auto; font-size: 12px; color: var(--muted); text-decoration: none; }
-.sub-head__link:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.sub-head { flex-wrap: wrap; }
+.sub-head__count { font-size: 13px; color: var(--muted); margin-left: auto; }
+.sub-head__note { font-size: 13px; color: var(--muted); margin-left: 4px; }
+/* 2026-12-01：子组说明从「独占一行的小灰字」改成跟在组名后面的正文行，
+   13 → 15px。2K 屏上原来那行又小又挤成两三层，站长看不下去。 */
+.sub-intro { flex: 0 1 auto; min-width: 0; font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--muted); }
+/* 2026-11-05（MUSE 执行文件 3.5）：二级标题上的页内跳转链接（在线玩 / 云端玩）。
+   2026-12-01：不再做成带框小按钮，回成普通文字链接；延伸页本身改成下面的专题卡。 */
+.sub-head__link { font-size: 13px; color: var(--link); text-decoration: none; }
+.sub-head__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* 2026-11-05：只有链接、没有站点卡的分组（掌机复古的「社区」）。
    这些站在别的分组或别的类目里已经出现过，这里只放入口，不重复计数。 */
 .sub-links {
@@ -665,19 +708,44 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
      统一到 78px，一行两行都撑满同一高度，卡片才真正一样大。 */
   min-height: 78px; padding: 8px; margin: 2px;
   background: var(--card); color: var(--fg); text-decoration: none;
-  box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line),
+  --card-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line),
     inset 2px 2px 0 0 var(--hi), inset -2px -2px 0 0 var(--lo);
+  box-shadow: var(--card-shadow);
 }
 /* 2026-11-03�?.16 C2）：站点卡悬停给一点反�?—�?只换底色�?
    不加位移、不加阴影放大、不�?scale�?
    四角框（.sel）是选中态，悬停不重复它�?
    --hit-card 是调色板里预留的「注意这张卡」底色，明暗两套下都比卡片底色更醒目�?*/
 .site-card:hover, .site-card:focus-visible { background: var(--hit-card); }
+/* 2026-12-02 站长确认补动效：桌面精确指针下加 2px 像素位移 + 硬投影（--drop），
+   80ms 步进，不做缓动/缩放；触屏不位移，沿用 :active 的按下 2px。
+   投影追加在 --card-shadow 后面，hub 卡的左侧色带仍保留。 */
+@media (hover: hover) and (pointer: fine) {
+  .site-card {
+    transition: transform 80ms steps(2, end), box-shadow 80ms steps(2, end), background-color 80ms steps(2, end);
+  }
+  /* 位移后卡边会从指针下缩走 2px，鼠标停在边缘时容易来回抖。
+     用透明伪元素把可悬停范围外扩 3px，位移期间指针仍算在卡内。 */
+  .site-card::before { content: ""; position: absolute; inset: -3px; }
+  .site-card:hover, .site-card:focus-visible {
+    box-shadow: var(--card-shadow), var(--drop);
+    transform: translate(-2px, -2px);
+  }
+}
+/* 2026-12-01：组内专题卡（宝可梦专区 / 掌机模拟器总表）。
+   站长否掉了标题行里的小链接（「总是放在莫名其妙的位置」），改成和站点卡同尺寸的一张卡：
+   左侧色带 +「站内」徽标，跟外链站点区分；网格里排在本组第一张。 */
+.site-card--hub { background: var(--panel); --orb-c: var(--accent2, var(--accent));
+  --card-shadow: inset 6px 0 0 var(--accent2, var(--accent)), 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line),
+    -2px 0 0 0 var(--line), 2px 0 0 0 var(--line), inset 2px 2px 0 0 var(--hi), inset -2px -2px 0 0 var(--lo);
+  box-shadow: var(--card-shadow); }
+.site-card--hub:hover, .site-card--hub:focus-visible { background: var(--hit-card); }
+.site-card--hub .site-card__ico .pxi { width: 16px; height: 16px; position: relative; }
 
 /* 四角框原来向�?12px，正好压到隔壁卡的边线上，像没对齐的碎片�?
    站点卡自己已经有 2px 边，角标贴着自己的边画，读起来才是「框住这一张」�?*/
 .site-card.sel::after { inset: 0; }
-.site-card:active { transform: translate(2px, 2px); }
+.site-card:active { transform: translate(2px, 2px); box-shadow: var(--card-shadow); }
 .site-card__ico {
   grid-area: ico; position: relative; width: 30px; height: 30px; display: grid; place-items: center;
   clip-path: var(--orb-sh, var(--orb)); background: var(--line);
@@ -750,7 +818,7 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
 }
 .px-badge--lang { color: var(--muted); }
 .px-badge--proxy { color: var(--fg); box-shadow: inset 0 0 0 2px var(--accent); }
-.site-card__desc { grid-area: desc; min-width: 0; font-size: 12px; line-height: 1.4; color: var(--fg-soft, var(--fg));
+.site-card__desc { grid-area: desc; min-width: 0; font-size: 14px; line-height: 1.4; color: var(--fg-soft, var(--fg));
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* 普通外链（最常见）只显示 �?符号，文字留给读屏；B�?/ 推广 / 友链 显示文字 */
 .site-card__badge--min .site-card__badge-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -825,6 +893,8 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
 .page-hero__meta { font-size: 12px; line-height: 1.6; color: var(--muted); margin: 10px 0 0; }
 .page-hero__meta time { margin-right: 12px; }
 .page-hero__meta .dot { color: var(--divider); margin: 0 8px; }
+/* 2026-12-01：文章标签按整颗换行，避免手机在「#」和标签名之间断开。 */
+.page-hero__meta a { white-space: nowrap; }
 
 /* ---------- 正文排版�?prose�?---------- */
 .prose { padding: 32px 36px; min-width: 0; max-width: 100%; }
@@ -856,6 +926,9 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 420px; }
 .prose th, .prose td { padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--divider); }
 .prose th { font-family: var(--font-body); font-size: 12px; color: var(--fg); background: var(--bar); border-bottom: 3px solid var(--line); white-space: nowrap; }
+/* 2026-12-03：md.js 会把正文表格里的「史低 / 平史低 / 新史低」包成 .tag，
+   非好价表没有牌样式，窄列里会被拆成「新史 / 低」；这类短词统一不换行。 */
+.prose table .tag { white-space: nowrap; }
 .prose tr:last-child td { border-bottom: 0; }
 .prose img { display: block; max-width: 100%; height: auto; margin: 20px auto; box-shadow: 0 0 0 4px var(--line); }
 .prose figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-top: 12px; }
@@ -1010,6 +1083,11 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
 .page-nav .dir { color: var(--muted); }
 .page-nav .to { font-family: var(--font-body); font-size: 14px; line-height: 1.5; }
 .page-nav a:last-child:nth-child(odd), .page-nav a:only-child { grid-column: 1 / -1; }
+/* 2026-12-02：文章读完给一条明确出口，回文章区或看同类，不必再滚回顶部找「文章」页签。 */
+.post-back { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin: 28px 0 12px; }
+.post-back a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; background: var(--card); color: var(--fg); text-decoration: none; font-size: 12px; line-height: 1.5; }
+.post-back a.post-back__all { background: var(--accent); color: var(--accent-fg); }
+.post-back a:hover, .post-back a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- 侧栏最新文�?---------- */
 .side-post { display: grid; gap: 4px; padding: 10px 12px; margin-bottom: 8px; background: var(--card); color: var(--fg); text-decoration: none; }
@@ -1341,6 +1419,43 @@ a.tab.is-cur { background: var(--accent); color: var(--accent-fg); }
 .post-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; }
 /* 2026-11-28：4L 长文单独收小封面，避免标题下方被 16:9 大图占满首屏。 */
 .post--compact .post-cover { width: calc(100% - 32px); max-width: 960px; margin-right: auto; margin-left: auto; }
+/* 好价文超过两天后自动显示：价格有时效，旧文不能只靠正文里某一句提醒。 */
+.post-notice {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px 12px;
+  margin: 0 0 24px; padding: 12px 14px; background: var(--inset);
+  box-shadow: inset 4px 0 0 0 var(--c-yellow); font-size: 13px; line-height: 1.6;
+}
+.post-notice__tag {
+  padding: 2px 7px; background: var(--c-yellow); color: #1e1a10;
+  font-family: var(--font-body); font-size: 11px; line-height: 1.5; white-space: nowrap;
+}
+.post-notice p { margin: 0; min-width: 0; }
+.post-notice a { color: var(--link); white-space: nowrap; }
+.post-notice a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .post-notice { grid-template-columns: 1fr; gap: 7px; }
+  .post-notice__tag { justify-self: start; }
+}
+
+/* 2026-12-03：文章页尾部的系列清单（NS 好价）。六期按日期排，
+   当前期标「本期」且不可点；桌面两列、手机一列。 */
+.post-series__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.post-series__item { min-width: 0; }
+.post-series__item a, .post-series__item--now {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  min-height: 40px; padding: 8px 10px; color: var(--fg); text-decoration: none;
+  background: var(--card); box-shadow: inset 0 0 0 2px var(--line);
+}
+.post-series__item a:hover { background: var(--inset); }
+.post-series__item a:hover .post-series__title { text-decoration: underline; text-underline-offset: 3px; }
+.post-series__item--now { background: var(--inset); }
+.post-series__date { font-size: 12px; color: var(--muted); }
+.post-series__title { min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-series__now { padding: 2px 6px; background: var(--c-yellow); color: #1e1a10; font-size: 11px; line-height: 1.5; white-space: nowrap; }
+.post-series .spec-note { margin-top: 10px; }
+@media (max-width: 640px) {
+  .post-series__list { grid-template-columns: 1fr; }
+}
 
 /* ---------- 分类落地�?---------- */
 .page-hero__intro { font-size: 14px; line-height: 1.65; color: var(--muted); margin: 10px 0 0; max-width: 72ch; }
@@ -2255,8 +2370,19 @@ body.lightbox-open { overflow: hidden; }
   100% { background-color: transparent; }
 }
 
+/* 2026-12-02：筛选 / 搜索结果数闪一帧黄底，提示「数字变了」。
+   只给计数文字上色，不加位移；行内负边距抵消内边距，避免文字挪位。 */
+.is-flash-count {
+  animation: count-flash 300ms steps(2) 1;
+  padding: 0 3px; margin: 0 -3px;
+}
+@keyframes count-flash {
+  0%, 55% { background: var(--accent2); color: var(--accent2-fg); }
+  100% { background: transparent; }
+}
+
 /* 点站点卡：整块下�?2px（和按钮的按下手感一致） */
-.site-card:active { transform: translate(2px, 2px); }
+.site-card:active { transform: translate(2px, 2px); box-shadow: var(--card-shadow); }
 
 /* 手机端弹层：从底部推进来，分 3 步，不做缓动 */
 dialog.sheet[open] .sheet__box { animation: sheet-in 150ms steps(3) 1; }
@@ -2569,7 +2695,7 @@ html[data-palette="mustard"][data-theme="dark"]  { --hero-bg: #241d0e; --hero-pa
 /* 资源站那句标签比别家长，允许折行、字号收一档 */
 .px-badge--third .site-card__badge-txt {
   position: static; width: auto; height: auto; clip: auto;
-  display: block; max-width: 132px; white-space: normal;
+  display: block; max-width: 88px; white-space: normal;
   font-size: 10px; line-height: 1.25; text-align: right;
 }
 /* 手机上原来把所有徽标文字藏起来只留图标；现在图标全删了，文字必须露出来 */
@@ -3703,10 +3829,14 @@ a.feature-strip__row:hover .feature-strip__title { text-decoration: underline; t
 }
 .feature-strip__thumb--post { background: var(--c-mint, var(--accent)); }
 .feature-strip__thumb--poko { background: var(--c-grape, var(--accent)); }
+/* 2026-12-03（站长选方案 B）：灰底灰字标签换成实心像素小牌。
+   原来 10px 灰字和标题里的「PC 史低 / NS 好价」重复又看不清；
+   现在清单用黄牌、文章用薄荷牌，跟站内「即将过时」标签同一套做法。 */
 .feature-strip__tag {
-  flex: 0 0 auto; font-size: 10px; line-height: 1; padding: 4px 6px; white-space: nowrap;
-  color: var(--muted); background: var(--inset);
+  flex: 0 0 auto; font-size: 11px; line-height: 1.5; padding: 2px 7px; white-space: nowrap;
+  color: #1e1a10; background: var(--c-yellow); box-shadow: 0 0 0 2px var(--line);
 }
+.feature-strip__row--post .feature-strip__tag { background: var(--c-mint, var(--accent)); }
 .feature-strip__title {
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   font-family: var(--font-ui); font-size: 14px;
@@ -3788,6 +3918,18 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
    四套皮肤的顶栏结构、LOGO 位置、换行规则 100% 同构。
    芥末黄的气质仍由 palettes.css 的配色变量 + 上面的标题硬阴影修正体现，不受影响。 */
 .tab__ico { display: none; }
+
+/* 2026-12-01 站长：顶栏五项纯文字、字与字之间大片空白，看着发空——页签前的像素图标重新启用。
+   图标与 orb 色一直是现成的（见上面 11-11 那段记录），这里只补「显示 + 尺寸」，
+   不动 orb 色、不动页签结构。尺寸比 px-orb--sm(36) 小一档：26px 圆托 + 16px 图标，
+   与 22px 字高齐平。只在 ≥1001px 打开——≤1000 是横滑条、≤640 字只有 12px，
+   塞图标会把那一行挤爆，保持纯文字。 */
+@media (min-width: 1001px) {
+  .tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .tab__ico { display: inline-grid; width: 26px; height: 26px; flex: 0 0 26px; }
+  .tab__ico::before { inset: 2px; }
+  .tab__ico .pxi { width: 16px; height: 16px; }
+}
 
 /* =========================================================
    2026-11-12 · UI 评审第 1 批（站长：字体 B、宽度 1300）
@@ -4008,8 +4150,10 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
 }
 
 /* ---------- ③ 手机：hero 竖排 + 表格换竖排小卡 ---------- */
-/* 默认态：竖排小卡藏起来（桌面不需要它），640 内的媒体查询再打开 */
+/* 默认态：竖排小卡藏起来（桌面不需要它），640 内的媒体查询再打开。
+   容器带 hidden，只有 deals.js 从完整表格成功生成后才解除。 */
 .deal-mcards { display: none; }
+.deal-mcards[hidden] { display: none; }
 @media (max-width: 640px) {
   /* hero：三卡竖排堆叠，封面缩成左侧 116px 小图，信息在右，一行卡高不裁切 */
   .deal-hero { grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px; }
@@ -4025,12 +4169,13 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
   .deal-hero__until { font-size: 11px; width: 100%; }
   .deal-hero__claim { padding: 4px 12px; font-size: 12px; }
 
-  /* 明细表：整块收起，换成下面注入的竖排小卡（结构在 dealTableHtml 的手机分支里） */
-  .deal-table-wrap--pc .deal-table { display: none; }
+  /* 明细表：手机卡由 deals.js 从同一张表生成；全部成功后才收起表格。
+     无脚本 / 生成失败时不加 is-card-ready，保留完整表格与横滑提示。 */
+  .deal-sec.is-card-ready .deal-table-wrap--pc .deal-table { display: none; }
   /* 2026-11-14：提示是 .deal-table-wrap 的「兄弟」不是后代（build.js 放在 </div> 之后），
      原来写后代选择器永远命中不到，表格藏了提示却还挂着。改相邻选择器，文案和结构都不动。 */
-  .deal-table-wrap--pc + .deal-scroll-hint { display: none; }
-  .deal-mcards { display: block; }
+  .deal-sec.is-card-ready .deal-table-wrap--pc + .deal-scroll-hint { display: none; }
+  .deal-sec.is-card-ready .deal-mcards { display: block; }
   .deal-mitem {
     display: block; position: relative;
     padding: 10px 12px 10px 14px;
@@ -4098,14 +4243,15 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
   .site-grid .site-card__name { font-size:13px!important; font-weight:700!important; }
   .site-grid .site-card__desc { font-size:11px!important; line-height:1.35!important; }
 }
-.site-card__desc { color:#4a4360!important; line-height:1.55!important; }
+.site-card__desc { color:#4a4360!important; line-height:1.45!important; }
 /* 小标签：白底实线边框、字号略增、不截断 */
 .site-card__badge { background:#fff!important; color:#2a2350!important; border:1px solid #2a2350!important; font-size:11px!important; white-space:nowrap!important; overflow:visible!important; }
 /* 分类之间压到 38px，并加一条通栏淡色分隔 */
 .sub-group { margin-bottom:38px!important; }
 .sub-group + .sub-group { border-top:3px solid #d8d2f0!important; padding-top:18px!important; }
-/* 「查看全部 / 在线玩」放大加粗 */
-.sub-head__link, .side-more { font-size:14px!important; font-weight:800!important; border:2px solid #2a2350!important; padding:5px 12px!important; background:#fff!important; }
+/* 「查看全部」放大加粗；2026-12-01 起 .sub-head__link 不再走这套按钮样式——
+   标题行里的带框小链接被站长点名「莫名其妙」，延伸页已改成组内专题卡。 */
+.side-more { font-size:14px!important; font-weight:800!important; border:2px solid #2a2350!important; padding:5px 12px!important; background:#fff!important; }
 /* 侧栏三块标题改通栏色块标题带；底色跟皮肤变量走，不写死靛紫 */
 .side-block > .label-tab { display:block!important; background:var(--fg,#33276e)!important; color:var(--hi,#fff)!important; padding:9px 12px!important; margin:0 0 14px!important; border-radius:0!important; box-shadow:none!important; border:0!important; }
 /* 最新文章：标题加大加粗、卡片内边距加大、日期字色加深 */
@@ -4123,7 +4269,8 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
 [data-theme="dark"] .site-card__desc, [data-theme="dark"] .side-post__date { color:var(--muted)!important; }
 [data-theme="dark"] .site-card__badge { background:var(--hi)!important; color:var(--fg)!important; border-color:var(--fg)!important; }
 [data-theme="dark"] .sub-group + .sub-group { border-top-color:var(--divider)!important; }
-[data-theme="dark"] .sub-head__link, [data-theme="dark"] .side-more { background:var(--hi)!important; color:var(--fg)!important; border-color:var(--fg)!important; }
+[data-theme="dark"] .side-more { background:var(--hi)!important; color:var(--fg)!important; border-color:var(--fg)!important; }
+[data-theme="dark"] .sub-head__link { color:var(--fg)!important; }
 [data-theme="dark"] .tool-mini--dex { background:var(--hit-card)!important; }
 /* 日间标题带是「深底浅字」，夜间 --fg/--hi 会反过来变成浅底深字，
    在暗色页面里是一块刺眼白条。夜间单独钉回深底浅字。 */
@@ -4143,6 +4290,8 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
 .sv__list { display: grid; gap: 12px; }
 .sv__foot { margin: 14px 0 0; text-align: center; font-family: var(--font-ui); font-size: 12px; color: #cfe0da; }
 .sv .spec-note { color: #cfe0da; }
+.sv .list-empty { margin: 0; padding: 18px; line-height: 1.7; }
+.list-empty__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .slot { position: relative; display: grid; grid-template-columns: 64px 168px minmax(0, 1fr) 118px; align-items: center; gap: 16px; padding: 10px 14px 10px 30px; background: var(--card); color: var(--fg); text-decoration: none; }
 .slot[hidden] { display: none; }
 .slot__no { text-align: center; line-height: 1.2; }
@@ -4193,6 +4342,21 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
 .pagefoot__share, .post-share { padding: 0; border: 0; background: none; font: inherit; color: var(--link); cursor: pointer; }
 .pagefoot__share:hover, .post-share:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pagefoot__share:focus-visible, .post-share:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* 2026-12-01：文章头分享按钮放大成 13px 描边小按钮。
+   桌面可见高度 28px，手机 36px；手机再用 ::after 把触控区补到 44px。
+   页脚「分享本站」保持原文字链，不动。 */
+.post-share {
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box; min-height: 28px; margin-left: 8px; padding: 0 10px;
+  border: 1px solid var(--divider); background: var(--card);
+  font-size: 13px; line-height: 1; white-space: nowrap;
+  text-decoration: none; vertical-align: middle; position: relative;
+}
+.post-share:hover { border-color: var(--link); text-decoration: none; }
+@media (max-width: 640px) {
+  .post-share { min-height: 36px; padding: 0 12px; }
+  .post-share::after { content: ""; position: absolute; inset: -4px; }
+}
 .share-sheet__what { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: var(--fg); }
 .share-sheet__list { display: grid; gap: 10px; }
 .share-sheet__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 14px; border: 0; background: var(--card); color: var(--fg); font: inherit; font-size: 15px; text-align: left; text-decoration: none; cursor: pointer; }
@@ -4229,6 +4393,8 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
   .site-grid .site-card__desc {
     font-size: 12px!important; line-height: 1.4!important; -webkit-line-clamp: 2;
   }
+  /* 桌面上子组说明是 15px；手机上收一档，但不回到原来 13px 的小字 */
+  .sub-intro { font-size: 14px; }
   .feature-strip__title {
     font-size: 13px; white-space: normal;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
@@ -4495,6 +4661,27 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
 
 /* 2026-11-27：普通文章表格在手机上优先完整显示，史低专用宽表仍保持横滑。 */
 @media (max-width: 640px) {
+  /* 2026-12-01：页面模板（隐私说明的两列表）在手机上也要能收进一屏。
+     模板子集按选择器里的类名过滤，下面那条带 :not(.deal-table) 的规则
+     进不了页面那一份，所以给 .prose 下的表格单写一条。 */
+  .prose .table-wrap table {
+    min-width: 0; width: 100%; table-layout: auto;
+    font-size: 12px; line-height: 1.35;
+  }
+  .prose .table-wrap th,
+  .prose .table-wrap td { padding: 7px 6px; overflow-wrap: anywhere; }
+  /* 键名这类等宽小标签不在连字符处折断，折断后边框会压到下一列 */
+  .prose .table-wrap code { white-space: nowrap; }
+  /* 2026-12-04：上面那条通用规则和 11-27 的史低表横滑规则特异性相同，位置又更靠后，
+     把好价文的 700px 宽表压成了屏宽（游戏列只剩 66px，标题折成六行，横滑提示却滑不动）。
+     这里用带 .deal-table 的选择器把宽度、字号和单元格留白还原；通用规则本身不动，
+     页面模板与 table-wide 两份子集不受影响。 */
+  .prose .table-wrap table.deal-table {
+    width: 700px; min-width: 700px; table-layout: fixed;
+    font-size: 14px; line-height: 1.55;
+  }
+  .prose .table-wrap table.deal-table th,
+  .prose .table-wrap table.deal-table td { padding: 12px 10px; }
   .prose table:not(.deal-table) {
     min-width: 0; width: 100%; table-layout: auto;
     font-size: 12px; line-height: 1.35;
@@ -4506,6 +4693,26 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
   .prose table:not(.deal-table) .col-num {
     white-space: nowrap; overflow-wrap: normal; font-variant-numeric: tabular-nums;
   }
+  /* 2026-12-01：四列以上的普通文章表格改为横滑，避免手机上逐字折行。
+     首列做粘性固定，滑到价格 / 状态列时仍能看到机型名。 */
+  .post-prose .table-wrap.table-wide { overflow-x: auto; overscroll-behavior-x: contain; }
+  .post-prose .table-wrap.table-wide table { min-width: 720px; width: 720px; table-layout: fixed; font-size: 13px; }
+  .post-prose .table-wrap.table-wide th,
+  .post-prose .table-wrap.table-wide td { overflow-wrap: normal; word-break: normal; }
+  .post-prose .table-wrap.table-wide th:first-child,
+  .post-prose .table-wrap.table-wide td:first-child {
+    position: sticky; left: 0; z-index: 2;
+    box-shadow: 1px 0 0 var(--divider);
+  }
+  .post-prose .table-wrap.table-wide th:first-child { background: var(--bar); z-index: 3; }
+  .post-prose .table-wrap.table-wide td:first-child { background: var(--card); }
+  /* 2026-12-01：页面型正文（模拟器总表、隐私说明）的四列表也走横滑。
+     之前只给文章加了 720px 规则，页面表格被 100% 宽度压扁，最后一列只剩一个字宽。
+     页面表格不做粘性首列：这张表第二列才是行标识，粘住「机种」反而会挡掉用途句首。 */
+  .prose .table-wrap.table-wide { overflow-x: auto; overscroll-behavior-x: contain; }
+  .prose .table-wrap.table-wide table { min-width: 640px; width: auto; table-layout: auto; font-size: 13px; }
+  .prose .table-wrap.table-wide th,
+  .prose .table-wrap.table-wide td { overflow-wrap: normal; word-break: normal; }
 }
 
 /* ================================================================
@@ -4639,7 +4846,7 @@ html[data-theme="dark"][data-palette="indigo"] .side-block > .label-tab {
   background: var(--accent);
   box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--line);
 }
-.boot-ready { margin-left: 8px; padding: 2px 5px; color: var(--accent); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-size: 9px; letter-spacing: 1px; }
+
 .clockbox__label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 9px; letter-spacing: 1px; }
 @media (min-width: 1101px) {
   .hero-topline { padding: 14px 16px; border: 1px solid var(--line); background: var(--panel); box-shadow: 4px 4px 0 0 var(--lo); }

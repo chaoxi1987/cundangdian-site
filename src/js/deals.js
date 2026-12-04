@@ -18,12 +18,109 @@
   var count = tools.querySelector('[data-deal-count]');
   if (!results || !resultBody || !resultCards || !search || !store || !filter || !sort || !clear) return;
 
+  function span(className, text) {
+    var node = document.createElement('span');
+    node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  /* 手机卡只从静态表格行生成，不再让构建器把同一条折扣写两遍。
+     全部使用 textContent / DOM 属性，游戏名和商店名不会被当成 HTML。 */
+  function mobileCard(row) {
+    var nameCell = row.querySelector('[data-field="name"]');
+    var priceCell = row.querySelector('[data-field="price"]');
+    var lowCell = row.querySelector('[data-field="low"]');
+    var untilCell = row.querySelector('[data-field="until"]');
+    var srcCell = row.querySelector('[data-field="src"]');
+    var key = row.getAttribute('data-deal-key');
+    if (!nameCell || !priceCell || !lowCell || !untilCell || !srcCell || !key) {
+      throw new Error('史低表格行结构不完整');
+    }
+
+    var sourceLink = srcCell.querySelector('a[href]');
+    var card = document.createElement(sourceLink ? 'a' : 'div');
+    var off = priceCell.querySelector('.deal-off__v');
+    var offNode = priceCell.querySelector('.deal-off');
+    var tierMatch = offNode ? offNode.className.match(/deal-off--(top|hi|mid|lo)/) : null;
+    var priceMain = priceCell.querySelector('.deal-price__main');
+    var tier = tierMatch ? tierMatch[1] : 'lo';
+    var priceValue = row.getAttribute('data-price');
+    var free = row.getAttribute('data-free') === '1' ||
+      (priceValue !== '' && priceValue !== null && Number(priceValue) <= 0);
+
+    card.className = 'deal-mitem' + (tier === 'top' ? ' deal-mitem--top' : '');
+    if (sourceLink) {
+      card.href = sourceLink.getAttribute('href');
+      card.target = '_blank';
+      card.rel = 'noopener';
+    }
+    card.title = nameCell.getAttribute('title') || nameCell.textContent.trim();
+    Array.prototype.forEach.call(row.attributes, function (attr) {
+      if (attr.name.indexOf('data-') === 0) card.setAttribute(attr.name, attr.value);
+    });
+
+    var row1 = span('deal-mrow1');
+    row1.appendChild(span('deal-mname', nameCell.textContent.trim()));
+    row1.appendChild(span('deal-moff deal-moff--' + tier, off ? off.textContent.trim() : '—'));
+
+    var price = span('deal-mprice', priceMain ? priceMain.textContent.trim() : '—');
+    var orig = priceCell.querySelector('[data-field="orig"]');
+    if (orig) price.appendChild(span('deal-morig', orig.textContent.trim()));
+
+    var meta = span('deal-mmeta');
+    meta.appendChild(price);
+    var lowBadge = lowCell.querySelector('.deal-low__badge');
+    var lowAmount = lowCell.querySelector('.deal-low__price');
+    if (lowBadge && lowAmount) {
+      var lowKind = (lowBadge.className.match(/deal-low__badge--([\w-]+)/) || [])[1] ||
+        row.getAttribute('data-low-kind') || 'none';
+      meta.appendChild(span('deal-mlow deal-mlow--' + lowKind,
+        lowBadge.textContent.trim() + ' · ' + lowAmount.textContent.trim().replace(/^史低\s*/, '')));
+    }
+    var until = span('deal-muntil', row.getAttribute('data-until') || '—');
+    var ending = untilCell.querySelector('[data-deal-ending]');
+    if (ending) until.appendChild(ending.cloneNode(true));
+    meta.appendChild(until);
+    var sourceText = srcCell.textContent.trim();
+    if (sourceText) meta.appendChild(span('deal-msrc', sourceText));
+
+    card.appendChild(row1);
+    card.appendChild(meta);
+    card.appendChild(span('deal-mget', free ? '免费领取' : '去看'));
+    return card;
+  }
+
+  /* 两阶段生成：先把所有分节的卡片建在内存里，任一节失败就整体退出，
+     不显示半套手机卡；全部成功后才解除 hidden 并让 CSS 收起静态表格。 */
+  var prepared = [];
+  try {
+    sections.forEach(function (section) {
+      var rows = Array.prototype.slice.call(section.querySelectorAll('.deal-row[data-deal-key]'));
+      var list = section.querySelector('.deal-mcards');
+      if (!rows.length) {
+        prepared.push({ section: section, list: null, rows: [], cards: [] });
+        return;
+      }
+      if (!list) throw new Error('史低分节缺手机卡容器');
+      var cards = rows.map(mobileCard);
+      prepared.push({ section: section, list: list, rows: rows, cards: cards });
+    });
+  } catch (error) {
+    return;
+  }
+
   var records = [];
-  sections.forEach(function (section) {
-    Array.prototype.forEach.call(section.querySelectorAll('.deal-row[data-deal-key]'), function (row, index) {
+  prepared.forEach(function (group) {
+    if (!group.cards.length) return;
+    var fragment = document.createDocumentFragment();
+    group.cards.forEach(function (card) { fragment.appendChild(card); });
+    group.list.textContent = '';
+    group.list.appendChild(fragment);
+    group.list.hidden = false;
+    group.section.classList.add('is-card-ready');
+    group.rows.forEach(function (row, index) {
       var key = row.getAttribute('data-deal-key');
-      var card = section.querySelector('.deal-mitem[data-deal-key="' + key + '"]');
-      if (!card) return;
       var number = function (name, fallback) {
         var value = row.getAttribute(name);
         return value === '' || value === null ? fallback : Number(value);
@@ -31,7 +128,7 @@
       records.push({
         key: key,
         row: row,
-        card: card,
+        card: group.cards[index],
         index: records.length,
         name: row.getAttribute('data-name') || '',
         origName: row.getAttribute('data-orig-name') || '',

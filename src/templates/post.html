@@ -1,13 +1,13 @@
 <main class="page-wrap page-wrap--post{{POST_LAYOUT_CLASS}}" id="main" tabindex="-1">
   <nav class="crumb ui" aria-label="位置导航">
     <a href="{{ROOT}}index.html">首页</a> <span aria-hidden="true">›</span>
-    <a href="{{ROOT}}blog/">文章</a> <span aria-hidden="true">›</span>
+    <a href="{{ROOT}}blog/">读档</a> <span aria-hidden="true">›</span>
     <a href="{{ROOT}}blog/c/{{POST_CAT}}/">{{POST_CAT_NAME}}</a>
   </nav>
 
   <header class="page-hero">
     <h1 class="page-hero__title">{{POST_TITLE}}</h1>
-    <p class="page-hero__meta ui">存档 {{POST_SLOT}}<span class="dot" aria-hidden="true">·</span><time datetime="{{POST_DATE}}">{{POST_DATE}}</time><span class="dot" aria-hidden="true">·</span>约 {{POST_MINS}} 分钟读完{{POST_TAGS}}<span class="dot" aria-hidden="true">·</span><button class="post-share" type="button" data-share="page">↗ 分享</button></p>
+    <p class="page-hero__meta ui">存档 {{POST_SLOT}}<span class="dot" aria-hidden="true">·</span><time datetime="{{POST_DATE}}">{{POST_DATE}}</time><span class="dot" aria-hidden="true">·</span>约 {{POST_MINS}} 分钟读完{{POST_TAGS}}<button class="post-share" type="button" data-share="page">↗ 分享</button></p>
   </header>
 
   <figure class="post-cover px-frame">
@@ -35,11 +35,18 @@
     </article>
   </div>
 
+  <nav class="post-back ui" aria-label="返回文章区">
+    <a class="px-frame sel post-back__all" href="{{ROOT}}blog/">← 回到全部文章</a>
+    <a class="px-frame sel" href="{{ROOT}}blog/c/{{POST_CAT}}/">更多「{{POST_CAT_NAME}}」文章</a>
+  </nav>
+
 {{POST_AD}}
 
   <nav class="page-nav" aria-label="文章翻页">
 {{POST_NAV}}
   </nav>
+
+{{POST_SERIES}}
 
   <section class="cat-rel" aria-labelledby="post-rel">
     <div class="label-tab" id="post-rel" role="presentation">相关文章</div>

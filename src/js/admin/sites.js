@@ -6,10 +6,12 @@
 
   var st = { cat: '', q: '', tag: '', page: 1, per: 30, open: null, picked: {}, bulkCat: '', bulkSub: '' };
 
-  var TAG_LABEL = { external: '外链', bilibili: 'B站', sponsor: '广告', friend: '友链' };
+  var TAG_LABEL = { external: '外链', bilibili: 'B站', sponsor: '广告', friend: '友链', free: '免费' };
 
   function cats() { return (ADM.data.categories && ADM.data.categories.categories || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); }
   function sites() { return ADM.data.sites.sites || []; }
+  function subName(x) { return typeof x === 'string' ? x : (x && x.name) || ''; }
+  function subNames(list) { return (list || []).map(subName); }
 
   /* 2026-11-05 第二轮第 16 条：卡片标签的四个底层字段 */
   function cardTags(x) {
@@ -21,7 +23,7 @@
     return out;
   }
   function hotCount() { return sites().filter(function (x) { return (x.tags || []).indexOf('hot') > -1; }).length; }
-  function pickCount() { return sites().filter(function (x) { return x.pin === true; }).length; }
+  function pickCount(catId) { return sites().filter(function (x) { return x.pin === true && (!catId || x.cat === catId); }).length; }
   function catName(id) {
     var c = cats().filter(function (x) { return x.id === id; })[0];
     return c ? c.name : id;
@@ -36,7 +38,7 @@
   function moreSubOf(catId) {
     var c = cats().filter(function (x) { return x.id === catId; })[0];
     if (!c) return '';
-    var subs = c.subs || [];
+    var subs = subNames(c.subs);
     return subs.indexOf(MORE_SUB) > -1 ? MORE_SUB : '';
   }
 
@@ -64,7 +66,7 @@
       return '<option value="' + esc(c.id) + '"' + (st.bulkCat === c.id ? ' selected' : '') + '>' + esc(c.name) + '</option>';
     }).join('');
     var target = cats().filter(function (c) { return c.id === st.bulkCat; })[0];
-    var subs = (target && target.subs) || [];
+    var subs = subNames(target && target.subs);
     var subOpts = '<option value="">不分组</option>' + subs.map(function (k) {
       return '<option value="' + esc(k) + '"' + (st.bulkSub === k ? ' selected' : '') + '>' + esc(k) + '</option>';
     }).join('');
@@ -138,7 +140,7 @@
     var dup = duplicateOf(s);
     var tags = (s.tags || []);
     /* 二级标题：只有配了 subs 的类目（如掌机）才显示这一栏 */
-    var catSubs = (cats().filter(function (c) { return c.id === s.cat; })[0] || {}).subs || [];
+    var catSubs = subNames((cats().filter(function (c) { return c.id === s.cat; })[0] || {}).subs);
     return '<div class="srow' + (isOpen ? ' is-open' : '') + '" data-id="' + esc(s.id) + '">' +
       '<div class="srow__main">' +
         '<label class="ck ck--sq"><input type="checkbox" data-pick="' + esc(s.id) + '"' + (st.picked[s.id] ? ' checked' : '') + '></label>' +
@@ -175,14 +177,14 @@
             V.TAGS.map(function (t) {
               return '<label class="ck"><input type="checkbox" data-tag="' + t + '"' + (tags.indexOf(t) > -1 ? ' checked' : '') + '> ' + TAG_LABEL[t] + '</label>';
             }).join('') + '</div></div>' +
-          '<div class="adm-field"><span>卡片标签（最多选两个；顺序固定：火热 › 推荐 › 英文 › 第三方）</span>' +
+          '<div class="adm-field"><span>卡片标签（手动最多两个；新标按收录日期自动显示）</span>' +
             '<div class="tagpick" id="sCardTags">' +
               [['hot', '火热'], ['pick', '推荐'], ['en', '英文'], ['third', '第三方']].map(function (p) {
                 var on = cardTags(s).indexOf(p[0]) > -1;
                 return '<button type="button" class="tagpick__b" data-ctag="' + p[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + p[1] + '</button>';
               }).join('') +
             '</div>' +
-            '<p class="adm-muted">现在全站：火热 ' + hotCount() + ' 个（建议 3–5）· 推荐 ' + pickCount() + ' 个（建议 5–8）</p></div>' +
+            '<p class="adm-muted">本类推荐 ' + pickCount(s.cat) + ' / 2；近两周新收自动加「新」，不占手动名额。</p></div>' +
           '<div class="adm-field"><span>其他</span><div class="ck-grid ck-grid--row">' +
             '<label class="ck"><input type="checkbox" data-f="home"' + (s.home ? ' checked' : '') + '> 上首页</label>' +
             '<label class="ck"><input type="checkbox" data-f="owner_pick"' + (s.owner_pick ? ' checked' : '') + '> 站长自选</label>' +
@@ -321,7 +323,7 @@
       var ids = Object.keys(st.picked).filter(function (k) { return st.picked[k]; });
       if (!ids.length || !to) return;
       var target = cats().filter(function (c) { return c.id === to; })[0] || {};
-      var subs = target.subs || [];
+      var subs = subNames(target.subs);
       ADM.snapshot('批量移动 ' + ids.length + ' 条');
       var maxOrder = sites().filter(function (s) { return s.cat === to; })
         .reduce(function (m, s) { return Math.max(m, s.order || 0); }, 0);
@@ -388,6 +390,9 @@
           var cur = cardTags(s);
           var on = cur.indexOf(k) > -1;
           if (!on && cur.length >= 2) { ADM.toast('一张卡最多挂两个标签', 'bad'); return; }
+          if (k === 'pick' && !on && pickCount(s.cat) >= 2) {
+            ADM.toast('本类推荐最多 2 个，请先取消一个推荐', 'bad'); return;
+          }
           ADM.snapshot('改卡片标签：' + s.name);
           ADM.dirty = true;
           if (k === 'hot') {
@@ -411,6 +416,15 @@
         var f = inp.dataset.f;
         if (inp.type === 'checkbox') {
           inp.addEventListener('change', function () {
+            if (f === 'pin' && inp.checked && !s.pin && pickCount(s.cat) >= 2) {
+              ADM.toast('本类推荐最多 2 个，请先取消一个推荐', 'bad');
+              inp.checked = false; return;
+            }
+            if (f === 'pinPromo' && inp.checked && !s.pin && pickCount(s.cat) >= 2) {
+              ADM.toast('本类推荐最多 2 个，推广标也会占一个推荐名额', 'bad');
+              inp.checked = false; return;
+            }
+            ADM.snapshot('改站点：' + s.name);
             ADM.dirty = true;
             s[f] = inp.checked;
             /* 2026-11-03（5.15）：置顶位与推广标。
@@ -537,7 +551,7 @@
     ADM.snapshot('新增站点');
     var maxOrder = sites().filter(function (x) { return x.cat === cat; })
       .reduce(function (m, x) { return Math.max(m, x.order || 0); }, 0);
-    var catSubs0 = (cats().filter(function (c) { return c.id === cat; })[0] || {}).subs || [];
+    var catSubs0 = subNames((cats().filter(function (c) { return c.id === cat; })[0] || {}).subs);
     var today = new Date();
     var todayStr = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
     var s = {

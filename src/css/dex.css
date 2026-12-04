@@ -937,6 +937,133 @@ a.dex-gen:hover { background: var(--accent-hi); }
   color: #333;
 }
 
+/* 属性块补充说明：和 dex-scope 同款，但单独用类名——
+   验收按「每个详情页恰好 3 条 dex-scope」断言特性/进化/招式说明，别混进去。 */
+.dex-note {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.dex-section > h3.dex-sub {
+  margin: 16px 0 8px;
+  font-size: 13px;
+  letter-spacing: .08em;
+}
+
+/* ---- 本系进攻面 ---- */
+.dex-atk {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.dex-atk__row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--inset);
+}
+.dex-atk__type {
+  padding-top: 1px;
+}
+.dex-atk__groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+}
+.dex-atk__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.dex-atk__m {
+  font-size: 11px;
+  font-weight: 700;
+}
+.dex-atk__m--double { color: #c0392b; }
+.dex-atk__m--half { color: #2e7d4f; }
+.dex-atk__m--zero { color: #6c5b9b; }
+.dex-atk__tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.dex-atk__none {
+  color: var(--muted);
+}
+
+/* ---- 属性相克全表（图鉴首页，可折叠） ---- */
+.dex-matrix-sec {
+  margin-top: 26px;
+}
+.dex-matrix {
+  border: 3px solid var(--line);
+  background: var(--card);
+}
+.dex-matrix > summary {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+}
+.dex-matrix > summary::before { content: "▸ "; opacity: .7; }
+.dex-matrix[open] > summary::before { content: "▾ "; }
+.dex-matrix[open] > summary { border-bottom: 2px solid var(--inset); }
+.dex-matrix .dex-note { margin: 10px 12px 0; }
+.dex-matrix__wrap {
+  margin-top: 10px;
+  padding: 0 12px 12px;
+  overflow-x: auto;
+}
+.dex-matrix__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  min-width: 560px;
+  font-size: 11px;
+}
+.dex-matrix__table th,
+.dex-matrix__table td {
+  width: 26px;
+  padding: 3px 0;
+  text-align: center;
+  border: 1px solid var(--inset);
+}
+.dex-matrix__corner {
+  width: 4.5em;
+}
+.dex-matrix__th {
+  vertical-align: bottom;
+}
+.dex-matrix__vh {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: .05em;
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 1;
+}
+.dex-matrix__rh {
+  width: 4.5em;
+  padding-right: 6px !important;
+  text-align: right !important;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dex-matrix__td {
+  font-weight: 700;
+}
+.dex-matrix__td--double { color: #c0392b; background: rgba(192, 57, 43, .08); }
+.dex-matrix__td--half { color: #2e7d4f; background: rgba(46, 125, 79, .08); }
+.dex-matrix__td--zero { color: #6c5b9b; background: rgba(108, 91, 155, .1); }
+
 /* ---- 种族值 ---- */
 .dex-stats {
   display: grid;

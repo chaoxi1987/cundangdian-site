@@ -5,7 +5,7 @@
 
   <header class="page-hero page-hero--tools">
     <h1 class="page-hero__title">站内工具</h1>
-    <p class="page-hero__intro">常用的放前面，测试类的放后面，全在本机浏览器里跑：打开就能用，不用注册，不收集数据。算出来的结果仅供参考，实际以厂商规格为准。</p>
+    <p class="page-hero__intro">最上面是宝可梦图鉴和宝可梦专区，往下是掌机数据库、装机向导，再往下是屏幕、手柄、键盘这些测试工具，最后是站外的专业工具。站内工具都在本机浏览器里跑：打开就能用，不用注册，不收集数据。算出来的结果仅供参考，实际以厂商规格为准。</p>
   </header>
 
   <div class="tool-grid">
@@ -26,6 +26,18 @@
       <div class="px-frame picks-qa__item">
         <h3 class="picks-qa__q">硬件数据</h3>
         <p class="picks-qa__a">CPU 和显卡的功耗取厂商标称值，主板按接口和内存代际分类，显卡的「建议电源」用厂商自己公布的整机建议。档位是相对的，只用来比「谁比谁强一点」，不是跑分。</p>
+      </div>
+      <div class="px-frame picks-qa__item">
+        <h3 class="picks-qa__q">掌机数据</h3>
+        <p class="picks-qa__a">屏幕、芯片、电池、固件支持来自各厂商官网产品页，2026-11-05 抓取，2026-11-23 对照各机型公开资料逐条补录，能对到厂商官网的已交叉核对，2026-11-25 补了首批 Windows 掌机。官网没写的字段留「—」，不猜；价格和库存不收录，以官方页面为准。每月按官方来源巡检一次。</p>
+      </div>
+      <div class="px-frame picks-qa__item">
+        <h3 class="picks-qa__q">宝可梦图鉴</h3>
+        <p class="picks-qa__a">物种、种族值、特性、招式来自 PokéAPI，2026-11-11 抓取；部分中文图鉴说明取自神奇宝贝百科的开源数据集。属性相克按第六世代起的官方规则固定写死，只算属性，不含特性、道具、太晶化、特殊招式与天气。</p>
+      </div>
+      <div class="px-frame picks-qa__item">
+        <h3 class="picks-qa__q">手柄与键盘测试</h3>
+        <p class="picks-qa__a">都读浏览器本机接口：手柄走 Gamepad API，键盘鼠标直接读本页按键事件。按键内容不上传、不记录；少数系统级组合键会被浏览器拦下，部分手柄在网页里只认到 4 根轴，都是浏览器的限制，不是设备坏了。</p>
       </div>
       <div class="px-frame picks-qa__item">
         <h3 class="picks-qa__q">价格以哪里为准</h3>

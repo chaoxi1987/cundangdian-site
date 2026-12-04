@@ -2255,6 +2255,51 @@
       "atx3": false,
       "price": null,
       "used": true
+    },
+    {
+      "id": "corsair-sf750-rps0205",
+      "name": "海盗船 SF750 Platinum（RPS0205）",
+      "watt": 750,
+      "level": "80Plus 白金",
+      "atx3": true,
+      "price": null,
+      "specific": true,
+      "form": "SFX",
+      "lengthMm": 100,
+      "connectors": { "pcie8pin": 2, "12vhpwr": 1 },
+      "physicalSource": "https://www.corsair.com/cn/zh/p/psu/cp-9020284-cn/sf-series-sf750-fully-modular-80-plus-platinum-sfx-power-supply-cn-cp-9020284-cn",
+      "physicalVerified": "2026-11-30",
+      "physicalNote": "CN 版 RPS0205，CP-9020284-CN／75-006069。官方 SF 系列指南列尺寸 100×125×63.5mm，沿机箱深度的长度为 100mm；随附 2 条 PCIe 8-pin (6+2) 与 1 条 12VHPWR (12+4) 线缆。只按随附整根线缆数量检查，不默认拆线或用转接线；不套用旧版 SF750。"
+    },
+    {
+      "id": "corsair-sf1000-rps0176",
+      "name": "海盗船 SF1000 Platinum（RPS0176）",
+      "watt": 1000,
+      "level": "80Plus 白金",
+      "atx3": true,
+      "price": null,
+      "specific": true,
+      "form": "SFX",
+      "lengthMm": 100,
+      "connectors": { "pcie8pin": 4, "12vhpwr": 1 },
+      "physicalSource": "https://www.corsair.com/pl/zh/explorer/diy-builder/power-supply-units/corsair-sf-series/",
+      "physicalVerified": "2026-11-30",
+      "physicalNote": "RPS0176，75-005386；对应 CP-9020257-CN 等地区 SKU。官方 SF 系列指南列尺寸 100×125×63.5mm，沿机箱深度的长度为 100mm；随附 4 条 PCIe 8-pin (6+2) 与 1 条 12VHPWR (12+4) 线缆。只按随附整根线缆数量检查，不默认拆线或用转接线；SF1000L 的 130mm 尺寸及线材不同，不套用。"
+    },
+    {
+      "id": "corsair-rm750x-rps0199-cn",
+      "name": "海盗船 RM750x Gold（RPS0199，CN）",
+      "watt": 750,
+      "level": "80Plus 金牌",
+      "atx3": true,
+      "price": null,
+      "specific": true,
+      "form": "ATX",
+      "lengthMm": 160,
+      "connectors": { "pcie8pin": 4 },
+      "physicalSource": "https://www.corsair.com/cn/zh/p/psu/cp-9020285-cn/rmx-series-rm750x-fully-modular-power-supply-cn-cp-9020285-cn",
+      "physicalVerified": "2026-11-30",
+      "physicalNote": "CN 版 RPS0199，CP-9020285-CN／75-005878，官方尺寸 160×150×86mm。随附 1 条 PCIe 12V-2x6 转双 8-pin (6+2) 线和 2 条单 8-pin 线，共 4 个 8-pin；CN 规格表的原生 12V-2x6 线为“-”，因此不填 12vhpwr。欧盟版线材组合不同；不套用旧版 CP-9020179-CN，也不默认使用转接线。"
     }
   ],
   "coolers": [

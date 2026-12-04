@@ -1,0 +1,10 @@
+--- local
+
++++ live
+
+@@ -202,3 +202,3 @@
+
+     </nav>
+-    <p class="pagefoot__meta"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow noreferrer">湘ICP备2026054037号-1</a><a class="pagefoot__psb" href="https://beian.mps.gov.cn/#/query/webSearch?code=43040602000234" target="_blank" rel="noopener nofollow noreferrer"><img class="psb-ico" src="../../assets/img/psb.png?v=7lf5oc" alt="" width="18" height="20" loading="lazy" decoding="async">湘公网安备43040602000234号</a><span class="pagefoot__mail">联系：justqoo@163.com</span><span class="pagefoot__stat">5 个类目 · 175 个站</span><span class="pagefoot__copy">© 2026 存档点</span><span class="pagefoot__updated">更新于 12-03</span></p>
++    <p class="pagefoot__meta"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener nofollow noreferrer">湘ICP备2026054037号-1</a><a class="pagefoot__psb" href="https://beian.mps.gov.cn/#/query/webSearch?code=43040602000234" target="_blank" rel="noopener nofollow noreferrer"><img class="psb-ico" src="../../assets/img/psb.png?v=7lf5oc" alt="" width="18" height="20" loading="lazy" decoding="async">湘公网安备43040602000234号</a><span class="pagefoot__mail">联系：justqoo@163.com</span><span class="pagefoot__stat">5 个类目 · 175 个站</span><span class="pagefoot__copy">© 2026 存档点</span><span class="pagefoot__updated">更新于 12-02</span></p>
+   </div>

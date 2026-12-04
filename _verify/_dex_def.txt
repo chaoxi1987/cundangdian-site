@@ -1,0 +1,33 @@
+="dex-section" aria-labelledby="dex-abil-h">
+        <h2 id="dex-abil-h">特性</h2>
+        <p class="dex-scope">特性效果和可用版本可能随游戏变化。当前数据源没有中文效果说明，也未保存版本组，故这里只列特性名，不补写效果。</p>
+        <ul class="dex-abilities">
+          <li><b>静电</b></li>
+          <li><b>避雷针</b><span class="tag">隐藏特性</span></li>
+        </ul>
+      </section>
+
+      <section class="dex-section" aria-labelledby="dex-def-h">
+        <h2 id="dex-def-h">属性克制</h2>
+        <div class="dex-chart">
+          <div class="dex-chart__row"><span class="dex-chart__k dex-chart__k--weak">弱点</span><span class="dex-chart__v"><span class="dex-chart__item"><span class="dex-type" data-t="ground">地面</span><b class="dex-chart__m">×2</b></span></span></div>
+          <div class="dex-chart__row"><span class="dex-chart__k dex-chart__k--resist">抗性</span><span class="dex-chart__v"><span class="dex-chart__item"><span class="dex-type" data-t="electric">电</span><b class="dex-chart__m">×½</b></span><span class="dex-chart__item"><span class="dex-type" data-t="flying">飞行</span><b class="dex-chart__m">×½</b></span><span class="dex-chart__item"><span class="dex-type" data-t="steel">钢</span><b class="dex-chart__m">×½</b></span></span></div>
+          <div class="dex-chart__row"><span class="dex-chart__k dex-chart__k--immune">免疫</span><span class="dex-chart__v ui">—</span></div>
+        </div>
+      </section>
+
+      <section class="dex-section" aria-labelledby="dex-evo-h">
+        <h2 id="dex-evo-h">进化</h2>
+        <p class="dex-scope">进化条件汇总自多个版本组。节点只标主条件的参考版本，不代表唯一适用版本；其他已收录条件可展开查看，缺失版本不补猜。</p>
+        <ul class="dex-evo">
+          <li class="dex-evo__item"><a class="dex-evo__node" href="../../dex/gen2/172/index.html"><img src="../../assets/img/dex/0172.png" width="56" height="56" alt="" loading="lazy"><span>皮丘</span></a><span class="dex-evo__arrow" aria-hidden="true">→</span></li>
+          <li class="dex-evo__item"><a class="dex-evo__node dex-evo__node--cur" href="../../dex/025/index.html"><img src="../../assets/img/dex/0025.png" width="56" height="56" alt="" loading="lazy"><span>皮卡丘</span><em class="dex-evo__cond">亲密度 ≥220<span class="dex-evo__version">参考版本：金／银</span></em></a><span class="dex-evo__arrow" aria-hidden="true">→</span></li>
+          <li class="dex-evo__item"><a class="dex-evo__node" href="../../dex/026/index.html"><img src="../../assets/img/dex/0026.png" width="56" height="56" alt="" loading="lazy"><span>雷丘</span><em class="dex-evo__cond">使用雷之石<span class="dex-evo__version">参考版本：红／蓝</span></em></a></li>
+        </ul>
+        <details class="dex-evo__alts"><summary>其他版本条件（1）</summary><ul><li><b>雷丘：</b>使用雷之石，在阿罗拉地区</li></ul><p>这些条件来自其他版本组；当前数据未保留每条条件对应的具体版本，不据此判断某个版本能否进化。</p></details>
+      </section>
+
+      <section class="dex-section" aria-labelledby="dex-moves-h">
+        <h2 id="dex-moves-h">招式</h2>
+        <p class="dex-scope">招式汇总自多个版本组，同一招式只保留一种学习方式和等级；具体可学招式、等级及数值可能因游戏版本而异。当前数据未保存逐条版本组，不能把本表当作单一版本的完整招式表。</p>
+<div class="dex-moves-panel" data-dex-moves data-total="109"><div class="dex-moves-tools" id="dex-moves-tools" role="group" aria-label="搜索、筛选和排序招式" aria-describedby="dex-moves-status" hidden><div class="dex-moves-tools__search"><label for="dex-move-q">搜索招式</label><input id="dex-move-q" type="search" placeholder="名称、英文名或属性" autocomplete="off" aria-controls="dex-moves-groups"></div><div><label for="dex-move-class">分类</label><select id="dex-move-class" aria-controls="dex-moves-groups"

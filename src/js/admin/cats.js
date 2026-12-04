@@ -39,6 +39,10 @@
     return allSites().filter(function (s) { return s.cat === catId; });
   }
 
+  function subName(x) { return typeof x === 'string' ? x : (x && x.name) || ''; }
+  function subNames(list) { return (list || []).map(subName); }
+  function hasSub(list, name) { return subNames(list).indexOf(name) > -1; }
+
   /* ---------------- 渲染 ---------------- */
   function render() {
     var box = $('#catLeft');
@@ -169,11 +173,14 @@
   function subRowsHtml(c) {
     var subs = c.subs || [];
     if (!subs.length) return '<p class="adm-muted">这一类还没分组，站点会平铺在列表里。</p>';
-    return subs.map(function (k, i) {
+    return subs.map(function (item, i) {
+      var k = subName(item);
+      var intro = typeof item === 'object' && item ? item.intro || '' : '';
       var n = sitesOf(c.id).filter(function (s) { return s.sub === k; }).length;
-      return '<div class="sub-row">' +
+      return '<div class="sub-row sub-row--edit">' +
         '<span class="sub-row__no ui">' + (i + 1) + '</span>' +
-        '<input class="inp" data-sub-i="' + i + '" value="' + esc(k) + '" maxlength="8">' +
+        '<input class="inp" data-sub-i="' + i + '" value="' + esc(k) + '" maxlength="8" aria-label="第 ' + (i + 1) + ' 组名称">' +
+        '<input class="inp" data-sub-intro-i="' + i + '" value="' + esc(intro) + '" maxlength="60" placeholder="一句用途说明（可选）" aria-label="' + esc(k || '第 ' + (i + 1) + ' 组') + '的说明">' +
         '<span class="num-note">' + n + ' 站</span>' +
         '<button type="button" class="px-btn px-frame" data-sub-up="' + i + '"' + (i === 0 ? ' disabled' : '') + '>上移</button>' +
         '<button type="button" class="px-btn px-frame" data-sub-down="' + i + '"' + (i === subs.length - 1 ? ' disabled' : '') + '>下移</button>' +
@@ -274,17 +281,34 @@
     $$('[data-sub-i]', subForm).forEach(function (inp) {
       inp.addEventListener('change', function () {
         var i = Number(inp.dataset.subI);
-        var old = c.subs[i];
+        var old = subName(c.subs[i]);
         var v = inp.value.trim();
         if (v === old) return;
         if (!v) { ADM.toast('分组名不能空着', 'warn'); inp.value = old; return; }
-        if (c.subs.indexOf(v) > -1) { ADM.toast('已经有同名分组了', 'warn'); inp.value = old; return; }
+        if (hasSub(c.subs, v)) { ADM.toast('已经有同名分组了', 'warn'); inp.value = old; return; }
         ADM.snapshot('改分组名');
         ADM.dirty = true;
-        c.subs[i] = v;
+        if (typeof c.subs[i] === 'string') c.subs[i] = v;
+        else c.subs[i].name = v;
         sitesOf(c.id).forEach(function (s) { if (s.sub === old) s.sub = v; });
         ADM.validate();
         render();
+      });
+    });
+    $$('[data-sub-intro-i]', subForm).forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        var i = Number(inp.dataset.subIntroI);
+        var value = inp.value.trim();
+        var current = c.subs[i];
+        var previous = typeof current === 'string' ? '' : (current.intro || '');
+        if (value === previous) return;
+        ADM.snapshot('改分组说明');
+        ADM.dirty = true;
+        if (typeof current === 'string') {
+          if (!value) return;
+          c.subs[i] = { name: current, intro: value };
+        } else current.intro = value;
+        ADM.validate();
       });
     });
     $$('[data-sub-up]', subForm).forEach(function (b) {
@@ -312,13 +336,14 @@
     $$('[data-sub-del]', subForm).forEach(function (b) {
       b.addEventListener('click', function () {
         var i = Number(b.dataset.subDel);
-        var name = c.subs[i];
+        var name = subName(c.subs[i]);
         var n = sitesOf(c.id).filter(function (s) { return s.sub === name; }).length;
         if (n && c.subs.length < 2) {
           ADM.toast('这是唯一的分组，删了站就没地方放了。先加一个新组。', 'warn');
           return;
         }
-        var to = c.subs[i - 1] || c.subs[i + 1] || '';
+        var neighbor = c.subs[i - 1] || c.subs[i + 1];
+        var to = subName(neighbor);
         if (!confirm('删掉分组「' + name + '」？' + (n ? '里面的 ' + n + ' 个站会挪到「' + to + '」。' : '这一组现在是空的。'))) return;
         ADM.snapshot('删分组');
         ADM.dirty = true;
@@ -333,7 +358,7 @@
       var base = '新分组';
       var name = base;
       var k = 2;
-      while (c.subs.indexOf(name) > -1) { name = base + k; k += 1; }
+      while (hasSub(c.subs, name)) { name = base + k; k += 1; }
       ADM.snapshot('加分组');
       ADM.dirty = true;
       c.subs.push(name);

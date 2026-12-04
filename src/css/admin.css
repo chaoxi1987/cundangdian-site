@@ -288,6 +288,7 @@ textarea.inp { line-height: 1.7; resize: vertical; }
   grid-template-columns: 22px minmax(0, 1fr) 52px auto auto auto;
   gap: 8px; align-items: center;
 }
+.sub-row--edit { grid-template-columns: 22px minmax(110px, .7fr) minmax(180px, 1.3fr) 52px auto auto auto; }
 .sub-row__no { font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .sub-row .num-note { font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; }
 .sub-row .px-btn { min-height: 30px; padding: 4px 8px; font-size: 12px; }

@@ -6,6 +6,7 @@
 
   <header class="page-hero">
     <h1 class="page-hero__title">{{LIST_TITLE}}</h1>
+{{LIST_INTRO}}
   </header>
 
   <nav class="filter-row" aria-label="文章分类">
@@ -18,8 +19,10 @@
       <p class="sv__hint">{{POST_COUNT}} 个存档 · 最新在前</p>
     </div>
     <div class="sv__list">
+{{LIST_EMPTY}}
 {{POST_ITEMS}}
     </div>
+{{LIST_LINKS}}
   </section>
 
   <nav class="pager" aria-label="分页">

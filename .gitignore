@@ -41,3 +41,9 @@ node_modules/
 # ── 手工备份快照（*.bak、*.bak-日期，不入库）──
 *.bak
 *.bak-*
+
+# ── 2026-12-04 备份整理：Python 缓存与临时工作目录 ──
+__pycache__/
+/_tmp/
+/_verify/_bak/
+/_verify/_preview/

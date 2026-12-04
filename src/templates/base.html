@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="{{DEFAULT_THEME}}" data-palette="{{DEFAULT_PALETTE}}" data-motion="on"{{ATTR_ROOT}}{{ATTR_ANALYTICS}}>
+<html lang="zh-CN" data-theme="{{DEFAULT_THEME}}" data-palette="{{DEFAULT_PALETTE}}" data-motion="on"{{ATTR_ROOT}}{{ATTR_ANALYTICS}}{{ATTR_ANALYTICS_EVENT}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -75,7 +75,7 @@ setTimeout(function(){d.classList.remove('is-booting')},400);}})();
       <!-- 2026-11-05（修正文件第 11 条）：文章原来在顶栏出现两次（页签 + 这里的链接）。
            现在页签那一份只在 ≥1600px 显示，这一份在 1001–1599px 显示（见 site.css 的
            .topbar__link--blog 断点），任何宽度下都只出现一次。 -->
-      <a class="topbar__link topbar__link--blog sel" href="{{ROOT}}blog/">文章</a>
+      <a class="topbar__link topbar__link--blog sel" href="{{ROOT}}blog/">读档</a>
       <a class="topbar__link sel" href="{{ROOT}}tools/">工具</a>
     </div>
   </header>
@@ -89,12 +89,12 @@ setTimeout(function(){d.classList.remove('is-booting')},400);}})();
   <div class="pagefoot">
     <p class="pagefoot__line">本站仅提供导航与工具服务，不提供、不存储任何游戏文件。</p>
     <nav class="pagefoot__links" aria-label="页脚导航">
-      <a href="{{ROOT}}start/">新手从这里开始</a>
+      <!-- 2026-12-01 站长：页脚减负——「新手从这里开始」与顶栏「新手入口」同一个 /start/，
+           重复了，删掉页脚这份；「好站收藏」还是空页，先下线（页面本身 noindex、不进 sitemap）。 -->
       <a href="{{ROOT}}about/">关于</a>
       <a href="{{ROOT}}disclaimer/">免责声明</a>
       <a href="{{ROOT}}privacy/">隐私说明</a>
       <a href="{{ROOT}}rules/">收录规则</a>
-      <a href="{{ROOT}}favs/">好站收藏</a>
       <button class="pagefoot__share" type="button" data-share="home">分享本站</button>{{FRIEND_LINKS}}
       {{FOOT_EXTRA}}
       {{PICKS_LINK}}
@@ -108,7 +108,7 @@ setTimeout(function(){d.classList.remove('is-booting')},400);}})();
   <a class="bottombar__btn sel" href="{{ROOT}}index.html#site-list-title" data-sheet="cats"><span class="bottombar__ico" aria-hidden="true">▦</span><span>分类</span></a>
   <a class="bottombar__btn sel" href="{{DEX_SEARCH_HREF}}" data-focus-search><span class="bottombar__ico" aria-hidden="true">⌕</span><span>搜索</span></a>
   <a class="bottombar__btn sel" href="{{ROOT}}tools/"><span class="bottombar__ico" aria-hidden="true">★</span><span>工具</span></a>
-  <a class="bottombar__btn sel" href="{{ROOT}}blog/"><span class="bottombar__ico" aria-hidden="true">▤</span><span>文章</span></a>
+  <a class="bottombar__btn sel" href="{{ROOT}}blog/"><span class="bottombar__ico" aria-hidden="true">▤</span><span>读档</span></a>
   <a class="bottombar__btn sel" href="#theme-sheet" data-sheet="theme"><span class="bottombar__ico" aria-hidden="true">◐</span><span>主题</span></a>
 </nav>
 

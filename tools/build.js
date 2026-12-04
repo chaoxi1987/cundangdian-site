@@ -37,11 +37,26 @@
      搜索结果里等于没说清这一页讲什么。这里给每个分类/标签配一句能站住脚的长标题与完整
      描述；没配到的仍然回落到 listDesc()，不会没标题、不会空。 */
   var POST_CAT_SEO = {
-    news:      { t: '硬件观察：装机行情与硬件新闻', d: '硬件观察：内存与固态的行情、CPU 与显卡的新消息、掌机与开源硬件动态，以及我们自己做过的横评与实测数据，按时间倒序排，每周都有更新。' },
+    news:      { t: '硬件观察：装机行情与硬件实测', d: '硬件观察：内存与固态的行情、CPU 与显卡的新消息，以及装机配置单和我们自己做过的硬件横评，按时间倒序排，每周都有更新。' },
     guide:     { t: '新手攻略：装系统、装机与上手教程', d: '新手攻略：电脑重装系统从备份到装好驱动、硬件组装十步、站内工具怎么用、老游戏怎么在 Win11 上跑起来，一篇一篇照着做就行。' },
     deals:     { t: '好价情报：史低清单与正版折扣', d: '好价情报：Steam 与 Epic 的史低清单、Switch 卡带与 eShop 区服折扣、每周免费领取，价格按北京时间标注，一切以商店页为准。' },
     site:      { t: '站务：收录规则与站点说明', d: '站务：这个导航站收什么站、不收什么站、同类站太多时怎么取舍、怎么推荐新站和报告失效的链接，以及每次改动背后的来龙去脉和判断依据。' },
-    cartridge: { t: '卡带拾录：老游戏与游戏史', d: '卡带拾录：卡带时代的老游戏、当年销量背后的故事、被删掉的内容与后来的同人续作，写给玩过和没玩过的人，每篇都标了资料出处。' }
+    cartridge: { t: '卡带拾录：老游戏与游戏史', d: '卡带拾录：卡带时代的老游戏、当年销量背后的故事、被删掉的内容与后来的同人续作，写给玩过和没玩过的人，每篇都标了资料出处。' },
+    'retro-news': { t: '掌机与复刻情报：开源掌机与老游戏复刻', d: '掌机与复刻情报：开源掌机新机、固件与选购观察，老游戏复刻、重制与模拟器怎么玩、值不值，以及每月一期的情报汇总；只写有正式来源的消息，不追传闻。' }
+  };
+
+  /* 新文章分区先有清楚的定位，再等真实稿件。空分类页不伪造文章，也不进 sitemap；
+     有两篇以上后沿用现有规则自动转为可索引。 */
+  var POST_CAT_META = {
+    'retro-news': {
+      intro: '开源掌机新机、固件与选购观察，老游戏复刻与重制，以及每月一期的情报汇总。按三条线收：看机器认「开源掌机」标签，动手玩认「模拟器」，复刻重制认「复古」；只写有正式来源的消息，不追传闻。',
+      empty: '第一期正在整理。这里将收录开源掌机新品、老游戏复刻／重置和实用购买提醒；正式发布前不发猜测内容。',
+      links: [
+        { label: '先查掌机数据库', href: 'tools/handheld/' },
+        { label: '看硬件观察', href: 'blog/c/news/' },
+        { label: '回到全部文章', href: 'blog/' }
+      ]
+    }
   };
   var TAG_SEO = {
     announce:       { t: '站点公告与收录规则更新', d: '站点公告：这个导航站收什么站、不收什么站、收录标准怎么调整，下线与新增了哪些站点，以及需要提前告知大家的变动，都记在这一类里。' },
@@ -52,10 +67,15 @@
     nostalgia:      { t: '老游戏回忆与游戏史', d: '情怀相关文章：小时候玩过的那些老游戏、它们后来怎么样了、当年的卡带与主机长什么样，写给想回头看一眼那个年代的人，配当年的图和数据。' },
     site:           { t: '站点说明与更新记录', d: '站务相关文章：这个导航站为什么这么分类排序、收录标准是什么、每次改动背后的来龙去脉，想了解这个站本身怎么回事，看这一栏就够了。' },
     'game-history': { t: '游戏历史与老游戏背后的故事', d: '游戏史相关文章：主机大战怎么打的、当年的销量数据、被删掉的内容、后来的续作与同人作品，把老游戏放回它当年的处境里讲清楚，不吹不黑。' },
+    cartridge:     { t: '卡带拾录：老游戏与游戏史', d: '卡带拾录相关文章：卡带时代的老游戏、被删掉的内容、开发废案与游戏史考据，逐篇说明资料出处和推测边界，不提供游戏本体或 ROM 下载。' },
+    pokemon:       { t: '宝可梦系列考据与图鉴', d: '宝可梦相关文章：历代作品、开发废案、未采用设计与系列历史考据，附站内图鉴入口；区分公开资料与媒体推测，不提供游戏本体或 ROM 下载。' },
     'retro-game':   { t: '老游戏回顾与怀旧玩法', d: '老游戏相关文章：DOS 与卡带时代的名作、现在用什么模拟器玩、去哪找资料、怎么存档，以及它们在今天的机器上还能跑成什么样、要不要额外设置。' },
     handheld:       { t: '固件路线与硬件走向', d: '开源掌机相关文章：屏幕、芯片和体积这一年往哪走，以及 H700 机型上 Linux 固件、安卓、BaseOS 前端和游戏移植四条路线，各自的支持范围、成熟度和要付出的代价。' },
     budget:         { t: '预算装机与配件价格参考', d: '预算装机相关文章：不同价位怎么分配预算、内存显卡涨价时如何调整配置，以及电源和机箱这些容易超支的配件该留多少余量，价格与兼容口径分别说清。' },
-    compare:        { t: '硬件参数与兼容性对比', d: '硬件对比相关文章：把尺寸、功耗、接口和兼容条件放在同一张表里，逐项说明哪些能直接比较、哪些必须限定档位，避免只看型号名或单个参数就下结论。' }
+    emu:           { t: '掌机模拟器与固件更新', d: '掌机模拟器相关文章：PS1、DS 与老主机模拟器的新版本、固件和前端变化，以及掌机运行能力与存档兼容性，只记正式发布内容，不提供游戏文件获取或安装步骤。' },
+    retro:         { t: '复古掌机与老游戏复刻', d: '复古游戏相关文章：开源掌机的新品与系统变化、老游戏复刻重制和模拟器更新，以及同人项目的开发状态；说明来源与发售口径，不追传闻，不附游戏文件。' },
+    compare:        { t: '硬件参数与兼容性对比', d: '硬件对比相关文章：把尺寸、功耗、接口和兼容条件放在同一张表里，逐项说明哪些能直接比较、哪些必须限定档位，避免只看型号名或单个参数就下结论。' },
+    buying:         { t: '掌机与配件选购：存储卡、外设与避坑', d: '选购相关文章：掌机存储卡怎么挑、容量与速度等级怎么看、扩容卡怎么验，以及 Switch 与开源掌机各该买哪种卡；先看设备再下单，买错不通用。' }
   };
 
   var SEO_META = {
@@ -87,8 +107,10 @@
     { slug: 'emulators', file: 'emulators.md', title: '掌机模拟器总表', kicker: '模拟器', mail: false },
     /* 2026-11-07 第四轮第 4 节：二级页面「好站收藏」。
        内容是别家的 AI 好站，以后从 awesome-telegram（github.com/TGrpg/awesome-telegram）里挑，
-       本站只放链接，不托管内容、不加顶级分类，入口放页脚。现在是「待更新」的空页。 */
-    { slug: 'favs', file: 'favs.md', title: '好站收藏', kicker: '收藏', mail: false }
+       本站只放链接，不托管内容、不加顶级分类，入口放页脚。现在是「待更新」的空页。
+       2026-12-01 站长：内容还没攒起来，先从页脚下线、页面 noindex 且不进 sitemap；
+       等有 8–10 条核验过的再放出来（去掉 noindex、加回页脚即可）。 */
+    { slug: 'favs', file: 'favs.md', title: '好站收藏', kicker: '收藏', mail: false, noindex: true }
   ];
 
   /* 工具：2026-11-05（MUSE 执行文件 3.1 / 5.5）起，工具定义放在 data/tools.json。
@@ -143,6 +165,20 @@
   function today() {
     var d = new Date();
     return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function dayNum(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
+    return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86400000 : NaN;
+  }
+  function recentSites(list, days, fromMonday) {
+    var now = dayNum(today());
+    var d = new Date(Number(today().slice(0, 4)), Number(today().slice(5, 7)) - 1, Number(today().slice(8, 10)));
+    var start = now - days + 1;
+    if (fromMonday) start = now - ((d.getDay() + 6) % 7);
+    return (list || []).filter(function (s) {
+      var n = dayNum(s.added);
+      return isFinite(n) && n >= start && n <= now;
+    }).sort(function (a, b) { return dayNum(b.added) - dayNum(a.added) || (a.order || 0) - (b.order || 0); });
   }
   function urlPath(p) {
     var s = '/' + String(p).replace(/^\/+/, '').replace(/index\.html$/, '');
@@ -666,6 +702,12 @@
         js.replace(/className\s*=\s*['"]([^'"]+)['"]/g, function (_, s) { eat(s); return ''; });
         js.replace(/class="([^"]+)"|class='([^']+)'/g, function (_, a, b) { eat(a || b); return ''; });
       });
+      /* 2026-12-03：数据条件类必须常驻。deal-source-warn 只在某路来源采集失败时
+         才出现在页面里；不钉住的话，采集有错的那天它只被 deals 模板认领、其余
+         12 份 tpl-*.css 就少一条规则，下一轮没错了又加回来。每晚一涨一落，
+         部署闸门会把这 12 个样式文件当成「改版轮」拦下，采集数据永远传不上去。
+         钉进 dyn = 每份模板子集都带这条规则，输出与 sourceErrors 无关。 */
+      dyn['deal-source-warn'] = 1;
 
       /* 选择器 → 逗号分组后的 token 列表（类名裸名；id 带 #） */
       function partsOf(sel) {
@@ -784,7 +826,29 @@
         }
         return outText;
       }
-      return { unitCount: units.length, needsFor: needsFor, render: render };
+      /* 2026-12-03（第二轮）：史低数据条件类不能靠「出现没出现」决定子集。
+         deal-hero--single（只有 1 个限免）、deal-hero__cover--letter（没有封面图）、
+         deal-off--top/hi/mid/lo（折扣档）、deal-low__badge--new/match/near/free
+         （史低徽章）都由当天的采集数据决定。某天缺席 → 该规则变成「谁都不认识」
+         → 塞进全部 14 份子集；第二天回来 → 只剩 deals/week 需要。
+         每晚一涨一落，部署闸门把样式当改版轮，采集数据永远传不上去。
+         这里不塞进所有页面，只让 deals 与 week 两份子集固定带上全部 deal-* 规则：
+         输出与数据无关，其他 12 份也不会被多塞。 */
+      function needsForDeal() {
+        var need = {};
+        for (var i = 0; i < units.length; i++) {
+          var parts = units[i].parts;
+          for (var j = 0; j < parts.length; j++) {
+            var toks = parts[j], ok = toks.length > 0;
+            for (var k = 0; k < toks.length; k++) {
+              if (toks[k].indexOf('deal-') !== 0) { ok = false; break; }
+            }
+            if (ok) { need[i] = 1; break; }
+          }
+        }
+        return need;
+      }
+      return { unitCount: units.length, needsFor: needsFor, needsForDeal: needsForDeal, render: render };
     })();
     var TPL_NEEDS = {};   /* 模板名 -> { 单元号:1 }，页面生成时累积，最后统一出样式文件 */
 
@@ -817,6 +881,13 @@
     }
 
     /* ---- 统计脚本（只在允许的页面输出） ---- */
+    /* 51LA 的页面访问统计与事件统计是两套开关。事件统计需在 51LA 后台
+       先建一个标识为 outlink 的代码事件；这里只输出合法标识，避免拼坏第三方 SDK 配置。 */
+    var laOutlinkEvent = C.analytics.provider === '51la' ? String(C.analytics.outlinkEventId || '').trim() : '';
+    if (laOutlinkEvent && !/^[A-Za-z0-9_-]{1,64}$/.test(laOutlinkEvent)) {
+      rep.errors.push('data/config.json 的 analytics.outlinkEventId 不合规：只能用字母、数字、下划线或连字符，最长 64 位。');
+      laOutlinkEvent = '';
+    }
     var ANALYTICS = '';
     if (C.analytics.provider === 'baidu' && C.analytics.id) {
       ANALYTICS = '<script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");' +
@@ -832,7 +903,8 @@
          图鉴页不输出（meta.noAnalytics），见 dex 那两处 page() 调用。 */
       var laId = esc(C.analytics.id);
       ANALYTICS = '<script charset="UTF-8" id="LA_COLLECT" src="https://sdk.51.la/js-sdk-pro.min.js"><\/script>' +
-        '<script>LA.init({id:"' + laId + '",ck:"' + laId + '"});<\/script>';
+        '<script>LA.init({id:"' + laId + '",ck:"' + laId + '"' +
+        (laOutlinkEvent ? ',autoTrack:true' : '') + '});<\/script>';
     }
 
     /* ---------------- 文章解析 ---------------- */
@@ -944,7 +1016,7 @@
          图鉴页等也属于「无分类页」。由 page() 显式传入 isHome，避免跨页坏锚点。 */
       if (isHome) {
         h += '<a class="tab tab--leisure" href="#g-leisure" data-scroll="leisure">' +
-          '<span class="px-orb px-orb--sm tab__ico orb--grape"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-star"/></svg></span>' +
+          '<span class="px-orb px-orb--sm tab__ico orb--grape"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-cup"/></svg></span>' +
           '日常休闲</a>';
       }
       /* 类目之后接「文章」：上面 5 个是站外站点清单（点进去还是在本站分类页，
@@ -952,9 +1024,9 @@
          底色不再常驻，只有在文章区时才由 [aria-current] 高亮。 */
       var bcur = curCat === 'blog' ? ' aria-current="page"' : '';
       h += '<span class="tabs__sep" aria-hidden="true"></span>' +
-        '<a class="tab tab--blog" href="' + root + 'blog/" aria-label="文章专区"' + bcur + '>' +
+        '<a class="tab tab--blog" href="' + root + 'blog/" aria-label="读档区"' + bcur + '>' +
         '<span class="px-orb px-orb--sm tab__ico orb--mint"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-doc"/></svg></span>' +
-        '文章</a>';
+        '读档</a>';
       return h + '</nav>';
     }
     /* 便捷工具：站长自用的高频网站，点了就离开本站。
@@ -966,22 +1038,37 @@
     function quickBarHtml() {
       var list = C.quickLinks || [];
       if (!list.length) return '';
+      var seenUrl = {};
+      list = list.filter(function (q) {
+        var key = String(q.url || '').replace(/\/+$/, '').toLowerCase();
+        if (!key || seenUrl[key]) return false;
+        seenUrl[key] = true;
+        return true;
+      });
       var h = '<section class="quickbar" aria-labelledby="quick-links-title">' +
-        /* 2026-11-16：星核勘探（站内 /ai/）加入本栏后，「点击将离开本站」提示不再准确，
-           去掉括号提示，标题统一叫「便捷工具」。本栏以站外链接为主，但也含站内入口。 */
+        /* 本栏以站外快捷入口为主，标题统一叫「便捷工具」。 */
         '<h2 class="label-tab quickbar__title" id="quick-links-title">便捷工具</h2>' +
         '<div class="quickbar__list px-frame">';
       list.forEach(function (q) {
-        h += '<a class="qlink sel" href="' + esc(q.url) + '" target="_blank" rel="noopener">' +
+        /* 统计标识跟显示名解耦：改名不会把历史点击切成两段。后台新增入口没填 track 时，
+           从网址主机名生成稳定兜底，不把中文或整条 URL 塞进 data-track。 */
+        var track = String(q.track || '').toLowerCase();
+        if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(track)) {
+          var host = String(q.url || '').replace(/^https?:\/\//i, '').split('/')[0]
+            .replace(/^www\./i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          track = 'quick/' + (host || 'entry');
+        }
+        h += '<a class="qlink sel" href="' + esc(q.url) + '" target="_blank" rel="noopener" data-track="' + esc(track) + '">' +
           '<span class="qlink__ico orb--' + esc(q.orb || 'teal') + '" aria-hidden="true">' + esc(firstChar(q.name)) + '</span>' +
-          '<span class="qlink__name">' + esc(q.name) + '</span></a>';
+          '<span class="qlink__text"><span class="qlink__name">' + esc(q.name) + '</span>' +
+          (q.desc ? '<span class="qlink__desc">' + esc(q.desc) + '</span>' : '') + '</span></a>';
       });
       return h + '</div></section>';
     }
 
     function iconBlock(site, cat, root, opts) {
       var icoCls = 'site-card__ico ' + iconClasses(site);
-      var ch = esc(firstChar(site.name));
+      var ch = esc(firstChar(site.displayName || site.name));
       var src = '';
       /* 第三方资源站只用首字方块：不抓对方的 favicon（v1.3 决策 3） */
       if (!(opts && opts.noIcon) && !site.owner_pick) {
@@ -1006,20 +1093,30 @@
          2026-11-27：手机两列卡恢复紧凑徽标，data-short 只给窄屏短文案；
          完整文案仍在桌面和 aria-label / title 里，不靠图标猜含义。 */
       var T = site.tags || [];
+      var primary = [];
       if (site.owner_pick) {
-        var thirdTxt = site.badge || '第三方资源 · 与本站无关';
-        items.push('<span class="px-badge px-badge--third site-card__badge" data-short="第三方" aria-label="' + esc(thirdTxt) + '" title="' + esc(thirdTxt) + '">' +
-          '<span class="site-card__badge-txt">' + esc(thirdTxt) + '</span></span>');
+        primary.push('<span class="px-badge px-badge--third site-card__badge" data-short="第三方" aria-label="第三方资源站" title="第三方资源站">' +
+          '<span class="site-card__badge-txt">第三方资源站</span></span>');
       } else if (T.indexOf('hot') > -1) {
-        items.push('<span class="px-badge px-badge--hot site-card__badge" data-short="热" aria-label="火热" title="火热">' +
+        primary.push('<span class="px-badge px-badge--hot site-card__badge" data-short="热" aria-label="火热" title="火热">' +
           '<span class="site-card__badge-txt">火热</span></span>');
-      } else if (site.pin) {
-        items.push('<span class="px-badge px-badge--pick site-card__badge" data-short="荐" aria-label="推荐" title="推荐">' +
-          '<span class="site-card__badge-txt">推荐</span></span>');
       } else if (T.indexOf('sponsor') > -1) {
-        items.push('<span class="px-badge px-badge--promo site-card__badge" data-short="广" aria-label="推广" title="推广">' +
+        primary.push('<span class="px-badge px-badge--promo site-card__badge" data-short="广" aria-label="推广" title="推广">' +
           '<span class="site-card__badge-txt">推广</span></span>');
+      } else if (T.indexOf('free') > -1) {
+        primary.push('<span class="px-badge px-badge--new site-card__badge" data-short="免费" aria-label="免费" title="免费">' +
+          '<span class="site-card__badge-txt">免费</span></span>');
+      } else if (site.pin) {
+        primary.push('<span class="px-badge px-badge--pick site-card__badge" data-short="荐" aria-label="推荐" title="推荐">' +
+          '<span class="site-card__badge-txt">推荐</span></span>');
       }
+      var added = dayNum(site.added), now = dayNum(today());
+      if (isFinite(added) && added <= now && now - added < 14) {
+        primary.push('<span class="px-badge px-badge--new site-card__badge" data-short="新" aria-label="近两周新收" title="近两周新收">' +
+          '<span class="site-card__badge-txt">新</span></span>');
+      }
+      /* 主标记最多两个：火热 / 推广 / 免费 / 推荐 / 新，避免卡片标签继续堆叠。 */
+      items = primary.slice(0, 2);
       /* v1.3 第九节：语言和可访问性各挂一个小徽标，是「这站怎么用」的提示，
          和上面「这站是什么」的徽标并存，不互相替代。zh-partial / unknown 不出徽标，
          unknown 只参与排序。2026-11-27 补西语，pokesurvivor 官网不再误标英文。 */
@@ -1038,11 +1135,11 @@
       return '<span class="site-card__badges">' + items.join('') + '</span>';
     }
 
-    /* opts.noBadge：第三方资源组的卡面上不再挂「第三方资源 · 与本站无关」徽标。
-       2026-11-12（P0-7）：这句话整组已经说过一遍（组名旁边 + 左侧色条），
-       每张卡再重复一次会把描述挤成两行断字，反而看不清。 */
+    /* opts.noBadge 仅用于明确不想显示任何标签的紧凑入口。
+       第三方卡面保留中性短标，完整免责说明放在组级，避免每站重复长句。 */
     function siteCard(site, cat, root, opts) {
       var isRes = !!site.owner_pick;
+      var label = site.displayName || site.name;
       var sponsored = (site.tags || []).indexOf('sponsor') > -1;
       /* 2026-11-03（v1.3 决策 3）：第三方资源站一律 nofollow + external，
          并挂 is-owner-pick，自检和样式都靠这个类定位。 */
@@ -1051,7 +1148,7 @@
       var extra = sponsored ? ' data-promo="1"' : '';
       /* v1.3 第八节：最近访问靠这两个属性记下点了哪个站，名额和名字都在 HTML 里，
          不必再为 JS 单独发一份数据。 */
-      extra += ' data-sid="' + esc(site.id) + '" data-name="' + esc(site.name) + '"';
+      extra += ' data-sid="' + esc(site.id) + '" data-name="' + esc(label) + '"';
       /* 2026-11-03：分类页可以按子分类筛选，卡片带上归属，JS 只做显隐，不发第二次请求 */
       if (site.sub) extra += ' data-sub="' + esc(site.sub) + '"';
       var track = ' data-track="' + esc(site.cat) + '/' + esc(site.id) + '"';
@@ -1065,12 +1162,32 @@
       /* 打 data-editor-pick；核验日期已挪到右上角角标（见 badge()），描述里不再拼 */
       if (isRes) extra += ' data-editor-pick="true"';
       /* title：名字放不下时会省略号，悬停能看全，读屏也能读到完整名字 */
-      var tip = esc(site.name) + ' — ' + esc(site.desc);
+      var tip = esc(site.name) + (site.displayName ? '（' + esc(label) + '）' : '') + ' — ' + esc(site.desc);
       return '<a class="' + cls + '" href="' + esc(site.url) + '" target="_blank" rel="' + rel + '" title="' + tip + '"' + extra + track + '>' +
         iconBlock(site, cat, root) +
-        '<span class="site-card__name">' + esc(site.name) + '</span>' +
+        '<span class="site-card__name">' + esc(label) + '</span>' +
         ((opts && opts.noBadge) ? '<span class="site-card__badges"></span>' : badge(site)) +
         '<span class="site-card__desc">' + esc(site.desc) + '</span></a>';
+    }
+
+    /* 2026-12-01：二级组头上的「延伸页」（宝可梦专区 / 模拟器总表）不再做成标题行里的小链接，
+       改成一张正经站点卡塞进该组网格——站长说小链接「总是放在莫名其妙的位置」。
+       卡片沿用站点卡尺寸，靠左侧色带 +「站内」徽标跟外链站点区分；href 仍是站内页。 */
+    function hubCard(link, root, sub) {
+      var href = root + String(link.href || '').replace(/^\/+/, '') + '/';
+      var label = link.label || '专题';
+      var iconName = link.icon ? 'pi-' + String(link.icon).replace(/^pi-/, '') : '';
+      var ico = iconName
+        ? '<span class="site-card__ico" aria-hidden="true"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#' + esc(iconName) + '"/></svg></span>'
+        : '<span class="site-card__ico sh-2 tone-1" aria-hidden="true"><b>' + esc(firstChar(label)) + '</b></span>';
+      return '<a class="site-card site-card--hub sel" href="' + esc(href) + '"' +
+        (sub ? ' data-sub="' + esc(sub) + '"' : '') +
+        ' data-track="hub/' + esc(link.href || '') + '">' +
+        ico +
+        '<span class="site-card__name">' + esc(label) + '</span>' +
+        '<span class="site-card__badges"><span class="px-badge px-badge--lang site-card__badge" data-short="站内" aria-label="本站页面" title="本站页面">' +
+          '<span class="site-card__badge-txt">站内</span></span></span>' +
+        '<span class="site-card__desc">' + esc(link.desc || '') + '</span></a>';
     }
 
     /* 2026-11-03（v1.3 第九节）：组内排序。
@@ -1136,8 +1253,9 @@
         if (!arr.length && !links) return;
         var isThird = k === MORE_SUB || (def && typeof def === 'object' && def.thirdParty === true);
         var note = isThird ? '<span class="sub-head__note ui">第三方站点，与本站无关</span>' : '';
-        /* 2026-11-05（MUSE 执行文件 3.5）：二级标题可以挂一个「延伸页」链接，
-           比如「游戏工具」挂「掌机模拟器总表」。写在 categories.json 的 subs 里。 */
+        /* 2026-11-05（MUSE 执行文件 3.5）：二级分组可以带一个「延伸页」入口，
+           比如「工具」带「掌机模拟器总表」。写在 categories.json 的 subs 里。
+           2026-12-01：入口从标题行小链接改成组内专题卡（见 hubCard）。 */
         var subLink = (def && typeof def === 'object' && def.link) ? def.link : null;
         /* 在线玩 / 云端玩：不新开分类，链回本组已有的站。 */
         var playId = '';
@@ -1148,14 +1266,15 @@
         /* 2026-11-15（V2 第 2 档）：条数后面不再对用户解释筛选口径。 */
         var subCount = arr.length || links.length;
         var subExtra = '';
-        var head_ = '<h3 class="sub-head"' + (playId ? ' id="' + playId + '"' : '') + ' data-sub="' + esc(k) + '"><span class="sub-head__name">' + esc(k) + '</span>' + note +
-          (subLink ? '<a class="sub-head__link ui" href="' + root + esc(subLink.href) + '/">' + esc(subLink.label) + ' ›</a>' : '') +
+        var subIntro = (def && typeof def === 'object' && def.intro) ? '<span class="sub-intro">' + esc(def.intro) + '</span>' : '';
+        var head_ = '<h3 class="sub-head"' + (playId ? ' id="' + playId + '"' : '') + ' data-sub="' + esc(k) + '"><span class="sub-head__name">' + esc(k) + '</span>' + note + subIntro +
           play +
           '<span class="sub-head__count">' + subCount + ' 个' + subExtra + '</span></h3>';
-        var cardOpts = isThird ? { noBadge: 1 } : null;
         var cards = arr.map(function (s) {
-          return siteCard(s, cat, root, cardOpts);
+          return siteCard(s, cat, root);
         });
+        /* 延伸页排在本组第一张，和站点卡同尺寸（不再挂标题行） */
+        if (subLink) cards.unshift(hubCard(subLink, root, k));
         out.push('<section class="sub-group' + (isThird ? ' sub-group--third' : '') +
           '" data-sub-group="' + esc(k) + '">' + head_);
         if (links) {
@@ -1307,14 +1426,23 @@
       var keys = names.concat(extra);
       var cmp = homeOrder(c);
       var subCmp = byGroupOrder(subs);
+      var leadCmp = homeOrder(c);
+      function retroCmp(a, b) {
+        var sa = names.indexOf(a.sub || ''), sb = names.indexOf(b.sub || '');
+        return sa - sb || leadCmp(a, b) || subCmp(a, b);
+      }
       var picked = {}, list = [];
       keys.forEach(function (k) {
+        var def = subDef(subs, k);
+        /* 首页默认推荐由数据决定：专业模拟器／固件串流和厂商官网不再占首页卡位，
+           但分类页与全站搜索仍完整保留。 */
+        if (def && def.home === false) return;
         var group = all.filter(function (s) { return (s.sub || '') === k; });
         if (!group.length) return;
         var take;
         if (c.id === 'retro') {
-          /* 掌机复古首页四格跟分类页同一套顺序：中文在前，英文在后，第三方垫底。 */
-          take = group.slice().sort(subCmp).slice(0, HOME_PER_SUB);
+          /* 掌机复古首页四格跟分类页同一套顺序：中文在前，英文在后；第三方按正常排序露出。 */
+          take = group.slice().sort(retroCmp).slice(0, HOME_PER_SUB);
         } else {
           var home = group.filter(function (s) { return s.home; }).sort(cmp);
           take = home.slice(0, HOME_PER_SUB);   /* 超过 4 条也只露 4 条 */
@@ -1334,8 +1462,24 @@
         list = all.filter(function (s) { return s.home; });
         if (!list.length) list = all;
       }
-      if (c.id === 'retro') return list.sort(subCmp);
+      if (c.id === 'retro') return list.sort(retroCmp);
       return list.sort(cmp);
+    }
+
+    function newSitesHtml(root) {
+      var list = recentSites(V.sites, 14, true).slice(0, 8);
+      if (!list.length) return '';
+      return '<section class="new-sites" data-cat="new-sites" aria-labelledby="new-sites-title">' +
+        '<h2 class="new-sites__label" id="new-sites-title">本周新收</h2>' +
+        '<nav class="new-sites__row" aria-label="本周新收录站点">' + list.map(function (s) {
+          var label = s.displayName || s.name;
+          var added = dayNum(s.added), now = dayNum(today());
+          var isNew = isFinite(added) && added <= now && now - added < 14;
+          return '<a class="new-sites__item" href="' + esc(s.url) + '" target="_blank" rel="noopener" data-track="' + esc(s.cat + '/' + s.id) + '" data-sid="' + esc(s.id) + '" data-name="' + esc(label) + '" title="' + esc(s.name + ' — ' + s.desc) + '">' +
+            '<span class="new-sites__ico" aria-hidden="true">' + esc(firstChar(label)) + '</span>' +
+            '<span>' + esc(label) + '</span>' +
+            (isNew ? '<span class="new-sites__new" aria-label="近两周新收">新</span>' : '') + '</a>';
+        }).join('') + '</nav></section>';
     }
 
     /* 首页分组：按二级凑够 8 条（见上面的 homeList8）。
@@ -1361,6 +1505,11 @@
           '首页精选 ' + list.length + ' / 全类 ' + all.length +
           '</span>';
         h += '</a>';
+        /* 2026-12-01（站长）：每组垫在筛选按钮上的「实用入口」小链接行整行撤掉——
+           组头、实用入口、二级按钮三层小字堆在网格上方，点开即玩那组只有一条宝可梦，
+           孤零零挂在按钮上面更显乱。宝可梦改挂顶栏；掌机数据库 / 装机向导在侧栏
+           「站内工具」，模拟器总表在分类页「工具」子组头和 /start/，情报在文章分区。
+           categories.json 的 homeTools 数据保留（后台还在编辑），这里只是不再渲染。 */
         h += homeSubChips(c, all, root, list);
         h += '<div class="site-grid" data-sub-scope="' + esc(c.id) + '">';
         h += list.map(function (s) { return siteCard(s, c, root); }).join('\n');
@@ -1508,6 +1657,47 @@
         });
       }
       return list.slice(0, n);
+    }
+
+    /* 2026-12-03：NS 好价做成系列。六期清单是首页访问主力，但每期之间只有
+       通用的「上一篇 / 下一篇」（那是按全部文章排的）。这里给一条系列清单：
+       按整理日期列出全部期，当前期标「本期」，旧期直接跳。
+       只按标题识别（NS / Switch + 好价 / 史低），不改 content/blog 源文件
+       （有人在同时改文章）。标题格式不统一：11-16 是「NS / Switch 2 …」、
+       11-27 是「Switch 黑五好价」，所以不能只认「NS 好价：」前缀。 */
+    function isNsSeriesPost(q) {
+      var t = String(q.title || '');
+      return q.cat === 'deals' && /^(?:NS|Switch)/.test(t) && /(?:好价|史低)/.test(t);
+    }
+    function nsPosts() {
+      return posts.filter(isNsSeriesPost);
+    }
+    function nsSeriesBlock(cur, root) {
+      if (!isNsSeriesPost(cur)) return '';
+      var list = nsPosts();
+      if (list.length < 2) return '';
+      var rows = list.map(function (q) {
+        var short = String(q.title || '')
+          .replace(/^(?:NS\s*好价|Switch\s*黑五好价)\s*[：:]\s*|^NS\s*\/\s*Switch\s*2\s+/, '')
+          .replace(/（[^）]*）\s*$/, '')
+          .trim();
+        var md = String(q.date || '').slice(5);
+        if (q.slug === cur.slug) {
+          return '<li class="post-series__item post-series__item--now">' +
+            '<time class="post-series__date ui" datetime="' + esc(q.date) + '">' + esc(md) + '</time>' +
+            '<span class="post-series__title">' + esc(short) + '</span>' +
+            '<span class="post-series__now ui">本期</span></li>';
+        }
+        return '<li class="post-series__item"><a href="' + root + 'blog/' + esc(q.slug) + '/">' +
+          '<time class="post-series__date ui" datetime="' + esc(q.date) + '">' + esc(md) + '</time>' +
+          '<span class="post-series__title">' + esc(short) + '</span></a></li>';
+      });
+      return '<section class="cat-rel post-series" aria-labelledby="post-series-h">' +
+        '<div class="label-tab" id="post-series-h" role="presentation">NS 好价系列 · 共 ' + list.length + ' 期</div>' +
+        '<ol class="post-series__list">' + rows.join('') + '</ol>' +
+        '<p class="spec-note">价格有时效：只有最近一期是现价，旧期留作对比。' +
+        '<a href="' + root + 'blog/c/deals/">全部好价文章 ›</a></p>' +
+        '</section>';
     }
 
     function icpHtml() {
@@ -1702,6 +1892,7 @@
         /* 空属性没有意义还会被审计当成脏 HTML，空的就不输出 */
         ATTR_ROOT: root ? ' data-root="' + esc(root) + '"' : '',
         ATTR_ANALYTICS: (meta.noAnalytics || !C.analytics.provider) ? '' : ' data-analytics="' + esc(C.analytics.provider) + '"',
+        ATTR_ANALYTICS_EVENT: (meta.noAnalytics || !laOutlinkEvent) ? '' : ' data-la-event="' + esc(laOutlinkEvent) + '"',
         /* 2026-11-03（5.16 B1）：未上线保护。config.live 是 false 时，
            全站每页都带 noindex,nofollow —— 站点还在搭，别让搜索引擎先收进去。
            这一处是唯一的 head 拼接点，模板里不各写一遍；
@@ -2116,8 +2307,8 @@
         '<tbody>' + dealRowsHtml(sec) + '</tbody>' +
         '</table></div>' +
         /* 窄屏表格是横向滚动的；不加这句，右边被切断会像「内容就这么多」。
-           2026-11-13 改版 v5：手机不再横滑 —— 这句和表格一起在 ≤640px 隐藏，
-           换成下面注入的竖排小卡（每条一张卡，零裁切）。 */
+           2026-11-30：手机卡不再由构建器重复输出，deals.js 从同一张静态表生成；
+           无脚本或生成失败时保留完整表格，手机仍可横滑阅读。 */
         '<p class="deal-scroll-hint">左右滑动看完整表格</p>' +
         mcardHtml(sec);
       if (rows.length) {
@@ -2159,42 +2350,12 @@
         '</details>' +
         '</section>';
     }
-    /* 2026-11-13 改版 v5：手机（≤640px）明细表的替身 —— 每条游戏一张竖排小卡。
-       桌面隐藏（.deal-mcards 默认 display:none），手机隐藏整张表换它；
-       铁律是同一份数据两种摆法，信息一样（名字 / 现价 / 原价 / 截止 / 来源 / 链接），
-       少的只有「历史最低价」列 —— 手机上不占地方。
-       0 元的把按钮写成「免费领取」，普通条目写「去看」，折扣 ≥80% 的左边的条加重。 */
+    /* 2026-11-30：手机卡曾是构建器按同一批数据再写一遍的静态 DOM，
+       一条折扣在桌面表和手机卡里重复传输。现在只输出隐藏容器，deals.js
+       从静态表格的行生成卡片；容器在所有卡片成功后才显示，失败则保留表格。 */
     function mcardHtml(sec) {
-      var rows = dealRows(sec.key);
-      if (!rows.length) return '';
-      var cards = rows.map(function (r, i) {
-        var tier = dealTier(r.off);
-        var price = dealPriceNum(r.price);
-        var free = price !== null && price <= 0;
-        var info = dealLowInfo(r);
-        var hasLink = !!(r.url && String(r.url).trim());
-        var tag = hasLink ? 'a' : 'div';
-        var linkAttrs = hasLink ? ' href="' + esc(r.url) + '" target="_blank" rel="noopener"' : '';
-        var gameTitle = r.origName ? r.origName : r.name;
-        var lowMeta = info.amount
-          ? '<span class="deal-mlow deal-mlow--' + info.kind + '">' + esc(info.label) + ' · ' + esc(info.amount) + '</span>'
-          : '';
-        var priceMeta = '<span class="deal-mprice">' + esc(r.price || '—') +
-          (r.orig && r.orig !== r.price ? '<span class="deal-morig">原价 ' + esc(r.orig) + '</span>' : '') + '</span>';
-        var meta = priceMeta + lowMeta +
-          '<span class="deal-muntil">' + esc(r.until || '—') + dealEndingBadge(r) + '</span>' +
-          (r.src ? '<span class="deal-msrc">' + esc(r.src) + '</span>' : '');
-        return '<' + tag + ' class="deal-mitem' + (tier === 'top' ? ' deal-mitem--top' : '') + '"' +
-          linkAttrs + ' title="' + esc(gameTitle) + '"' + dealDataAttrs(r, sec.key + ':' + i) + '>' +
-          '<span class="deal-mrow1">' +
-          '<span class="deal-mname">' + esc(r.name || '') + '</span>' +
-          '<span class="deal-moff deal-moff--' + tier + '">' + esc(r.off || '—') + '</span>' +
-          '</span>' +
-          '<span class="deal-mmeta">' + meta + '</span>' +
-          '<span class="deal-mget">' + (free ? '免费领取' : '去看') + '</span>' +
-          '</' + tag + '>';
-      }).join('');
-      return '<div class="deal-mcards" aria-label="' + esc(sec.name) + '（手机版列表）">' + cards + '</div>';
+      if (!dealRows(sec.key).length) return '';
+      return '<div class="deal-mcards" aria-label="' + esc(sec.name) + '（手机版列表）" hidden></div>';
     }
     /* 三页互相切换的小导航；当前页高亮。base 由调用页的相对深度决定。 */
     function dealNavHtml(cur, base) {
@@ -2334,6 +2495,14 @@
             esc(f.name) + '</a>';
         }).join('') + '</div>' +
         '<p class="spec-note">去官方平台搜游戏名购买。本站只做导航，不代购、不抽佣金；价格和截止时间以商店页面为准。</p>' +
+        (function () {
+          if (d.slug !== 'pc') return '';
+          var ns = nsPosts()[0];
+          if (!ns) return '';
+          return '<p class="spec-note">Switch 卡带与数字版好价另写成文章：' +
+            '<a href="../../blog/' + esc(ns.slug) + '/index.html">最新一期</a> · ' +
+            '<a href="../../blog/c/deals/index.html">全部好价</a>。</p>';
+        })() +
         '</section>';
       return h;
     }
@@ -2438,14 +2607,10 @@
           '<span class="feature-strip__title">' + esc(dealPost.title) + '</span>' +
           '<span class="feature-strip__go ui">读全文 ›</span></a>');
       }
-      /* ③ 宝可梦专区：同一行保留专区入口，并直接给出图鉴入口，不增加第四条窄条。 */
-      rows.push('<div class="feature-strip__row feature-strip__row--poko px-frame sel">' +
-        '<span class="feature-strip__thumb feature-strip__thumb--poko ui" aria-hidden="true">宝</span>' +
-        '<span class="feature-strip__tag ui">专题</span>' +
-        '<a class="feature-strip__title" href="' + base + 'pokemon/index.html">宝可梦专区 · 同人游戏</a>' +
-        '<span class="feature-strip__actions">' +
-        '<a class="feature-strip__go ui" href="' + base + 'dex/">宝可梦图鉴 ›</a>' +
-        '<a class="feature-strip__go ui" href="' + base + 'pokemon/index.html">进入 ›</a></span></div>');
+      /* 2026-12-01 站长：宝可梦专区不像「本周推荐」，从首页迁走——
+         入口最终是「点开即玩 · 宝可梦在线玩」组内第一张专题卡（hubCard），
+         外加工具页那张专题卡；顶栏和首页实用入口行都撤掉了。
+         首页这条窄带只留史低 / 史低文章两行，竖排少一行不会留空。 */
       return '<div class="feature-strip" aria-label="本周推荐">' + rows.join('') + '</div>';
     }
 
@@ -2512,7 +2677,7 @@
       }).join('');
       return '<section class="site-group site-group--leisure" data-cat="leisure" id="g-leisure">' +
         '<h2 class="group-head"><span class="px-orb px-orb--sm orb--grape" aria-hidden="true">' +
-          '<svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-star"/></svg></span>' +
+          '<svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-cup"/></svg></span>' +
           '<span class="group-head__name">日常休闲（非游戏）</span>' +
         '<span class="group-head__count">共 ' + all.length + ' 个</span></h2>' +
         '<nav class="filter-row cat-subs cat-subs--group" data-sub-group="leisure" aria-label="日常休闲的子类">' + chips + '</nav>' +
@@ -2629,7 +2794,7 @@
       }, 'blog/index.html', {
         cat: 'blog',
         extraHead: '<script type="application/ld+json">' + JSON.stringify(listLd) + '</script>',
-        title: '文章列表 - 装机、掌机与老游戏长文 · ' + C.siteName,
+        title: '读档 - 装机、掌机与老游戏长文 · ' + C.siteName,
         desc: '存档点的 ' + posts.length + ' 篇文章：装机配置与硬件、掌机与模拟器、装系统教程、史低与好价、'
           + '卡带时代的老游戏' + (posts[0] ? '，最新一篇是「' + posts[0].title + '」' : '') + '。',
       });
@@ -2639,6 +2804,7 @@
     var leisureCount = 0;
     ['film', 'music'].forEach(function (k) { leisureCount += ((C.leisure || {})[k] || []).length; });
     page('home', {
+      NEW_SITES: newSitesHtml(''),
       HERO_KICKER: esc(C.siteName || C.siteNameCN || '存档点') + ' · 游戏导航',
       TAGLINE: esc(C.tagline || ''),
       HOT_WORDS: hotWordsHtml,
@@ -2820,13 +2986,20 @@
           if (last) return '<span aria-current="page">' + esc(c.name) + '</span>';
           return '<a href="' + root + c.href + '">' + esc(c.name) + '</a>';
         }).join(' <span aria-hidden="true">›</span> ');
+        var meta = opts.meta || {};
+        var empty = !chunk.length ? '<p class="spec-note list-empty">' + esc(meta.empty || '这个分类下还没有文章。') + '</p>' : '';
         page('list', {
           LIST_TITLE: esc(opts.title),
           LIST_CRUMB: crumb,
           POST_COUNT: String(list.length),
           LIST_FILTER: filterRow(opts.cat, root),
+          LIST_INTRO: meta.intro ? '<p class="page-hero__intro">' + esc(meta.intro) + '</p>' : '',
+          LIST_EMPTY: empty,
+          LIST_LINKS: empty && meta.links ? '<nav class="list-empty__links" aria-label="相关入口">' + meta.links.map(function (l) {
+            return '<a class="chip chip--teal" href="' + root + esc(l.href) + '">' + esc(l.label) + ' ›</a>';
+          }).join('') + '</nav>' : '',
           /* 2026-11-22（存档槽）：分类 / 标签页也用存档槽；每页第一条是默认选中态 */
-          POST_ITEMS: chunk.map(function (p, i) { return saveSlot(p, root, { first: i === 0, isNew: p === posts[0] }); }).join('\n') || '<p class="spec-note">这个分类下还没有文章。</p>',
+          POST_ITEMS: chunk.map(function (p, i) { return saveSlot(p, root, { first: i === 0, isNew: p === posts[0] }); }).join('\n'),
           PAGER: pagerHtml(pg, totalPages, opts.base, root)
         }, path, {
           /* 2026-11-22：seoTitle 有值就用它（已含关键词），没有才回落到「名字 · 站点名」 */
@@ -2855,15 +3028,16 @@
 
     C.postCategories.forEach(function (pc) {
       var list = posts.filter(function (p) { return p.cat === pc.id; });
-        var pcSeo = POST_CAT_SEO[pc.id];
+      var pcSeo = POST_CAT_SEO[pc.id];
       emitList({
         list: list, base: 'blog/c/' + pc.id + '/', cat: pc.id, title: pc.name,
-        crumbs: [{ name: '首页', href: 'index.html' }, { name: '文章', href: 'blog/' }, { name: pc.name }],
+        meta: POST_CAT_META[pc.id],
+        crumbs: [{ name: '首页', href: 'index.html' }, { name: '读档', href: 'blog/' }, { name: pc.name }],
         seoTitle: pcSeo ? pcSeo.t : '',
         desc: (pcSeo && pcSeo.d) || listDesc('「' + pc.name + '」分类的', list),
         /* 2026-11-03：只有 0–1 篇的文章分类页是薄页，别让搜索引擎收。 */
         noindex: list.length < 2,
-        ld: [{ name: '首页', url: C.domain + '/' }, { name: '文章', url: C.domain + '/blog/' }, { name: pc.name, url: C.domain + '/blog/c/' + pc.id + '/' }]
+        ld: [{ name: '首页', url: C.domain + '/' }, { name: '读档', url: C.domain + '/blog/' }, { name: pc.name, url: C.domain + '/blog/c/' + pc.id + '/' }]
       });
     });
 
@@ -2875,11 +3049,11 @@
         var tagSeo = TAG_SEO[slug];
       emitList({
         list: t.list, base: 'blog/tag/' + slug + '/', cat: '', title: '标签：' + t.name,
-        crumbs: [{ name: '首页', href: 'index.html' }, { name: '文章', href: 'blog/' }, { name: t.name }],
+        crumbs: [{ name: '首页', href: 'index.html' }, { name: '读档', href: 'blog/' }, { name: t.name }],
         seoTitle: tagSeo ? ('「' + t.name + '」' + tagSeo.t) : '',
         desc: (tagSeo && tagSeo.d) || listDesc('标签「' + t.name + '」下的', t.list),
         noindex: thin,
-        ld: [{ name: '首页', url: C.domain + '/' }, { name: '文章', url: C.domain + '/blog/' }, { name: t.name, url: C.domain + '/blog/tag/' + slug + '/' }]
+        ld: [{ name: '首页', url: C.domain + '/' }, { name: '读档', url: C.domain + '/blog/' }, { name: t.name, url: C.domain + '/blog/tag/' + slug + '/' }]
       });
     });
 
@@ -2987,6 +3161,15 @@
       }).join('');
       /* 2026-11-24（站长）：不公开作者署名，结构化数据也不再输出 author。 */
       var ld = { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, dateModified: postMod(p), image: [C.domain + cover.replace(/^\.\.\/\.\.\//, '/')], publisher: { '@type': 'Organization', name: C.siteName }, mainEntityOfPage: C.domain + '/blog/' + p.slug + '/' };
+      /* 好价文超过两天自动标为历史快照：价格有时效，文章变多后不能靠人工逐篇记得加提醒。
+         用发布日期而不是更新时间，避免只改错别字就把旧价格重新冒充现价。 */
+      var published = dayNum(p.date), now = dayNum(today());
+      var snapshotNotice = p.cat === 'deals' && isFinite(published) && isFinite(now) && now - published > 2
+        ? '<aside class="post-notice" data-deal-snapshot aria-label="价格时效提醒">' +
+          '<span class="post-notice__tag">历史价格快照</span>' +
+          '<p>本文记录 <time datetime="' + esc(p.date) + '">' + esc(p.date) + '</time> 的价格，部分折扣可能已经结束。</p>' +
+          '<a href="' + root + 'blog/c/deals/">看最新好价 ›</a></aside>'
+        : '';
       page('post', {
         POST_TITLE: esc(p.title),
         POST_CAT: p.cat, POST_CAT_NAME: esc(p.catName),
@@ -3002,7 +3185,7 @@
         })(),
         POST_COVER: cover,
         POST_LAYOUT_CLASS: p.layout === 'compact' ? ' post--compact' : '',
-        POST_BODY: body,
+        POST_BODY: snapshotNotice + body,
         POST_TOC_COUNT: String(toc.length),
         POST_TOC: toc.length ? '<ol class="post-toc__list">' + toc.map(function (h, n) {
           return '<li><a href="#' + esc(h.id) + '" data-toc-link><span class="post-toc__no ui">' +
@@ -3017,6 +3200,7 @@
           return h;
         })(),
         POST_RELATED: rel.map(function (q) { return postCard(q, root, { noSummary: true }); }).join('\n') || '<p class="spec-note">还没有相关文章。</p>',
+        POST_SERIES: nsSeriesBlock(p, root),
         POST_LINKS: catLinks + '<a class="mini-tile px-frame sel" href="' + root + 'tools/"><span class="px-orb px-orb--sm orb--mint"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-calc"/></svg></span><span class="ui">全部工具</span></a>'
       }, 'blog/' + p.slug + '/index.html', {
         /* 2026-11-12（P1-1 收尾）：文章页亮「文章」，不亮第一个分类 */
@@ -3029,7 +3213,7 @@
         ogImage: C.domain + cover.replace(/^\.\.\/\.\.\//, '/'),
         extraHead: '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>' +
           crumbJsonLd([
-            { name: '首页', url: C.domain + '/' }, { name: '文章', url: C.domain + '/blog/' },
+            { name: '首页', url: C.domain + '/' }, { name: '读档', url: C.domain + '/blog/' },
             { name: p.catName, url: C.domain + '/blog/c/' + p.cat + '/' }, { name: p.title, url: C.domain + '/blog/' + p.slug + '/' }
           ])
       });
@@ -3060,6 +3244,8 @@
         cat: '__none__',
         title: (parsed.meta.title || pg.title) + ' · ' + C.siteName,
         desc: parsed.meta.summary || (C.siteName + ' · ' + pg.title),
+        /* 2026-12-01：favs 还是空页，noindex；等有内容再去掉这个标记。 */
+        noindex: pg.noindex || false,
         extraHead: crumbJsonLd([{ name: '首页', url: C.domain + '/' }, { name: parsed.meta.title || pg.title, url: C.domain + '/' + pg.slug + '/' }])
       });
     });
@@ -3075,6 +3261,13 @@
         '<span class="tool-card__desc">' + dexBriefShort() + '：属性、种族值、特性、进化链、招式表，每只一个独立页面。</span>' +
         '<span class="tool-card__go" aria-hidden="true">打开 ›</span></span></a>'
       : '';
+    /* 2026-12-01 站长：宝可梦专区从首页迁到工具页，挨着图鉴放。
+       它是站内专题导航（同人游戏），不是计算类小工具，卡片标题带「专题」区分。 */
+    var pokemonCard = '<a class="tool-card tool-card--big px-frame sel" href="../pokemon/">' +
+      '<span class="px-orb orb--grape"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-gb"/></svg></span>' +
+      '<span class="tool-card__body"><span class="tool-card__title">宝可梦专区 · 专题</span>' +
+      '<span class="tool-card__desc">非官方同人游戏导航：浏览器直玩、下载玩、在线对战，配本站 1025 只图鉴入口。只放官方链接。</span>' +
+      '<span class="tool-card__go" aria-hidden="true">打开 ›</span></span></a>';
     var toolCards = ordinaryTools().map(function (t) {
       return '<a class="tool-card tool-card--big px-frame sel" href="../tools/' + t.id + '/">' +
         '<span class="px-orb orb--' + t.orb + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + t.icon + '"/></svg></span>' +
@@ -3091,13 +3284,33 @@
         '<span class="tool-card__go" aria-hidden="true">去看 ↗</span></a>';
     }).join('\n');
 
-    page('tools', { TOOL_CARDS: dexEntryCard + toolCards, PRO_CARDS: proCards }, 'tools/index.html', {
+    /* 2026-12-03：工具页补 ItemList 结构化数据。只列页内的站内工具卡
+       （图鉴、专区、五个普通工具），站外专业工具带 nofollow，不进列表。 */
+    var toolsLdItems = [];
+    if (DEX_LIST.length) toolsLdItems.push({ name: '宝可梦图鉴', url: C.domain + '/dex/' });
+    toolsLdItems.push({ name: '宝可梦专区', url: C.domain + '/pokemon/' });
+    ordinaryTools().forEach(function (t) {
+      toolsLdItems.push({ name: t.title, url: C.domain + '/tools/' + t.id + '/' });
+    });
+    var toolsLd = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: '站内工具',
+      itemListElement: toolsLdItems.map(function (x, i) {
+        return { '@type': 'ListItem', position: i + 1, name: x.name, url: x.url };
+      })
+    };
+
+    page('tools', { TOOL_CARDS: dexEntryCard + pokemonCard + toolCards, PRO_CARDS: proCards }, 'tools/index.html', {
       cat: '__none__',
       /* 2026-11-09 21:00：原来叫「装机工具」，和顶栏的 hardware 类目同名，
-         搜进来的人以为这一页只讲装机。这一页其实是六个工具的总入口。 */
-      title: '站内工具 - 装机向导、掌机数据库与屏幕手柄测试 · ' + C.siteName,
+         搜进来的人以为这一页只讲装机。这一页其实是六个工具的总入口。
+         2026-12-01：多了宝可梦专区专题卡，标题和描述补上，别只写六个工具。 */
+      title: '站内工具 - 装机向导、掌机数据库与宝可梦专区 · ' + C.siteName,
       desc: '六个站长自己写的小工具：装机向导算配置单与电源瓦数、' + HH_N + ' 台掌机参数对比、'
-        + 'PPI 与点距计算、手柄与键盘鼠标测试、宝可梦图鉴。全部在浏览器里跑，数据不上传。',
+        + 'PPI 与点距计算、手柄与键盘鼠标测试、宝可梦图鉴；外加一个宝可梦同人游戏专题。'
+        + '全部在浏览器里跑，数据不上传。',
+      extraHead: '<script type="application/ld+json">' + JSON.stringify(toolsLd) + '</script>'
     });
 
     /* 2026-11-23：内联数据按需注入。
@@ -3110,6 +3323,25 @@
        现在从页面自己引的脚本反查用得上哪个，再决定塞什么。
        注意：反查的是 src/js/tools/*.js 原文里有没有 HW_DATA / HH_DATA 字样，
        以后新脚本换了变量名要同步这条，check.cjs 有一条断言盯着三页不许再出现。 */
+    /* 2026-11-30（P1-3 HTML 瘦身）：掌机全库改为外部版本化脚本。
+       完整 data/handhelds.json 仍作为资料源保留；这里只投影 handheld.js 实际读取的字段，
+       price / source / note 与顶层 sources 不参与当前任何列表、详情或对比渲染。
+       defer 数据脚本排在页面自己的 defer 脚本之前，执行顺序不变，无脚本兜底也不变。
+       数据 URL 单独按投影内容取版本，月度补录不会沿用旧缓存，也不牵动全站 ?v=。 */
+    var HH_TOOL_FIELDS = ['id', 'name', 'vendor', 'released', 'verified', 'soc', 'ram', 'screen',
+      'resolution', 'battery', 'os', 'url', 'form', 'cfw', 'img', 'weight', 'dimensions',
+      'panel', 'refresh', 'storage', 'hall', 'wifi', 'frozen', 'announced', 'status'];
+    function handheldToolPayload() {
+      return {
+        handhelds: (HH.handhelds || []).map(function (h) {
+          var row = {};
+          HH_TOOL_FIELDS.forEach(function (k) {
+            if (Object.prototype.hasOwnProperty.call(h, k)) row[k] = h[k];
+          });
+          return row;
+        })
+      };
+    }
     function toolDataScript(tpl) {
       var names = [];
       String(tpl).replace(/assets\/js\/tools\/([a-z0-9-]+)\.js/g, function (m, n) { names.push(n); return m; });
@@ -3121,9 +3353,17 @@
         if (js.indexOf('HH_DATA') > -1) needHH = true;
       });
       var parts = [];
-      if (needHW) parts.push('window.HW_DATA=' + JSON.stringify(HW) + ';');
-      if (needHH) parts.push('window.HH_DATA=' + JSON.stringify(HH) + ';');
-      return parts.length ? '<script>' + parts.join('') + '</script>' : '';
+      if (needHW) parts.push('<script>window.HW_DATA=' + JSON.stringify(HW) + ';</script>');
+      if (needHH) {
+        var payload = handheldToolPayload();
+        var payloadText = JSON.stringify(payload).replace(/</g, '\\u003c')
+          .replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+        var payloadVersion = hashStr(payloadText).toString(36);
+        out('assets/data/handhelds.js', '/* 由 tools/build.js 从 data/handhelds.json 投影生成，不要手改。 */\n' +
+          'window.HH_DATA=' + payloadText + ';\n');
+        parts.push('<script src="../../assets/data/handhelds.js?v=' + payloadVersion + '" defer></script>');
+      }
+      return parts.join('');
     }
     /* 2026-11-15：图鉴是 standalone，页面在 /dex/（由图鉴段单独生成），
        这里只给有 src/tools/<id>.html 的普通工具出页，避免生成空的 /tools/dex/。 */
@@ -3140,6 +3380,13 @@
         /(\.\.\/\.\.\/assets\/(?:js|css|fonts|img)\/[A-Za-z0-9._\/-]+?\.(?:js|css|woff2|png|jpe?g|webp|svg))(?=["'])/g,
         function (m) { return m.indexOf('?v=') > -1 ? m : m + '?v=' + VERSION; }
       );
+      var dataScript = toolDataScript(bodyTpl);
+      /* EXTRA_BODY 在 base.html 末尾，若把 defer 数据脚本放那里会晚于 handheld.js。
+         需要外部数据的页面改为把数据标签放到工具片段前面，保证下载与执行顺序。 */
+      if (dataScript.indexOf('assets/data/handhelds.js') >= 0) {
+        bodyTpl = dataScript + bodyTpl;
+        dataScript = '';
+      }
       var relTools = TOOLS.filter(function (x) { return x.id !== t.id; }).slice(0, 3).map(function (x) {
         return '<a class="mini-tile px-frame sel" href="' + toolPeerHref(x) + '">' +
           '<span class="px-orb px-orb--sm orb--' + x.orb + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + x.icon + '"/></svg></span>' +
@@ -3157,7 +3404,7 @@
         cat: '__none__',
         title: SEO_META.tools[t.id] || (t.title + ' · ' + C.siteName),
         desc: t.desc,
-        extraBody: toolDataScript(bodyTpl),
+        extraBody: dataScript,
         extraHead: crumbJsonLd([{ name: '首页', url: C.domain + '/' }, { name: '工具', url: C.domain + '/tools/' }, { name: t.title, url: C.domain + '/tools/' + t.id + '/' }])
       });
     });
@@ -3237,10 +3484,16 @@
        没有真行时只留四个商店入口，点进去自己看。
        2026-11-13 站长拍板（改版 v5）：只剩 PC 一页，任天堂折扣以后写成文章 —— 文案同步改。 */
     var hasWeekRows = weekList.some(function (r) { return r.name || r.price || r.url; });
+    /* 2026-12-03：任天堂折扣那条线现在有稳定系列，/week/ 顶部直接给最新一期，
+       别让访客再点一次分类页找。没有系列文章时退回原来的分类页链接。 */
+    var nsLatest = nsPosts()[0];
+    var nsNote = '任天堂的折扣写成了文章：' + (nsLatest
+      ? '最新一期是<a href="../blog/' + esc(nsLatest.slug) + '/index.html">' + esc(nsLatest.title) + '</a>，往期都在'
+      : '都收在') + '<a href="../blog/c/deals/index.html">好价情报</a>；PS / Xbox 暂时不做。';
     page('week', {
       WEEK_BODY: dealNavHtml('', '') +
         '<p class="deal-sec__note">PC 看 Epic 免费领与 Steam 史低；' +
-        '任天堂的折扣写成了文章，收在<a href="../blog/c/deals/index.html">好价情报</a>；PS / Xbox 暂时不做。' +
+        nsNote +
         '</p>' +
         '<p class="deal-updated">' + (hasWeekRows
           ? '价格更新于 ' + dealUpdatedText() + ' · 本周 ' + weekList.filter(function (r) { return r.name; }).length + ' 条'
@@ -3420,6 +3673,38 @@
           line('抗性', 'resist', groups.resist),
           line('免疫', 'immune', groups.immune)
         ].join('\n');
+      }
+
+      /* 本系进攻面：只看这只自己的属性，每个属性单独一行查 DEX_CHART。
+         双属性拆两行，不把两边倍率相乘——喷火龙用火招打草是 ×2，不会因为
+         还带飞行就变 ×4。只列 ×2 / ×½ / ×0，×1 不写。
+         2026-12-03 站长点名：详情页防守面旁边补「打出去」的一侧。 */
+      function dexAttack(d) {
+        function group(label, cls, arr) {
+          var tags = arr.length
+            ? arr.map(function (def) {
+                return '<span class="dex-atk__tag">' + dexTypeTag(def, DEX_TYPE_ZH[def]) + '</span>';
+              }).join('')
+            : '<span class="dex-atk__none ui">—</span>';
+          return '<span class="dex-atk__group"><b class="dex-atk__m dex-atk__m--' + cls + '">' +
+            label + '</b><span class="dex-atk__tags">' + tags + '</span></span>';
+        }
+        return d.types.map(function (t) {
+          var row = DEX_CHART[t.en] || {};
+          var double = [], half = [], zero = [];
+          DEX_TYPE_ORDER.forEach(function (def) {
+            var m = row[def];
+            if (m === 2) double.push(def);
+            else if (m === 0.5) half.push(def);
+            else if (m === 0) zero.push(def);
+          });
+          return '          <div class="dex-atk__row"><span class="dex-atk__type">' +
+            dexTypeTag(t.en, t.zh) + '</span><span class="dex-atk__groups">' +
+            group('×2', 'double', double) +
+            group('×½', 'half', half) +
+            group('×0', 'zero', zero) +
+            '</span></div>';
+        }).join('\n');
       }
 
       /* ---- 详情页各区块 ---- */
@@ -3805,6 +4090,44 @@
         }).join('\n');
       }
 
+      /* 18×18 属性相克全表：行 = 攻击方，列 = 防守方。
+         2026-12-03 站长点名加在 dex/index.html，默认收起，details/summary
+         不依赖脚本。只喂给第一世代列表页（唯一可索引的图鉴页），
+         其余 8 个世代页传空字符串，避免同一张 324 格表复制 8 份。 */
+      function dexTypeMatrix() {
+        function cell(atk, def) {
+          var m = (DEX_CHART[atk] || {})[def];
+          if (m === 2) return '<td class="dex-matrix__td dex-matrix__td--double">×2</td>';
+          if (m === 0.5) return '<td class="dex-matrix__td dex-matrix__td--half">×½</td>';
+          if (m === 0) return '<td class="dex-matrix__td dex-matrix__td--zero">×0</td>';
+          return '<td class="dex-matrix__td"></td>';
+        }
+        var head = '            <tr><th scope="col" class="dex-matrix__corner">' +
+          '<span class="sr-only">攻击属性 \\ 防守属性</span></th>' +
+          DEX_TYPE_ORDER.map(function (k) {
+            return '<th scope="col" class="dex-matrix__th"><span class="dex-matrix__vh">' +
+              esc(DEX_TYPE_ZH[k]) + '</span></th>';
+          }).join('') + '</tr>';
+        var body = DEX_TYPE_ORDER.map(function (atk) {
+          return '            <tr><th scope="row" class="dex-matrix__rh">' + esc(DEX_TYPE_ZH[atk]) +
+            '</th>' + DEX_TYPE_ORDER.map(function (def) { return cell(atk, def); }).join('') + '</tr>';
+        }).join('\n');
+        return '  <section class="dex-matrix-sec" aria-labelledby="dex-matrix-h">\n' +
+          '    <h2 class="label-tab" id="dex-matrix-h">属性相克全表</h2>\n' +
+          '    <details class="dex-matrix">\n' +
+          '      <summary>18 攻击属性 × 18 防守属性（点开查看）</summary>\n' +
+          '      <p class="dex-note">行是攻击方，列是防守方。×2 效果绝佳，×½ 效果不佳，×0 无效，空白为 ×1。只按属性计算，不含特性、道具、太晶化、特殊招式与天气。</p>\n' +
+          '      <div class="dex-matrix__wrap" role="region" aria-label="18×18 属性相克表，可横向滚动" tabindex="0">\n' +
+          '        <table class="dex-matrix__table">\n' +
+          '          <caption class="sr-only">宝可梦属性相克表：第一行是防守属性，第一列是攻击属性</caption>\n' +
+          '          <thead>\n' + head + '\n          </thead>\n' +
+          '          <tbody>\n' + body + '\n          </tbody>\n' +
+          '        </table>\n' +
+          '      </div>\n' +
+          '    </details>\n' +
+          '  </section>';
+      }
+
       /* extraHead 是一次性拼进 <head> 的，里面再写 {{ROOT}} 不会被二次替换，
          所以这里按页面实际层级算好纯相对路径（三层深的 gen2 详情页是 ../../../）。 */
       function dexHead(p) {
@@ -3832,6 +4155,8 @@
           DEX_FILTER_BTNS: dexFilterBtns(),
           DEX_CELLS: dexCells(list, listRoot),
           DEX_GENS: dexGens(gen, listRoot),
+          /* 只在第一世代列表页（= /dex/ 首页，唯一可索引的图鉴页）放全表。 */
+          DEX_MATRIX: gen === 1 ? dexTypeMatrix() : '',
           PDEX_TOP: pdexTop('GEN ' + gen),
           PDEX_PAD: pdexPad({
             nav: '图鉴翻页 / 返回',
@@ -3907,6 +4232,7 @@
             DEX_STATS: dexStats(d),
             DEX_ABILITIES: dexAbilities(d),
             DEX_DEFENSE: dexDefense(d),
+            DEX_ATTACK: dexAttack(d),
             DEX_EVO: dexEvo(d, root),
             DEX_MOVES: dexMoves(d),
             DEX_NAV: '        ' + nav
@@ -3950,7 +4276,8 @@
     urls.push({ loc: '/week/', mod: today(), pri: '0.8' });
     DEAL_LIVE.forEach(function (d) { urls.push({ loc: '/week/' + d.slug + '/', mod: today(), pri: '0.7' }); });
     cats.forEach(function (c) { if (V.sites.some(function (s) { return s.cat === c.id; })) urls.push({ loc: '/c/' + c.id + '/', mod: today(), pri: '0.8' }); });
-    PAGES.forEach(function (pg) { if (get('pages/' + pg.file) != null) urls.push({ loc: '/' + pg.slug + '/', mod: pageMod(pg), pri: '0.4' }); });
+    /* 2026-12-01：noindex 的附属页（favs 空页）不进 sitemap，别让引擎收一个「待更新」。 */
+    PAGES.forEach(function (pg) { if (!pg.noindex && get('pages/' + pg.file) != null) urls.push({ loc: '/' + pg.slug + '/', mod: pageMod(pg), pri: '0.4' }); });
     urls.push({ loc: '/blog/', mod: latestMod(posts), pri: '0.7' });
     /* 新手页是首屏四条路线的主要落点，优先级排在分类页之后、工具之前 */
     urls.push({ loc: '/start/', mod: today(), pri: '0.7' });
@@ -3996,7 +4323,7 @@
     /* 搜索索引：站点库 + 日常休闲 + 便捷工具 + 文章 + 工具。 */
     var indexSite = function (s, cat, internal) {
       if (!s || !s.name || !s.url) return null;
-      var o = { n: s.name, u: s.url, c: cat, d: s.desc || '' };
+      var o = { n: s.displayName ? s.displayName + ' ' + s.name : s.name, u: s.url, c: cat, d: s.desc || '' };
       if (s.owner_pick) o.p = 1;
       if (internal) o.local = 1;
       return o;
@@ -4034,6 +4361,12 @@
        「谁都不认识」的规则（类名全站页面不出现、JS 也不碰）不删：每份都带上，
        万一哪天有脚本动态用了，不至于丢样式；量很小，换安心。 */
     (function () {
+      /* 史低相关模板固定带上全部 deal-* 规则，不受当天采集数据影响（见 needsForDeal）。 */
+      var dealFixed = CSS_SPLIT.needsForDeal();
+      ['deals', 'week'].forEach(function (t) {
+        if (!TPL_NEEDS[t]) TPL_NEEDS[t] = {};
+        Object.keys(dealFixed).forEach(function (u) { TPL_NEEDS[t][u] = 1; });
+      });
       var union = {};
       Object.keys(TPL_NEEDS).forEach(function (t) {
         Object.keys(TPL_NEEDS[t]).forEach(function (u) { union[u] = 1; });
@@ -4175,7 +4508,7 @@
       }
     });
     if (resCount) {
-      rep.infos.push('收录了 ' + resCount + ' 个第三方资源站：不参与推广位、不进四格、排在组末，组级说明已写明与本站无关。站长已知悉并承担相应责任。');
+      rep.infos.push('收录了 ' + resCount + ' 个第三方资源站：保留第三方标记、正常参与首页排序，组级说明已写明与本站无关。站长已知悉并承担相应责任。');
     }
     if (C.showResources === false) {
       rep.infos.push('showResources 是 false：第三方资源站已全部隐藏，广告联盟审核前可以一直保持这个状态。');

@@ -8,7 +8,7 @@
   var ORBS = ['teal', 'yellow', 'mint', 'sky', 'coral', 'grape'];
   var ICONS = ['gb', 'arcade', 'doc', 'gift', 'pad', 'gpu', 'all', 'chat',
     'bag', 'coin', 'tv', 'stick', 'book', 'pc', 'chip', 'chart', 'calc', 'cup'];
-  var TAGS = ['external', 'bilibili', 'sponsor', 'friend'];
+  var TAGS = ['external', 'bilibili', 'sponsor', 'friend', 'free'];
   /* v1.3 第九节：zh-partial = 有中文界面但不全（游戏库、文档、社区仍是英文）；
      ja = 日文站（4Gamer 这类），es = 西语站（PokeSurvivor 官网），
      非中文站同样挂语言角标并排在中文之后。 */
@@ -35,6 +35,13 @@
 
   function isStr(v) { return typeof v === 'string'; }
   function trim(v) { return isStr(v) ? v.trim() : ''; }
+  function realDate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trim(value));
+    if (!m) return false;
+    var y = Number(m[1]), mo = Number(m[2]), da = Number(m[3]);
+    var d = new Date(Date.UTC(y, mo - 1, da));
+    return d.getUTCFullYear() === y && d.getUTCMonth() === mo - 1 && d.getUTCDate() === da;
+  }
 
   /* URL：外链必须是 http(s)；站内页面写成相对路径（不带开头的 /） */
   function urlError(u) {
@@ -114,7 +121,7 @@
       snippets: (ads.snippets && typeof ads.snippets === 'object') ? ads.snippets : {}
     };
     var an = raw.analytics && typeof raw.analytics === 'object' ? raw.analytics : {};
-    v.analytics = { provider: trim(an.provider), id: trim(an.id) };
+    v.analytics = { provider: trim(an.provider), id: trim(an.id), outlinkEventId: trim(an.outlinkEventId) };
     v.redirects = (raw.redirects && typeof raw.redirects === 'object') ? raw.redirects : {};
 
     /* 快捷入口：首页那一排自用高频链接 */
@@ -129,7 +136,9 @@
       v.quickLinks.push({
         name: qn,
         url: trim(q.url),
-        orb: ORBS.indexOf(q.orb) > -1 ? q.orb : ORBS[i % ORBS.length]
+        orb: ORBS.indexOf(q.orb) > -1 ? q.orb : ORBS[i % ORBS.length],
+        track: trim(q.track),
+        desc: trim(q.desc)
       });
     });
     if (v.quickLinks.length > 12) {
@@ -318,6 +327,11 @@
            排序会悄悄退回「按 order」——4399 那批就又跑到中间去了。 */
         homeLead: Array.isArray(c.homeLead) ? c.homeLead.map(trim).filter(Boolean) : [],
         homeLast: Array.isArray(c.homeLast) ? c.homeLast.map(trim).filter(Boolean) : [],
+        /* 2026-11-30：首页只保留指定二级；专业工具与厂商仍在分类页。
+           homeTools 是首页组内的站内实用入口，不新增导航大类。 */
+        homeTools: Array.isArray(c.homeTools) ? c.homeTools.filter(function (x) {
+          return x && trim(x.label) && trim(x.href);
+        }).map(function (x) { return { label: trim(x.label), href: trim(x.href) }; }).slice(0, 4) : [],
         /* 2026-11-12（P0-7）：分类页顶部「常用先看」名单 + 副标题。
            这一层也是白名单，不接一手 build.js 读到的是 undefined，
            那一行会悄悄不出现（跟 homeLead 同一个坑）。 */
@@ -334,14 +348,22 @@
             /* 2026-11-05（修正文件第 3 条）：附录那种「只在页尾单独一块、不当筛选标签」
                的二级，靠 noFilter 标出来。丢了它，附录就又变回一个筛选项。 */
             if (x.noFilter === true) o.noFilter = true;
-            /* 2026-11-05（MUSE 执行文件 3.5）：二级标题可以挂一个延伸页链接 */
-            if (x.link && typeof x.link === 'object') o.link = { href: trim(x.link.href), label: trim(x.link.label) };
+            /* 2026-11-05（MUSE 执行文件 3.5）：二级标题可以挂一个延伸页入口。
+               2026-12-01：入口渲染成组内专题卡，白名单补 icon / desc（以前只放 href / label，
+               卡片描述和像素图标会被这一层静默吃掉）。 */
+            if (x.link && typeof x.link === 'object') {
+              o.link = { href: trim(x.link.href), label: trim(x.link.label) };
+              if (trim(x.link.icon)) o.link.icon = trim(x.link.icon);
+              if (trim(x.link.desc)) o.link.desc = trim(x.link.desc);
+            }
             /* 2026-11-26：个别二级可以只露前 N 张，其余收进原生 details。
                只接受正整数；默认仍是全局 16，避免误写 0 把整组藏掉。 */
             if (typeof x.preview === 'number' && isFinite(x.preview) && x.preview >= 1) {
               o.preview = Math.floor(x.preview);
             }
             if (x.previewLabel) o.previewLabel = trim(x.previewLabel);
+            if (x.intro) o.intro = trim(x.intro);
+            if (x.home === false) o.home = false;
             /* 第三方资源可以按内容拆到不同大类；这类二级仍用统一面板与组级提醒。 */
             if (x.thirdParty === true) o.thirdParty = true;
             return o;
@@ -393,7 +415,8 @@
       if (s.lang && LANGS.indexOf(s.lang) < 0) errors.push(at + '的 lang 只能是 ' + LANGS.join(' / ') + '。');
       /* 2026-11-03（v1.3 第九节）：access 决定排序和「需加速」徽标，写错了会静默当 cn-ok */
       if (s.access && ACCESS.indexOf(s.access) < 0) errors.push(at + '的 access 只能是 ' + ACCESS.join(' / ') + '。');
-      if (s.accessCheckedAt && !/^\d{4}-\d{2}-\d{2}$/.test(s.accessCheckedAt)) errors.push(at + '的 accessCheckedAt 要写成 YYYY-MM-DD。');
+      if (trim(s.added) && !realDate(s.added)) errors.push(at + '的 added 不是真实日期，请写成 YYYY-MM-DD（例如 2026-11-30）。');
+      if (s.accessCheckedAt && !realDate(s.accessCheckedAt)) errors.push(at + '的 accessCheckedAt 要写成真实日期 YYYY-MM-DD。');
       if (s.verified && !/^\d{4}-\d{2}$/.test(s.verified)) errors.push(at + '的 verified 要写成 YYYY-MM（例如 2026-11）。');
       /* 2026-11-03（5.16 A2）：核验状态三档。缺省当 seed（没核过），
          不报错——老数据没这个字段是常态；但写错档位要拦下来，
@@ -441,6 +464,8 @@
         id: s.id,
         cat: s.cat,
         name: trim(s.name),
+        /* 中文显示名只负责卡片与读屏；原 name 完整保留在数据、title 与搜索索引中。 */
+        displayName: Array.from(trim(s.displayName)).length <= 20 ? trim(s.displayName) : '',
         url: trim(s.url),
         desc: trim(s.desc),
         tags: (Array.isArray(s.tags) ? s.tags : ['external']).filter(function (t) { return TAGS.indexOf(t) > -1; }),
@@ -459,7 +484,7 @@
         status: SITE_STATUS.indexOf(s.status) > -1 ? s.status : 'seed',
         /* 2026-11-04：收录日期（YYYY-MM-DD），首页「本周新增」靠它算；
            留空就是「早于这个机制上线」，不参与统计 */
-        added: /^\d{4}-\d{2}-\d{2}$/.test(String(s.added || '')) ? trim(s.added) : '',
+        added: realDate(s.added) ? trim(s.added) : '',
         owner_pick: s.owner_pick === true,
         /* 2026-11-05 第二轮第 7 条：资源站卡片右上角那行短标签，后台可改，缺省用统一文案 */
         badge: trim(s.badge),
@@ -506,6 +531,11 @@
       });
     });
     cats.forEach(function (c) {
+      var picks = outSites.filter(function (s) { return s.cat === c.id && s.pin === true; });
+      if (picks.length > 2) {
+        errors.push('分类「' + c.name + '」有 ' + picks.length + ' 个推荐标，最多 2 个；请取消「' +
+          picks.slice(2).map(function (s) { return s.name; }).join('、') + '」等多余推荐。');
+      }
       var n = outSites.filter(function (s) { return s.cat === c.id; }).length;
       if (!n) warnings.push('分类「' + c.name + '」下面一个站点都没有，首页不会显示这一组。');
       var seenLead = {};
