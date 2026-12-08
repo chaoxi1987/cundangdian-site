@@ -18,11 +18,19 @@ const SRC = path.basename(path.dirname(__dirname)) === '网站项目'
   ? path.dirname(__dirname)
   : path.join(__dirname, '..', '网站项目');
 const OUT = path.join(SRC, 'docs', 'reports');
-const TIMEOUT = 8000;
+const TIMEOUT = 15000;
 const CONCURRENCY = 12;
-const UA = 'Mozilla/5.0 (compatible; SavePointLinkCheck/1.0; +static-site-check)';
+/* 2026-12-08：原来只用一种带 SavePointLinkCheck 标识的机器人 UA + 8 秒超时，
+   掌机圈对机器人 UA 直接回 400、微软 DirectX 下载页要 10 秒以上，两个站从
+   11-05 起被误报了 25 次和 27 次，异常清单里长期只有这两条，等于没有信噪比。
+   但换成纯浏览器 UA 也不对：ReShade 挂在 Cloudflare 后面，看到「浏览器 UA 却
+   不是浏览器」就回 503（默认 UA 和机器人 UA 都是 200）。
+   所以两种 UA 都试，先拿到 2xx/3xx 的算正常；超时只试一次，不再换 UA 重来。 */
+const UA_BROWSER = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const UA_BOT = 'Mozilla/5.0 (compatible; SavePointLinkCheck/1.0; +static-site-check)';
+const UAS = [UA_BROWSER, UA_BOT];
 
-function fetchOnce(url, method) {
+function fetchOnce(url, method, ua) {
   return new Promise(resolve => {
     let u;
     try { u = new URL(url); } catch (e) { resolve({ code: 'BADURL', note: '网址格式不对' }); return; }
@@ -31,7 +39,7 @@ function fetchOnce(url, method) {
     const req = mod.request(u, {
       method: method,
       timeout: TIMEOUT,
-      headers: { 'user-agent': UA, accept: '*/*' },
+      headers: { 'user-agent': ua, accept: '*/*' },
       rejectUnauthorized: false
     }, res => {
       res.resume();
@@ -43,18 +51,27 @@ function fetchOnce(url, method) {
   });
 }
 
-/* HEAD 不被支持的站很多，405/501 这类再退回 GET 试一次 */
+function isOk(code) { return typeof code === 'number' && code >= 200 && code < 400; }
+
+/* 每个 UA 先 HEAD 再 GET；任一次拿到 2xx/3xx 就收工。
+   全部失败时按「403 > 具体状态码 > 连不上/超时」挑一条最能说明问题的。 */
 async function probe(url) {
-  let r = await fetchOnce(url, 'HEAD');
-  if (r.code === 405 || r.code === 501 || r.code === 'ERR' || r.code === 'BADURL') {
-    if (r.code !== 'BADURL') {
-      const g = await fetchOnce(url, 'GET');
-      if (g.code !== 'ERR' || r.code === 'ERR') {
-        if (!(g.code === 'ERR' && r.code !== 'ERR')) r = g;
-      }
+  const tries = [];
+  for (const ua of UAS) {
+    for (const method of ['HEAD', 'GET']) {
+      const r = await fetchOnce(url, method, ua);
+      if (r.code === 'BADURL') return r;
+      if (isOk(r.code)) return r;
+      tries.push(r);
+      if (r.code === 'TIMEOUT') return r;
     }
   }
-  return r;
+  const f403 = tries.find(r => r.code === 403);
+  if (f403) return f403;
+  const num = tries.find(r => typeof r.code === 'number');
+  if (num) return num;
+  const err = tries.find(r => r.code === 'ERR');
+  return err || tries[tries.length - 1];
 }
 
 function bucket(code) {
