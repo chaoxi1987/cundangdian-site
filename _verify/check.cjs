@@ -2985,6 +2985,8 @@ function nameNoindex(p){
   if (probe({ 'data/deal-covers/__probe.jpg': new Uint8Array([1, 2, 3]) }) !== ver) miss.push('新增限免封面仍会带动 ?v=');
   if (probe({ 'src/css/site.css': (src['src/css/site.css'] || '') + ' ' }) === ver) miss.push('改 CSS 没带动 ?v=');
   if (probe({ 'src/js/site.js': (src['src/js/site.js'] || '') + ' ' }) === ver) miss.push('改 JS 没带动 ?v=');
+  /* 2026-12-08：工具模板的类名决定 tpl-<模板>.css 子集，改模板也必须换 ?v= */
+  if (probe({ 'src/tools/handheld.html': (src['src/tools/handheld.html'] || '') + ' ' }) === ver) miss.push('改工具模板没带动 ?v=');
   const vers = new Set();
   Object.keys(out).forEach(p => {
     if (!/\.html$/.test(p)) return;

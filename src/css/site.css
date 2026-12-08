@@ -930,6 +930,14 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
    非好价表没有牌样式，窄列里会被拆成「新史 / 低」；这类短词统一不换行。 */
 .prose table .tag { white-space: nowrap; }
 .prose tr:last-child td { border-bottom: 0; }
+/* 2026-12-08：掌机页的静态速览表有 7 列，手机上按通用「收进一屏」规则会把
+   型号、日期拆成两行碎字。读者在这里更需要横向滑动看全一行。 */
+@media (max-width: 640px) {
+  .prose.hh-library .table-wrap { overscroll-behavior-x: contain; }
+  .prose.hh-library .table-wrap table { min-width: 640px; width: auto; font-size: 13px; }
+  .prose.hh-library .table-wrap th,
+  .prose.hh-library .table-wrap td { overflow-wrap: normal; }
+}
 .prose img { display: block; max-width: 100%; height: auto; margin: 20px auto; box-shadow: 0 0 0 4px var(--line); }
 .prose figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-top: 12px; }
 
@@ -2243,9 +2251,9 @@ body.lightbox-open { overflow: hidden; }
   .hh-search__field { flex: 1 1 100%; }
   .hh-search__count { flex: 1 1 auto; line-height: 32px; }
   .hh-search__clear { min-height: 44px; }
-  .hh-guide__toggle { min-height: 78px; padding: 9px; }
+  .hh-guide__toggle { min-height: 78px; padding: 9px; grid-template-columns: minmax(0, 1fr); }
   .hh-guide__label { font-size: 12.5px; }
-  .hh-guide__badge { font-size: 10px; }
+  .hh-guide__badge { font-size: 10px; justify-self: start; }
   .hh-guide__opts .seg--btn, .hh-state__tabs .seg--btn, .hh-guide__clear { min-height: 44px; }
   .hh-state__note { flex: 1 1 100%; margin-left: 0; }
 }

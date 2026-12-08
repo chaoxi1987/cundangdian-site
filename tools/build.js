@@ -243,13 +243,15 @@
      的 `?v=` 就全变一遍 —— 看起来像整站都要重传，实际一个 CSS 字节都没改。
 
      现在只认 src/ 下这几类静态资源的路径 + 长度 + 首/中/尾字符。
+     2026-12-08 补 src/tools/：模板里用到的类名决定 tpl-<模板>.css 子集内容，
+     模板加了新类却不换 ?v=，回访用户会按 immutable 缓存抱旧子集样式。
      效果：数据轮（价格、文章、站点）不再牵动 `?v=`，线上旧页面带着旧的
      `?v=` 照样加载，日常只需上传真正变了的几个 HTML；改样式/脚本才必须
      整包覆盖，`?v=` 也确实会变。
      注意：build.cjs 与 check.cjs 读到的 src 范围不一样（后者会多读 backup/
      docs/ 等），所以口径必须按前缀白名单筛，不能拿 Object.keys(file) 全量算。
      单独导出给 check.cjs 做「数据变不动 / 样式变必动」的断言，避免两处算法走偏。 */
-  var VER_ASSET = /^src\/(css|js|fonts|img|site-icons|site-icons-custom|site-icons-raw)\//;
+  var VER_ASSET = /^src\/(css|js|fonts|img|site-icons|site-icons-custom|site-icons-raw|tools)\//;
   function versionOf(file) {
     var seed = 0;
     Object.keys(file).filter(function (k) { return VER_ASSET.test(k); }).sort().forEach(function (k) {
@@ -3378,6 +3380,58 @@
       }
       return parts.join('');
     }
+    /* 2026-12-08：掌机页补可被搜索引擎读到的静态内容。
+       列表与对比全由 JS 注入，爬虫拿到的 HTML 里一台机型名都没有；这里补
+       收库说明、2026 新机速览表、常见问题三段静态文本。完整 357 台仍走
+       外部数据脚本，不让 A6 的 HTML 瘦身白做；台数从数据现算，不写死。 */
+    function handheldLibraryHtml() {
+      var all = HH.handhelds || [];
+      var live = all.filter(function (h) { return h.frozen === false; });
+      var old = all.filter(function (h) { return h.frozen !== false; });
+      var statusText = { released: '已发售', preorder: '预售', announced: '已官宣', watch: '观察' };
+      var fresh = all.filter(function (h) {
+        return h.frozen === false && /^2026/.test(String(h.released || ''));
+      }).sort(function (a, b) {
+        return String(b.released).localeCompare(String(a.released)) ||
+          String(a.name).localeCompare(String(b.name));
+      });
+      var rows = fresh.map(function (h) {
+        return '<tr><td>' + esc(h.name) + '</td>'
+          + '<td>' + esc(String(h.released || '').replace('-', '.')) + '</td>'
+          + '<td>' + esc(h.soc || '—') + '</td><td>' + esc(h.screen || '—') + '</td>'
+          + '<td>' + esc(h.resolution || '—') + '</td><td>' + esc(h.price || '—') + '</td>'
+          + '<td><span class="tag">' + esc(statusText[h.status] || '已发售') + '</span></td></tr>';
+      }).join('\n');
+      return '<div class="prose hh-library">'
+        + '<h2>这个库收什么</h2>'
+        + '<p>收 ' + all.length + ' 台开源、安卓与 Windows 掌机：' + live.length
+        + ' 台当前维护（继续补参数），' + old.length + ' 台老型号（资料冻结，仍可参与对比）。'
+        + '按屏幕比例、平台、机身方向和可刷固件筛，按像素密度或价格排序；上市状态单独标注，'
+        + '「已发售」不表示实时有货。规格以厂商页面为准，没公布的一律写「—」，不猜。</p>'
+        + '<h2>2026 年新机速览</h2>'
+        + '<p>今年上市的 ' + fresh.length + ' 台，按上市时间倒序。完整参数（重量、电池、PPI、'
+        + '可刷固件）在上面工具里点机型查看。</p>'
+        + '<div class="table-wrap"><table>'
+        + '<thead><tr><th>型号</th><th>上市</th><th>芯片</th><th>屏幕</th><th>分辨率</th><th>参考价</th><th>状态</th></tr></thead>'
+        + '<tbody>\n' + rows + '\n</tbody></table></div>'
+        + '<h2>常见问题</h2>'
+        + '<h3>开源掌机和安卓掌机怎么选？</h3>'
+        + '<p>先看主要跑什么机种。PS1 及以下，四核 A53 那一档就够；PSP 要 A55 一档，'
+        + 'PS2 和 GameCube 看具体机型的实测帧数。屏幕比例同样按用途定：4:3 适合 16 位机，'
+        + '3:2 刚好铺满 GBA，16:9 留给 PSP 和串流。</p>'
+        + '<h3>「当前维护 / 老型号」是什么意思？</h3>'
+        + '<p>只表示资料是否继续更新，与能不能买到无关。老型号的参数不再逐月复核，但保留在库里，'
+        + '照样能搜、能对比。</p>'
+        + '<h3>表里的价格是现价吗？</h3>'
+        + '<p>是资料价：厂商公布价或主流渠道报价，不随每日行情波动。「预售」「已官宣」不代表已经开卖，'
+        + '下单前以店铺实时价格为准。</p>'
+        + '<h3>为什么有的机型没有价格或固件？</h3>'
+        + '<p>来源页没写的就不填，宁缺毋假。第三方固件只列逐台核实过的型号。'
+        + '想看这代硬件往哪走，可以读<a href="../../blog/2026-11-04-handheld-trend/">《2026 年的开源掌机，硬件在往哪走》</a>；'
+        + 'H700 机型怎么挑系统，看<a href="../../blog/2026-11-26-h700-system-map/">《H700 系统地图》</a>。</p>'
+        + '</div>';
+    }
+
     /* 2026-11-15：图鉴是 standalone，页面在 /dex/（由图鉴段单独生成），
        这里只给有 src/tools/<id>.html 的普通工具出页，避免生成空的 /tools/dex/。 */
     ordinaryTools().forEach(function (t) {
@@ -3405,11 +3459,27 @@
           '<span class="px-orb px-orb--sm orb--' + x.orb + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + x.icon + '"/></svg></span>' +
           '<span class="ui">' + esc(x.short) + '</span></a>';
       }).join('');
+      var bodyVars = { ROOT: '../../' };
+      if (t.id === 'handheld') bodyVars.HH_LIBRARY = handheldLibraryHtml();
+      var headExtra = crumbJsonLd([{ name: '首页', url: C.domain + '/' }, { name: '工具', url: C.domain + '/tools/' }, { name: t.title, url: C.domain + '/tools/' + t.id + '/' }]);
+      if (t.id === 'handheld') {
+        headExtra += '<script type="application/ld+json">' + JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: '掌机数据库',
+          url: C.domain + '/tools/handheld/',
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'Web',
+          isAccessibleForFree: true,
+          description: '开源、安卓与 Windows 掌机参数查询与并排对比，可按屏幕比例、平台与可刷固件筛选。',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' }
+        }) + '</script>';
+      }
       page('tool', {
         TOOL_TITLE: esc(t.title),
         TOOL_KICKER: t.kicker,
         TOOL_DESC: esc(t.intro || t.desc),
-        TOOL_BODY: render(bodyTpl, { ROOT: '../../' }),
+        TOOL_BODY: render(bodyTpl, bodyVars),
         TOOL_NOTE: esc(t.note),
         TOOL_RELATED: relTools + '<a class="mini-tile px-frame sel" href="../../c/hardware/"><span class="px-orb px-orb--sm orb--sky"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-bag"/></svg></span><span class="ui">装机导航</span></a>',
         AD_TOOL: adSlot('tool-below')
@@ -3418,7 +3488,7 @@
         title: SEO_META.tools[t.id] || (t.title + ' · ' + C.siteName),
         desc: t.desc,
         extraBody: dataScript,
-        extraHead: crumbJsonLd([{ name: '首页', url: C.domain + '/' }, { name: '工具', url: C.domain + '/tools/' }, { name: t.title, url: C.domain + '/tools/' + t.id + '/' }])
+        extraHead: headExtra
       });
     });
 
