@@ -286,6 +286,27 @@
       "sub": "在线玩老游戏"
     },
     {
+      "id": "yuri-web",
+      "cat": "playonline",
+      "name": "尤里的复仇 网页版",
+      "url": "https://youlidefuchou.com/",
+      "desc": "非官方同人移植，单机免登录，联机需登录",
+      "tags": ["external"],
+      "icon": "",
+      "order": 46,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-08",
+      "added": "2026-12-08",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "在线玩老游戏"
+    },
+    {
       "id": "gba-suilang",
       "cat": "playonline",
       "name": "GBA 在线玩（宝可梦改版）",

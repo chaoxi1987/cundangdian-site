@@ -1,21 +1,6 @@
 {
-  "updated": "2026-12-04 19:01",
+  "updated": "2026-12-08 16:30",
   "rows": [
-    {
-      "name": "Resident Evil Requiem",
-      "price": "¥198.36 -43%",
-      "url": "https://itad.link/019c9d85-d53d-72be-bfd7-bf845bfaade0/?app=12d5p4"
-    },
-    {
-      "name": "无主之地2",
-      "price": "¥6.40 -90%",
-      "url": "https://itad.link/01a212d0-9a8c-72b0-9a7e-6045a752e495/?app=12d5p4"
-    },
-    {
-      "name": "逃生",
-      "price": "¥5.80 -90%",
-      "url": "https://itad.link/018d9386-a7e2-72a8-8939-b09f72292d2c/?app=12d5p4"
-    },
     {
       "name": "黑道圣徒2",
       "price": "¥5.00 -86%",
@@ -40,6 +25,21 @@
       "name": "小丑牌",
       "price": "¥43.20 -20%",
       "url": "https://itad.link/01926904-33ff-736d-b596-be3fe66d0a97/?app=12d5p4"
+    },
+    {
+      "name": "生化危机2：重制版",
+      "price": "¥39.60 -80%",
+      "url": "https://itad.link/018d9386-b7e6-739d-8ea9-54d14e061d15/?app=12d5p4"
+    },
+    {
+      "name": "Hollow Knight: Silksong",
+      "price": "¥57.00 -25%",
+      "url": "https://itad.link/01991522-bb90-710b-aa2f-4e4dd1bbbe49/?app=12d5p4"
+    },
+    {
+      "name": "渎神",
+      "price": "¥8.00 -91%",
+      "url": "https://itad.link/018d9386-320d-713c-bedd-73acfe969f45/?app=12d5p4"
     }
   ]
 }

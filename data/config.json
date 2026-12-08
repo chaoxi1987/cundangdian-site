@@ -132,7 +132,8 @@
     "游戏史": "game-history",
     "宝可梦": "pokemon",
     "情怀": "nostalgia",
-    "通关记录": "playthrough"
+"通关记录": "playthrough",
+    "在线玩": "playonline"
   },
   "redirects": {
     "c/os/": "c/hardware/",
