@@ -4475,11 +4475,14 @@
     });
 
     /* ============ 链接复核清单 ============ */
-    var csv = ['分类,站名,网址,语言,首页,核验'];
+    /* 2026-12-08：原来只有「核验」一列（站长手工填的 verified），180 行里 175 行是空的，
+       清单看着像有复核、实际没有。加一列「最近巡检」取 accessCheckedAt —— 巡检每次构建
+       都会跑，这一列能直接看出哪些站很久没确认过。核验列保留原义，不合并。 */
+    var csv = ['分类,站名,网址,语言,首页,核验,最近巡检'];
     cats.forEach(function (c) {
       V.sites.filter(function (s) { return s.cat === c.id; }).forEach(function (s) {
         rep.links.push(s);
-        csv.push([c.name, s.name, s.url, s.lang || '', s.home ? '是' : '否(备用)', s.verified || '']
+        csv.push([c.name, s.name, s.url, s.lang || '', s.home ? '是' : '否(备用)', s.verified || '', s.accessCheckedAt || '']
           .map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(','));
       });
     });
