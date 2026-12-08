@@ -145,6 +145,106 @@
     return h + '</ul><p class="products__tip">推广链接，点开前会提示一次。</p></div>';
   }
 
+  /* ---------- 2026-12-04：装机长文的步骤卡 / 三路线 / 折叠说明 ----------
+     正文里手写 HTML 会被转义，所以开三个专供文章的围栏：
+       ```steps   每张卡：`# 01 | 目标一句话`，动作 `1. 做什么 | 做完该看到`（3～4 条），
+                 可选 `@image 图 | 图注`、`@see 链接`、`@help 卡住了怎么办`
+       ```route   一行一条：`你的情况 | 走哪条路 | 补一句 | #锚点（可省）`
+       ```detail  第一行是折叠标题，空行之后按正常 Markdown 渲染
+     样式在 site.css（.step-cards / .route-cards / .step-detail），只进文章模板子集。 */
+  function splitPipes(line) {
+    return String(line).split('|').map(function (x) { return x.trim(); });
+  }
+
+  function stepsBox(code, opts) {
+    var cards = [], cur = null;
+    code.forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) return;
+      if (line.charAt(0) === '#') {
+        var head = splitPipes(line.replace(/^#\s*/, ''));
+        cur = { no: head[0] || '', goal: head[1] || '', acts: [], fig: null, see: '', help: '' };
+        cards.push(cur);
+        return;
+      }
+      if (!cur) return;
+      var act = /^\d+[.)]\s+(.+)$/.exec(line);
+      if (act) {
+        var a = splitPipes(act[1]);
+        cur.acts.push({ main: a[0] || '', see: a[1] || '' });
+        return;
+      }
+      if (/^@image\s+/.test(line)) {
+        var f = splitPipes(line.replace(/^@image\s+/, ''));
+        cur.fig = { src: fixSrc(f[0] || '', opts), caption: f[1] || '' };
+        return;
+      }
+      if (/^@see\s+/.test(line)) { cur.see = line.replace(/^@see\s+/, ''); return; }
+      if (/^@help\s+/.test(line)) { cur.help = line.replace(/^@help\s+/, ''); return; }
+      /* 没标号的续行接到上一条动作后面，长句子可以换行写 */
+      if (cur.acts.length) cur.acts[cur.acts.length - 1].main += line;
+    });
+
+    var out = '<div class="step-cards">';
+    cards.forEach(function (c) {
+      out += '<div class="step-card">';
+      out += '<p class="step-card__head"><span class="step-card__no" aria-hidden="true">' + esc(c.no) +
+        '</span><span class="step-card__goal">' + inline(c.goal, opts) + '</span></p>';
+      if (c.acts.length) {
+        out += '<ol class="step-card__acts">';
+        c.acts.forEach(function (a) {
+          out += '<li class="step-card__act"><span class="step-card__act-main">' + inline(a.main, opts) +
+            '</span>' + (a.see ? '<span class="step-card__act-see">' + inline(a.see, opts) + '</span>' : '') +
+            '</li>';
+        });
+        out += '</ol>';
+      }
+      if (c.fig && c.fig.src) {
+        var size = imgSize(c.fig.src, opts);
+        out += '<figure class="step-card__fig"><img src="' + esc(c.fig.src) + '" alt="' +
+          esc(c.fig.caption || c.goal) + '"' +
+          (size ? ' width="' + size[0] + '" height="' + size[1] + '"' : '') +
+          ' loading="lazy" decoding="async">' +
+          (c.fig.caption ? '<figcaption>' + inline(c.fig.caption, opts) + '</figcaption>' : '') +
+          '</figure>';
+      }
+      if (c.help || c.see) {
+        out += '<div class="step-card__foot">';
+        if (c.help) out += '<p class="step-card__help"><b>卡住了？</b>' + inline(c.help, opts) + '</p>';
+        if (c.see) out += '<p class="step-card__see">' + inline(c.see, opts) + '</p>';
+        out += '</div>';
+      }
+      out += '</div>';
+    });
+    return out + '</div>';
+  }
+
+  function routeBox(code, opts) {
+    var out = '<div class="route-cards">';
+    code.forEach(function (row) {
+      var c = splitPipes(row);
+      if (!c[1]) return;
+      var href = (c[3] || '').replace(/^#/, '');
+      var tag = href ? 'a' : 'div';
+      out += '<' + tag + ' class="route-card"' + (href ? ' href="#' + esc(href) + '"' : '') + '>' +
+        '<span class="route-card__q">' + inline(c[0] || '', opts) + '</span>' +
+        '<span class="route-card__a">' + inline(c[1] || '', opts) + '</span>' +
+        '<span class="route-card__d">' + inline(c[2] || '', opts) + '</span>' +
+        '</' + tag + '>';
+    });
+    return out + '</div>';
+  }
+
+  function detailBox(code, opts) {
+    var summary = '', rest = [], seen = false;
+    code.forEach(function (line) {
+      if (!seen) { if (line.trim()) { summary = line.trim(); seen = true; } return; }
+      rest.push(line);
+    });
+    return '<details class="step-detail"><summary>' + inline(summary, opts) + '</summary>' +
+      '<div class="step-detail__body">' + blocks(rest, opts) + '</div></details>';
+  }
+
   function isTableSep(line) {
     return /^\s*\|?[\s:-]*-[\s|:-]*\|?\s*$/.test(line) && line.indexOf('-') > -1 && /\|/.test(line);
   }
@@ -233,6 +333,9 @@
         i++;
         // 推广框：```products 名称 | 链接 | 备注```
         if (lang === 'products') { html.push(productsBox(code, opts)); continue; }
+        if (lang === 'steps') { html.push(stepsBox(code, opts)); continue; }
+        if (lang === 'route') { html.push(routeBox(code, opts)); continue; }
+        if (lang === 'detail') { html.push(detailBox(code, opts)); continue; }
         html.push('<pre><code' + (lang ? ' class="lang-' + esc(lang) + '"' : '') + '>' +
           esc(code.join('\n')) + '</code></pre>');
         continue;

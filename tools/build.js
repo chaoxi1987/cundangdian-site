@@ -2367,6 +2367,14 @@
           (on ? ' aria-current="page"' : '') + '>' + esc(d.tab) + '</a>';
       }).join('') + '</nav>';
     }
+    /* 2026-12-04（站长点头「关联 Epic 年底喜加一」）：PC 史低页顶部一条提示。
+       只做入口，不进价格表——免费领是 0 元限时，史低是折后价，两套口径不能混。
+       文章归 deals（好价情报），URL 由文件名生成。 */
+    function dealEpicNoticeHtml() {
+      return '<p class="deal-notice">Epic 年底神秘喜加一 <b>北京时间 12 月 11 日 0 点</b>开始，' +
+        '每天一款、24 小时内领取；' +
+        '<a href="../../blog/2026-12-04-epic-giveaway/index.html">看时间表和领取步骤 ›</a></p>';
+    }
     /* 页面头部只报数据文件的更新时间（由 deals.json 的 updated 自动带出），
        不写「试采 / 已采 / 待接入」这类内部口径。2026-11-15 站长拍板。 */
     function dealUpdatedText(short) {
@@ -2479,7 +2487,7 @@
     }
     function dealPageBody(d) {
       var h = dealNavHtml(d.slug);
-      if (d.slug === 'pc') h += dealHeroHtml(d) + dealHowtoHtml() + dealToolsHtml() + dealResultsHtml();
+      if (d.slug === 'pc') h += dealEpicNoticeHtml() + dealHeroHtml(d) + dealHowtoHtml() + dealToolsHtml() + dealResultsHtml();
       d.sections.forEach(function (s) {
         h += '<section class="deal-sec" data-deal-section="' + esc(s.key) + '">' +
           '<h2 class="label-tab">' + esc(s.name) + '</h2>' +
@@ -2598,8 +2606,13 @@
           '<span class="feature-strip__title">' + esc(d.tab) + ' · 本周史低清单</span>' +
           '<span class="feature-strip__go ui">打开 ›</span></a>');
       }
-      /* ② 史低类最新文章（posts 已按日期倒序；没有史低类就退回全站最新一篇） */
-      var dealPost = posts.filter(function (p) { return p.cat === 'deals'; })[0] || posts[0];
+      /* ② 史低类最新文章。2026-12-04 站长：这条只放价格清单，不能抢 NS 史低的风头。
+         活动预告（Epic 年底喜加一）虽然也归「好价情报」，但不是价格清单，不进首页窄条；
+         它的入口挂在 PC 史低页顶部。先挑 NS/Switch 好价系列，再退到其他好价文章
+         （排除标题带「喜加一」的免费活动预告）。 */
+      var dealPost = nsPosts()[0] || posts.filter(function (p) {
+        return p.cat === 'deals' && !/喜加一/.test(String(p.title || ''));
+      })[0];
       if (dealPost) {
         rows.push('<a class="feature-strip__row feature-strip__row--post px-frame sel" href="' + base + 'blog/' + esc(dealPost.slug) + '/" title="' + esc(dealPost.title) + '">' +
           '<span class="feature-strip__thumb feature-strip__thumb--post ui" aria-hidden="true">文</span>' +
@@ -3466,7 +3479,16 @@
     /* 2026-11-03 R2：/picks/ 已删除，复核清单也移出发布目录，那条 Disallow 不再需要。
        2026-11-03（5.16 B1）：现在 robots 里唯一可能的 Disallow 是「未上线封站」——
        config.live 为 false 时直接封掉，等站长把开关打开才放行。 */
+    /* 2026-12-05：图鉴 1033 页全部 noindex（2026-11-22 清退），但 robots 一直只写 Allow: /，
+       蜘蛛照样整片爬。查服务器日志：百度总抓取 1379 次，其中 1151 次（83.5%）在爬 /dex/，
+       577 次拿到 200、传了 22 MB，抓完发现全是 noindex 就不再来了（12-02 起抓取归零）。
+       这里按前缀挡掉世代列表页与编号页，/dex/ 首页本身不挡（它可收录、留在 sitemap）。
+       将来要放开图鉴收录：删掉这三行 Disallow，同时去掉图鉴页的 noindex。 */
+    var ROBOTS_DEX = C.live
+      ? 'Disallow: /dex/gen\nDisallow: /dex/0\nDisallow: /dex/1\n'
+      : '';
     out('robots.txt', 'User-agent: *\n' + (C.live ? 'Allow: /\n' : 'Disallow: /\n') +
+      ROBOTS_DEX +
       (domain ? '\nSitemap: ' + domain + '/sitemap.xml\n' : ''));
 
     /* 2026-11-19：IndexNow 验证文件。
@@ -4305,7 +4327,11 @@
     ordinaryTools().forEach(function (t) { urls.push({ loc: '/tools/' + t.id + '/', mod: today(), pri: '0.5' }); });
     out('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       urls.map(function (u) {
-        return '  <url><loc>' + domain + u.loc + '</loc><lastmod>' + u.mod + '</lastmod><priority>' + u.pri + '</priority></url>';
+        /* 2026-12-05：lastmod 不许写未来。首页取 posts[0].date，而排期文章的日期可能在未来
+           （12-05 时最新一篇写的是 12-08），会连带 /blog/、分类页、标签页一起变成未来日期，
+           搜索引擎看到未来日期会降低对整份 sitemap 的信任。这里统一夹到「不晚于今天」。 */
+        var mod = (u.mod && u.mod > today()) ? today() : u.mod;
+        return '  <url><loc>' + domain + u.loc + '</loc><lastmod>' + mod + '</lastmod><priority>' + u.pri + '</priority></url>';
       }).join('\n') + '\n</urlset>\n');
 
     var rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n' +

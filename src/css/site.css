@@ -3265,6 +3265,20 @@ a.week-row__go:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .deal-nav__a:hover { background: var(--hit-card); }
 .deal-nav__a.sel { background: var(--accent); color: var(--accent-fg); }
+/* 2026-12-04：PC 史低页顶部活动提示条（Epic 年底喜加一）。
+   一行字 + 一个入口，左侧本色竖条，与表格式内容区分开。 */
+.deal-notice {
+  margin: 0 0 20px;
+  padding: 11px 14px;
+  background: var(--card);
+  border-left: 4px solid var(--accent);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--fg);
+}
+.deal-notice b { color: var(--accent-text); font-weight: 700; }
+.deal-notice a { color: var(--link); font-weight: 700; text-decoration: none; }
+.deal-notice a:hover { text-decoration: underline; }
 .deal-sec { margin: 0 0 26px; }
 .deal-sec__note { margin: 0 0 10px; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .deal-note { margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: var(--accent-text); }
@@ -4837,6 +4851,128 @@ html[data-theme="dark"][data-palette="indigo"] .side-block > .label-tab {
 .post-prose > figure { margin-right: auto; margin-left: auto; }
 .post-prose > pre { max-width: 100%; overflow-x: auto; }
 
+/* 2026-12-04：装机长文改「步骤卡」——先看卡知道自己在第几步、这一步要做什么，
+   展开下面的正文再读细节。只由 ```steps / ```route / ```detail 三种围栏生成，
+   类名不出现在别的文章里，构建时自动只进文章模板子集。 */
+.step-cards { display: grid; gap: 22px; margin: 24px auto 30px; }
+.step-card { border: 1px solid var(--line); background: var(--card); box-shadow: 5px 5px 0 0 var(--lo); }
+.step-card__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--inset);
+}
+.step-card__no {
+  display: grid;
+  place-items: center;
+  min-width: 54px;
+  min-height: 38px;
+  padding: 2px 8px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-family: var(--font-ui);
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+.step-card__goal { margin: 0; color: var(--fg); font-size: 15px; line-height: 1.55; }
+.step-card__acts {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 16px 6px;
+  list-style: none;
+  counter-reset: stepact;
+}
+.step-card__act {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 4px 10px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.step-card__act::before {
+  content: counter(stepact);
+  counter-increment: stepact;
+  grid-row: 1 / span 2;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1;
+}
+.step-card__act-main { grid-column: 2; color: var(--fg); }
+.step-card__act-see { grid-column: 2; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.step-card__act-see::before { content: "↳ "; }
+.step-card__fig { margin: 12px 0 0; padding: 0 16px; }
+.step-card__fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.step-card__fig figcaption { margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
+.step-card__foot {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 11px 16px 13px;
+  border-top: 1px dashed var(--line);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.step-card__foot p { margin: 0; }
+.step-card__help b { margin-right: 6px; color: var(--accent); font-weight: 700; }
+.step-card__see { color: var(--muted); font-size: 13px; }
+.step-card__see::before { content: "延伸："; color: var(--muted); }
+
+/* 三条路线：桌面一排三张，手机上下排；有锚点的整张可点。 */
+.route-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 24px auto 30px; }
+.route-card {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  text-decoration: none;
+  box-shadow: 3px 3px 0 0 var(--lo);
+}
+a.route-card:hover { border-color: var(--accent); }
+a.route-card:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.route-card__q { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.route-card__a { font-size: 15px; font-weight: 700; line-height: 1.45; }
+.route-card__d { color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+/* 折叠说明：默认收起，展开后复用正文排版。 */
+.step-detail { margin: 16px auto; border: 1px solid var(--line); background: var(--card); }
+.step-detail > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 14px;
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+.step-detail > summary::-webkit-details-marker { display: none; }
+.step-detail > summary::before { content: "+"; flex: 0 0 auto; color: var(--accent); font-family: var(--font-ui); font-size: 14px; }
+.step-detail[open] > summary::before { content: "−"; }
+.step-detail[open] > summary { border-bottom: 1px solid var(--line); background: var(--inset); }
+.step-detail__body { padding: 2px 16px 14px; }
+.step-detail__body > :first-child { margin-top: 12px; }
+.step-detail__body > :last-child { margin-bottom: 4px; }
+
 /* 首页：桌面把「开机就绪」做成状态屏，搜索仍是唯一主操作。手机不抬高首屏。 */
 .boot-led {
   display: inline-block;
@@ -4939,6 +5075,7 @@ html[data-theme="dark"][data-palette="indigo"] .side-block > .label-tab {
   .post-prose { max-width: 100%; padding: 24px; }
   .post-prose > :not(.table-wrap, .deal-table-wrap, .table-swipe-hint, pre, figure, .ad-slot) { max-width: 100%; }
   .post-prose h2 { scroll-margin-top: 76px; }
+  .route-cards { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .post-prose { padding: 22px 18px; }
@@ -4946,6 +5083,15 @@ html[data-theme="dark"][data-palette="indigo"] .side-block > .label-tab {
   .category-hero__head { gap: 8px; }
   .category-shelf { min-height: 32px; padding-top: 3px; padding-bottom: 3px; }
   .category-shelf__no { font-size: 9px; }
+  .step-cards { gap: 18px; }
+  .step-card__head { gap: 10px; padding: 10px 12px; }
+  .step-card__no { min-width: 46px; min-height: 34px; font-size: 17px; }
+  .step-card__goal { font-size: 14px; }
+  .step-card__acts { gap: 10px; padding: 13px 12px 4px; }
+  .step-card__act { font-size: 14px; }
+  .step-card__fig { padding: 0 12px; }
+  .step-card__foot { padding: 10px 12px 12px; font-size: 13px; }
+  .step-detail__body { padding: 2px 12px 12px; }
 }
 
 /* 动效偏好关闭时不增加任何滚动或状态动画；颜色和结构反馈仍然保留。 */
