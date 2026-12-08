@@ -88,7 +88,7 @@
     },
     tools: {
       handheld: '掌机数据库_{N}台掌机参数对比 - 存档点',
-      build:    '装机向导_电脑配置单与电源估算 - 存档点',
+      build:    '装机向导_配置单、电源瓦数与天梯 - 存档点',
       screen:   '屏幕测试_PPI与点距计算 - 存档点',
       pad:      '手柄测试_按键摇杆扳机检测 - 存档点',
       key:      '键盘测试_按键与多键无冲检测 - 存档点',
@@ -3432,6 +3432,87 @@
         + '</div>';
     }
 
+    /* 常见问题同时用于可见正文与 FAQPage 结构化数据，避免两处文案分叉。 */
+    function buildFaqItems() {
+      var PSU = HW.psuRule || {};
+      var mon = Math.round((typeof (HW.budgetMeta || {}).monitorShare === 'number' ? HW.budgetMeta.monitorShare : 0.18) * 100);
+      return [
+        ['装机预算怎么分才合理？',
+          '先定用途再定比例：网游电竞约四成预算给显卡；3A 大作显卡到 46%；办公学习把更多钱留给内存与固态；AI 与剪辑内存建议 32GB 起步。显示器与外设按总预算另留 ' + mon + '%，已有就不用留。比例只决定钱花在哪儿，具体型号按当时成交价选。'],
+        ['电源瓦数怎么估？',
+          '本站公式：CPU 标称功耗 × ' + (PSU.cpuBoost || 1.25) + ' + 显卡标称功耗 + 主板 ' + (PSU.mbW || 40) + 'W + 每条内存 ' + (PSU.ramW || 3) + 'W + 每块固态 ' + (PSU.ssdW || 5) + 'W + 每块机械 ' + (PSU.hddW || 9) + 'W + 每个风扇 ' + (PSU.fanW || 5) + 'W，一体水冷再加 ' + (PSU.aioW || 15) + 'W；合计乘 ' + (PSU.factor || 1.5) + ' 向上取整到 ' + (PSU.step || 50) + 'W，最低 ' + (PSU.minW || 400) + 'W。显卡厂商给了整机建议功率时，取两者更大值。'],
+        ['内存买 16GB 还是 32GB？',
+          '打网游、日常办公 16GB 够用；3A 大作、直播多开建议 32GB；剪辑、虚拟机与本地 AI 建议 32GB 起步。按主板是 DDR4 还是 DDR5 选对应套条，两条成套比混插更稳。'],
+        ['二手配件能不能买？',
+          'CPU、显卡、内存可以考虑二手，收货前确认无维修、能点亮、有测试记录；电源、固态与散热不建议捡太旧的，电容老化与写入寿命看不到。DDR3 平台和矿卡只适合千元档练手。'],
+        ['装完点不亮，先查什么？',
+          '先查供电：24pin、CPU 供电、显卡供电是否插紧；再看内存是否插到底，单条轮流换槽试；然后看主板自检灯或蜂鸣器代码，对照主板说明书查含义。全程断电后再插拔，不要带电操作。']
+      ];
+    }
+
+    /* 2026-12-08：装机页补可被搜索引擎读到的静态内容。
+       与掌机页同一思路：交互全部由 JS 渲染，爬虫拿到的 HTML 里没有一个型号名。
+       这里从同一份 data/hardware.json 现算三块静态内容——预算比例表、
+       CPU/GPU 天梯速览、常见问题，型号与占比都不手抄。 */
+    function buildGuideHtml() {
+      var rules = HW.budgetRules || {};
+      var meta = HW.budgetMeta || {};
+      var PART_LABEL = { cpu: 'CPU', gpu: '显卡', mb: '主板', ram: '内存', ssd: '硬盘', psu: '电源', 'case': '机箱与散热' };
+      var PART_ORDER = ['cpu', 'gpu', 'mb', 'ram', 'ssd', 'psu', 'case'];
+      var TIER_LABEL = { T1: '入门', T2: '主流入门', T3: '主流', T4: '中端', T5: '中高', T6: '高', T7: '旗舰', T8: '顶配' };
+      var cpus = HW.cpus || [], gpus = HW.gpus || [];
+      var mon = Math.round((typeof meta.monitorShare === 'number' ? meta.monitorShare : 0.18) * 100);
+      var bRows = Object.keys(rules).filter(function (k) { return rules[k] && typeof rules[k] === 'object'; }).map(function (k) {
+        var r = rules[k];
+        return '<tr><th scope="row">' + esc(r.label || k) + '</th>' + PART_ORDER.map(function (x) {
+          return '<td>' + (typeof r[x] === 'number' ? Math.round(r[x] * 100) + '%' : '—') + '</td>';
+        }).join('') + '</tr>';
+      }).join('\n');
+
+      function tierRows(list, isCpu) {
+        return list.map(function (x) {
+          return '<tr><td>' + esc(x.tier + ' · ' + (TIER_LABEL[x.tier] || '')) + '</td>'
+            + '<td>' + esc(x.name) + '</td>'
+            + '<td>' + esc(isCpu ? (x.socket || '—') : (x.vram ? x.vram + ' GB' : '—')) + '</td>'
+            + '<td>' + (x.tdp ? x.tdp + ' W' : '—') + '</td>'
+            + (isCpu ? '' : '<td>' + (x.psuRec ? '≥ ' + x.psuRec + ' W' : '—') + '</td>')
+            + '</tr>';
+        }).join('\n');
+      }
+
+      var faq = buildFaqItems();
+
+      return '<div class="prose build-library">'
+        + '<h2>预算比例一览</h2>'
+        + '<p>下表是装机向导使用的预算比例（公开装机经验的常用值），每个用途 7 项合计 100%，按主机预算计算；'
+        + '整机总预算再按 ' + mon + '% 预留显示器与外设。比例只决定钱花在哪儿，不指定型号与容量，'
+        + '预算范围 ' + (meta.minTotal || 800) + '–' + (meta.maxTotal || 50000) + ' 元。</p>'
+        + '<div class="table-wrap build-wide"><table>'
+        + '<thead><tr><th>用途</th>' + PART_ORDER.map(function (k) { return '<th>' + PART_LABEL[k] + '</th>'; }).join('') + '</tr></thead>'
+        + '<tbody>\n' + bRows + '\n</tbody></table></div>'
+        + '<p class="spec-note">「千元二手机」按二手整机算，显卡占四成；显示器外设已有的话，这 ' + mon + '% 可以省下。</p>'
+
+        + '<h2>CPU 天梯速览</h2>'
+        + '<p>收 ' + cpus.length + ' 颗桌面 CPU，按本站人工划分的 8 档排列。接口决定能装哪种主板，'
+        + '标称功耗取厂商标称值；带「二手」字样的按二手价考虑。完整天梯与搜索在页面上的工具里。</p>'
+        + '<div class="table-wrap"><table>'
+        + '<thead><tr><th>档位</th><th>型号</th><th>接口</th><th>标称功耗</th></tr></thead>'
+        + '<tbody>\n' + tierRows(cpus, true) + '\n</tbody></table></div>'
+
+        + '<h2>显卡天梯速览</h2>'
+        + '<p>收 ' + gpus.length + ' 张桌面显卡，按档位排列。显存与标称功耗取厂商公开规格；'
+        + '「建议电源」是显卡厂商公开的整机电源建议，没给过官方数字的留「—」，由本站公式估算。</p>'
+        + '<div class="table-wrap"><table>'
+        + '<thead><tr><th>档位</th><th>显卡</th><th>显存</th><th>标称功耗</th><th>建议电源</th></tr></thead>'
+        + '<tbody>\n' + tierRows(gpus, false) + '\n</tbody></table></div>'
+
+        + '<h2>常见问题</h2>'
+        + faq.map(function (q) { return '<h3>' + esc(q[0]) + '</h3><p>' + esc(q[1]) + '</p>'; }).join('')
+        + '<p>想先看实际配置能压到多低，读<a href="../../blog/2026-11-22-budget-pc-1000/">《1000 元装机：5 套百元主机横评》</a>；'
+        + '装机相关的导航目录在<a href="../../c/hardware/">硬件装机导航</a>。</p>'
+        + '</div>';
+    }
+
     /* 2026-11-15：图鉴是 standalone，页面在 /dex/（由图鉴段单独生成），
        这里只给有 src/tools/<id>.html 的普通工具出页，避免生成空的 /tools/dex/。 */
     ordinaryTools().forEach(function (t) {
@@ -3461,6 +3542,7 @@
       }).join('');
       var bodyVars = { ROOT: '../../' };
       if (t.id === 'handheld') bodyVars.HH_LIBRARY = handheldLibraryHtml();
+      if (t.id === 'build') bodyVars.BUILD_LIBRARY = buildGuideHtml();
       var headExtra = crumbJsonLd([{ name: '首页', url: C.domain + '/' }, { name: '工具', url: C.domain + '/tools/' }, { name: t.title, url: C.domain + '/tools/' + t.id + '/' }]);
       if (t.id === 'handheld') {
         headExtra += '<script type="application/ld+json">' + JSON.stringify({
@@ -3473,6 +3555,30 @@
           isAccessibleForFree: true,
           description: '开源、安卓与 Windows 掌机参数查询与并排对比，可按屏幕比例、平台与可刷固件筛选。',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' }
+        }) + '</script>';
+      }
+      if (t.id === 'build') {
+        headExtra += '<script type="application/ld+json">' + JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: '装机向导',
+          url: C.domain + '/tools/build/',
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'Web',
+          isAccessibleForFree: true,
+          description: '按用途分配预算，自选八件配件，查兼容性与电源瓦数，导出配置单与询价单。',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' }
+        }) + '</script>';
+        headExtra += '<script type="application/ld+json">' + JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: buildFaqItems().map(function (q) {
+            return {
+              '@type': 'Question',
+              name: q[0],
+              acceptedAnswer: { '@type': 'Answer', text: q[1] }
+            };
+          })
         }) + '</script>';
       }
       page('tool', {

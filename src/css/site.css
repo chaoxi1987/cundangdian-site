@@ -931,12 +931,18 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
 .prose table .tag { white-space: nowrap; }
 .prose tr:last-child td { border-bottom: 0; }
 /* 2026-12-08：掌机页的静态速览表有 7 列，手机上按通用「收进一屏」规则会把
-   型号、日期拆成两行碎字。读者在这里更需要横向滑动看全一行。 */
+   型号、日期拆成两行碎字。读者在这里更需要横向滑动看全一行。
+   装机页的预算表 8 列同理；天梯表列少，给一个更窄的下限就够。 */
 @media (max-width: 640px) {
-  .prose.hh-library .table-wrap { overscroll-behavior-x: contain; }
-  .prose.hh-library .table-wrap table { min-width: 640px; width: auto; font-size: 13px; }
+  .prose.hh-library .table-wrap,
+  .prose.build-library .table-wrap { overscroll-behavior-x: contain; }
+  .prose.hh-library .table-wrap table,
+  .prose.build-library .table-wrap.build-wide table { min-width: 640px; width: auto; font-size: 13px; }
+  .prose.build-library .table-wrap table { min-width: 480px; width: auto; font-size: 13px; }
   .prose.hh-library .table-wrap th,
-  .prose.hh-library .table-wrap td { overflow-wrap: normal; }
+  .prose.hh-library .table-wrap td,
+  .prose.build-library .table-wrap th,
+  .prose.build-library .table-wrap td { overflow-wrap: normal; }
 }
 .prose img { display: block; max-width: 100%; height: auto; margin: 20px auto; box-shadow: 0 0 0 4px var(--line); }
 .prose figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-top: 12px; }

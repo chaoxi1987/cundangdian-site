@@ -1,5 +1,5 @@
 {
-  "_说明": "硬件数据。价格一律留空（行情每周变，站内不放会过期的数字），功耗取厂商标称。没有数据的字段留空，不猜。二手配件标在名字里，功耗与接口仍按厂商规格。这个文件是手改的，没有生成脚本；改完直接 build。",
+  "_说明": "硬件数据。价格一律留空（行情每周变，站内不放会过期的数字），功耗取厂商标称。没有数据的字段留空，不猜。二手配件标在名字里，功耗与接口仍按厂商规格。verified 是最近一次对照厂商官方产品页核对的月份，只标数值一致的条目；空字符串表示尚未逐条核对。这个文件是手改的，没有生成脚本；改完直接 build。",
   "sources": [
     {
       "name": "Intel 处理器产品页",
@@ -455,7 +455,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r7-5700x",
@@ -497,7 +497,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r5-7500f",
@@ -511,7 +511,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r5-7600",
@@ -525,7 +525,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r5-9600x",
@@ -539,7 +539,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r7-7700",
@@ -553,7 +553,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r7-9700x",
@@ -567,7 +567,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r7-7800x3d",
@@ -581,7 +581,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r7-9800x3d",
@@ -595,7 +595,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r9-7900x",
@@ -609,7 +609,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r9-7950x",
@@ -623,7 +623,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r9-9900x",
@@ -637,7 +637,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r9-9900x3d",
@@ -651,7 +651,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r9-9950x",
@@ -665,7 +665,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "r9-9950x3d",
@@ -679,7 +679,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "e5-2673v3",
@@ -980,7 +980,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "rx6650xt",
@@ -1040,7 +1040,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "rx7600",
@@ -1124,7 +1124,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "rtx5060ti16",
@@ -1136,7 +1136,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "rtx3070",
@@ -1196,7 +1196,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "rtx5070",
@@ -1208,7 +1208,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "rx9070gre",
@@ -1268,7 +1268,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "rtx3080",
@@ -1292,7 +1292,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "rx7900gre",
@@ -1328,7 +1328,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "rtx4080",
@@ -1340,7 +1340,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "rtx4080s",
@@ -1352,7 +1352,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "verified": "2026-12"
     },
     {
       "id": "rtx5080",
@@ -1749,6 +1749,15 @@
       "price": null
     },
     {
+      "id": "h810m",
+      "name": "H810M（入门）",
+      "socket": "LGA1851",
+      "mem": "DDR5",
+      "form": "M-ATX",
+      "tier": "T2",
+      "price": null
+    },
+    {
       "id": "b760m",
       "name": "B760M",
       "socket": "LGA1700",
@@ -2012,6 +2021,14 @@
       "price": null
     },
     {
+      "id": "d4-16-3200",
+      "name": "DDR4 3200 16GB（单条）",
+      "mem": "DDR4",
+      "cap": 16,
+      "sticks": 1,
+      "price": null
+    },
+    {
       "id": "d5-8x2-5600",
       "name": "DDR5 5600 16GB（8G×2）",
       "mem": "DDR5",
@@ -2025,6 +2042,14 @@
       "mem": "DDR5",
       "cap": 16,
       "sticks": 1,
+      "price": null
+    },
+    {
+      "id": "d5-16x2-5600",
+      "name": "DDR5 5600 32GB（16G×2）",
+      "mem": "DDR5",
+      "cap": 32,
+      "sticks": 2,
       "price": null
     },
     {
@@ -2060,6 +2085,14 @@
       "price": null
     },
     {
+      "id": "d5-32-6000",
+      "name": "DDR5 6000 32GB（单条）",
+      "mem": "DDR5",
+      "cap": 32,
+      "sticks": 1,
+      "price": null
+    },
+    {
       "id": "d3-8x2-1600",
       "name": "DDR3 1600 16GB（8G×2，二手）",
       "mem": "DDR3",
@@ -2082,6 +2115,13 @@
     {
       "id": "nv3-500",
       "name": "500GB PCIe 3.0 NVMe",
+      "kind": "nvme",
+      "cap": 500,
+      "price": null
+    },
+    {
+      "id": "nv4-500",
+      "name": "500GB PCIe 4.0 NVMe",
       "kind": "nvme",
       "cap": 500,
       "price": null
@@ -2133,6 +2173,13 @@
       "name": "1TB SATA 固态",
       "kind": "sata",
       "cap": 1000,
+      "price": null
+    },
+    {
+      "id": "sata-2t-ssd",
+      "name": "2TB SATA 固态",
+      "kind": "sata",
+      "cap": 2000,
       "price": null
     },
     {
@@ -2191,6 +2238,14 @@
       "price": null
     },
     {
+      "id": "p650c",
+      "name": "650W 铜牌",
+      "watt": 650,
+      "level": "80Plus 铜牌",
+      "atx3": false,
+      "price": null
+    },
+    {
       "id": "p550",
       "name": "550W 金牌",
       "watt": 550,
@@ -2219,6 +2274,14 @@
       "name": "850W 金牌",
       "watt": 850,
       "level": "80Plus 金牌",
+      "atx3": true,
+      "price": null
+    },
+    {
+      "id": "p850p",
+      "name": "850W 白金",
+      "watt": 850,
+      "level": "80Plus 白金",
       "atx3": true,
       "price": null
     },
@@ -2339,6 +2402,13 @@
       "price": null
     },
     {
+      "id": "aio120",
+      "name": "120 一体水冷",
+      "cap": 180,
+      "kind": "aio",
+      "price": null
+    },
+    {
       "id": "air-tower2",
       "name": "双热管塔式（二手）",
       "cap": 110,
@@ -2425,6 +2495,12 @@
     {
       "id": "atx-air",
       "name": "ATX 海景房",
+      "form": "ATX",
+      "price": null
+    },
+    {
+      "id": "atx-full",
+      "name": "ATX 全塔",
       "form": "ATX",
       "price": null
     },
