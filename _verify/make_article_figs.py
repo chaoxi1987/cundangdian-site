@@ -26,6 +26,8 @@ W, H = 1200, 640
 OUT_FIG = os.path.join(HERE, "..", "content", "blog", "images")
 
 WHITE = mc.WHITE
+# 示意图里唯一的「警告色」：设备管理器的黄色感叹号。主题色只有青/靛蓝，看不出是警告。
+AMBER = (222, 154, 34)
 
 
 def canvas(cat="guide"):
@@ -297,6 +299,161 @@ def fig_driver(name):
     print("wrote", name, os.path.getsize(os.path.join(OUT_FIG, name)))
 
 
+# ---------------- 重装系统文（2026-12-04 起配套步骤卡） ----------------
+
+def fig_reset(name):
+    """重置电脑：两个二选一，选完就不用 U 盘。"""
+    im = canvas("site")
+    d = ImageDraw.Draw(im)
+    title(im, "重置电脑：先选保留什么", "")
+    label(im, "设置 > 系统 > 恢复 > 重置电脑", (72, 116), 2, mc.NOTE)
+
+    cards = [
+        (96, 156, "① 保留我的文件", "文档照片留着，软件和设置清掉", "多数人选这个"),
+        (634, 156, "① 删除所有内容", "全部清空，等于新机", "卖电脑、送人时选"),
+        (96, 326, "② 云下载", "装上最新版，要联网下载", "网速还行就选它"),
+        (634, 326, "② 本地重新安装", "用本机已有的安装文件", "网慢时选它"),
+    ]
+    for x, y, head, sub, tip in cards:
+        mc.box(d, x, y, 470, 140, fill=WHITE)
+        label(im, head, (x + 28, y + 22), 2, mc.TEAL_DARK)
+        label(im, sub, (x + 28, y + 64), 2, mc.NOTE)
+        label(im, tip, (x + 28, y + 102), 2, mc.TEAL)
+
+    mc.paste_text(im, "选完点「下一步」就开始，中途会重启几次", (96, 508), 2, mc.TEAL)
+    mc.paste_text(im, "黑屏可能持续十几分钟，别手动关机，否则会失败", (96, 554), 2, mc.NOTE)
+    im.save(os.path.join(OUT_FIG, name), optimize=True)
+    print("wrote", name, os.path.getsize(os.path.join(OUT_FIG, name)))
+
+
+def fig_tpm(name):
+    """查 TPM 2.0 与安全启动：过了是什么样，没过去哪开。"""
+    im = canvas("site")
+    d = ImageDraw.Draw(im)
+    title(im, "Win11 两个硬门槛：TPM 2.0 + 安全启动", "")
+    label(im, "Win + R 输入 tpm.msc；安全启动去 msinfo32 看", (72, 116), 2, mc.NOTE)
+
+    mc.box(d, 96, 156, 470, 220, fill=WHITE)
+    label(im, "tpm.msc", (124, 180), 2, mc.NOTE)
+    label(im, "TPM 已就绪", (124, 218), 3, mc.TEAL)
+    label(im, "版本 2.0 → 这项过了", (124, 290), 2, mc.TEAL_DARK)
+    d.line([(128, 340), (146, 358), (180, 318)], fill=mc.TEAL, width=8)
+
+    mc.box(d, 634, 156, 470, 220, fill=WHITE)
+    label(im, "tpm.msc", (662, 180), 2, mc.NOTE)
+    label(im, "找不到兼容的 TPM", (662, 218), 2, mc.TEAL_DARK)
+    label(im, "进 BIOS 打开再查", (662, 258), 2, mc.NOTE)
+    d.line([(662, 324), (688, 350)], fill=mc.NOTE, width=8)
+    d.line([(688, 324), (662, 350)], fill=mc.NOTE, width=8)
+
+    mc.paste_text(im, "Intel 平台找 PTT，AMD 平台找 fTPM", (96, 426), 2, mc.TEAL)
+    mc.paste_text(im, "都改成 Enabled，按 F10 保存重启，再看一遍", (96, 468), 2, mc.NOTE)
+    mc.paste_text(im, "处理器太老就别硬装，绕过检测的系统后续没保证", (96, 520), 2, mc.NOTE)
+    im.save(os.path.join(OUT_FIG, name), optimize=True)
+    print("wrote", name, os.path.getsize(os.path.join(OUT_FIG, name)))
+
+
+def fig_usb_tool(name):
+    """微软媒体创建工具三步。"""
+    im = canvas("site")
+    d = ImageDraw.Draw(im)
+    title(im, "做启动 U 盘：微软官方工具三步", "")
+    label(im, "8GB 以上 U 盘，里面的东西会被全部清空", (72, 116), 2, mc.NOTE)
+
+    steps = [
+        ("1", "下工具", "打开微软官网下载页", "下「安装媒体」工具"),
+        ("2", "选介质", "为另一台电脑", "创建安装介质"),
+        ("3", "选 U 盘", "选中你插的那只 U 盘", "等下载和写入完成"),
+    ]
+    x = 96
+    for no, head, l1, l2 in steps:
+        mc.box(d, x, 162, 320, 240, fill=WHITE)
+        label(im, no, (x + 22, 184), 3, mc.TEAL)
+        label(im, head, (x + 22, 240), 3, mc.TEAL_DARK)
+        label(im, l1, (x + 22, 302), 2, mc.NOTE)
+        label(im, l2, (x + 22, 344), 2, mc.NOTE)
+        if x < 500:
+            arrow_h(d, x + 328, 272, 44)
+        x += 380
+
+    mc.paste_text(im, "做完该看到：U 盘里多了 setup.exe 和 sources 文件夹", (96, 460), 2, mc.TEAL)
+    mc.paste_text(im, "需要管理员权限，弹窗问「是否允许」点「是」", (96, 506), 2, mc.NOTE)
+    mc.paste_text(im, "镜像只从微软官网拿，别用「精简版」「优化版」", (96, 552), 2, mc.NOTE)
+    im.save(os.path.join(OUT_FIG, name), optimize=True)
+    print("wrote", name, os.path.getsize(os.path.join(OUT_FIG, name)))
+
+
+def fig_firstboot(name):
+    """第一次开机三屏：地区、网络、账户。"""
+    im = canvas("site")
+    d = ImageDraw.Draw(im)
+    title(im, "第一次开机：三屏走完", "")
+    label(im, "Win11 家庭版、专业版都要联网并登录微软账户", (72, 116), 2, mc.NOTE)
+
+    panes = [
+        ("1", "选地区", "中国 → 是", "键盘布局：默认"),
+        ("2", "连网络", "Wi-Fi 或网线", "没驱动就用手机共享"),
+        ("3", "登录账户", "原来那个微软账户", "激活也跟着回来"),
+    ]
+    x = 110
+    for no, head, l1, l2 in panes:
+        mc.box(d, x, 168, 300, 216, fill=WHITE)
+        label(im, no, (x + 22, 190), 3, mc.TEAL)
+        label(im, head, (x + 22, 244), 3, mc.TEAL_DARK)
+        label(im, l1, (x + 22, 302), 2, mc.NOTE)
+        label(im, l2, (x + 22, 336), 2, mc.NOTE)
+        if x < 800:
+            arrow_h(d, x + 314, 272, 60)
+        x += 380
+
+    mc.paste_text(im, "连不上网：插网线，或手机数据线连电脑开「USB 网络共享」", (96, 444), 2, mc.TEAL)
+    mc.paste_text(im, "账户别新注册：激活状态和云盘文件都挂在原来那个账户上", (96, 488), 2, mc.NOTE)
+    mc.paste_text(im, "进桌面后先跑 Windows 更新，再装驱动（第八步）", (96, 538), 2, mc.NOTE)
+    im.save(os.path.join(OUT_FIG, name), optimize=True)
+    print("wrote", name, os.path.getsize(os.path.join(OUT_FIG, name)))
+
+
+def fig_devmgr(name):
+    """设备管理器：黄色感叹号 = 这个硬件缺驱动。"""
+    im = canvas("site")
+    d = ImageDraw.Draw(im)
+    title(im, "设备管理器：黄色感叹号 = 缺驱动", "")
+    label(im, "右键「开始」按钮就能打开", (72, 116), 2, mc.NOTE)
+
+    mc.box(d, 96, 156, 520, 296, fill=WHITE)
+    rows = [
+        ("显示适配器", False),
+        ("　　你的显卡", True),
+        ("网络适配器", False),
+        ("　　无线网卡", False),
+        ("音频输入和输出", False),
+        ("　　扬声器", True),
+    ]
+    y = 168
+    for nm, warn in rows:
+        label(im, nm, (120, y), 2, mc.TEAL_DARK)
+        if warn:
+            d.polygon([(520, y), (546, y), (533, y + 26)], fill=AMBER)
+            d.rectangle([531, y + 6, 535, y + 15], fill=WHITE)
+            d.rectangle([531, y + 18, 535, y + 21], fill=WHITE)
+        y += 40
+
+    label(im, "带感叹号的，就是还没驱动的硬件", (120, 404), 2, mc.NOTE)
+
+    mc.box(d, 676, 156, 428, 296, fill=WHITE)
+    label(im, "缺的怎么补", (702, 180), 3, mc.TEAL_DARK)
+    tips = ["① 先跑 Windows 更新", "② 按型号去官网下", "③ 显卡去 NVIDIA / AMD"]
+    y = 244
+    for t in tips:
+        label(im, t, (702, y), 2, mc.NOTE)
+        y += 52
+
+    mc.paste_text(im, "别用「驱动精灵」这类工具：版本旧，还爱捆绑软件", (96, 494), 2, mc.TEAL)
+    mc.paste_text(im, "全部没有感叹号，有声音、能上网，这一步才算完", (96, 542), 2, mc.NOTE)
+    im.save(os.path.join(OUT_FIG, name), optimize=True)
+    print("wrote", name, os.path.getsize(os.path.join(OUT_FIG, name)))
+
+
 JOBS = {
     "cpu": (fig_cpu, "fig-cpu-align.png"),
     "ram": (fig_ram, "fig-ram-slots.png"),
@@ -305,6 +462,11 @@ JOBS = {
     "boot": (fig_boot, "fig-boot-order.png"),
     "partition": (fig_partition, "fig-partition.png"),
     "driver": (fig_driver, "fig-driver-order.png"),
+    "reset": (fig_reset, "fig-reset-choice.png"),
+    "tpm": (fig_tpm, "fig-tpm-check.png"),
+    "usbtool": (fig_usb_tool, "fig-usb-tool.png"),
+    "firstboot": (fig_firstboot, "fig-first-boot.png"),
+    "devmgr": (fig_devmgr, "fig-devmgr.png"),
 }
 
 

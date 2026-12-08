@@ -13,6 +13,10 @@ const __tally={ok:0,fail:0,info:0,failures:[]};
 const __rawLog=console.log.bind(console);
 const __OK=/^(通过|全部有效|全部补过|全部消失|数值全部一致|与 config|已无|正确|有$|显示占位|没显示|已封站|无$|没有（当前没配推广位，正常）|三站与分组全部消失)|正确$|数值全部一致$|地址正确$/;
 const __BAD=/^(失败|未报错|不对|对不上|不一致|不连续|缺[：:]|没改|没找到|没指向|没拦住|没封站|还是|还有|漏了|误报|未拦|地址不对|裸着|页面 \d+ 个 \/|只有 \d|现在 |位置变了|层级塌了|少了|有错|不连续|死断言|断链)|处不同$/;
+/* 2026-12-05：robots 里「整站封锁」只有一行 `Disallow: /`。
+   判断必须行锚定，不能用 /Disallow: \// —— 它会把 `Disallow: /dex/gen` 这类
+   前缀规则也当成整站封锁（图鉴让出抓取预算后就踩到了这个坑）。 */
+const WHOLE_STOP=/^Disallow: \/$/m;
 console.log=function(){
   const line=Array.prototype.map.call(arguments,x=>String(x)).join(' ');
   const m=/^(.+?):\s(.*)$/.exec(line);
@@ -449,8 +453,8 @@ console.log('目录链接带 index.html:', noIdx.length?('还有 '+noIdx.length+
   /* 2026-11-03（5.16 B1）：robots 里的 Disallow 现在是「未上线封站」，跟着 live 开关走 */
   const liveNow=JSON.parse(src['data/config.json']).live===true;
   console.log('robots 跟随 live 开关:', liveNow?
-    (/Disallow/.test(out['robots.txt'])?'仍有':'已无（已上线）'):
-    (/Disallow: \//.test(out['robots.txt'])?'已封站':'没封站'));
+    (WHOLE_STOP.test(out['robots.txt'])?'仍有整站封站':'已无整站封站（已上线）'):
+    (WHOLE_STOP.test(out['robots.txt'])?'已封站':'没封站'));
   /* R8：发布目录里不许有 .csv / .md / .py / .ps1（字体许可已改成 .txt，不再占这个名单） */
   const dirty=Object.keys(out).filter(p=>/\.(csv|md|py|ps1)$/i.test(p));
   console.log('发布目录无 csv/md/py:', dirty.length?('有 :: '+dirty.slice(0,5).join(' , ')):'无');
@@ -952,19 +956,20 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
       const target=d.sites.find(x=>x.id===s.id);
       const added=[weekStart,ago(1),ago(13),ago(-1)][i];
       target.added=added;
-      edgeDates.push({id:s.id,added});
+      edgeDates.push({id:s.id,added,order:s.order||0});
     });
   });
   const edgeSection=(edge.home.match(/<section class="new-sites"[\s\S]*?<\/section>/)||[''])[0];
   const edgeIds=[...edgeSection.matchAll(/data-sid="([^"]+)"/g)].map(m=>m[1]);
   const edgeNewIds=[...edgeSection.matchAll(/<a class="new-sites__item"[\s\S]*?<\/a>/g)]
     .filter(m=>/class="new-sites__new"/.test(m[0])).map(m=>(m[0].match(/data-sid="([^"]+)"/)||[])[1]);
-  /* 周一至周日跨周执行都成立：本周一至今天的卡片按真实日期倒序入选，未来与上周日期不出现。 */
+  /* 周一至周日跨周执行都成立：本周一至今天的卡片按真实日期倒序入选，未来与上周日期不出现。
+     同日顺序与 build.js recentSites 一致：order 升序（周二时 weekStart 与昨天同一天，必须按 order 排）。 */
   const fmtEdge=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
   const edgeTodayStr=fmtEdge(nowD);
   const edgeWeekStartStr=fmtEdge(new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-((nowD.getDay()+6)%7)));
   const edgeExpected=edgeDates.filter(x=>x.added>=edgeWeekStartStr&&x.added<=edgeTodayStr)
-    .sort((a,b)=>a.added===b.added?0:(a.added<b.added?1:-1)).map(x=>x.id);
+    .sort((a,b)=>a.added===b.added?(a.order-b.order):(a.added<b.added?1:-1)).map(x=>x.id);
   console.log('本周新收日期边界:', edgeIds.join(',')===edgeExpected.join(',')&&
     edgeExpected.length>0&&edgeExpected.every(id=>edgeNewIds.includes(id))&&
     !(edgeSites[3]&&edgeIds.includes(edgeSites[3].id))
@@ -1378,8 +1383,8 @@ function nameNoindex(p){
       : (miss.length?('缺：'+miss.slice(0,5).join('、')):('通过（'+htmls.length+' 个页面）')));
   console.log(liveNow?'已上线：robots.txt 放行:':'未上线：robots.txt 封站:',
     liveNow
-      ? (/Disallow: \//.test(out['robots.txt'])?'还在封着':'通过')
-      : (/Disallow: \//.test(out['robots.txt'])?'通过':'没有'));
+      ? (WHOLE_STOP.test(out['robots.txt'])?'还在封着':'通过')
+      : (WHOLE_STOP.test(out['robots.txt'])?'通过':'没有'));
 
   /* 反死断言：live=true 且全站核验完（没有 seed）时，两样都得消失。
      顺带验一遍上线闸门：live=true 但留着 seed 的话构建必须报错。 */
@@ -1403,7 +1408,7 @@ function nameNoindex(p){
     /* 2026-12-01：favs 空页刻意 noindex，不受 live 开关影响 */
     && p!=='favs/index.html');
   console.log('上线后正常页面不再有 noindex:', still.length?('还有：'+still.join('、')):'通过');
-  console.log('上线后 robots 放行:', /Disallow/.test(h['robots.txt'])?'还封着':'通过');
+  console.log('上线后 robots 放行:', WHOLE_STOP.test(h['robots.txt'])?'还封着':'通过');
   console.log('上线后构建仍 0 错:', r.report.errors.length===0?'通过':('有错：'+r.report.errors.join(' | ')));
 
   /* 闸门：live=true 但还有 seed，构建必须拦下来。
@@ -1472,10 +1477,15 @@ function nameNoindex(p){
     2026-12-04：新增 2026-12-04-retro-news-02（掌机与复刻情报第二期），共 28 篇。
     2026-12-04：新增 2026-12-04-memory-storage-review（存储行情半月复查，硬件观察），共 29 篇。
     2026-12-04：新增 2026-12-04-ns-deals（29 款卡带、49 款数字版好价），共 30 篇。
+    2026-12-04 晚：新增 2026-12-04-epic-giveaway（Epic 年底神秘喜加一，好价情报），共 31 篇。
+    2026-12-05：新增 2026-12-08-play-online-guide（不装模拟器也能玩，新手攻略），共 32 篇。
+    2026-12-07：新增 2026-12-07-ns-deals（55 款卡带、19 款数字版好价），共 33 篇。
+    2026-12-07：新增 2026-12-07-pal4-remake（仙剑四重制版回顾，卡带拾录），共 34 篇。
+    2026-12-07 晚：新增 2026-12-07-pokemon-rg-cut（宝可梦红绿废案考据，卡带拾录），共 35 篇。
     跳转页也占 blog/<slug>/index.html 一个名额，所以要按 meta refresh 排掉，只数真文章。 */
   const isPostRedirect=h=>/http-equiv="refresh"/.test(h||'');
   const pc=Object.keys(out).filter(p=>/^blog\/[^/]+\/index\.html$/.test(p)&&!isPostRedirect(out[p])).length;
-  console.log('文章数量恰好 30 篇:', pc===30?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
+  console.log('文章数量恰好 35 篇:', pc===35?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
 
   /* 2026-11-30 金银废案：六节、四图、三处内链与事实边界必须同时保留。 */
   const gs=out['blog/2026-11-30-pokemon-gs-cut/index.html']||'';
@@ -1491,6 +1501,21 @@ function nameNoindex(p){
   if((gs.match(/<img /g)||[]).length<5)gsMiss.push('正文四图或封面未生成');
   if(gs.includes('老登像素迷'))gsMiss.push('正文出现不应有的品牌署名');
   console.log('金银废案正文内容合同:',gsMiss.length?'失败：'+gsMiss.join(' / '):'通过（6 节 / 4 张正文图 / 3 个内链 / 60-29-13 口径）');
+
+  /* 2026-12-07 红绿废案：七节、四图、三处内链与事实边界必须同时保留。 */
+  const rg=out['blog/2026-12-07-pokemon-rg-cut/index.html']||'';
+  const rgMiss=[];
+  const rgSections=['一百九十只宝可梦，只剩下一百五十一只','梦幻是偷偷塞进去的','大木博士本来要跟你打一场','皮皮差点当了招牌','地图、道具和名字里留下的空位','卡车底下没有梦幻','这些被砍掉的东西，后来去哪了'];
+  rgSections.forEach(h=>{if(!rg.includes(h))rgMiss.push('缺章节 '+h);});
+  ['39 个空位','缺失号（MissingNo.）','Gorochu','300 字节','7 万 8 千人','66 级肯泰罗','皮宾（Pipin）','熔岩饼干','不提供 ROM']
+    .forEach(k=>{if(!rg.includes(k))rgMiss.push('缺口径 '+k);});
+  ['post-rg-cut-cover.webp','post-rg-cut-1.webp','post-rg-cut-2.webp','post-rg-cut-3.webp','post-rg-cut-4.webp']
+    .forEach(n=>{if(!rg.includes('assets/posts-images/'+n))rgMiss.push('缺图 '+n);});
+  ['../../dex/index.html','../2026-11-30-pokemon-gs-cut/index.html','../2026-11-18-firered-cut-content/index.html']
+    .forEach(href=>{if(!rg.includes('href="'+href+'"'))rgMiss.push('缺内链 '+href);});
+  if((rg.match(/<img /g)||[]).length<5)rgMiss.push('正文四图或封面未生成');
+  if(rg.includes('待核验')||rg.includes('老登'))rgMiss.push('残留编辑标记或公众号品牌');
+  console.log('红绿废案正文内容合同:',rgMiss.length?'失败：'+rgMiss.join(' / '):'通过（7 节 / 4 张正文图 / 3 个内链）');
 
   /* 2026-11-30 新好价文：真实行数与价格列语义必须同时保留，避免只验页面能打开。 */
   const ns=out['blog/2026-11-30-ns-deals/index.html']||'';
@@ -1563,6 +1588,21 @@ function nameNoindex(p){
   if(/上期/.test(mem))memMiss.push('残留上期引用（11-26 一文不上站）');
   console.log('12-04 存储行情复查契约:', memMiss.length?('失败：'+memMiss.join(' / '))
     :'通过（5 节 / 机构口径 / 4 内链 / '+memLinks+' 条来源外链）');
+
+
+  /* 2026-12-04 Epic 年底神秘喜加一：只写官方确认的开始时间，款数、名单不许编；
+     PC 史低页顶部必须有一条入口，且不能进价格表。 */
+  const epic=out['blog/2026-12-04-epic-giveaway/index.html']||'';
+  const epicMiss=[];
+  if(!/Epic 年底神秘喜加一/.test(epic))epicMiss.push('标题');
+  ['北京时间 12 月 11 日 0 点','24 小时','官方没公布','总款数'].forEach(k=>{if(!epic.includes(k))epicMiss.push('缺口径 '+k);});
+  if(!epic.includes('assets/posts-images/post-epic-giveaway.png'))epicMiss.push('缺题图');
+  ['../../week/pc/index.html','../2026-12-03-pc-deals-guide/index.html','https://store.epicgames.com/zh-CN/free-games']
+    .forEach(href=>{if(!epic.includes('href="'+href+'"'))epicMiss.push('缺链接 '+href);});
+  const pcPage=out['week/pc/index.html']||'';
+  if(!/class="deal-notice"/.test(pcPage))epicMiss.push('PC 史低页缺提示条');
+  if(!pcPage.includes('blog/2026-12-04-epic-giveaway/index.html'))epicMiss.push('提示条没连文章');
+  console.log('12-04 Epic 喜加一契约:', epicMiss.length?('失败：'+epicMiss.join(' / ')):'通过（时间 / 题图 / 3 链接 / 史低页入口）');
 
   /* 2026-12-03 仙剑一三版本考据：三张实机图、三条内链与两条事实边界必须同留。 */
   const pal=out['blog/2026-12-03-pal1-versions/index.html']||'';
@@ -1666,12 +1706,12 @@ function nameNoindex(p){
   const fwN=count(h=>(sandbox.fwList(h)||[]).length>0);
   const rock=count(h=>(sandbox.fwList(h)||[]).includes('ROCKNIX'));
   const dataBad=[];
-  if(hh.length!==356)dataBad.push('全库 '+hh.length);
-  if(count(h=>!h.frozen)!==186||count(h=>!!h.frozen)!==170)dataBad.push('状态数不对');
-  if(asp['4:3']!==150||asp['16:9']!==100||asp['3:2']!==38||asp['1:1']!==14||other!==56)dataBad.push('比例数不对');
-  if(multi!==7||!(sandbox.aspectsOf(duo)||[]).includes('4:3'))dataBad.push('双屏比例不对');
+  if(hh.length!==357)dataBad.push('全库 '+hh.length);
+  if(count(h=>!h.frozen)!==187||count(h=>!!h.frozen)!==170)dataBad.push('状态数不对');
+  if(asp['4:3']!==151||asp['16:9']!==102||asp['3:2']!==38||asp['1:1']!==14||other!==55)dataBad.push('比例数不对');
+  if(multi!==8||!(sandbox.aspectsOf(duo)||[]).includes('4:3'))dataBad.push('双屏比例不对');
   if(fwN!==84||rock!==63)dataBad.push('固件数不对');
-  console.log('掌机数据口径实算:', dataBad.length?('失败：'+dataBad.join(' / ')):'通过（356 = 186 + 170；4:3 150；16:9 100；其他 56；多比例 7；固件 84 / ROCKNIX 63）');
+  console.log('掌机数据口径实算:', dataBad.length?('失败：'+dataBad.join(' / ')):'通过（357 = 187 + 170；4:3 151；16:9 102；其他 55；多比例 8；固件 84 / ROCKNIX 63）');
 }
 
 // 23) 2026-11-09：从「对比工具」改成「数据库为主、对比可选」
@@ -2056,6 +2096,18 @@ function nameNoindex(p){
      这里验：首页有一条指向 week/pc/ 的窄条（tag 史低）。 */
   const dealM = home.match(/href="week\/pc\/index\.html"[^>]*>[\s\S]*?feature-strip__tag[^>]*>史低/);
   if (!dealM) miss.push('首页没有 PC 史低入口（本周推荐窄条第一条）');
+  /* 2026-12-04（站长）：首页第二条只放价格清单，不能抢 NS 史低的风头。
+     活动预告（Epic 年底喜加一）虽然也归好价情报，但不进首页窄条——
+     它的入口在 PC 史低页顶部。这里按标题认，未来换期也不用改。 */
+  const stripPost = home.match(/feature-strip__row--post[\s\S]{0,400}?href="([^"]+)"[\s\S]{0,400}?feature-strip__title">([^<]+)</);
+  if (!stripPost) miss.push('首页没有史低文章窄条');
+  else {
+    const [, href, title] = stripPost;
+    if (!/^(?:NS|Switch)/.test(title) || !/(?:好价|史低|清单)/.test(title)) {
+      miss.push('首页史低文章窄条不是价格清单：' + title);
+    }
+    if (/epic-giveaway/.test(href)) miss.push('活动预告（Epic 喜加一）抢了首页史低文章窄条');
+  }
   /* 被撤的两个入口必须真的消失：首页卡、PC 页导航、sitemap 都不许再出现 week/ns 与 week/console；
      旧地址只剩 meta refresh 跳转页（370B，canonical 指向 /week/、noindex），不能复活成真页面。 */
   if (/week\/ns\//.test(home)) miss.push('首页还有任天堂史低入口（改版 v5 已取消该页）');
@@ -2873,7 +2925,11 @@ function nameNoindex(p){
     2026-12-03 深夜：新增 2026-12-03-pal1-versions（仙剑一三版本区别，卡带拾录），共 27 篇。
     2026-12-04：新增 2026-12-04-retro-news-02（掌机与复刻情报第二期），共 28 篇。
     2026-12-04：新增 2026-12-04-memory-storage-review（存储行情半月复查，硬件观察），共 29 篇。
-    2026-12-04：新增 2026-12-04-ns-deals（29 款卡带、49 款数字版好价），共 30 篇。 */
+    2026-12-04：新增 2026-12-04-ns-deals（29 款卡带、49 款数字版好价），共 30 篇。
+    2026-12-04 晚：新增 2026-12-04-epic-giveaway（Epic 年底神秘喜加一，好价情报），共 31 篇。
+    2026-12-05：新增 2026-12-08-play-online-guide（不装模拟器也能玩，新手攻略），共 32 篇。
+    2026-12-07：新增 2026-12-07-ns-deals（55 款卡带、19 款数字版好价），共 33 篇。
+    2026-12-07：新增 2026-12-07-pal4-remake（仙剑四重制版回顾，卡带拾录），共 34 篇。 */
   const wantPosts = ['2026-11-18-firered-cut-content', '2026-11-02-hello', '2026-11-19-build-hardware', '2026-11-04-handheld-trend',
     '2026-11-15-tools-manual', '2026-11-15-install-full', '2026-11-16-ns-ns2-deals', '2026-11-20-jinyong-30years',
     '2026-11-21-sfc-36', '2026-11-21-switch-deals', '2026-11-21-redalert-win11',
@@ -2882,7 +2938,8 @@ function nameNoindex(p){
     '2026-11-27-switch-black-friday-deals', '2026-11-28-4l-gpu', '2026-11-28-metalslug-guide', '2026-11-30-ns-deals',
     '2026-11-30-retro-news-01', '2026-11-30-pokemon-gs-cut', '2026-12-02-ns-deals', '2026-12-02-sd-cards',
     '2026-12-03-pc-deals-guide', '2026-12-03-pal1-versions', '2026-12-04-retro-news-02',
-    '2026-12-04-memory-storage-review', '2026-12-04-ns-deals'];
+    '2026-12-04-memory-storage-review', '2026-12-04-ns-deals', '2026-12-04-epic-giveaway', '2026-12-08-play-online-guide',
+    '2026-12-07-ns-deals', '2026-12-07-pal4-remake', '2026-12-07-pokemon-rg-cut'];
   const gonePosts = ['2026-11-04-changelog', '2026-11-04-indie-picking', '2026-11-03-handheld-screens',
     '2026-11-03-pc-build-guide', '2026-11-03-tools-compare'];
   const postMiss = [];
@@ -3296,7 +3353,16 @@ function nameNoindex(p){
     'acer-predator-atlas-8': 'released',
     'anbernic-rg-dds': 'preorder',
     'anbernic-rg47g1': 'announced',
-    'mangmi-air-x-pro': 'announced'
+    'mangmi-air-x-pro': 'released',
+    'retroid-pocket-duo-lite-plus': 'preorder'
+  };
+  const verifiedAt = {
+    'retroid-pocket-g2': '2026-11',
+    'acer-predator-atlas-8': '2026-11',
+    'anbernic-rg-dds': '2026-11',
+    'anbernic-rg47g1': '2026-12',
+    'mangmi-air-x-pro': '2026-12',
+    'retroid-pocket-duo-lite-plus': '2026-12'
   };
   const officialHosts = ['goretroid.com', 'acer.com', 'news.acer.com', 'anbernic.com', 'x.com'];
   const statuses = ['released', 'preorder', 'announced', 'watch'];
@@ -3312,7 +3378,7 @@ function nameNoindex(p){
     if (x.frozen !== false) miss.push(id + ' 必须属于当前维护');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(x.announced || ''))) miss.push(id + ' 缺官宣日期');
     if (!/^\d{4}-\d{2}$/.test(String(x.verified || ''))) miss.push(id + ' 缺核验月份');
-    if (x.verified !== '2026-11') miss.push(id + ' 本批核验月份不是 2026-11');
+    if (x.verified !== verifiedAt[id]) miss.push(id + ' 核验月份应为 ' + verifiedAt[id]);
     if (!String(x.note || '').trim()) miss.push(id + ' 缺来源边界说明');
     ['source', 'url', 'img'].forEach(function (k) { if (!String(x[k] || '').trim()) miss.push(id + ' 缺 ' + k); });
     try {
@@ -3341,8 +3407,8 @@ function nameNoindex(p){
   let injectedN = -1;
   if (hhPayload) { try { injectedN = JSON.parse(hhPayload[1]).handhelds.length; } catch (_) {} }
   if (!hhSrc || injectedN !== hh.length) miss.push('掌机外部脚本缺失或机型数与源数据不一致');
-  console.log('五款官方补录（来源 / 官宣 / 核验 / 状态 / 图片 / 文案）:',
-    miss.length ? ('失败：' + miss.join(' / ')) : '通过（新增 5 台，阶段与官方证据逐条校验）');
+  console.log('官方补录与月度巡检（来源 / 官宣 / 核验 / 状态 / 图片 / 文案）:',
+    miss.length ? ('失败：' + miss.join(' / ')) : '通过（重点机型阶段与官方证据逐条校验）');
 }
 
 {
@@ -4405,6 +4471,31 @@ function nameNoindex(p){
   console.log('后台保存安全:', problems.length===0
     ? '通过（7 文件快照 / 变化写入 / 读回校验 / 失败回滚 / 外部冲突）'
     : '失败：'+problems.join('；'));
+}
+
+/* ---- 2026-12-05：图鉴让出抓取预算 + sitemap 不许未来日期 ---- */
+{
+  const rb = out['robots.txt'] || '';
+  const needRb = ['Disallow: /dex/gen', 'Disallow: /dex/0', 'Disallow: /dex/1'];
+  const missRb = needRb.filter(x => rb.indexOf(x) < 0);
+  const keepDex = /Allow: \//.test(rb);
+  const hasSm = /Sitemap: https:\/\/[^\n]+\/sitemap\.xml/.test(rb);
+  const noWhole = !WHOLE_STOP.test(rb);
+  console.log('图鉴让出抓取预算（robots 挡 /dex 子页）:',
+    (missRb.length === 0 && keepDex && hasSm && noWhole)
+      ? '通过（挡 /dex/gen、/dex/0、/dex/1 三条，/dex/ 首页不挡）'
+      : ('失败：' + (missRb.length ? ('缺 ' + missRb.join('、'))
+          : (!keepDex ? '丢了 Allow: /' : (!hasSm ? '丢了 Sitemap 行' : '整站被 Disallow: / 封掉')))));
+
+  const smTxt = out['sitemap.xml'] || '';
+  const _nd = new Date();
+  const _pd = n => String(n).padStart(2, '0');
+  const _td = _nd.getFullYear() + '-' + _pd(_nd.getMonth() + 1) + '-' + _pd(_nd.getDate());
+  const _lms = (smTxt.match(/<lastmod>([^<]+)<\/lastmod>/g) || []).map(s => s.replace(/<\/?lastmod>/g, ''));
+  const _fut = _lms.filter(d => d > _td);
+  console.log('sitemap 没有未来日期:', _fut.length === 0
+    ? ('通过（' + _lms.length + ' 条 lastmod 全不晚于 ' + _td + '）')
+    : ('失败：' + _fut.length + ' 条日期在未来（' + _fut.slice(0, 3).join('、') + '…）'));
 }
 
 /* ---- 验收汇总：从这里开始才有真实退出码 ---- */

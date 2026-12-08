@@ -336,6 +336,25 @@ def art_deals(d, x, y):
     d.rectangle([x + 168, y + 236, x + 212, y + 268], fill=TEAL_DARK)
 
 
+def art_gift(d, x, y):
+    """礼物盒 + 日历格 = 年底每天送一款（2026-12-04 Epic 神秘喜加一）。"""
+    # 日历：3×3 格，中间一格高亮成「当天那款」
+    box(d, x, y + 40, 140, 150)
+    d.rectangle([x + 16, y + 56, x + 124, y + 74], fill=TEAL)
+    for i in range(3):
+        for j in range(3):
+            cx, cy = x + 16 + j * 38, y + 84 + i * 34
+            d.rectangle([cx, cy, cx + 26, cy + 22],
+                        fill=TEAL if (i == 1 and j == 1) else MINT_LINE)
+    # 礼物盒 + 丝带 + 蝴蝶结
+    gx, gy = x + 180, y + 110
+    box(d, gx, gy, 170, 160)
+    d.rectangle([gx + 78, gy + 8, gx + 92, gy + 152], fill=TEAL_DARK)
+    d.rectangle([gx + 8, gy + 66, gx + 162, gy + 80], fill=TEAL_DARK)
+    d.polygon([(gx + 85, gy + 5), (gx + 46, gy - 26), (gx + 36, gy + 5), (gx + 72, gy + 10)], fill=TEAL)
+    d.polygon([(gx + 85, gy + 5), (gx + 124, gy - 26), (gx + 134, gy + 5), (gx + 98, gy + 10)], fill=TEAL)
+
+
 def art_site(d, x, y):
     """页面 + 齿轮 = 站务/维护。"""
     box(d, x + 30, y + 30, 260, 230)
@@ -447,6 +466,9 @@ if __name__ == "__main__":
         # 2026-12-04：《掌机与复刻情报 02》，同一套像素语言，只换日期与条数
         ('retro-news', 'post-2026-12-04-retro-news-02.png', '复刻情报', '掌机 · 复刻 · 模拟器 · 同人',
          '2026 年 12 月 4 日 · 共 23 条', art_retro),
+        # 2026-12-04：《Epic 年底神秘喜加一》，归好价情报（deals）
+        ('deals',     'post-epic-giveaway.png',  '神秘喜加一', 'Epic 年底每天一款',
+         '北京时间 12 月 11 日 0 点开始', art_gift),
     ]
 
     only = sys.argv[1] if len(sys.argv) > 1 else None
