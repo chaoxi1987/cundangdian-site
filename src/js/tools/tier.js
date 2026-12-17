@@ -11,7 +11,7 @@
 
   function verifiedAt(arr) {
     var ds = arr.map(function (x) { return x.verified; }).filter(Boolean).sort();
-    return ds.length ? ds[0] : '';
+    return ds.length ? ds[ds.length - 1] : '';
   }
 
   function render(kind) {
@@ -68,8 +68,13 @@
     out.innerHTML = h;
     syncHash();
     var v = verifiedAt(arr);
+    var noDate = arr.filter(function (x) { return !x.verified; }).length;
     var vEl = document.getElementById('tier-verified');
-    if (vEl) vEl.textContent = v ? '资料更新于 ' + v : '资料来自厂商官网与公开标称值';
+    if (vEl) {
+      vEl.textContent = v
+        ? '资料更新于 ' + v + (noDate ? ' · 其中 ' + noDate + ' 项未标核对日期' : '')
+        : (noDate ? '资料来自厂商官网与公开标称值，' + noDate + ' 项都未标核对日期' : '资料来自厂商官网与公开标称值');
+    }
   }
 
   /* 页签和搜索词写进地址栏：t=gpu&q=4070，发给别人直接落在同一屏。只改 t / q 两段。 */

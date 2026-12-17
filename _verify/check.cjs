@@ -10,6 +10,13 @@ const SRC=require('path').resolve(__dirname,'..');
    注意：关键词判定不是万能的，新增断言请让成功文本以「通过」开头、
    失败文本以「失败：」开头，才能被汇总器正确统计。 */
 const __tally={ok:0,fail:0,info:0,failures:[]};
+/* 2026-12-15：内链改成目录形式后，正文合同里写死的 `.../index.html` 不再等于线上 href。
+   统一用这个判断：先按原样找，再按去掉 index.html 的形式找。 */
+function linkOk(html,href){
+  if(html.includes('href="'+href+'"'))return true;
+  const clean=String(href).replace(/index\.html$/,'');
+  return clean!==href && html.includes('href="'+clean+'"');
+}
 const __rawLog=console.log.bind(console);
 const __OK=/^(通过|全部有效|全部补过|全部消失|数值全部一致|与 config|已无|正确|有$|显示占位|没显示|已封站|无$|没有（当前没配推广位，正常）|三站与分组全部消失)|正确$|数值全部一致$|地址正确$/;
 const __BAD=/^(失败|未报错|不对|对不上|不一致|不连续|缺[：:]|没改|没找到|没指向|没拦住|没封站|还是|还有|漏了|误报|未拦|地址不对|裸着|页面 \d+ 个 \/|只有 \d|现在 |位置变了|层级塌了|少了|有错|不连续|死断言|断链)|处不同$/;
@@ -150,9 +157,9 @@ console.log('图鉴进化图片比例:', /aspect-ratio:\s*1\s*\/\s*1/.test(dexIm
   ? '通过（稳定方形画布，原图等比完整显示）' : '失败：进化图片缺少稳定比例或等比显示规则');
 
 const dexSample=out['dex/002/index.html']||'';
-const dexKeyboard=/<a class="pdex__arm pdex__arm--l" href="\.\.\/001\/index\.html" aria-label="上一只：/.test(dexSample)&&
-  /<a class="pdex__arm pdex__arm--r" href="\.\.\/003\/index\.html" aria-label="下一只：/.test(dexSample)&&
-  /<a class="pdex__key pdex__key--b" href="\.\.\/index\.html" aria-label="回到图鉴首页"/.test(dexSample)&&
+const dexKeyboard=/<a class="pdex__arm pdex__arm--l" href="\.\.\/001\/" aria-label="上一只：/.test(dexSample)&&
+  /<a class="pdex__arm pdex__arm--r" href="\.\.\/003\/" aria-label="下一只：/.test(dexSample)&&
+  /<a class="pdex__key pdex__key--b" href="\.\.\/" aria-label="回到图鉴首页"/.test(dexSample)&&
   /data-dex-back/.test(dexSample);
 console.log('图鉴键盘导航入口:', dexKeyboard
   ? '通过（回图鉴、返回上一页、上一只、下一只均为原生可聚焦元素）'
@@ -401,23 +408,28 @@ r.outputs.forEach(o=>{
     const st=dir.slice();
     u.split('/').forEach(s=>{if(s==='..')st.pop();else if(s!=='.'&&s!=='')st.push(s);});
     const abs=st.join('/');
-    if(abs&&!files.has(abs))broken.push(o.path+' → '+u);
+    /* 2026-12-15：内链改成目录形式（blog/ 而不是 blog/index.html），
+       落地检查要把目录解成 dir/index.html 再判存在。 */
+    const hit = abs && (files.has(abs) || files.has(abs + '/index.html'));
+    if(abs&&!hit)broken.push(o.path+' → '+u);
     return m;
   });
 });
 console.log('内部链接可落地:', broken.length?('断链 '+broken.length+' 处 :: '+[...new Set(broken)].slice(0,6).join(' ; ')):'全部有效');
 
-// 8) 目录式链接必须补过 index.html（否则本地双击打开点不动）
+// 8) 内链不写 index.html（2026-12-15 反转）
+//    以前要求目录链接补 index.html，为了本地双击能点；
+//    现在服务器已 301，本地预览走 HTTP 服务，内链一律干净目录，避免多点一次跳转。
 const noIdx=[];
 r.outputs.forEach(o=>{
   if(!/\.html$/.test(o.path)||typeof o.text!=='string')return;
-  o.text.replace(/(?:href|action)="([^"#?]*?)\/"/g,(m,u)=>{
-    if(!u||/^[a-z][a-z0-9+.-]*:/i.test(u)||u.charAt(0)==='/')return m;
-    noIdx.push(o.path+' → '+u+'/');
+  o.text.replace(/(?:href|action)="([^"#?]*?index\.html[^"]*)"/g,(m,u)=>{
+    if(/^[a-z][a-z0-9+.-]*:/i.test(u)||u.charAt(0)==='/')return m;
+    noIdx.push(o.path+' → '+u);
     return m;
   });
 });
-console.log('目录链接带 index.html:', noIdx.length?('还有 '+noIdx.length+' 处没补 :: '+[...new Set(noIdx)].slice(0,4).join(' ; ')):'全部补过');
+console.log('内链不写 index.html:', noIdx.length?('还有 '+noIdx.length+' 处带尾巴 :: '+[...new Set(noIdx)].slice(0,4).join(' ; ')):'全部是干净目录');
 
 // 9) v1.3 M17：第三方资源站位置与防护（R1 / R2 / R8 / R9）
 {
@@ -485,20 +497,23 @@ console.log('目录链接带 index.html:', noIdx.length?('还有 '+noIdx.length+
   /* 2026-11-04 方案 B：首页类目从「卡」改成一条 pill 横排；
      2026-11-05：那排 pill 也撤了——跟顶栏页签是同一批类目，纯重复。
      现在断言「首页不再有 pill」，类目入口只剩顶栏页签一处。
-     2026-11-18：首页顶栏多一颗「日常休闲」页签（只在首页，data-scroll="leisure"），
-     所以首页 tab 数比类目数多 1，分类页不变；统计时把休闲那颗排除，口径仍按类目数。 */
+     2026-11-18：首页顶栏多一颗「日常休闲」页签（data-scroll="leisure"），
+     2026-12-10：站长确认内页顶栏也补上（指回首页锚点），两边 tab 数都比类目数多 1；
+     统计类目时仍把休闲那颗排除，口径按类目数。 */
   const pills=(home.match(/<a class="cat-pill[^"]*"[^>]*data-cat=/g)||[]).length;
   const hdrTabsAll=(home.match(/<a class="tab[^"]*"[^>]*data-scroll=/g)||[]).length;
   const leisureTab=(home.match(/<a class="tab tab--leisure"[^>]*data-scroll="leisure"/g)||[]).length;
   const hdrTabs=hdrTabsAll-leisureTab;
   const blogTab=(home.match(/<a class="tab tab--blog"/g)||[]).length;
-  const catTabs=(catPage.match(/<a class="tab[^"]*"[^>]*data-scroll=/g)||[]).length;
+  const catTabsAll=(catPage.match(/<a class="tab[^"]*"[^>]*data-scroll=/g)||[]).length;
+  const catLeisure=(catPage.match(/<a class="tab tab--leisure"[^>]*data-scroll="leisure"/g)||[]).length;
+  const catTabs=catTabsAll-catLeisure;
   const catBlogTab=(catPage.match(/<a class="tab tab--blog"/g)||[]).length;
   console.log('首页不再有 pill 横排:', pills===0?'通过':'还有 '+pills+' 个');
   console.log('顶栏页签数量:', hdrTabs===expectCard?('通过（'+hdrTabs+' 个）'):('期望 '+expectCard+'，实际 '+hdrTabs));
   console.log('顶栏文章专区入口:', blogTab===1?'通过（文章页签带分隔线）':'缺文章页签');
-  console.log('首页日常休闲页签:', leisureTab===1?'通过（1 颗，只在首页）':('异常 '+leisureTab+' 颗'));
-  console.log('分类页保留顶栏 tab:', catTabs===expectCard?('通过（'+catTabs+' 个）'):('只剩 '+catTabs+' 个'));
+  console.log('首页日常休闲页签:', leisureTab===1?'通过（1 颗，锚点指向本页休闲区）':('异常 '+leisureTab+' 颗'));
+  console.log('分类页保留顶栏 tab:', catTabs===expectCard&&catLeisure===1?('通过（'+catTabs+' 个 + 休闲 1 颗）'):('只剩 '+catTabs+' 个，休闲 '+catLeisure+' 颗'));
   console.log('分类页文章入口:', catBlogTab===1?'通过（相对路径正确）':'文章页签相对路径不对');
 
   /* 2026-12-04：文章区显示名改成「读档」；地址 /blog/ 与分类 slug 不动。 */
@@ -516,26 +531,38 @@ console.log('目录链接带 index.html:', noIdx.length?('还有 '+noIdx.length+
   if(!/"name":"读档"/.test(out[namePost]||''))nameMiss.push('文章 JSON-LD');
   console.log('文章区显示名「读档」:', nameMiss.length?('失败：'+nameMiss.join(' / ')):'通过（列表 / 顶栏 / 底栏 / 面包屑 / JSON-LD）');
 
-  /* 2026-11-28：旧断言只检查「首页有 1 颗」，没有检查其他页面不能出现，
-     所以工具页、文章页、图鉴页等 1048 个无效 #g-leisure 长期漏检。
-     这里同时做全站排除断言和页面类型矩阵，防止再次用 __none__ 冒充首页。 */
-  const leisureLeaks=Object.keys(out).filter(p=>p!=='index.html' && /\.html$/.test(p)
-    && /<a class="tab tab--leisure"[^>]*data-scroll="leisure"/.test(out[p]||''));
-  console.log('日常休闲页签不进入其他页面:', leisureLeaks.length===0
-    ? '通过（首页以外 0 颗）' : '失败：仍有 '+leisureLeaks.length+' 页，示例 '+leisureLeaks.slice(0,5).join('、'));
+  /* 2026-12-10（站长）：内页顶栏也补了「日常休闲」，旧的「只在首页」排除断言作废。
+     新口径：404、跳转页、没有顶栏页签的页面以外，凡有 nav.tabs 的页面必须有且只有 1 颗；
+     首页用 #g-leisure，内页必须指回 index.html#g-leisure。 */
+  const leisureBad=Object.keys(out).filter(p=>{
+    if(!/\.html$/.test(p)) return false;
+    const h=out[p]||'';
+    if(/http-equiv="refresh"/.test(h)) return false;
+    const nav=(h.match(/<nav class="tabs"[\s\S]*?<\/nav>/)||[''])[0];
+    if(!nav) return false;
+    const links=nav.match(/<a class="tab tab--leisure"[^>]*href="([^"]+)"/g)||[];
+    if(links.length!==1) return true;
+    const href=(links[0].match(/href="([^"]+)"/)||[])[1]||'';
+    return p==='index.html' ? href!=='#g-leisure' : !/(?:^|\/)#g-leisure$/.test(href);
+  });
+  const leisurePages=Object.keys(out).filter(p=>/\.html$/.test(p)
+    && /<a class="tab tab--leisure"/.test(out[p]||'')).length;
+  console.log('内页日常休闲页签一致:', leisureBad.length===0
+    ? ('通过（'+leisurePages+' 页，内页均指回首页锚点）')
+    : ('失败：'+leisureBad.length+' 页，示例 '+leisureBad.slice(0,5).join('、')));
 
   const postSample=Object.keys(out).find(p=>/^blog\/[^/]+\/index\.html$/.test(p) && !/http-equiv="refresh"/.test(out[p]||''));
   const dexDetail=Object.keys(out).find(p=>/^dex\/\d{3}\/index\.html$/.test(p));
   const navMatrix=[
     ['首页','index.html',1],
-    ['分类页','c/retro/index.html',0],
-    ['工具页','tools/index.html',0],
-    ['新手页','start/index.html',0],
-    ['文章列表','blog/index.html',0],
-    ['文章详情',postSample,0],
-    ['关于页','about/index.html',0],
-    ['图鉴首页','dex/index.html',0],
-    ['图鉴详情',dexDetail,0]
+    ['分类页','c/retro/index.html',1],
+    ['工具页','tools/index.html',1],
+    ['新手页','start/index.html',1],
+    ['文章列表','blog/index.html',1],
+    ['文章详情',postSample,1],
+    ['关于页','about/index.html',1],
+    ['图鉴首页','dex/index.html',1],
+    ['图鉴详情',dexDetail,1]
   ].filter(x=>x[1] && out[x[1]]);
   const navBad=navMatrix.filter(x=>{
     const h=out[x[1]];
@@ -808,19 +835,22 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
   /* 2026-12-01：首页实用入口行已撤掉；这里仍然精确取 chip 条那条 nav，避免以后
      组内再加什么 nav 时又误取到。 */
   const retroBar=(home.match(/data-cat="retro"[\s\S]*?<nav class="filter-row cat-subs cat-subs--group"[\s\S]*?<\/nav>/)||[''])[0];
-  console.log('专业工具退出首页但分类保留:', /data-sub-filter="工具"/.test(out['c/retro/index.html'])&&
-    !/data-sub-filter="工具"/.test(retroBar)
-    ?'通过（首页不占推荐位，分类页仍可筛选）':'失败：专业工具首页或分类页状态不对');
+  console.log('工具/厂商在首页露少量卡且分类页完整:', /data-sub-filter="工具"/.test(retroBar)&&
+    /data-sub-filter="厂商"/.test(retroBar)&&/data-sub-filter="工具"/.test(out['c/retro/index.html'])&&
+    /data-sub-filter="厂商"/.test(out['c/retro/index.html'])
+    ?'通过（四个二级都上首页，分类页完整）':'失败：工具/厂商首页或分类页状态不对');
   const retroOrder=(retroBar.match(/data-sub-filter="([^"]+)"/g)||[]).map(m=>(m.match(/data-sub-filter="([^"]+)"/)||[])[1]);
-  console.log('掌机复古首页二级顺序:', retroOrder.join('、')==='资讯社区、模拟器与游戏合集'
+  console.log('掌机复古首页二级顺序:', retroOrder.join('、')==='资讯社区、模拟器与游戏合集、工具、厂商'
     ?'通过':'失败：'+retroOrder.join('、'));
   const playHome=(home.match(/<section class="site-group"[\s\S]*?data-cat="playonline"[\s\S]*?<\/section>/)||[''])[0];
   const playHomeSub=(playHome.match(/<a class="site-card[^"]*"[^>]*data-sub="在线玩老游戏"[^>]*>/)||[''])[0];
   const playCat=out['c/playonline/index.html']||'';
   const playCatSub=(playCat.match(/<section class="sub-group" data-sub-group="在线玩老游戏"[\s\S]*?<a class="site-card[^"]*"[^>]*>/)||[''])[0];
-  console.log('足球小将撤出首页但留在分类首位:',
-    !/data-sid="panzijie-football"/.test(home)&&/data-sid="panzijie-football"/.test(playCatSub)
-      ?'通过（首页不展示 / 分类页仍居该二级首位）':'失败：首页仍展示或分类页丢了该条目');
+  /* 2026-12-10：站长要求足球小将降权、当天新收的 PlayRetroHub 提权，
+     原来的「足球小将占该二级首位」不再成立，改为只验它不上首页、条目仍在本组。 */
+  console.log('足球小将不上首页、仍留在分类页:',
+    !/data-sid="panzijie-football"/.test(home)&&/data-sid="panzijie-football"/.test(playCatSub + playCat)
+      ?'通过（首页不展示 / 分类页保留该条目）':'失败：首页仍展示或分类页丢了该条目');
   console.log('每个分组都有一块网格:', scopes.length>=groupIds.length&&groupIds.every(id=>scopes.indexOf(id)>=0)
     ?('通过（'+scopes.length+' 块，含休闲区）'):(groupIds.length+' 组 / '+scopes.length+' 块'));
   console.log('分组标题是进分类页的链接:', /<a class="group-head" id="g-[a-z0-9-]+" href="[^"]*c\/[a-z0-9-]+\//.test(home)?'通过':'还是折叠标题');
@@ -865,17 +895,17 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
     const seg=homeSections.find(x=>x.indexOf('data-cat="'+c.id+'"')>=0); if(!seg)return;
     (c.subs||[]).forEach(sb=>{
       const name=typeof sb==='string'?sb:(sb&&sb.name);
-      if(!name||(sb&&sb.noFilter)||(sb&&sb.home===false))return;
+      if(!name||(sb&&sb.noFilter))return;
       const total=sd.sites.filter(s=>s.cat===c.id&&(s.sub||'')===name).length;
       if(!total)return;
-      const want=Math.min(4,total);
+      const want=Math.min((sb&&sb.homeLimit)||4,total);
       const escaped=name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
       const got=(seg.match(new RegExp('data-sub="'+escaped+'"','g'))||[]).length;
       if(got!==want)subShort.push(c.name+'/'+name+' 只有 '+got+'（应 '+want+'）');
     });
   });
   console.log('首页默认展示的二级预览数量:', subShort.length
-    ?('失败：'+subShort.join('；')):'通过（home:false 不占首页；不足 4 条则全部展示）');
+    ?('失败：'+subShort.join('；')):'通过（工具/厂商 homeLimit:2；不足上限则全部展示）');
   const catCountBad=[];
   sd.categories.forEach(c=>{
     const h=out['c/'+c.id+'/index.html']||'', nav=(h.match(/<nav class="filter-row cat-subs[^"]*"[\s\S]*?<\/nav>/)||[''])[0];
@@ -927,14 +957,14 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
   const oldD=new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-20);
   const oldStr=oldD.getFullYear()+'-'+pad(oldD.getMonth()+1)+'-'+pad(oldD.getDate());
   const noNew=navBuild(d=>d.sites.forEach(s=>{delete s.added;}));
-  console.log('无真实日期不渲染本周新收:', !/class="new-sites"/.test(noNew.home)?'通过':'失败：空数据仍凑区块');
+  console.log('无真实日期不渲染最近新收:', !/class="new-sites"/.test(noNew.home)?'通过':'失败：空数据仍凑区块');
   const dated=navBuild(d=>{d.sites.forEach(s=>{s.added=oldStr;});d.sites[0].added=todayStr;d.sites[0].pin=true;});
   const datedId=JSON.parse(JSON.stringify(withCats(src['data/sites.json']))).sites[0].id;
   const newSection=(dated.home.match(/<section class="new-sites"[\s\S]*?<\/section>/)||[''])[0];
-  console.log('本周新收只认本周 added:', (newSection.match(/class="new-sites__item"/g)||[]).length===1&&newSection.includes('data-sid="'+datedId+'"')
-    ?'通过':'失败：本周数量或日期范围不对');
-  console.log('本周新收是紧凑工具条:', !!newSection&&!/class="site-card(?: |")/.test(newSection)&&/class="new-sites__row"/.test(newSection)
-    ?'通过':'失败：本周新收又铺成大卡');
+  console.log('最近新收只认最近 7 天的 added:', (newSection.match(/class="new-sites__item"/g)||[]).length===1&&newSection.includes('data-sid="'+datedId+'"')
+    ?'通过':'失败：最近新收的数量或日期范围不对');
+  console.log('最近新收是紧凑工具条:', !!newSection&&!/class="site-card(?: |")/.test(newSection)&&/class="new-sites__row"/.test(newSection)
+    ?'通过':'失败：最近新收又铺成大卡');
   console.log('紧凑新收不被分组折叠逻辑隐藏:', /var groups = \$\$\('\.site-group'\)/.test(src['src/js/site.js'])
     ?'通过':'失败：新收工具条仍被当作站点分组');
   const datedCards=[...dated.home.matchAll(/<a class="site-card[^"]*"[\s\S]*?<\/a>/g)].map(m=>m[0]);
@@ -950,11 +980,11 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
   const edge=navBuild(d=>{
     const fmt=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
     const ago=n=>{const x=new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-n);return fmt(x);};
-    const weekStart=ago((nowD.getDay()+6)%7);
+    const weekStart=ago(6);   /* 2026-12-15：口径改最近 7 天滚动，起点=今天减 6 */
     d.sites.forEach(s=>{s.added=ago(30);});
     edgeSites.forEach((s,i)=>{
       const target=d.sites.find(x=>x.id===s.id);
-      const added=[weekStart,ago(1),ago(13),ago(-1)][i];
+      const added=[weekStart,ago(1),ago(8),ago(-1)][i];
       target.added=added;
       edgeDates.push({id:s.id,added,order:s.order||0});
     });
@@ -967,13 +997,13 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
      同日顺序与 build.js recentSites 一致：order 升序（周二时 weekStart 与昨天同一天，必须按 order 排）。 */
   const fmtEdge=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
   const edgeTodayStr=fmtEdge(nowD);
-  const edgeWeekStartStr=fmtEdge(new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-((nowD.getDay()+6)%7)));
+  const edgeWeekStartStr=fmtEdge(new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()-6));
   const edgeExpected=edgeDates.filter(x=>x.added>=edgeWeekStartStr&&x.added<=edgeTodayStr)
     .sort((a,b)=>a.added===b.added?(a.order-b.order):(a.added<b.added?1:-1)).map(x=>x.id);
-  console.log('本周新收日期边界:', edgeIds.join(',')===edgeExpected.join(',')&&
+  console.log('最近新收日期边界:', edgeIds.join(',')===edgeExpected.join(',')&&
     edgeExpected.length>0&&edgeExpected.every(id=>edgeNewIds.includes(id))&&
     !(edgeSites[3]&&edgeIds.includes(edgeSites[3].id))
-    ?'通过（本周一至今天；未来与上周日期不显示）':'失败：实际 '+edgeIds.join(',')+' / 新标 '+edgeNewIds.join(',')+'，应为 '+edgeExpected.join(','));
+    ?'通过（最近 7 天；未来日期与 8 天前不显示）':'失败：实际 '+edgeIds.join(',')+' / 新标 '+edgeNewIds.join(',')+'，应为 '+edgeExpected.join(','));
   console.log('新徽标近 14 天规则:', /now - added < 14/.test(src['tools/build.js'])&&/added <= now/.test(src['tools/build.js'])
     ?'通过':'失败：新徽标日期条件不完整');
   const adminNav=/data-ql="desc"/.test(src['src/js/admin/settings.js'])&&/subNames\(target && target\.subs\)/.test(src['src/js/admin/sites.js'])&&
@@ -985,9 +1015,10 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
     ?'通过':'失败：非法日期或超限推荐没拦住');
   const retroHome=(home.match(/<section class="site-group" data-cat="retro"[\s\S]*?<\/section>/)||[''])[0];
   const retroIds=[...retroHome.matchAll(/data-sid="([^"]+)"/g)].map(m=>m[1]);
-  const proRetro=['retroarch','mgba','muos','ppsspp','emudeck','nintendo-hk','anbernic','retroid'];
-  console.log('掌机首页只留实用推荐:', retroIds[0]==='tgbus'&&proRetro.every(id=>retroIds.indexOf(id)<0)
-    ?'通过（电玩巴士第一；模拟器、固件串流与厂商退出首页）':'失败：掌机首页仍含专业工具或厂商');
+  const retroSubs=[...new Set([...retroHome.matchAll(/<a class="site-card[^"]*"[\s\S]*?data-sub="([^"]+)"/g)].map(m=>m[1]))];
+  console.log('掌机首页四组齐全、电玩巴士居首:', retroIds[0]==='tgbus'&&
+    ['资讯社区','模拟器与游戏合集','工具','厂商'].every(s=>retroSubs.indexOf(s)>=0)
+    ?'通过（四组都露；工具/厂商各 2 张）':'失败：首卡 '+retroIds[0]+' / 二级 '+retroSubs.join('、'));
   const hardwareHome=(home.match(/<section class="site-group" data-cat="hardware"[\s\S]*?<\/section>/)||[''])[0];
   const hardwareIds=[...hardwareHome.matchAll(/data-sid="([^"]+)"/g)].map(m=>m[1]);
   console.log('图吧工具箱硬件首页第一:', hardwareIds[0]==='tbtool'?'通过':'失败：图吧工具箱没有置顶');
@@ -1000,8 +1031,8 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
   const quickRows=(home.match(/class="cat-quicklinks"/g)||[]).length;
   console.log('首页不再堆实用入口行:', quickRows===0?'通过':'失败：首页还有 '+quickRows+' 处实用入口行');
   const reachOk=/href="tools\/handheld\//.test(home)&&/href="tools\/build\//.test(home)&&
-    /emulators\/index\.html/.test(out['start/index.html']||'')&&
-    /emulators\/index\.html/.test(out['c/retro/index.html']||'')&&
+    /emulators\//.test(out['start/index.html']||'')&&
+    /emulators\//.test(out['c/retro/index.html']||'')&&
     /retro-news/.test(out['blog/index.html']||'');
   console.log('撤掉入口行后四个目标仍可达:', reachOk?'通过':'失败：有入口撤掉后变成孤岛');
   const retroNews=out['blog/c/retro-news/index.html']||'';
@@ -1039,7 +1070,7 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
   const sourceLinks=(retroPost.match(/<a href="https?:\/\/[^"]+" target="_blank" rel="noopener noreferrer">/g)||[]).length;
   if(sourceLinks<20)retroMiss.push('来源外链少于 20 条');
   ['../../c/retro/index.html','../../tools/handheld/index.html','../../emulators/index.html','../2026-11-26-h700-system-map/index.html'].forEach(href=>{
-    if(!retroPost.includes('href="'+href+'"'))retroMiss.push('缺站内链接 '+href);
+    if(!linkOk(retroPost,href))retroMiss.push('缺站内链接 '+href);
   });
   console.log('复刻情报正文内容合同:', retroMiss.length?'失败：'+retroMiss.join(' / ')
     :'通过（23 个条目 / 24 条信息 / 6 节 / 5 款新机 / '+sourceLinks+' 条来源外链 / 4 个站内链接）');
@@ -1071,7 +1102,7 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
   const retro2Links=(retro2.match(/<a href="https?:\/\/[^"]+" target="_blank" rel="noopener noreferrer">/g)||[]).length;
   if(retro2Links<20)retro2Miss.push('来源外链少于 20 条');
   ['../../c/retro/index.html','../../tools/handheld/index.html','../../emulators/index.html','../2026-11-30-retro-news-01/index.html'].forEach(href=>{
-    if(!retro2.includes('href="'+href+'"'))retro2Miss.push('缺站内链接 '+href);
+    if(!linkOk(retro2,href))retro2Miss.push('缺站内链接 '+href);
   });
   if(!retro2.includes('assets/posts-images/post-2026-12-04-retro-news-02.webp'))retro2Miss.push('缺题图');
   console.log('复刻情报第二期内容合同:', retro2Miss.length?'失败：'+retro2Miss.join(' / ')
@@ -1482,10 +1513,22 @@ function nameNoindex(p){
     2026-12-07：新增 2026-12-07-ns-deals（55 款卡带、19 款数字版好价），共 33 篇。
     2026-12-07：新增 2026-12-07-pal4-remake（仙剑四重制版回顾，卡带拾录），共 34 篇。
     2026-12-07 晚：新增 2026-12-07-pokemon-rg-cut（宝可梦红绿废案考据，卡带拾录），共 35 篇。
+    2026-12-08：新增 2026-12-08-cpu-market-watch（CPU 价格走到哪，硬件观察），共 36 篇。
+    2026-12-08 晚：新增 2026-12-08-ns-deals（28 款卡带、18 款数字版好价），共 37 篇。
+    2026-12-09：新增 2026-12-09-ssd-market-watch（12 月固态硬盘行情对照，硬件观察），共 38 篇。
+    2026-12-10：新增 2026-12-10-ns-deals（32 款卡带、45 款数字版与 Switchmas 活动段），共 39 篇。
+    2026-12-11：新增 2026-12-11-retro-news-03（掌机与复刻情报第三期，含民间高清重制条目），共 40 篇。
+    2026-12-11：新增 2026-12-11-kage-shadow-ninja（赤影战士「水上魂斗罗」名字考据，卡带拾录），共 41 篇。
+    2026-12-12：新增 2026-12-12-ns-deals（数字版 37 款，港日巴墨四区），共 42 篇。
+    2026-12-14：新增 2026-12-14-ns-deals（数字版 147 款、卡带 32 款），共 43 篇。
+    2026-12-14：新增 2026-12-14-epic-free-games-guide（Epic 喜加一领取规则，新手攻略），共 44 篇。
+    2026-12-14 晚：新增 2026-12-14-pokemon-rs-cut（红蓝宝石废案考据，卡带拾录），共 45 篇。
+    2026-12-15：新增 2026-12-15-gpu-market-watch（12 月显卡行情：5070 Ti 半年涨 3000，硬件观察），共 46 篇。
+    2026-12-17：新增 2026-12-17-steam-winter-deals（Steam 冬促前好价：14 款细目 + 64 款清单，好价情报），共 47 篇。
     跳转页也占 blog/<slug>/index.html 一个名额，所以要按 meta refresh 排掉，只数真文章。 */
   const isPostRedirect=h=>/http-equiv="refresh"/.test(h||'');
   const pc=Object.keys(out).filter(p=>/^blog\/[^/]+\/index\.html$/.test(p)&&!isPostRedirect(out[p])).length;
-  console.log('文章数量恰好 35 篇:', pc===35?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
+  console.log('文章数量恰好 47 篇:', pc===47?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
 
   /* 2026-11-30 金银废案：六节、四图、三处内链与事实边界必须同时保留。 */
   const gs=out['blog/2026-11-30-pokemon-gs-cut/index.html']||'';
@@ -1497,7 +1540,7 @@ function nameNoindex(p){
   ['post-gs-cut-cover.webp','post-gs-cut-1.webp','post-gs-cut-2.webp','post-gs-cut-3.webp','post-gs-cut-4.webp']
     .forEach(n=>{if(!gs.includes('assets/posts-images/'+n))gsMiss.push('缺图 '+n);});
   ['../../dex/index.html','../2026-11-18-firered-cut-content/index.html','../c/cartridge/index.html']
-    .forEach(href=>{if(!gs.includes('href="'+href+'"'))gsMiss.push('缺内链 '+href);});
+    .forEach(href=>{if(!linkOk(gs,href))gsMiss.push('缺内链 '+href);});
   if((gs.match(/<img /g)||[]).length<5)gsMiss.push('正文四图或封面未生成');
   if(gs.includes('老登像素迷'))gsMiss.push('正文出现不应有的品牌署名');
   console.log('金银废案正文内容合同:',gsMiss.length?'失败：'+gsMiss.join(' / '):'通过（6 节 / 4 张正文图 / 3 个内链 / 60-29-13 口径）');
@@ -1512,10 +1555,25 @@ function nameNoindex(p){
   ['post-rg-cut-cover.webp','post-rg-cut-1.webp','post-rg-cut-2.webp','post-rg-cut-3.webp','post-rg-cut-4.webp']
     .forEach(n=>{if(!rg.includes('assets/posts-images/'+n))rgMiss.push('缺图 '+n);});
   ['../../dex/index.html','../2026-11-30-pokemon-gs-cut/index.html','../2026-11-18-firered-cut-content/index.html']
-    .forEach(href=>{if(!rg.includes('href="'+href+'"'))rgMiss.push('缺内链 '+href);});
+    .forEach(href=>{if(!linkOk(rg,href))rgMiss.push('缺内链 '+href);});
   if((rg.match(/<img /g)||[]).length<5)rgMiss.push('正文四图或封面未生成');
   if(rg.includes('待核验')||rg.includes('老登'))rgMiss.push('残留编辑标记或公众号品牌');
   console.log('红绿废案正文内容合同:',rgMiss.length?'失败：'+rgMiss.join(' / '):'通过（7 节 / 4 张正文图 / 3 个内链）');
+
+  /* 2026-12-14 红蓝宝石废案：八节、五图、三处内链与推测口径必须同时保留。 */
+  const rs=out['blog/2026-12-14-pokemon-rs-cut/index.html']||'';
+  const rsMiss=[];
+  const rsSections=['发售之前：增田顺一那几年经历了什么','无壳海兔：本该这一代登场，晚了一整代','双打只做了一半：野生双打和招式合体','巨牙鲨的试玩版：29 级，而且「没有特性」','丰缘本来能下雪，昼夜却被拿掉','两个反派，各留了一套 17 级的队伍','带不过来的老宝可梦，和红蓝各自的名单','这些被砍掉的东西，后来回来了吗'];
+  rsSections.forEach(h=>{if(!rs.includes(h))rsMiss.push('缺章节 '+h);});
+  ['266 和 269','68 只宝可梦','两只一模一样','热风','Cacophony','Ganboo','29 级','四片雪花','17 级','时光胶囊','宝可梦银行','本文不提供游戏本体与 ROM 下载']
+    .forEach(k=>{if(!rs.includes(k))rsMiss.push('缺口径 '+k);});
+  ['post-rs-cut-cover.webp','post-rs-cut-1.webp','post-rs-cut-2.webp','post-rs-cut-3.webp','post-rs-cut-4.webp','post-rs-cut-5.webp']
+    .forEach(n=>{if(!rs.includes('assets/posts-images/'+n))rsMiss.push('缺图 '+n);});
+  ['../../dex/index.html','../2026-12-07-pokemon-rg-cut/index.html','../2026-11-30-pokemon-gs-cut/index.html']
+    .forEach(href=>{if(!linkOk(rs,href))rsMiss.push('缺内链 '+href);});
+  if((rs.match(/<img /g)||[]).length<6)rsMiss.push('正文五图或封面未生成');
+  if(rs.includes('老登像素迷'))rsMiss.push('出现不应有的品牌署名');
+  console.log('红蓝宝石废案正文内容合同:',rsMiss.length?'失败：'+rsMiss.join(' / '):'通过（8 节 / 5 张正文图 / 3 个内链）');
 
   /* 2026-11-30 新好价文：真实行数与价格列语义必须同时保留，避免只验页面能打开。 */
   const ns=out['blog/2026-11-30-ns-deals/index.html']||'';
@@ -1578,8 +1636,8 @@ function nameNoindex(p){
     '从原来的 15% 到 20% 下修到 8% 到 13%','2027 年第一季度合约价环比下跌 0% 到 5%',
     '2027 年下半年以后'].forEach(k=>{if(!mem.includes(k))memMiss.push('缺口径 '+k);});
   ['../2026-11-22-budget-pc-1000/index.html','../2026-11-28-4l-gpu/index.html',
-    '../2026-12-02-sd-cards/index.html','../../tools/build/index.html'].forEach(href=>{
-    if(!mem.includes('href="'+href+'"'))memMiss.push('缺内链 '+href);
+    '../2026-12-02-sd-cards/index.html','../../tools/build/'].forEach(href=>{
+    if(!linkOk(mem,href))memMiss.push('缺内链 '+href);
   });
   if(!mem.includes('assets/posts-images/post-memory-storage-review.webp'))memMiss.push('缺题图');
   const memLinks=(mem.match(/<a href="https?:\/\/[^"]+" target="_blank" rel="noopener noreferrer">/g)||[]).length;
@@ -1598,11 +1656,26 @@ function nameNoindex(p){
   ['北京时间 12 月 11 日 0 点','24 小时','官方没公布','总款数'].forEach(k=>{if(!epic.includes(k))epicMiss.push('缺口径 '+k);});
   if(!epic.includes('assets/posts-images/post-epic-giveaway.png'))epicMiss.push('缺题图');
   ['../../week/pc/index.html','../2026-12-03-pc-deals-guide/index.html','https://store.epicgames.com/zh-CN/free-games']
-    .forEach(href=>{if(!epic.includes('href="'+href+'"'))epicMiss.push('缺链接 '+href);});
+    .forEach(href=>{if(!linkOk(epic,href))epicMiss.push('缺链接 '+href);});
   const pcPage=out['week/pc/index.html']||'';
   if(!/class="deal-notice"/.test(pcPage))epicMiss.push('PC 史低页缺提示条');
-  if(!pcPage.includes('blog/2026-12-04-epic-giveaway/index.html'))epicMiss.push('提示条没连文章');
+  if(!pcPage.includes('blog/2026-12-04-epic-giveaway/'))epicMiss.push('提示条没连文章');
   console.log('12-04 Epic 喜加一契约:', epicMiss.length?('失败：'+epicMiss.join(' / ')):'通过（时间 / 题图 / 3 链接 / 史低页入口）');
+
+  /* 2026-12-14 Epic 喜加一领取规则（新手攻略常青稿）：刷新窗口、入库归属、
+     周免/会免/试玩/F2P 四类口径、两张官方截图、四条内链与免责句必须同留。 */
+  const free=out['blog/2026-12-14-epic-free-games-guide/index.html']||'';
+  const freeMiss=[];
+  if(!/Epic 喜加一怎么领/.test(free))freeMiss.push('标题');
+  ['每周四晚上 11 点','7 天','永久留在 Epic 库','双重认证','Xbox Game Pass Core','免费网游（F2P）']
+    .forEach(k=>{if(!free.includes(k))freeMiss.push('缺口径 '+k);});
+  ['post-epic-free-games-guide.png','fig-epic-free-list.webp','fig-epic-f2p.webp']
+    .forEach(n=>{if(!free.includes('assets/posts-images/'+n))freeMiss.push('缺图 '+n);});
+  ['../../week/pc/index.html','../../c/games/index.html','../2026-12-03-pc-deals-guide/index.html','../2026-12-04-epic-giveaway/index.html']
+    .forEach(href=>{if(!linkOk(free,href))freeMiss.push('缺内链 '+href);});
+  if(!free.includes('活动时间、款数和内容一律以 Epic 商店页当时显示为准'))freeMiss.push('缺免责句');
+  if(/代购|共享账号|挂刀/.test(free) && !/不碰|风险都归自己/.test(free))freeMiss.push('边界口径被写成渠道推荐');
+  console.log('12-14 Epic 规则稿契约:', freeMiss.length?('失败：'+freeMiss.join(' / ')):'通过（口径 / 3 图 / 4 内链 / 免责句）');
 
   /* 2026-12-03 仙剑一三版本考据：三张实机图、三条内链与两条事实边界必须同留。 */
   const pal=out['blog/2026-12-03-pal1-versions/index.html']||'';
@@ -1611,7 +1684,7 @@ function nameNoindex(p){
   ['post-pal1-1.webp','post-pal1-2.webp','post-pal1-3.webp','post-pal1-cover.webp']
     .forEach(n=>{if(!pal.includes('assets/posts-images/'+n))palMiss.push('缺图 '+n);});
   ['../2026-11-20-jinyong-30years/index.html','../2026-11-21-sfc-36/index.html','../2026-11-18-firered-cut-content/index.html']
-    .forEach(href=>{if(!pal.includes('href="'+href+'"'))palMiss.push('缺内链 '+href);});
+    .forEach(href=>{if(!linkOk(pal,href))palMiss.push('缺内链 '+href);});
   ['Win95 版的简体中文对应版本','防盗版一说没有资料能证明','本文不提供游戏本体与 ROM 下载']
     .forEach(k=>{if(!pal.includes(k))palMiss.push('缺口径 '+k);});
   if(pal.includes('老登像素迷'))palMiss.push('出现不应有的品牌署名');
@@ -1631,16 +1704,19 @@ function nameNoindex(p){
     const cat = (/^分类:\s*(\S+)\s*$/m.exec(raw) || [])[1] || '';
     return { slug: p.match(/^content\/blog\/(.+)\.md$/)[1], date, cat, age: todayNum - dateNum(date) };
   }).filter(p => p.cat === 'deals');
+  /* 2026-12-08：时间表/教程类好价文挂快照条会误导，build.js 用 slug 黑名单豁免；
+     这里同步同一份名单，否则断言会把豁免文误判成「该显示却没显示」。 */
+  const SNAPSHOT_OPT_OUT = { '2026-12-04-epic-giveaway': true };
   const snapshotBad = dealPosts.filter(p => {
     const html = out['blog/' + p.slug + '/index.html'] || '';
-    const shouldShow = isFinite(p.age) && p.age > 2;
+    const shouldShow = !SNAPSHOT_OPT_OUT[p.slug] && isFinite(p.age) && p.age > 2;
     const has = /data-deal-snapshot/.test(html);
-    return shouldShow !== has || (has && (!html.includes(p.date) || !html.includes('href="../../blog/c/deals/index.html"')));
+    return shouldShow !== has || (has && (!html.includes(p.date) || !html.includes('href="../../blog/c/deals/"')));
   }).map(p => p.slug + '(' + p.date + ')');
   const nonDeal = out['blog/2026-11-28-4l-gpu/index.html'] || '';
   console.log('好价文历史快照自动提醒:', dealPosts.length && !snapshotBad.length && !/data-deal-snapshot/.test(nonDeal)
     && /now - published > 2/.test(src['tools/build.js'] || '')
-    ? '通过（超过两天显示，当前好价与非好价文不显示）'
+    ? '通过（超过两天显示，豁免时间表类；当前好价与非好价文不显示）'
     : '失败：' + (snapshotBad.join('、') || '边界或非好价文状态不对'));
 }
 
@@ -1706,12 +1782,12 @@ function nameNoindex(p){
   const fwN=count(h=>(sandbox.fwList(h)||[]).length>0);
   const rock=count(h=>(sandbox.fwList(h)||[]).includes('ROCKNIX'));
   const dataBad=[];
-  if(hh.length!==357)dataBad.push('全库 '+hh.length);
-  if(count(h=>!h.frozen)!==187||count(h=>!!h.frozen)!==170)dataBad.push('状态数不对');
-  if(asp['4:3']!==151||asp['16:9']!==102||asp['3:2']!==38||asp['1:1']!==14||other!==55)dataBad.push('比例数不对');
+  if(hh.length!==361)dataBad.push('全库 '+hh.length);
+  if(count(h=>!h.frozen)!==191||count(h=>!!h.frozen)!==170)dataBad.push('状态数不对');
+  if(asp['4:3']!==151||asp['16:9']!==103||asp['3:2']!==38||asp['1:1']!==14||other!==58)dataBad.push('比例数不对');
   if(multi!==8||!(sandbox.aspectsOf(duo)||[]).includes('4:3'))dataBad.push('双屏比例不对');
   if(fwN!==84||rock!==63)dataBad.push('固件数不对');
-  console.log('掌机数据口径实算:', dataBad.length?('失败：'+dataBad.join(' / ')):'通过（357 = 187 + 170；4:3 151；16:9 102；其他 55；多比例 8；固件 84 / ROCKNIX 63）');
+  console.log('掌机数据口径实算:', dataBad.length?('失败：'+dataBad.join(' / ')):'通过（361 = 191 + 170；4:3 151；16:9 103；其他 58；多比例 8；固件 84 / ROCKNIX 63）');
 }
 
 // 23) 2026-11-09：从「对比工具」改成「数据库为主、对比可选」
@@ -1828,7 +1904,7 @@ function nameNoindex(p){
   const banners = (home.match(/class="tool-banner px-frame sel"/g) || []).length;
   if (banners !== 0) miss.push('首页不该再有等宽横卡，现在还有 ' + banners + ' 张');
   /* 2026-12-01（站长）：宝可梦专区不像「本周推荐」，从首页窄条迁走。
-     窄条只留 ①PC史低 ②史低文章两行；首页实用入口行同日撤掉；
+     窄条只留 ①PC史低 ②NS 聚合页固定入口（week/ns/，标签「NS 史低」）两行；首页实用入口行同日撤掉；
      专区入口最终落在「点开即玩 · 宝可梦在线玩」组内第一张专题卡（站长点名：改成卡片，
      不要再塞进标题行当小链接）。 */
   const stripRows = (home.match(/class="feature-strip__row[ "]/g) || []).length;
@@ -2094,35 +2170,128 @@ function nameNoindex(p){
   /* 2026-11-18：首页工具行横卡改成 44px 本周推荐窄条（feature-strip），
      PC 史低是窄条第一条（tag「史低」，指向 week/pc/），不再报条数。
      这里验：首页有一条指向 week/pc/ 的窄条（tag 史低）。 */
-  const dealM = home.match(/href="week\/pc\/index\.html"[^>]*>[\s\S]*?feature-strip__tag[^>]*>史低/);
+  const dealM = home.match(/href="week\/pc\/"[^>]*>[\s\S]*?feature-strip__tag[^>]*>史低/);
   if (!dealM) miss.push('首页没有 PC 史低入口（本周推荐窄条第一条）');
-  /* 2026-12-04（站长）：首页第二条只放价格清单，不能抢 NS 史低的风头。
-     活动预告（Epic 年底喜加一）虽然也归好价情报，但不进首页窄条——
-     它的入口在 PC 史低页顶部。这里按标题认，未来换期也不用改。 */
-  const stripPost = home.match(/feature-strip__row--post[\s\S]{0,400}?href="([^"]+)"[\s\S]{0,400}?feature-strip__title">([^<]+)</);
-  if (!stripPost) miss.push('首页没有史低文章窄条');
-  else {
-    const [, href, title] = stripPost;
-    if (!/^(?:NS|Switch)/.test(title) || !/(?:好价|史低|清单)/.test(title)) {
-      miss.push('首页史低文章窄条不是价格清单：' + title);
-    }
-    if (/epic-giveaway/.test(href)) miss.push('活动预告（Epic 喜加一）抢了首页史低文章窄条');
-  }
-  /* 被撤的两个入口必须真的消失：首页卡、PC 页导航、sitemap 都不许再出现 week/ns 与 week/console；
-     旧地址只剩 meta refresh 跳转页（370B，canonical 指向 /week/、noindex），不能复活成真页面。 */
-  if (/week\/ns\//.test(home)) miss.push('首页还有任天堂史低入口（改版 v5 已取消该页）');
-  if (/week\/console\//.test(home)) miss.push('首页还有主机史低入口（改版 v5 已取消该页）');
-  if (/week\/ns\//.test(pcPage)) miss.push('PC 页导航还有任天堂史低入口');
+  /* 2026-12-16 站长：首页第二条固定指向 NS 聚合页 /week/ns/，不再指日期稿，也不写「史低文章」标签。 */
+  const stripNs = home.match(/feature-strip__row--ns[\s\S]{0,400}?href="([^"]+)"/);
+  if (!stripNs || !/week\/ns\//.test(stripNs[1])) miss.push('首页第二条窄条没有指向 NS 聚合页 week/ns/');
+  if (/史低文章/.test(home)) miss.push('首页窄条仍写「史低文章」标签');
+  /* 2026-12-16 站长重新拍板：任天堂折扣复活为固定聚合页 /week/ns/（日期稿判重 + 需要固定入口）。
+     week/ns 现在是真实页面：自引用 canonical、进 sitemap、含分档表、允许收录，不再是跳转页；
+     首页 / PC 页导航现在允许出现 week/ns 入口（本期暂未加，故不强制）。
+     week/console 仍是 noindex 跳转页，保留旧校验。 */
+  if (/\/week\/console\//.test(home)) miss.push('首页还有主机史低入口（改版 v5 已取消该页）');
   if (/(?:week|\.\.)\/console\//.test(pcPage)) miss.push('PC 页导航还有主机史低入口');
-  if (/\/week\/ns\//.test(out['sitemap.xml'] || '')) miss.push('sitemap 还有 /week/ns/');
+  if (!/\/week\/ns\//.test(out['sitemap.xml'] || '')) miss.push('sitemap 没有 /week/ns/（聚合页要收录）');
   if (/\/week\/console\//.test(out['sitemap.xml'] || '')) miss.push('sitemap 还有 /week/console/');
-  ['week/ns/index.html', 'week/console/index.html'].forEach(p => {
-    const pg = out[p] || '';
-    if (!pg) { miss.push('旧地址 ' + p + ' 没生成跳转页（搜藏夹会 404）'); return; }
-    if (!/http-equiv="refresh"/.test(pg)) miss.push(p + ' 不是 meta refresh 跳转页');
-    if (!/noindex/.test(pg)) miss.push(p + ' 跳转页没带 noindex');
-    if (/deal-row/.test(pg)) miss.push(p + ' 跳转页里不该再有表格行（旧页面复活了？）');
-  });
+  /* week/ns 真实聚合页 */
+  const nsPage = out['week/ns/index.html'] || '';
+  let nsData = null;
+  try { nsData = JSON.parse(src['data/ns-deals.json'] || '{}'); } catch (e) { /* 下面的模板校验会报 */ }
+  if (!nsPage) miss.push('聚合页 week/ns/index.html 没生成');
+  else {
+    if (/http-equiv="refresh"/.test(nsPage)) miss.push('聚合页不应再是 meta refresh 跳转页');
+    if (/<meta[^>]+robots[^>]+noindex/i.test(nsPage)) miss.push('聚合页不应带 noindex（要允许收录）');
+    if (!/<link[^>]+rel="canonical"[^>]+\/week\/ns\//.test(nsPage)) miss.push('聚合页缺自引用 canonical');
+    if (!/Switch 史低与卡带价聚合/.test(nsPage)) miss.push('聚合页 H1 不对');
+    if (!/id="nsQ"/.test(nsPage)) miss.push('聚合页没有搜索框 nsQ');
+    if (!/ns-deals\.js/.test(nsPage)) miss.push('聚合页没注入 ns-deals.js');
+    const nsPickWant = nsData && Array.isArray(nsData.picks) ? nsData.picks.filter(p => p.cover).length : 4;
+    const nsCoverN = (nsPage.match(/<img class="ns-pick__cover(?:\s|")/g) || []).length;
+    if (nsCoverN !== nsPickWant) miss.push('聚合页重点卡本地封面应 ' + nsPickWant + ' 张，实际 ' + nsCoverN);
+    if (/ns-pick__ph/.test(nsPage)) miss.push('聚合页还残留黄色文字占位块');
+    if (!/assets\/img\/ns-covers\/resident-evil-0\.webp/.test(nsPage)) miss.push('聚合页主推荐封面未本地化');
+    if (!/id="ns-official"/.test(nsPage)) miss.push('聚合页缺官方商店入口段');
+    if (!/不抽佣|没有合作|不会让我们拿到分成/.test(nsPage)) miss.push('聚合页缺无合作不抽佣说明');
+    if (!/ns-cover-note/.test(nsPage)) miss.push('聚合页缺封面来源说明');
+    const nsHtmlBytes = Buffer.byteLength(nsPage, 'utf8');
+    if (nsHtmlBytes > 60 * 1024) miss.push('聚合页 HTML 超过 60 KiB：' + nsHtmlBytes + ' B');
+    if (/data:image\//.test(nsPage)) miss.push('聚合页不该内嵌 base64 封面');
+    if (!/以商店和结算页当时显示为准/.test(nsPage)) miss.push('聚合页缺合规底注');
+    if (!/ns-arch-item/.test(nsPage)) miss.push('聚合页缺往期归档回链');
+  }
+  /* 2026-12-16 模板化校验：表数 / 行数 / 统计条 / 快捷词 / 日期 / 禁用口径全部跟 data/ns-deals.json 对，
+     以后两天一更只改 JSON，不再手工同步 check.cjs 里的 101、5、日期等死数字。 */
+  const nsMiss = [];
+  if (!nsData) nsMiss.push('data/ns-deals.json 读取或解析失败');
+  else {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(nsData.updated || '')) nsMiss.push('updated 不是 YYYY-MM-DD');
+    const nsSecs = Array.isArray(nsData.sections) ? nsData.sections : [];
+    if (!nsSecs.length) nsMiss.push('没有 sections');
+    const nsIds = new Set();
+    nsSecs.forEach((sec, si) => {
+      const tag = 'sections[' + si + ']';
+      if (!sec.id || nsIds.has(sec.id)) nsMiss.push(tag + ' id 缺失或重复');
+      nsIds.add(sec.id);
+      if (!sec.tab || !sec.chip || !sec.h2 || !sec.sub) nsMiss.push(tag + ' 缺 tab/chip/h2/sub');
+      if (!Array.isArray(sec.head) || !Array.isArray(sec.rows)) { nsMiss.push(tag + ' head/rows 不是数组'); return; }
+      if (!sec.head.includes('游戏')) nsMiss.push(tag + ' 表头缺「游戏」列');
+      if (!sec.head.some(h => /价/.test(h))) nsMiss.push(tag + ' 表头缺价格列');
+      if (!sec.head.includes('史低')) nsMiss.push(tag + ' 表头缺「史低」列');
+      if (sec.rows.some(r => !Array.isArray(r) || r.length !== sec.head.length)) nsMiss.push(tag + ' 有行与表头列数不一致');
+      if (sec.id === 'card') {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(sec.asOf || '')) nsMiss.push(tag + ' 缺卡带数据日期 asOf');
+        if (!sec.warn || !/不代表每个人都能以该价买到/.test(sec.warn)) nsMiss.push(tag + ' 缺卡带史低购买价说明');
+      } else if (sec.warn && !/不代表每个人都能以该价买到/.test(sec.warn)) {
+        nsMiss.push(tag + ' 提示文案缺少购买价说明');
+      }
+    });
+    const nsRowTotal = nsSecs.reduce((n, sec) => n + ((sec.rows && sec.rows.length) || 0), 0);
+    /* 2026-12-17：空档（rows 为空）构建期不渲染，统计条/表数/行数只按在用分档核对。 */
+    const nsActiveSecs = nsSecs.filter(sec => Array.isArray(sec.rows) && sec.rows.length);
+    const nsDigitalHead = ['游戏', '区服', '折后价', '截止', '史低', '备注'];
+    nsActiveSecs.filter(sec => sec.id !== 'card').forEach(sec => {
+      if (JSON.stringify(sec.head) !== JSON.stringify(nsDigitalHead)) nsMiss.push(sec.id + ' 数字版表头未统一');
+    });
+    const nsActiveTotal = nsActiveSecs.reduce((n, sec) => n + sec.rows.length, 0);
+    const nsTables = Array.from(nsPage.matchAll(/<table class="ns-table">([\s\S]*?)<\/table>/g));
+    if (nsTables.length !== nsActiveSecs.length) nsMiss.push('分档表应 ' + nsActiveSecs.length + ' 张，实际 ' + nsTables.length);
+    nsActiveSecs.forEach((sec, si) => {
+      const got = nsTables[si] ? (nsTables[si][1].match(/<tr class="deal-row">/g) || []).length : -1;
+      if (got !== sec.rows.length) nsMiss.push('第 ' + (si + 1) + ' 张表（' + sec.id + '）应 ' + sec.rows.length + ' 行，实际 ' + got);
+      if (!nsPage.includes(sec.chip + ' <b>' + sec.rows.length + '</b>')) nsMiss.push('统计条与数据不一致：' + sec.id);
+    });
+    const nsChipN = (nsPage.match(/<span class="ns-chip">/g) || []).length;
+    if (nsChipN !== nsActiveSecs.length) nsMiss.push('统计条应 ' + nsActiveSecs.length + ' 个，实际 ' + nsChipN);
+    const nsTr = (nsPage.match(/<tr class="deal-row">/g) || []).length;
+    if (nsTr !== nsActiveTotal) nsMiss.push('在用数据行应 ' + nsActiveTotal + ' 行，实际 ' + nsTr);
+    if (!/class="ns-cards"/.test(nsPage)) nsMiss.push('聚合页缺手机卡片容器 ns-cards');
+    const nsRowsText = nsSecs.flatMap(sec => (sec.rows || []).map(r => r.join(' '))).join('\n');
+    const nsQuick = Array.from(nsPage.matchAll(/data-k="([^"]+)"/g)).map(m => m[1]);
+    if (!nsQuick.length) nsMiss.push('缺快捷搜索词');
+    nsQuick.forEach(k => { if (!nsRowsText.includes(k)) nsMiss.push('快捷词「' + k + '」匹配不到数据行'); });
+    if (!/data-k="港" data-field="region"/.test(nsPage) || !/data-k="日" data-field="region"/.test(nsPage))
+      nsMiss.push('港服/日服快捷按钮未绑定区服列过滤');
+    const nsMap = /<url><loc>https:\/\/www\.cundangdian\.com\/week\/ns\/<\/loc><lastmod>([^<]+)<\/lastmod>/.exec(out['sitemap.xml'] || '');
+    if (!nsMap) nsMiss.push('sitemap 缺 /week/ns/ 条目');
+    else if (nsMap[1] !== nsData.updated) nsMiss.push('sitemap lastmod 应为 ' + nsData.updated + '，实际 ' + nsMap[1]);
+    const forbidden = /采集|标注|记录|另有|叠券|碧蓝幻想|拉美/;
+    if (forbidden.test(JSON.stringify(nsData))) nsMiss.push('ns-deals.json 出现内部口径或禁用词');
+    if (forbidden.test(nsPage)) nsMiss.push('聚合页出现内部口径或禁用词');
+    const nsWarnN = (nsPage.match(/class="ns-warn"><strong>/g) || []).length;
+    const nsWarnWant = nsActiveSecs.filter(sec => sec.warn).length;
+    if (nsWarnN !== nsWarnWant) nsMiss.push('卡带史低加粗说明应 ' + nsWarnWant + ' 处，实际 ' + nsWarnN);
+    const nsCardSecs = nsSecs.filter(sec => sec.id === 'card');
+    if (nsCardSecs.length !== 1) nsMiss.push('卡带表应只有 1 张（id=card），实际 ' + nsCardSecs.length);
+    if (!nsPage.includes('不代表每个人都能以该价买到')) nsMiss.push('缺卡带史低购买价说明文案');
+    const nsHotN = (nsPage.match(/data-hot="1"/g) || []).length;
+    if (nsHotN !== 4) nsMiss.push('常用官方商店应 4 个，实际 ' + nsHotN);
+    if ((nsPage.match(/class="ns-official__tag">常用</g) || []).length !== 4) nsMiss.push('缺「常用」官方商店标签');
+    if (/(store|store-jp|nintendo)<\/span>/.test(nsPage)) nsMiss.push('官方商店还显示内部 note 代号');
+    if ((nsData.officialStores || []).some(o => /[\u4e00-\u9fff]/.test(o.name || '') && !/[\u4e00-\u9fff]/.test(o.note || ''))) nsMiss.push('官方商店 note 不是中文说明');
+    const nsSrcNames = Array.from(new Set((nsData.picks || []).map(p => p.sourceName).filter(Boolean))).join(' / ');
+    if (nsSrcNames && !nsPage.includes(nsSrcNames)) nsMiss.push('封面来源未按 picks.sourceName 生成');
+    console.log('NS 聚合页模板校验:', nsMiss.length
+      ? ('失败：' + nsMiss.slice(0, 6).join(' / '))
+      : ('通过（' + nsActiveSecs.length + ' 张在用表 / ' + nsActiveTotal + ' 行 / lastmod ' + nsData.updated + '）'));
+  }
+  /* week/console 仍是跳转页 */
+  const consolePg = out['week/console/index.html'] || '';
+  if (!consolePg) miss.push('旧地址 week/console 没生成跳转页（搜藏夹会 404）');
+  else {
+    if (!/http-equiv="refresh"/.test(consolePg)) miss.push('week/console 不是 meta refresh 跳转页');
+    if (!/noindex/.test(consolePg)) miss.push('week/console 跳转页没带 noindex');
+  }
   /* 史低列改名（P0-1 / 2026-11-15）：第 6 列叫「历史最低价」，表头不写「待接入」。 */
   if (pcWant && !/历史最低价/.test(pcPage)) miss.push('PC 页第 6 列还叫「史低」，没改成「历史最低价」');
   if (pcWant && !/deal-col-note/.test(pcPage)) miss.push('PC 页没写这列的中性说明');
@@ -2222,11 +2391,14 @@ function nameNoindex(p){
   if (weekRows === 1 && /本周 \d+ 条/.test(weekPage)) miss.push('/week/ 页空清单却写了条数');
   if (/试采|已采|待接入/.test(weekPage)) miss.push('/week/ 页还留着内部采集口径');
 
+  /* 2026-12-09：steam 限额 24→40，PC 页 50→70 条，实测 107658 B / gzip 17761 B。
+     预算按新数据量校准到 120KB / 20KB；仍低于「手机卡重复 DOM 回归」时的
+     约 172KB / 21.7KB，所以拦截回归的能力保住了（结构断言另在上方逐条查）。 */
   const pcBytes = Buffer.byteLength(pcPage);
   const pcGzip = require('zlib').gzipSync(Buffer.from(pcPage)).length;
-  console.log('史低 PC 页体积预算:', pcBytes <= 100 * 1024 && pcGzip <= 17 * 1024
+  console.log('史低 PC 页体积预算:', pcBytes <= 120 * 1024 && pcGzip <= 20 * 1024
     ? '通过（' + pcBytes + ' B / gzip ' + pcGzip + ' B，手机卡重复 DOM 已移除）'
-    : '失败：史低 PC 页 ' + pcBytes + ' B / gzip ' + pcGzip + ' B，超过 100KB / 17KB 预算');
+    : '失败：史低 PC 页 ' + pcBytes + ' B / gzip ' + pcGzip + ' B，超过 120KB / 20KB 预算');
 
   /* 用最小 DOM 替身执行真实 mobileCard()：特殊字符只作为文本，链接、折扣档位、
      史低、截止徽标与 data-* 配对字段不能丢；无链接条目保持 div，不造空链接。 */
@@ -2449,7 +2621,7 @@ function nameNoindex(p){
       !/The above copyright notice and this permission notice shall be included/.test(dexLicense)) {
     miss.push('MIT 许可全文没有随构建产物发布或内容不完整');
   }
-  const dexBottomBad = allDexDetails.filter(p => (out[p] || '').indexOf('href="../index.html#dex-q" data-focus-search') < 0);
+  const dexBottomBad = allDexDetails.filter(p => (out[p] || '').indexOf('href="../#dex-q" data-focus-search') < 0);
   if (dexBottomBad.length) miss.push('有 ' + dexBottomBad.length + ' 个详情页手机底栏搜索没有回本代图鉴：' + dexBottomBad.slice(0, 3).join('、'));
 
   /* 机身：台阶 + 白色内面板 + 底部按键，三块都在（每代列表页都要有） */
@@ -2479,7 +2651,7 @@ function nameNoindex(p){
     if (!/class="dex-gen__region">城都/.test(list2)) miss.push('城都列表页没写地区名');
     if (!/href="\.\.\/\.\.\/assets\/css\/dex\.css/.test(list2)) miss.push('城都列表页 CSS 路径层级不对');
     if (!/POKéDEX <b>GEN 2/.test(list2)) miss.push('城都列表页机身没印 GEN 2');
-    if (!/href="\.\.\/\.\.\/dex\/index\.html">宝可梦图鉴/.test(list2)) miss.push('城都列表页面包屑回不到图鉴首页');
+    if (!/href="\.\.\/\.\.\/dex\/">宝可梦图鉴/.test(list2)) miss.push('城都列表页面包屑回不到图鉴首页');
   }
 
   /* 丰缘列表页：数量、地区、两层相对路径、机身印 GEN 3 */
@@ -2489,7 +2661,7 @@ function nameNoindex(p){
     if (!/class="dex-gen__region">丰缘/.test(list3)) miss.push('丰缘列表页没写地区名');
     if (!/href="\.\.\/\.\.\/assets\/css\/dex\.css/.test(list3)) miss.push('丰缘列表页 CSS 路径层级不对');
     if (!/POKéDEX <b>GEN 3/.test(list3)) miss.push('丰缘列表页机身没印 GEN 3');
-    if (!/href="\.\.\/\.\.\/dex\/index\.html">宝可梦图鉴/.test(list3)) miss.push('丰缘列表页面包屑回不到图鉴首页');
+    if (!/href="\.\.\/\.\.\/dex\/">宝可梦图鉴/.test(list3)) miss.push('丰缘列表页面包屑回不到图鉴首页');
   }
 
   /* 神奥列表页：数量、地区、两层相对路径、机身印 GEN 4 */
@@ -2499,7 +2671,7 @@ function nameNoindex(p){
     if (!/class="dex-gen__region">神奥/.test(list4)) miss.push('神奥列表页没写地区名');
     if (!/href="\.\.\/\.\.\/assets\/css\/dex\.css/.test(list4)) miss.push('神奥列表页 CSS 路径层级不对');
     if (!/POKéDEX <b>GEN 4/.test(list4)) miss.push('神奥列表页机身没印 GEN 4');
-    if (!/href="\.\.\/\.\.\/dex\/index\.html">宝可梦图鉴/.test(list4)) miss.push('神奥列表页面包屑回不到图鉴首页');
+    if (!/href="\.\.\/\.\.\/dex\/">宝可梦图鉴/.test(list4)) miss.push('神奥列表页面包屑回不到图鉴首页');
   }
 
   /* 合众列表页：数量、地区、两层相对路径、机身印 GEN 5 */
@@ -2509,7 +2681,7 @@ function nameNoindex(p){
     if (!/class="dex-gen__region">合众/.test(list5)) miss.push('合众列表页没写地区名');
     if (!/href="\.\.\/\.\.\/assets\/css\/dex\.css/.test(list5)) miss.push('合众列表页 CSS 路径层级不对');
     if (!/POKéDEX <b>GEN 5/.test(list5)) miss.push('合众列表页机身没印 GEN 5');
-    if (!/href="\.\.\/\.\.\/dex\/index\.html">宝可梦图鉴/.test(list5)) miss.push('合众列表页面包屑回不到图鉴首页');
+    if (!/href="\.\.\/\.\.\/dex\/">宝可梦图鉴/.test(list5)) miss.push('合众列表页面包屑回不到图鉴首页');
   }
 
   /* 卡洛斯列表页：数量、地区、两层相对路径、机身印 GEN 6 */
@@ -2519,7 +2691,7 @@ function nameNoindex(p){
     if (!/class="dex-gen__region">卡洛斯/.test(list6)) miss.push('卡洛斯列表页没写地区名');
     if (!/href="\.\.\/\.\.\/assets\/css\/dex\.css/.test(list6)) miss.push('卡洛斯列表页 CSS 路径层级不对');
     if (!/POKéDEX <b>GEN 6/.test(list6)) miss.push('卡洛斯列表页机身没印 GEN 6');
-    if (!/href="\.\.\/\.\.\/dex\/index\.html">宝可梦图鉴/.test(list6)) miss.push('卡洛斯列表页面包屑回不到图鉴首页');
+    if (!/href="\.\.\/\.\.\/dex\/">宝可梦图鉴/.test(list6)) miss.push('卡洛斯列表页面包屑回不到图鉴首页');
   }
 
   /* GEN 7-9 列表页：数量、地区、两层相对路径、机身印世代号 */
@@ -2534,17 +2706,17 @@ function nameNoindex(p){
     if (o.pg.indexOf('class="dex-gen__region">' + o.region) < 0) miss.push(o.region + '列表页没写地区名');
     if (!/href="\.\.\/\.\.\/assets\/css\/dex\.css/.test(o.pg)) miss.push(o.region + '列表页 CSS 路径层级不对');
     if (o.pg.indexOf('POKéDEX <b>GEN ' + o.gen) < 0) miss.push(o.region + '列表页机身没印 GEN ' + o.gen);
-    if (!/href="\.\.\/\.\.\/dex\/index\.html">宝可梦图鉴/.test(o.pg)) miss.push(o.region + '列表页面包屑回不到图鉴首页');
+    if (!/href="\.\.\/\.\.\/dex\/">宝可梦图鉴/.test(o.pg)) miss.push(o.region + '列表页面包屑回不到图鉴首页');
   });
 
   /* 机身按键：详情页 B 返回图鉴、十字键左右是上一只/下一只 */
   const d1 = out['dex/001/index.html'] || '';
   const d25 = out['dex/025/index.html'] || '';
   const d151 = out['dex/151/index.html'] || '';
-  if (!/class="pdex__key pdex__key--b" href="\.\.\/index\.html"/.test(d1)) miss.push('详情页 B 键不是返回图鉴');
-  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/002\/index\.html"/.test(d1)) miss.push('No.001 的 → 没指向 No.002');
+  if (!/class="pdex__key pdex__key--b" href="\.\.\/"/.test(d1)) miss.push('详情页 B 键不是返回图鉴');
+  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/002\/"/.test(d1)) miss.push('No.001 的 → 没指向 No.002');
   if (!/class="pdex__arm pdex__arm--l is-off"/.test(d1)) miss.push('No.001 的 ← 没有变灰');
-  if (!/class="pdex__arm pdex__arm--l" href="\.\.\/024\/index\.html"/.test(d25)) miss.push('No.025 的 ← 没指向 No.024');
+  if (!/class="pdex__arm pdex__arm--l" href="\.\.\/024\/"/.test(d25)) miss.push('No.025 的 ← 没指向 No.024');
   if (!/class="pdex__arm pdex__arm--r is-off"/.test(d151)) miss.push('No.151 的 → 没有变灰');
   if ((d1.match(/pdex__arm/g) || []).length < 2) miss.push('详情页十字键少了一臂');
 
@@ -2552,55 +2724,55 @@ function nameNoindex(p){
   const d152 = out['dex/gen2/152/index.html'] || '';
   const d251 = out['dex/gen2/251/index.html'] || '';
   if (!/class="pdex__arm pdex__arm--l is-off"/.test(d152)) miss.push('No.152 的 ← 没有变灰');
-  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/153\/index\.html"/.test(d152)) miss.push('No.152 的 → 没指向 No.153');
+  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/153\/"/.test(d152)) miss.push('No.152 的 → 没指向 No.153');
   if (!/class="pdex__arm pdex__arm--r is-off"/.test(d251)) miss.push('No.251 的 → 没有变灰');
   /* 跨代进化链：太阳伊布在城都，但它的前一阶伊布在关东，链接得跳回 /dex/133/ */
   const d196 = out['dex/gen2/196/index.html'] || '';
-  if (d196.indexOf('href="../../../dex/133/index.html"') < 0) miss.push('太阳伊布的进化链没指回关东的伊布');
+  if (d196.indexOf('href="../../../dex/133/"') < 0) miss.push('太阳伊布的进化链没指回关东的伊布');
   if (d196.indexOf('../../../dex/gen2/133/') >= 0) miss.push('太阳伊布的进化链错指到 gen2 目录');
 
   /* 丰缘详情页：翻页只在自己这一代里走，B 键回的是丰缘列表 */
   const d252 = out['dex/gen3/252/index.html'] || '';
   const d386 = out['dex/gen3/386/index.html'] || '';
   if (!/class="pdex__arm pdex__arm--l is-off"/.test(d252)) miss.push('No.252 的 ← 没有变灰');
-  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/253\/index\.html"/.test(d252)) miss.push('No.252 的 → 没指向 No.253');
+  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/253\/"/.test(d252)) miss.push('No.252 的 → 没指向 No.253');
   if (!/class="pdex__arm pdex__arm--r is-off"/.test(d386)) miss.push('No.386 的 → 没有变灰');
-  if (!/class="pdex__key pdex__key--b" href="\.\.\/index\.html"/.test(d252)) miss.push('丰缘详情页 B 键没回丰缘列表');
+  if (!/class="pdex__key pdex__key--b" href="\.\.\/"/.test(d252)) miss.push('丰缘详情页 B 键没回丰缘列表');
   /* 跨代进化链（回指）：露力丽在丰缘，但它的下一阶玛力露在城都，得跳回 /dex/gen2/183/ */
   const d298 = out['dex/gen3/298/index.html'] || '';
-  if (d298.indexOf('href="../../../dex/gen2/183/index.html"') < 0) miss.push('露力丽的进化链没指回城都的玛力露');
+  if (d298.indexOf('href="../../../dex/gen2/183/"') < 0) miss.push('露力丽的进化链没指回城都的玛力露');
   if (d298.indexOf('../../../dex/gen3/183/') >= 0) miss.push('露力丽的进化链错指到 gen3 目录');
   /* 前向跨代：玛力露的文件里也要能点回露力丽 */
   const d183 = out['dex/gen2/183/index.html'] || '';
-  if (d183.indexOf('href="../../../dex/gen3/298/index.html"') < 0) miss.push('玛力露的进化链没指到丰缘的露力丽');
+  if (d183.indexOf('href="../../../dex/gen3/298/"') < 0) miss.push('玛力露的进化链没指到丰缘的露力丽');
 
   /* 神奥详情页：翻页只在自己这一代里走，B 键回的是神奥列表 */
   const d387 = out['dex/gen4/387/index.html'] || '';
   const d493 = out['dex/gen4/493/index.html'] || '';
   if (!/class="pdex__arm pdex__arm--l is-off"/.test(d387)) miss.push('No.387 的 ← 没有变灰');
-  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/388\/index\.html"/.test(d387)) miss.push('No.387 的 → 没指向 No.388');
+  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/388\/"/.test(d387)) miss.push('No.387 的 → 没指向 No.388');
   if (!/class="pdex__arm pdex__arm--r is-off"/.test(d493)) miss.push('No.493 的 → 没有变灰');
-  if (!/class="pdex__key pdex__key--b" href="\.\.\/index\.html"/.test(d387)) miss.push('神奥详情页 B 键没回神奥列表');
+  if (!/class="pdex__key pdex__key--b" href="\.\.\/"/.test(d387)) miss.push('神奥详情页 B 键没回神奥列表');
   /* GEN 4 第一次「老精灵反过来长出新形态」：伊布（关东 No.133）多了叶伊布 No.470 / 冰伊布 No.471。
      叶子/冰的身体在神奥，链接必须跨回 /dex/133/，不能指 /dex/gen4/133/。 */
   const d470 = out['dex/gen4/470/index.html'] || '';
-  if (d470.indexOf('href="../../../dex/133/index.html"') < 0) miss.push('叶伊布的进化链没指回关东的伊布');
+  if (d470.indexOf('href="../../../dex/133/"') < 0) miss.push('叶伊布的进化链没指回关东的伊布');
   if (d470.indexOf('../../../dex/gen4/133/') >= 0) miss.push('叶伊布的进化链错指到 gen4 目录');
 
   /* 合众详情页：翻页只在自己这一代里走，B 键回的是合众列表 */
   const d494 = out['dex/gen5/494/index.html'] || '';
   const d649 = out['dex/gen5/649/index.html'] || '';
   if (!/class="pdex__arm pdex__arm--l is-off"/.test(d494)) miss.push('No.494 的 ← 没有变灰');
-  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/495\/index\.html"/.test(d494)) miss.push('No.494 的 → 没指向 No.495');
+  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/495\/"/.test(d494)) miss.push('No.494 的 → 没指向 No.495');
   if (!/class="pdex__arm pdex__arm--r is-off"/.test(d649)) miss.push('No.649 的 → 没有变灰');
-  if (!/class="pdex__key pdex__key--b" href="\.\.\/index\.html"/.test(d494)) miss.push('合众详情页 B 键没回合众列表');
+  if (!/class="pdex__key pdex__key--b" href="\.\.\/"/.test(d494)) miss.push('合众详情页 B 键没回合众列表');
   /* GEN 5 是唯一「不给老精灵加新形态」的一代，所以前四代页面里不该出现 /dex/gen5/ 的跨代链接 */
   const badGen5 = Object.keys(out).filter(p =>
     /^dex\/(gen[2-4]\/)?\d{3}\/index\.html$/.test(p) && (out[p] || '').indexOf('dex/gen5/') >= 0);
   if (badGen5.length) miss.push('有 ' + badGen5.length + ' 个前四代页面错链到 gen5（GEN 5 没有跨代进化）');
   /* 合众本代链：圆蝌蚪 536 → 蓝蟾蜍 537（等级 25）→ 蟾蜍王 538 */
   const d536 = out['dex/gen5/536/index.html'] || '';
-  if (d536.indexOf('href="../../dex/gen5/537/index.html"') < 0 && d536.indexOf('href="../537/index.html"') < 0) {
+  if (d536.indexOf('href="../../dex/gen5/537/"') < 0 && d536.indexOf('href="../537/"') < 0) {
     miss.push('圆蝌蚪的进化链没指向蓝蟾蜍');
   }
 
@@ -2608,12 +2780,12 @@ function nameNoindex(p){
   const d650 = out['dex/gen6/650/index.html'] || '';
   const d721 = out['dex/gen6/721/index.html'] || '';
   if (!/class="pdex__arm pdex__arm--l is-off"/.test(d650)) miss.push('No.650 的 ← 没有变灰');
-  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/651\/index\.html"/.test(d650)) miss.push('No.650 的 → 没指向 No.651');
+  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/651\/"/.test(d650)) miss.push('No.650 的 → 没指向 No.651');
   if (!/class="pdex__arm pdex__arm--r is-off"/.test(d721)) miss.push('No.721 的 → 没有变灰');
-  if (!/class="pdex__key pdex__key--b" href="\.\.\/index\.html"/.test(d650)) miss.push('卡洛斯详情页 B 键没回卡洛斯列表');
+  if (!/class="pdex__key pdex__key--b" href="\.\.\/"/.test(d650)) miss.push('卡洛斯详情页 B 键没回卡洛斯列表');
   /* GEN 6 唯一的老精灵新形态：仙子伊布 No.700，前五代的伊布家族 9 个文件被 --fix-chains 翻成可点 */
   const d700 = out['dex/gen6/700/index.html'] || '';
-  if (d700.indexOf('href="../../../dex/133/index.html"') < 0) miss.push('仙子伊布的进化链没指回关东的伊布');
+  if (d700.indexOf('href="../../../dex/133/"') < 0) miss.push('仙子伊布的进化链没指回关东的伊布');
   if (d700.indexOf('../../../dex/gen6/133/') >= 0) miss.push('仙子伊布的进化链错指到 gen6 目录');
 
   /* GEN 7-9 详情页：翻页只在自己这一代里走，B 键回本代列表 */
@@ -2625,9 +2797,9 @@ function nameNoindex(p){
     const a = out['dex/' + o.dir + '/' + o.first + '/index.html'] || '';
     const z = out['dex/' + o.dir + '/' + o.last + '/index.html'] || '';
     if (!/class="pdex__arm pdex__arm--l is-off"/.test(a)) miss.push('No.' + o.first + ' 的 ← 没有变灰');
-    if (a.indexOf('href="../' + (o.first + 1) + '/index.html"') < 0) miss.push('No.' + o.first + ' 的 → 没指向 No.' + (o.first + 1));
+    if (a.indexOf('href="../' + (o.first + 1) + '/"') < 0) miss.push('No.' + o.first + ' 的 → 没指向 No.' + (o.first + 1));
     if (!/class="pdex__arm pdex__arm--r is-off"/.test(z)) miss.push('No.' + o.last + ' 的 → 没有变灰');
-    if (!/class="pdex__key pdex__key--b" href="\.\.\/index\.html"/.test(a)) miss.push(o.dir + ' 详情页 B 键没回本代列表');
+    if (!/class="pdex__key pdex__key--b" href="\.\.\/"/.test(a)) miss.push(o.dir + ' 详情页 B 键没回本代列表');
   });
 
   /* 四位编号（No.1000-1025）：pad3 曾经是 slice(-3)，会把 1000 截成 000。
@@ -2638,9 +2810,9 @@ function nameNoindex(p){
   if (!d1025) miss.push('No.1025 详情页没生成');
   if (d1000.indexOf('No.1000') < 0) miss.push('No.1000 详情页没显示 No.1000');
   if (d1000.indexOf('No.000') >= 0) miss.push('No.1000 被截成了 No.000（pad3 又变回 slice(-3) 了）');
-  if (list9.indexOf('href="000/index.html"') >= 0) miss.push('帕底亚列表页出现了被截断的 000/ 目录');
-  if (!/class="pdex__arm pdex__arm--l" href="\.\.\/999\/index\.html"/.test(d1000)) miss.push('No.1000 的 ← 没指向 No.999');
-  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/1001\/index\.html"/.test(d1000)) miss.push('No.1000 的 → 没指向 No.1001');
+  if (list9.indexOf('href="000/"') >= 0) miss.push('帕底亚列表页出现了被截断的 000/ 目录');
+  if (!/class="pdex__arm pdex__arm--l" href="\.\.\/999\/"/.test(d1000)) miss.push('No.1000 的 ← 没指向 No.999');
+  if (!/class="pdex__arm pdex__arm--r" href="\.\.\/1001\/"/.test(d1000)) miss.push('No.1000 的 → 没指向 No.1001');
   if (d1000.indexOf('assets/img/dex/1000.png') < 0) miss.push('No.1000 的精灵图路径不对（应为 assets/img/dex/1000.png）');
   /* 2026-11-20 站长拍板：图鉴只留 /dex/ 首页收录。原断言是「sitemap 里必须有
      /dex/gen9/1025/」，方向正好反了，改成「不许有详情页、但必须有 /dex/」。 */
@@ -2655,12 +2827,12 @@ function nameNoindex(p){
   const d625 = out['dex/gen5/625/index.html'] || '';
   const d865 = out['dex/gen8/865/index.html'] || '';
   const d983 = out['dex/gen9/983/index.html'] || '';
-  if (d083.indexOf('href="../../dex/gen8/865/index.html"') < 0) miss.push('大葱鸭页没链到伽勒尔的葱游兵');
+  if (d083.indexOf('href="../../dex/gen8/865/"') < 0) miss.push('大葱鸭页没链到伽勒尔的葱游兵');
   if (d083.indexOf('../../dex/865/') >= 0) miss.push('大葱鸭页把葱游兵错指到关东目录');
-  if (d865.indexOf('href="../../../dex/083/index.html"') < 0) miss.push('葱游兵页没链回关东的大葱鸭');
-  if (d625.indexOf('href="../../../dex/gen9/983/index.html"') < 0) miss.push('劈斩司令页没链到帕底亚的仆刀将军');
+  if (d865.indexOf('href="../../../dex/083/"') < 0) miss.push('葱游兵页没链回关东的大葱鸭');
+  if (d625.indexOf('href="../../../dex/gen9/983/"') < 0) miss.push('劈斩司令页没链到帕底亚的仆刀将军');
   if (d625.indexOf('../../../dex/gen5/983/') >= 0) miss.push('劈斩司令页把仆刀将军错指到合众目录');
-  if (d983.indexOf('href="../../../dex/gen5/625/index.html"') < 0) miss.push('仆刀将军页没链回合众的劈斩司令');
+  if (d983.indexOf('href="../../../dex/gen5/625/"') < 0) miss.push('仆刀将军页没链回合众的劈斩司令');
 
   /* 后三代新触发条件不许漏英文枚举值到页面（词表在 dex_evo_fix.py 的 TRIGGER_ZH / TIME_ZH / REGION_ZH） */
   const evoLeak = Object.keys(out).filter(pg =>
@@ -2694,8 +2866,8 @@ function nameNoindex(p){
   if (d133.indexOf('白天，亲密度 ≥160') < 0) miss.push('伊布页没写太阳伊布的「白天，亲密度 ≥160」');
   if (d133.indexOf('友好度 2 心以上') < 0) miss.push('伊布页没写仙子伊布的友好度条件');
   /* 反向：伊布（关东）页面上要能点到神奥的叶伊布 / 冰伊布 */
-  if (d133.indexOf('../../dex/gen4/470/index.html') < 0) miss.push('伊布页没链到神奥的叶伊布');
-  if (d133.indexOf('../../dex/gen6/700/index.html') < 0) miss.push('伊布页没链到卡洛斯的仙子伊布');
+  if (d133.indexOf('../../dex/gen4/470/') < 0) miss.push('伊布页没链到神奥的叶伊布');
+  if (d133.indexOf('../../dex/gen6/700/') < 0) miss.push('伊布页没链到卡洛斯的仙子伊布');
   const d292 = out['dex/gen3/292/index.html'] || '';  /* 脱壳忍者在丰缘，不是 /dex/ */
   if (d292.indexOf('队伍留一个空位并带精灵球时升级') < 0) miss.push('脱壳忍者页没写它的特殊进化条件');
   const d123 = out['dex/123/index.html'] || '';
@@ -2929,7 +3101,16 @@ function nameNoindex(p){
     2026-12-04 晚：新增 2026-12-04-epic-giveaway（Epic 年底神秘喜加一，好价情报），共 31 篇。
     2026-12-05：新增 2026-12-08-play-online-guide（不装模拟器也能玩，新手攻略），共 32 篇。
     2026-12-07：新增 2026-12-07-ns-deals（55 款卡带、19 款数字版好价），共 33 篇。
-    2026-12-07：新增 2026-12-07-pal4-remake（仙剑四重制版回顾，卡带拾录），共 34 篇。 */
+    2026-12-07：新增 2026-12-07-pal4-remake（仙剑四重制版回顾，卡带拾录），共 34 篇。
+    2026-12-10：新增 2026-12-10-ns-deals（32 款卡带、45 款数字版与 Switchmas 活动段），共 39 篇。
+    2026-12-11：新增 2026-12-11-retro-news-03（掌机与复刻情报第三期），共 40 篇。
+    2026-12-11：新增 2026-12-11-kage-shadow-ninja（赤影战士「水上魂斗罗」名字考据，卡带拾录），共 41 篇。
+    2026-12-12：新增 2026-12-12-ns-deals（数字版 37 款，港日巴墨四区），共 42 篇。
+    2026-12-14：新增 2026-12-14-ns-deals（数字版 147 款、卡带 32 款），共 43 篇。
+    2026-12-14：新增 2026-12-14-epic-free-games-guide（Epic 喜加一领取规则，新手攻略），共 44 篇。
+    2026-12-14 晚：新增 2026-12-14-pokemon-rs-cut（红蓝宝石废案考据，卡带拾录），共 45 篇。
+    2026-12-15：新增 2026-12-15-gpu-market-watch（12 月显卡行情，硬件观察），共 46 篇。
+    2026-12-17：新增 2026-12-17-steam-winter-deals（Steam 冬促前好价，好价情报），共 47 篇。 */
   const wantPosts = ['2026-11-18-firered-cut-content', '2026-11-02-hello', '2026-11-19-build-hardware', '2026-11-04-handheld-trend',
     '2026-11-15-tools-manual', '2026-11-15-install-full', '2026-11-16-ns-ns2-deals', '2026-11-20-jinyong-30years',
     '2026-11-21-sfc-36', '2026-11-21-switch-deals', '2026-11-21-redalert-win11',
@@ -2939,7 +3120,11 @@ function nameNoindex(p){
     '2026-11-30-retro-news-01', '2026-11-30-pokemon-gs-cut', '2026-12-02-ns-deals', '2026-12-02-sd-cards',
     '2026-12-03-pc-deals-guide', '2026-12-03-pal1-versions', '2026-12-04-retro-news-02',
     '2026-12-04-memory-storage-review', '2026-12-04-ns-deals', '2026-12-04-epic-giveaway', '2026-12-08-play-online-guide',
-    '2026-12-07-ns-deals', '2026-12-07-pal4-remake', '2026-12-07-pokemon-rg-cut'];
+    '2026-12-07-ns-deals', '2026-12-07-pal4-remake', '2026-12-07-pokemon-rg-cut',
+    '2026-12-08-cpu-market-watch', '2026-12-08-ns-deals', '2026-12-09-ssd-market-watch', '2026-12-10-ns-deals',
+    '2026-12-11-retro-news-03', '2026-12-11-kage-shadow-ninja', '2026-12-12-ns-deals',
+    '2026-12-14-ns-deals', '2026-12-14-epic-free-games-guide', '2026-12-14-pokemon-rs-cut', '2026-12-15-gpu-market-watch',
+    '2026-12-17-steam-winter-deals'];
   const gonePosts = ['2026-11-04-changelog', '2026-11-04-indie-picking', '2026-11-03-handheld-screens',
     '2026-11-03-pc-build-guide', '2026-11-03-tools-compare'];
   const postMiss = [];
@@ -3308,6 +3493,9 @@ function nameNoindex(p){
   const hh = JSON.parse(src['data/handhelds.json']).handhelds || [];
   const win = hh.filter(function (x) { return /Windows/i.test(String(x.os || '')); });
   const miss = [];
+  /* 2026-12：source 允许掌机圈详情页或官方来源（部分新机掌机圈尚未建详情页） */
+  const officialSourceHosts = ['goretroid.com', 'anbernic.com', 'acer.com', 'news.acer.com',
+    'rog.asus.com', 'asus.com', 'gpd.hk', 'www.gpd.hk', 'msi.com', 'www.msi.com', 'powkiddy.com', 'x.com'];
   const required = ['id', 'name', 'vendor', 'released', 'soc', 'ram', 'screen', 'resolution',
     'battery', 'os', 'source', 'url', 'img', 'form', 'weight', 'dimensions', 'panel',
     'refresh', 'storage', 'wifi', 'hall'];
@@ -3329,8 +3517,10 @@ function nameNoindex(p){
     if (String(x.verified || '').trim()) miss.push(x.id + ' 写了人工核验标记');
     try {
       const source = new URL(x.source), official = new URL(x.url);
-      if (source.protocol !== 'https:' || source.hostname !== 'zhangjiquan.com' || !/^\/handheld\/[a-z0-9-]+$/.test(source.pathname)) {
-        miss.push(x.id + ' 的 source 不是掌机圈详情页');
+      const isZjq = source.hostname === 'zhangjiquan.com' && /^\/handheld\/[a-z0-9-]+$/.test(source.pathname);
+      const isOfficial = officialSourceHosts.some(function (h) { return source.hostname === h || source.hostname.endsWith('.' + h); });
+      if (source.protocol !== 'https:' || (!isZjq && !isOfficial)) {
+        miss.push(x.id + ' 的 source 不是掌机圈详情页或官方来源');
       }
       if (official.protocol !== 'https:') miss.push(x.id + ' 的官方链接不是 HTTPS');
     } catch (_) { miss.push(x.id + ' 的 source / url 不是有效 URL'); }
@@ -3353,15 +3543,15 @@ function nameNoindex(p){
   const expected = {
     'retroid-pocket-g2': 'released',
     'acer-predator-atlas-8': 'released',
-    'anbernic-rg-dds': 'preorder',
+    'anbernic-rg-dds': 'released',
     'anbernic-rg47g1': 'announced',
     'mangmi-air-x-pro': 'released',
-    'retroid-pocket-duo-lite-plus': 'preorder'
+    'retroid-pocket-duo-lite-plus': 'released'
   };
   const verifiedAt = {
     'retroid-pocket-g2': '2026-11',
     'acer-predator-atlas-8': '2026-11',
-    'anbernic-rg-dds': '2026-11',
+    'anbernic-rg-dds': '2026-12',
     'anbernic-rg47g1': '2026-12',
     'mangmi-air-x-pro': '2026-12',
     'retroid-pocket-duo-lite-plus': '2026-12'
@@ -3481,7 +3671,7 @@ function nameNoindex(p){
   const sourceRows = source.handhelds || [];
   const fields = ['id', 'name', 'vendor', 'released', 'verified', 'soc', 'ram', 'screen',
     'resolution', 'battery', 'os', 'url', 'form', 'cfw', 'img', 'weight', 'dimensions',
-    'panel', 'refresh', 'storage', 'hall', 'wifi', 'frozen', 'announced', 'status'];
+    'panel', 'refresh', 'storage', 'hall', 'wifi', 'frozen', 'announced', 'status', 'note'];
 
   /* ① 用得上的数据必须存在，且不能退回全量内联 */
   if (pages.build.indexOf('window.HW_DATA=') < 0) miss.push('装机向导页缺 HW_DATA');
@@ -3506,7 +3696,7 @@ function nameNoindex(p){
           miss.push(row.id + ' 的 ' + k + ' 与源数据不一致');
         }
       });
-      ['price', 'source', 'note'].forEach(function (k) {
+      ['price', 'source'].forEach(function (k) {
         if (Object.prototype.hasOwnProperty.call(row, k)) miss.push(row.id + ' 仍携带未使用的 ' + k);
       });
     });
@@ -3890,6 +4080,113 @@ function nameNoindex(p){
       ('通过（真实字段才判定；当前库有 ' + physicalRecords + ' 个已核验具体 SKU，缺失项提示待核对）'));
 }
 
+// 2026-12-12：第三轮装机——电源只读联动 + 通用档位降级
+/* 两件事各有一条硬道理，都在这里锁住：
+   ① 电源行显示「当前建议额定 ≥ N W」只是展示，不许替用户改选择；一件没选时不许拿 400W 兜底当建议。
+   ② 电源 / 机箱 / 散热里 specific !== true 的条目是通用档位，没有具体型号尺寸可核，
+      必须在选项上标「· 通用」，并且在待核对清单里说明「本来就没有尺寸可核」。
+   功能断言直接跑源码里的 syncPickHelp()，用假 DOM 节点取结论，不靠读源码字符串猜。 */
+{
+  const vm = require('vm');
+  const miss = [];
+  const js = src['src/js/tools/build.js'] || '';
+  const html = out['tools/build/index.html'] || '';
+  const css = src['src/css/site.css'] || '';
+
+  if (js.indexOf('var GENERIC_PARTS = { psu: 1') < 0) miss.push('没有定义通用档位品类');
+  if (js.indexOf("o.textContent += ' · 通用'") < 0) miss.push('通用档位没有在选项上标出来');
+  if (js.indexOf("p.needNode.id = 'k-need-psu'") < 0) miss.push('电源行没有只读建议值节点');
+  if (js.indexOf('当前配置建议额定 ≥ ') < 0) miss.push('电源行没有「建议额定」文案');
+  if (js.indexOf('偏小（建议 ≥ ') < 0) miss.push('电源偏小没有明说');
+  if (js.indexOf('本来就没有具体型号的尺寸可核') < 0) miss.push('待核对清单没有说明通用档位不必查');
+  if (css.indexOf('.kit-pick__need') < 0 || css.indexOf('.kit-pick__need.is-short') < 0 ||
+      css.indexOf('.kit-pick__need[hidden]') < 0) miss.push('建议值样式不完整');
+  if (html.indexOf('建议额定 ≥ N W') < 0 || html.indexOf('“通用”标的是只用档位') < 0) {
+    miss.push('页面没有说明建议值只是提示、通用档位不做硬判断');
+  }
+  /* 只读：同步函数里不许改用户已选的值，也不许动价格框 */
+  const syncStart = js.indexOf('function syncPickHelp(');
+  const syncEnd = js.indexOf('function biosRisk(');
+  const sync = syncStart >= 0 && syncEnd > syncStart ? js.slice(syncStart, syncEnd) : '';
+  if (!sync) miss.push('找不到 syncPickHelp');
+  if (/\.value\s*=/.test(sync)) miss.push('电源建议值写进了输入框的值');
+  if (/\.addEventListener/.test(sync)) miss.push('同步函数里又挂事件（会重复绑定）');
+
+  if (sync) {
+    const nodes = {};
+    function fakeNode(id) {
+      const node = {
+        id: id, textContent: '', hidden: false, title: '', attrs: {}, cls: {},
+        setAttribute: function (k, v) { this.attrs[k] = String(v); },
+        classList: {
+          toggle: function (name, on) { node.cls[name] = !!on; }
+        }
+      };
+      return node;
+    }
+    ['psu', 'cpu', 'gpu', 'case', 'cooler'].forEach(function (k) {
+      nodes[k] = { count: fakeNode('count-' + k), clear: fakeNode('clear-' + k), need: fakeNode('need-' + k) };
+    });
+    const parts = ['psu', 'cpu', 'gpu', 'case', 'cooler'].map(function (k) {
+      return { k: k, countNode: nodes[k].count, clearNode: nodes[k].clear, needNode: k === 'psu' ? nodes[k].need : null };
+    });
+    const counts = {};
+    parts.forEach(function (p) { counts[p.k] = { total: 3, available: 3, blocked: 0, pending: 0 }; });
+
+    let recNow = 0;
+    const box = {
+      PARTS: parts,
+      compatIssue: function () { return null; },
+      wattDetail: function () { return { rec: recNow }; }
+    };
+    vm.runInNewContext(sync, box);
+    const run = function (s, rec) {
+      recNow = rec;
+      parts.forEach(function (p) { nodes[p.k].need.cls = {}; });
+      box.syncPickHelp(s, { rec: rec }, counts);
+      return { hidden: nodes.psu.need.hidden, text: nodes.psu.need.textContent, short: !!nodes.psu.need.cls['is-short'] };
+    };
+
+    /* 一件没选：watt() 会兜出 400W 最低值，那不是建议，必须不显示 */
+    let r1 = run({ parts: {}, has: 0 }, 400);
+    if (!r1.hidden || r1.text) miss.push('什么都没选却显示了 400W 兜底建议');
+    /* 只选 CPU：没有显卡就不出建议值（两边缺一半算出来的瓦数会误导人） */
+    let r1b = run({ parts: { cpu: { id: 'c' } }, has: 1 }, 400);
+    if (!r1b.hidden || r1b.text) miss.push('只选 CPU 就给出了建议额定功率');
+
+    const sBase = { parts: { cpu: { id: 'c' }, gpu: { id: 'g' } }, has: 2 };
+    let r2 = run(sBase, 650);
+    if (r2.hidden || r2.text !== '当前配置建议额定 ≥ 650W') miss.push('选了 CPU + 显卡没有给出建议额定功率');
+
+    const sSmall = { parts: { cpu: { id: 'c' }, gpu: { id: 'g' }, psu: { id: 'p450', watt: 450 } }, has: 3 };
+    let r3 = run(sSmall, 650);
+    if (r3.text !== '选的是 450W，偏小（建议 ≥ 650W）' || !r3.short) miss.push('电源偏小没有标明或没有高亮');
+
+    const sBig = { parts: { cpu: { id: 'c' }, gpu: { id: 'g' }, psu: { id: 'p1000', watt: 1000 } }, has: 3 };
+    let r4 = run(sBig, 650);
+    if (r4.text !== '选的是 1000W，够 650W' || r4.short) miss.push('够用的电源没有明确说够');
+
+    /* 换更强的显卡，建议值必须跟着变（证明是实时算的，不是写死的） */
+    let r5 = run(sBase, 700);
+    if (r5.text !== '当前配置建议额定 ≥ 700W') miss.push('建议值没有随显卡变化');
+  }
+
+  /* 通用档位降级：数据契约上「通用条目不套具体尺寸」仍然成立 */
+  const hw = JSON.parse(src['data/hardware.json'] || '{}');
+  [hw.psu, hw.cases, hw.coolers].forEach(function (arr) {
+    (arr || []).forEach(function (x) {
+      if (x.specific === true) return;
+      if (x.lengthMm || x.heightMm || x.maxGpuMm || x.maxCoolerMm || x.connectors || x.psuForms) {
+        miss.push('通用档位被塞了物理字段：' + x.id);
+      }
+    });
+  });
+
+  console.log('装机电源只读建议与通用档位降级:',
+    miss.length ? ('缺：' + miss.join(' / ')) :
+      '通过（建议值随 CPU/显卡实时变、偏小写明、通用档位不核尺寸）');
+}
+
 // 2026-11-29：装机配置摘要与清单本机进度（金额实算 + 存储实际运行）
 {
   const vm = require('vm');
@@ -4078,6 +4375,20 @@ function nameNoindex(p){
   if (js.indexOf('function detailBlock(') < 0) miss.push('没有 detailBlock（详情没换成分组全量）');
   if (js.indexOf('function oneBlock(') > -1) miss.push('旧的 oneBlock 还在（两份详情逻辑会分叉）');
   if (!/function detailBlock\(p\)[\s\S]{0,400}ROWS\.forEach/.test(js)) miss.push('detailBlock 没复用 ROWS（以后加字段又要改两处）');
+
+  /* ②-b 详情区必须有明确的关闭出口，且「—」要有解释（2026-12-12）
+     桌面详情常驻在页面上、不带 dialog，提示语却写着「关闭资料」；
+     以前只在页底折叠区里藏一颗 ×，等于进了出不来。 */
+  if (!/data-detail-close/.test(js)) miss.push('详情卡没有 data-detail-close（桌面进了出不来）');
+  if (!/function closeDetail\(/.test(js)) miss.push('没有 closeDetail（关闭按钮点了没反应）');
+  if (!/hasAttribute\('data-detail-close'\)[\s\S]{0,80}closeDetail\(\)/.test(js)) {
+    miss.push('data-detail-close 没接到 closeDetail');
+  }
+  if (!/\.hh-detail__close\s*\{/.test(css)) miss.push('样式里没有 .hh-detail__close（按钮没位置）');
+  if (!/@media \(max-width: 699px\)[\s\S]{0,200}\.hh-detail__close \{ display: none/.test(css)) {
+    miss.push('手机面板里没有隐藏 .hh-detail__close（和标题栏「关闭」重复）');
+  }
+  if (!js.includes('还没核对到官方公布值')) miss.push('缺项没有解释（一排「—」会被当成抓漏）');
 
   /* ③ 四条路径卡各占独立入口；高级区保留上市阶段与排序两行，品牌 / 芯片是可搜索下拉。 */
   const rows = (js.match(/'<div class="hh-filters__row">/g) || []).length;
@@ -4290,7 +4601,7 @@ function nameNoindex(p){
     && /\.post--compact \.post-cover\s*\{[^}]*max-width: 960px/.test(uiCss)
     && /\.post--compact \.post-toc__list a\s*\{[^}]*font-size: 14px/.test(uiCss)
     && ['2026-11-19-build-hardware', '2026-11-22-budget-pc-1000', '2026-11-26-h700-system-map', 'tools/build']
-      .every(function (target) { return gpuPost.indexOf('href="' + (target === 'tools/build' ? '../../tools/build/index.html' : '../' + target + '/index.html') + '"') > -1; });
+      .every(function (target) { return gpuPost.indexOf('href="' + (target === 'tools/build' ? '../../tools/build/' : '../' + target + '/') + '"') > -1; });
   console.log('4L 文章封面目录与内链:', compactPostOk ? '通过（小封面 / 14px 宽目录 / 4 个内链）' : '失败：紧凑版式、目录字号或内链缺失');
 
   const homeTotalCount = ((out['index.html'] || '').match(/class="site-total ui"/g) || []).length;
@@ -4501,11 +4812,14 @@ function nameNoindex(p){
 }
 
 /* ---- 验收汇总：从这里开始才有真实退出码 ---- */
-/* 2026-11-24：DQ 文章修正回归。作者字段不再输出，公开页面不出现公众号名。 */
+/* 2026-11-24：DQ 文章修正回归。作者字段不再输出，公开页面不出现公众号名。
+   2026-12-13：站长要求首页「关注存档点」明写「百家号 / 头条号：老登像素迷」，
+   所以这条改成**只管文章页正文**（首页侧栏那一处是站长要的，见下方关注块断言）。 */
 {
   const forbidden = '老登像素迷';
-  const leaks = Object.keys(out).filter(p => /\.html$/.test(p) && typeof out[p] === 'string' && out[p].includes(forbidden));
-  console.log('公开 HTML 不出现公众号名:', leaks.length ? ('还有：' + leaks.join('、')) : '通过（0 个页面）');
+  const leaks = Object.keys(out).filter(p => /^blog\/[^/]+\/index\.html$/.test(p)
+    && typeof out[p] === 'string' && out[p].includes(forbidden));
+  console.log('文章页不出现公众号名:', leaks.length ? ('还有：' + leaks.join('、')) : '通过（首页侧栏那处署名是站长要求的，不在此列）');
 
   const postPages = Object.keys(out).filter(p => /^blog\/[^/]+\/index\.html$/.test(p) && !/http-equiv="refresh"/.test(out[p] || ''));
   const withAuthor = postPages.filter(p => {
@@ -4654,6 +4968,57 @@ function nameNoindex(p){
     ? '通过（tpl-page.css 带上 .prose .table-wrap table）'
     : '失败：模板子集没带上 .prose .table-wrap table，页面表格在手机上仍按 420px 撑开');
 }
+/* ---- 2026-12-13：首页侧栏「关注存档点」（二维码白底 + 四行 + 两条不挂死链） ---- */
+{
+  const miss = [];
+  const home = out['index.html'] || '';
+  const css = (src['src/css/site.css'] || '').replace(/\/\*[\s\S]*?\*\//g, '');
+
+  /* ① 块在首页侧栏里，标题与锚点都在 */
+  if (home.indexOf('id="side-follow"') < 0) miss.push('首页没有 #side-follow 关注块');
+  if (home.indexOf('关注存档点') < 0) miss.push('缺「关注存档点」标题');
+  if (home.indexOf('<section class="side-block px-frame" aria-labelledby="side-follow">') < 0) {
+    miss.push('关注块没有沿用侧栏 side-block px-frame 结构');
+  }
+
+  /* ② 二维码：路径对、白底写死、像素渲染 */
+  if (home.indexOf('assets/img/follow-qr.png') < 0) miss.push('二维码图片路径不对');
+  if (home.indexOf('alt="扫码关注公众号"') < 0) miss.push('二维码 alt 缺失或被改写');
+  if (!/\.follow-qr\s*\{[^}]*background:\s*#fff/.test(css)) {
+    miss.push('二维码卡片不是写死 #fff 白底（深浅主题下都要能扫）');
+  }
+  if (!/\.follow-qr\s*img\s*\{[^}]*image-rendering:\s*pixelated/.test(css)) {
+    miss.push('二维码图片没有像素渲染，放大后会被插值糊掉');
+  }
+  if (!/\.follow-qr\s*img\s*\{[^}]*width:\s*120px/.test(css)) miss.push('二维码尺寸不是 120px');
+
+  /* ③ 两行真外链 + 一行说明小字（百家号 / 头条号没有主页地址，不许做成点了没反应的假按钮） */
+  const rows = home.match(/class="follow-row[ "]/g) || [];
+  if (rows.length !== 2) miss.push('可点的关注行应为 2 行（小红书 / 微博），实际 ' + rows.length + ' 行');
+  if (home.indexOf('href="https://www.rednote.com/user/profile/6804ce17000000000d00bf67"') < 0) {
+    miss.push('小红书没用干净长链');
+  }
+  if (/rednote\.com[^"]*xsec_token/.test(home)) miss.push('小红书链接又带上追踪参数了');
+  if (home.indexOf('href="https://weibo.com/cundangdian"') < 0) miss.push('微博主页链接丢了');
+  /* 只看 <a ...>...</a> 自身内容里是不是百家号 / 头条号（不能跨到后面那行说明小字） */
+  const anchorChunks = home.split('</a>').filter(s => s.indexOf('class="follow-row"') >= 0);
+  if (anchorChunks.some(s => s.indexOf('百家号') >= 0)) miss.push('百家号被挂成了链接');
+  if (anchorChunks.some(s => s.indexOf('头条号') >= 0)) miss.push('头条号被挂成了链接');
+  if (home.indexOf('<p class="follow-note ui">百家号 / 头条号：老登像素迷</p>') < 0) {
+    miss.push('缺「百家号 / 头条号：老登像素迷」说明行');
+  }
+  if (!/\.follow-note\s*\{[^}]*color:\s*var\(--muted\)/.test(css)) {
+    miss.push('.follow-note 不是弱化字色（说明小字要能一眼和可点行区分开）');
+  }
+  if (/follow-row--text/.test(home)) miss.push('旧版「灰掉的假按钮」follow-row--text 又回来了');
+
+  /* ④ 措辞纪律：不写平台分工 */
+  if (/公众号发|小红书发|微博发/.test(home)) miss.push('又写回「哪个平台发什么」的分工说明');
+
+  console.log('首页侧栏关注存档点:', miss.length ? ('缺：' + miss.join(' / '))
+    : '通过（白底二维码 / 两行外链 + 一行说明小字 / 无追踪参数）');
+}
+
 console.log=__rawLog;
 console.log('验收汇总: 通过 '+__tally.ok+' 条 / 失败 '+__tally.fail+' 条 / 信息 '+__tally.info+' 条');
 if(__tally.fail){

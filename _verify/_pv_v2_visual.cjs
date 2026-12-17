@@ -89,7 +89,7 @@ const JS_TOOL_B = [
   '  var tpl=cards[1]||cards[0];',
   '  var deal=cards.filter(function(c){return /week\\/pc/.test(c.getAttribute("href")||"");})[0];',
   '  var defs=[["图鉴","dex/index.html","宝可梦图鉴"],["掌机","tools/handheld/index.html","掌机数据库"],',
-  '           ["装机","tools/build/index.html","装机向导"],["屏幕","tools/screen/index.html","屏幕测试"],',
+  '           ["装机","tools/build/index.html","装机向导"],["屏幕","tools/screen/index.html","屏幕参数计算器"],',
   '           ["手柄","tools/pad/index.html","手柄测试"],["键盘","tools/key/index.html","键盘测试"]];',
   '  box.innerHTML="";',
   '  box.classList.add("v2-tools-6");',

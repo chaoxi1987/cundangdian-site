@@ -42,7 +42,6 @@
         <h2 class="wz-phase__title" id="wz-phase-title-pick" tabindex="-1">挑件</h2>
         <p class="wz-phase__desc">先分预算，再自己选八件。金额只出现在价格旁边当提示，不写入价格，也不自动挑型号。配完可导出询价单。</p>
       </div>
-      <span class="wz-phase__flag">现有功能重组</span>
     </header>
 
     <!-- ===== 1.1：分预算 ===== -->
@@ -151,10 +150,11 @@
             <section class="kit-physical" id="k-physical-pending" aria-labelledby="k-physical-title" aria-live="polite" hidden>
               <strong class="kit-physical__title" id="k-physical-title">物理数据待核对</strong>
               <ul class="kit-physical__list" id="k-physical-list"></ul>
-              <p class="kit-physical__tip">只对已按官方规格核对的具体厂商型号自动判断；通用型号或缺失字段，请按具体商品官方规格页核对。</p>
+              <p class="kit-physical__tip">只对已按官方规格核对的具体厂商型号自动判断；“通用”档位没有具体型号的尺寸可核，本来就不必去查；真缺字段的具体型号，请按商品官方规格页核对。</p>
             </section>
 
             <p class="tool-hint">价格留空就不算进合计。站内不存价格，自己填当时看到的价就行。数量只表示通过现有检查的候选件，缺物理数据的项目会另标“待核对”，不等于已确认兼容。灰色选项表示与已选配件不兼容；已经选上的不兼容配件会保留并标出，可用“清除冲突选择”，不会自动替换。接口、内存类型、板型、散热、电源功率，以及已填写的显卡限长、散热限高、电源规格和显卡供电接口会随选择联动；缺失数据请按商品详情核对。</p>
+            <p class="tool-hint">电源行上的“建议额定 ≥ N W”是等 CPU 和显卡都选了以后，拿这两件的功耗当场算出来的，只作提示，不会替你挑电源；只选其中一件时不显示，免得报一个偏小的数误导人。“通用”标的是只用档位、没有具体在售型号的条目——这类没有厂商官方尺寸或线材规格可核，做不了硬判断，只会进“待核对”清单；要按物理尺寸判断，请选带具体型号的条目。</p>
             <div class="tool-actions">
               <button class="px-btn px-frame px-btn--primary" type="submit">生成配置单</button>
               <button class="px-btn px-frame" type="button" data-wz-go="1">先分预算</button>
@@ -226,13 +226,12 @@
         <h2 class="wz-phase__title" id="wz-phase-title-build" tabindex="-1">装</h2>
         <p class="wz-phase__desc">从开箱到首次点亮，按顺序做。勾选自动保存在这台设备的浏览器里，下次打开接着做；可随时清空，不上传。</p>
       </div>
-      <span class="wz-phase__flag wz-phase__flag--new">新增清单</span>
     </header>
 
     <section class="wz-check-card" data-wz-check-card="assembly" aria-labelledby="wz-assembly-title">
       <div class="wz-check-card__top">
         <div>
-          <h3 class="wz-check-card__title" id="wz-assembly-title">装机顺序清单</h3>
+          <h3 class="wz-check-card__title" id="wz-assembly-title">2.1 装机顺序清单</h3>
           <div class="wz-check-progress" aria-live="polite">0 / 8 已完成</div>
         </div>
         <button class="wz-check-reset" type="button" data-wz-check-reset hidden>清空本机进度</button>
@@ -284,7 +283,6 @@
         <h2 class="wz-phase__title" id="wz-phase-title-tune" tabindex="-1">调</h2>
         <p class="wz-phase__desc">先核电源与档位，再做首次开机检查。这里只保留稳定、通用的检查项，不展开超频教学。</p>
       </div>
-      <span class="wz-phase__flag wz-phase__flag--new">现有工具 + 新增清单</span>
     </header>
 
     <div class="wz-tune-grid">
@@ -357,7 +355,7 @@
         <section class="wz-check-card" data-wz-check-card="tune" aria-labelledby="wz-tune-title">
           <div class="wz-check-card__top">
             <div>
-              <h3 class="wz-check-card__title" id="wz-tune-title">首次开机检查</h3>
+              <h3 class="wz-check-card__title" id="wz-tune-title">3.2 首次开机检查</h3>
               <div class="wz-check-progress" aria-live="polite">0 / 6 已完成</div>
             </div>
             <button class="wz-check-reset" type="button" data-wz-check-reset hidden>清空本机进度</button>

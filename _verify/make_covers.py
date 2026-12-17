@@ -355,6 +355,25 @@ def art_gift(d, x, y):
     d.polygon([(gx + 85, gy + 5), (gx + 124, gy - 26), (gx + 134, gy + 5), (gx + 98, gy + 10)], fill=TEAL)
 
 
+def art_freeclaim(d, x, y):
+    """免费领取规则：一张游戏卡 + 免费角标 + 领取按钮对勾 = 领了入库。
+    右缘停在 x+394：调用处 x=730，730+394=1124 < 1187 内边框。"""
+    # 主游戏卡（竖）
+    box(d, x + 20, y + 30, 210, 230)
+    d.rectangle([x + 44, y + 58, x + 120, y + 70], fill=TEAL)
+    d.rectangle([x + 44, y + 92, x + 186, y + 100], fill=MINT_LINE)
+    d.rectangle([x + 44, y + 116, x + 160, y + 124], fill=MINT_LINE)
+    d.rectangle([x + 44, y + 150, x + 96, y + 176], fill=TEAL_DARK)
+    # 右上角「免费」角标（小方块 + 一条标签）
+    box(d, x + 250, y + 50, 130, 64)
+    d.rectangle([x + 272, y + 74, x + 358, y + 90], fill=TEAL)
+    # 下方领取按钮（长条 + 对勾）
+    box(d, x + 20, y + 290, 300, 64)
+    d.rectangle([x + 44, y + 312, x + 200, y + 328], fill=TEAL)
+    d.rectangle([x + 252, y + 308, x + 264, y + 330], fill=TEAL_DARK)
+    d.rectangle([x + 264, y + 316, x + 292, y + 338], fill=TEAL_DARK)
+
+
 def art_site(d, x, y):
     """页面 + 齿轮 = 站务/维护。"""
     box(d, x + 30, y + 30, 260, 230)
@@ -469,6 +488,9 @@ if __name__ == "__main__":
         # 2026-12-04：《Epic 年底神秘喜加一》，归好价情报（deals）
         ('deals',     'post-epic-giveaway.png',  '神秘喜加一', 'Epic 年底每天一款',
          '北京时间 12 月 11 日 0 点开始', art_gift),
+        # 2026-12-14：《Epic 喜加一怎么领》规则常青稿，归新手攻略（guide）
+        ('guide',     'post-epic-free-games-guide.png', '喜加一规则', '周免 · 会免 · 试玩 · 网游',
+         '领一次入库 · 永久在自己库里', art_freeclaim),
     ]
 
     only = sys.argv[1] if len(sys.argv) > 1 else None

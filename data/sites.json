@@ -11,7 +11,7 @@
         "external"
       ],
       "icon": "",
-      "order": 1,
+      "order": 47,
       "home": false,
       "lang": "zh",
       "access": "cn-ok",
@@ -181,12 +181,37 @@
       "sub": "在线玩老游戏"
     },
     {
+      "id": "playretrohub",
+      "cat": "playonline",
+      "name": "PlayRetroHub",
+      "url": "https://playretrohub.com/zh/",
+      "desc": "FC/SFC/GBA 经典游戏，浏览器直接玩",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 35,
+      "home": true,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-10",
+      "verified": "",
+      "status": "review",
+      "added": "2026-12-10",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "在线玩老游戏"
+    },
+    {
       "id": "fc-my71",
       "cat": "playonline",
       "name": "怀旧游戏机",
       "url": "https://fc.my71.top/",
       "desc": "FC 在线玩，卡带墙界面，支持存档与金手指",
-      "tags": ["external"],
+      "tags": [
+        "external"
+      ],
       "icon": "",
       "order": 12,
       "home": false,
@@ -207,7 +232,9 @@
       "name": "80后经典游戏网",
       "url": "https://wgame80.com/",
       "desc": "GBA/NDS/SFC 在线玩，补空缺",
-      "tags": ["external"],
+      "tags": [
+        "external"
+      ],
       "icon": "",
       "order": 15,
       "home": false,
@@ -228,7 +255,9 @@
       "name": "机领网 掌上游戏机",
       "url": "https://game.jlwz.cn/xbw/",
       "desc": "GBA／SFC 在线玩，点开即玩无需登录",
-      "tags": ["external"],
+      "tags": [
+        "external"
+      ],
       "icon": "",
       "order": 18,
       "home": false,
@@ -249,7 +278,9 @@
       "name": "ClassicJoy 中文版",
       "url": "https://classicjoy.games/zh",
       "desc": "多平台在线复古游戏，支持中文界面",
-      "tags": ["external"],
+      "tags": [
+        "external"
+      ],
       "icon": "",
       "order": 25,
       "home": false,
@@ -270,7 +301,9 @@
       "name": "灵动游戏",
       "url": "https://www.mhhf.com/",
       "desc": "小游戏合集，含复古街机与 FC 玩法",
-      "tags": ["external"],
+      "tags": [
+        "external"
+      ],
       "icon": "",
       "order": 45,
       "home": false,
@@ -291,7 +324,9 @@
       "name": "尤里的复仇 网页版",
       "url": "https://youlidefuchou.com/",
       "desc": "非官方同人移植，单机免登录，联机需登录",
-      "tags": ["external"],
+      "tags": [
+        "external"
+      ],
       "icon": "",
       "order": 46,
       "home": false,
@@ -299,6 +334,29 @@
       "access": "cn-ok",
       "accessCheckedAt": "2026-12-08",
       "added": "2026-12-08",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "在线玩老游戏"
+    },
+    {
+      "id": "yaoyaoji",
+      "cat": "playonline",
+      "name": "摇摇机",
+      "url": "https://yaoyaoji.com/",
+      "desc": "FC 与街机老游戏，浏览器直接开玩",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 48,
+      "home": true,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-12",
+      "added": "2026-12-12",
       "verified": "",
       "status": "review",
       "owner_pick": false,
@@ -434,6 +492,31 @@
       "accessCheckedAt": "2026-12-08",
       "verified": "",
       "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "宝可梦在线玩"
+    },
+    {
+      "id": "pokem-onl",
+      "cat": "playonline",
+      "name": "pokem.onl",
+      "url": "https://pokem.onl",
+      "desc": "需自备游戏文件，浏览器本地读取、不上传。",
+      "seo": "免费宝可梦开放世界网游，浏览器直接玩，实时战斗，关都、城都、七之岛都能去。",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 62,
+      "home": true,
+      "groupLast": true,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-10",
+      "verified": "",
+      "status": "review",
+      "added": "2026-12-10",
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
@@ -640,6 +723,30 @@
       "sub": "网页小游戏"
     },
     {
+      "id": "flicknivo",
+      "cat": "playonline",
+      "name": "Flicknivo",
+      "url": "https://flicknivo.com/zh/",
+      "desc": "免费网页练枪，每局 60 秒",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 290,
+      "home": false,
+      "noHome": true,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-16",
+      "added": "2026-12-16",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "网页小游戏"
+    },
+    {
       "id": "tgbus",
       "cat": "retro",
       "name": "电玩巴士",
@@ -800,7 +907,9 @@
       "name": "中文家用游戏博物馆",
       "url": "https://famicn.com/",
       "desc": "家机与游戏资料库，含机型图鉴与历史整理",
-      "tags": ["external"],
+      "tags": [
+        "external"
+      ],
       "icon": "",
       "order": 160,
       "home": false,
@@ -808,6 +917,52 @@
       "access": "cn-ok",
       "accessCheckedAt": "2026-12-08",
       "added": "2026-12-04",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "资讯社区"
+    },
+    {
+      "id": "youdian-db",
+      "cat": "retro",
+      "name": "游典图鉴",
+      "url": "https://db.youdian.games/",
+      "desc": "复古游戏中文图鉴，需邮箱注册",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 170,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-09",
+      "added": "2026-12-09",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "资讯社区"
+    },
+    {
+      "id": "famicom-tw",
+      "cat": "retro",
+      "name": "任天堂大觀園",
+      "url": "https://famicom.tw/",
+      "desc": "红白机与卡带资料馆，繁体中文",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 180,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-12",
+      "added": "2026-12-12",
       "verified": "",
       "status": "review",
       "owner_pick": false,
@@ -826,7 +981,7 @@
         "external"
       ],
       "icon": "",
-      "order": 100,
+      "order": 340,
       "home": false,
       "lang": "en",
       "access": "cn-ok",
@@ -849,7 +1004,7 @@
         "external"
       ],
       "icon": "",
-      "order": 110,
+      "order": 345,
       "home": false,
       "lang": "en",
       "access": "cn-ok",
@@ -910,7 +1065,7 @@
       "cat": "retro",
       "name": "中文 DOS 遊戲資料庫",
       "url": "https://cdosgame.simagame.me/",
-      "desc": "中文 DOS 游戏资料库与攻略",
+      "desc": "中文 DOS 游戏资料库，打开需人机验证",
       "tags": [
         "external"
       ],
@@ -918,8 +1073,8 @@
       "order": 150,
       "home": false,
       "lang": "zh",
-      "access": "cn-ok",
-      "accessCheckedAt": "2026-11-21",
+      "access": "proxy",
+      "accessCheckedAt": "2026-12-09",
       "verified": "",
       "status": "review",
       "owner_pick": true,
@@ -1109,6 +1264,31 @@
       "pinPromo": false,
       "sub": "模拟器与游戏合集",
       "emulator": true
+    },
+
+    {
+      "id": "pal98-hd",
+      "cat": "retro",
+      "name": "仙剑98 高清重制",
+      "url": "https://xj.pinrule.com/",
+      "desc": "98柔情版玩家自制高清重制，手机能玩、开源引擎",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 95,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-15",
+      "added": "2026-12-15",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "模拟器与游戏合集",
+      "emulator": false
     },
     {
       "id": "mame",
@@ -2364,6 +2544,53 @@
       "access": "cn-ok",
       "accessCheckedAt": "2026-12-08",
       "added": "2026-12-04",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "游戏攻略站"
+    },
+    {
+      "id": "forever-builds",
+      "cat": "games",
+      "name": "Forever Builds",
+      "url": "https://wowforever.space/zh/",
+      "desc": "魔兽永恒服天赋计算器与攻略",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 81,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-12",
+      "added": "2026-12-12",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "游戏攻略站"
+    },
+    {
+      "id": "gta6missions",
+      "cat": "games",
+      "name": "GTA 6 Missions",
+      "url": "https://www.gta6missions.org/",
+      "desc": "GTA 6 英文任务攻略与互动地图",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 82,
+      "home": false,
+      "noHome": true,
+      "lang": "en",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-16",
+      "added": "2026-12-16",
       "verified": "",
       "status": "review",
       "owner_pick": false,
@@ -3969,6 +4196,30 @@
       "lang": "en",
       "access": "cn-ok",
       "accessCheckedAt": "2026-12-08",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "游戏工具"
+    },
+    {
+      "id": "youxia",
+      "cat": "hardware",
+      "name": "游匣 Youxia",
+      "url": "https://lcarus153.github.io/Youxia/zh/",
+      "desc": "联机前核对 Steam 版本与模组差异",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 192,
+      "home": false,
+      "noHome": true,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-16",
+      "added": "2026-12-16",
       "verified": "",
       "status": "review",
       "owner_pick": false,

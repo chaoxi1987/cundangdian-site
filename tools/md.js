@@ -306,6 +306,82 @@
     return html;
   }
 
+  /* 2026-12-17：Steam 冬促稿的两张专用表，构建期输出语义结构，不依赖 JS。
+     细目表 = 游戏 / 折后价 / 截止 / 玩法与备注；榜单表 = 游戏 / 史低参考价 / 类型备注。
+     都按表头文字找列，不按第几列猜；其余表格继续走下面的通用 / 好价分支。 */
+  function columnIndex(head, label) {
+    return head.findIndex(function (c) {
+      return String(c).replace(/\*\*/g, '').trim() === label;
+    });
+  }
+  function guideTableHtml(head, rows, opts) {
+    var ni = columnIndex(head, '游戏'), pi = columnIndex(head, '折后价');
+    var di = columnIndex(head, '截止'), ti = columnIndex(head, '玩法与备注');
+    if (ni < 0 || pi < 0 || di < 0 || ti < 0) return '';
+    var out = '<div class="table-wrap guide-table-wrap"><table class="guide-table"><thead><tr>' +
+      '<th class="gd-name" scope="col">' + inline(head[ni], opts) + '</th>' +
+      '<th class="gd-price" scope="col">' + inline(head[pi], opts) + '</th>' +
+      '<th class="gd-deadline" scope="col">' + inline(head[di], opts) + '</th>' +
+      '<th class="gd-note-col" scope="col">' + inline(head[ti], opts) + '</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      var name = String(r[ni] || '').trim();
+      var price = String(r[pi] || '').trim();
+      var deadline = String(r[di] || '').trim();
+      var notes = String(r[ti] || '').trim();
+      var priceHtml;
+      var split = price.indexOf('（');
+      if (split < 0) split = price.indexOf('(');
+      if (split > 0) {
+        var subText = price.slice(split).replace(/^[（(]/, '').replace(/[）)]\s*$/, '');
+        priceHtml = '<span class="price-main">' + inline(price.slice(0, split), opts) + '</span>' +
+          '<span class="price-sub">' + tableTags(inline(subText, opts)) + '</span>';
+      } else {
+        priceHtml = '<span class="price-main">' + inline(price, opts) + '</span>';
+      }
+      var metaHtml = '', noteHtml = '';
+      var dot = notes.indexOf('。');
+      if (dot > -1) {
+        var meta = notes.slice(0, dot).trim();
+        var body = notes.slice(dot + 1).trim();
+        var tokens = meta ? meta.split('；').map(function (t) { return t.trim(); }).filter(Boolean) : [];
+        if (tokens.length) {
+          metaHtml = '<div class="gd-meta">' + tokens.map(function (t) {
+            return '<span class="gd-tag">' + inline(t, opts) + '</span>';
+          }).join('') + '</div>';
+        }
+        if (body) noteHtml = '<p class="gd-note">' + inline(body, opts) + '</p>';
+      } else if (notes) {
+        noteHtml = '<p class="gd-note">' + inline(notes, opts) + '</p>';
+      }
+      out += '<tr>' +
+        '<td class="gd-name">' + inline(name, opts) + '</td>' +
+        '<td class="gd-price">' + priceHtml + '</td>' +
+        '<td class="gd-deadline">' + inline(deadline, opts) + '</td>' +
+        '<td class="gd-notes">' + metaHtml + noteHtml + '</td>' +
+        '</tr>';
+    });
+    return out + '</tbody></table></div>';
+  }
+  function rankTableHtml(head, rows, opts) {
+    var ni = columnIndex(head, '游戏'), pi = columnIndex(head, '史低参考价');
+    var ti = columnIndex(head, '类型备注');
+    if (ni < 0 || pi < 0 || ti < 0) return '';
+    var out = '<div class="table-wrap rank-table-wrap"><table class="rank-table"><thead><tr>' +
+      '<th class="rk-name" scope="col">' + inline(head[ni], opts) + '</th>' +
+      '<th class="rk-price" scope="col">' + inline(head[pi], opts) + '</th>' +
+      '<th class="rk-type" scope="col">' + inline(head[ti], opts) + '</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      out += '<tr>' +
+        '<td class="rk-name">' + inline(String(r[ni] || '').trim(), opts) + '</td>' +
+        '<td class="rk-price">' + inline(String(r[pi] || '').trim(), opts) + '</td>' +
+        '<td class="rk-type">' + inline(String(r[ti] || '').trim(), opts) + '</td>' +
+        '</tr>';
+    });
+    return out + '</tbody></table></div>';
+  }
+
   /* ---------- 块级 ---------- */
   function blocks(lines, opts) {
     var html = [], i = 0;
@@ -368,6 +444,12 @@
         while (i < lines.length && lines[i].indexOf('|') > -1 && lines[i].trim()) {
           rows.push(splitRow(lines[i])); i++;
         }
+        var headTexts = head.map(function (c) { return String(c).replace(/\*\*/g, '').trim(); });
+        var guideHtml = headTexts.indexOf('玩法与备注') > -1 ? guideTableHtml(head, rows, opts) : '';
+        if (guideHtml) { html.push(guideHtml); continue; }
+        var rankHtml = headTexts.indexOf('史低参考价') > -1 && headTexts.indexOf('游戏') > -1 ?
+          rankTableHtml(head, rows, opts) : '';
+        if (rankHtml) { html.push(rankHtml); continue; }
         if (isDealTable) html.push('<p class="table-swipe-hint">← 左右滑动查看完整表格 →</p>');
         /* 2026-12-01：四列以上的普通文章表格在手机上容易被压成逐字折行，
            加横滑类和提示；桌上的普通两列表格仍按原样式完整显示。 */

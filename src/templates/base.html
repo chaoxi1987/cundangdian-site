@@ -22,6 +22,7 @@
 <link rel="icon" href="{{ROOT}}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{{ROOT}}assets/img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ROOT}}assets/img/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="{{SITE_NAME}} RSS" href="{{ROOT}}rss.xml">
 <!-- 配色 / 日夜 / 动画在渲染前写入，避免闪白（FOUC） -->
 <script>
 (function(){var d=document.documentElement,t,p,m;
@@ -86,7 +87,7 @@ setTimeout(function(){d.classList.remove('is-booting')},400);}})();
        2026-11-07 第五轮追加：页脚不再放更新日志 / 文章 / 工具三个入口。
        友情链接数据在 data/config.json 的 friendLinks 里；没有数据时整块不输出（连标签一起），不画空框。 -->
 
-  <div class="pagefoot">
+  <footer class="pagefoot">
     <p class="pagefoot__line">本站仅提供导航与工具服务，不提供、不存储任何游戏文件。</p>
     <nav class="pagefoot__links" aria-label="页脚导航">
       <!-- 2026-12-01 站长：页脚减负——「新手从这里开始」与顶栏「新手入口」同一个 /start/，
@@ -100,7 +101,7 @@ setTimeout(function(){d.classList.remove('is-booting')},400);}})();
       {{PICKS_LINK}}
     </nav>
     <p class="pagefoot__meta">{{ICP}}{{PSB}}{{FOOT_MAIL}}<span class="pagefoot__stat">{{SITE_STAT}}</span><span class="pagefoot__copy">© {{YEAR}} {{SITE_NAME}}</span>{{UPDATED}}</p>
-  </div>
+  </footer>
 </div>
 
 <!-- 手机端底部栏 -->

@@ -716,6 +716,10 @@ a.dex-gen:hover { background: var(--accent-hi); }
   font-size: 11px;
   letter-spacing: .08em;
   opacity: .65;
+  /* 2026-12-10：编号原来居中，右上角 ☆（32px）会把尾号压掉；
+     改成靠左放，右边留出按钮的位置。 */
+  text-align: left;
+  white-space: nowrap;
 }
 
 .dex-cell__img {
@@ -1652,12 +1656,20 @@ a.dex-gen:hover { background: var(--accent-hi); }
      数字页藏起来，只留「上一页 / 下一页」和页码信息，一行放得下；
      7 页的规模点两下就到，不必给跳页。 */
   .dex-pager { gap: 6px; }
-  .dex-pager button { font-size: 11px; padding: 3px 7px; }
+  .dex-pager button {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px; padding: 6px 10px; font-size: 11px;
+  }
   .dex-pager button[data-p]:not([data-p="prev"]):not([data-p="next"]) { display: none; }
   .dex-pager__info { width: auto; margin: 0 0 0 auto; }
 
   .dex-cell__img { width: 54px; height: 54px; }
   .dex-cell { padding: 6px 3px 8px; }
+  /* 2026-12-10：手机上格子只有 50-65px，☆ 与「No.」前缀挤不下，
+     编号只留数字，收藏按钮缩到 28px（热区仍撑到 44px）。 */
+  .dex-cell__no-k { display: none; }
+  .dex-fav { min-width: 28px; height: 28px; font-size: 16px; }
+  .dex-fav::after { content: ""; position: absolute; inset: -8px; }
   .dex-cell__types .dex-type { font-size: 10px; padding: 0 3px; }
   .dex-cell__name { font-size: 13px; }
 
@@ -1734,6 +1746,13 @@ a.dex-gen:hover { background: var(--accent-hi); }
   .dex-moves-mobile__field--name dd { font-size: 15px; }
   .dex-moves-mobile__field--type .dex-type { font-size: 11px; }
 
+}
+
+/* 320 级窄屏：4 列格子只剩 ~47px，☆ 收到贴边小徽标（热区仍是 44px），
+   编号才有地方显示。 */
+@media (max-width: 360px) {
+  .dex-fav { right: 0; padding: 0; min-width: 16px; height: 16px; font-size: 12px; }
+  .dex-fav::after { inset: -13px; }
 }
 
 /* =========================================================

@@ -179,7 +179,11 @@
     var hw = Array.isArray(raw.hotWords) ? raw.hotWords : [];
     v.hotWords = hw.map(function (w) { return trim(w); }).filter(Boolean).slice(0, 8);
     if (!v.hotWords.length) {
-      v.hotWords = ['Steam 史低', '掌机对比', 'GBA 在线玩', '免费领游戏', '装机预算', '红警'];
+      /* 2026-12-14（B 方案）：图里的词换成真能在首页筛出站点卡片的 6 个。
+         旧的 Steam 史低 / 掌机对比 / GBA 在线玩 / 免费领游戏 / 装机预算 / 红警
+         是 2026-11-05 拍脑袋定的，八个星期没动，且红警 0 张卡、免费领游戏被
+         拆成「游戏」二字命中 30/74 张——一个死词一个过宽，顺手一起换掉。 */
+      v.hotWords = ['掌机', '模拟器', '宝可梦', '在线玩', '攻略', '显卡'];
     }
 
     /* 2026-11-05 第二轮第 2 / 10 / 18 条：三块新内容。
@@ -201,7 +205,7 @@
             name: trim(x.name), url: trim(x.url), desc: trim(x.desc),
             orb: trim(x.orb) || 'mint', icon: trim(x.icon) || 'star'
           };
-        }).slice(0, 6);   /* 2026-11-21：影视加到 6 条（站长要求收两个影视站） */
+        }).slice(0, 8);   /* 影视/音乐最多 8 条（2026-12-08 加抖音、红果短剧、喜马拉雅后放宽） */
     });
 
     v.featurePost = trim(raw.featurePost) || '';
@@ -364,6 +368,11 @@
             if (x.previewLabel) o.previewLabel = trim(x.previewLabel);
             if (x.intro) o.intro = trim(x.intro);
             if (x.home === false) o.home = false;
+            /* 2026-12-09：首页该二级露几张卡（不设则用全局 4）。只接受正整数，
+               掌机复古的工具/厂商设 2，首页少露、分类页仍完整。 */
+            if (typeof x.homeLimit === 'number' && isFinite(x.homeLimit) && x.homeLimit >= 1) {
+              o.homeLimit = Math.floor(x.homeLimit);
+            }
             /* 第三方资源可以按内容拆到不同大类；这类二级仍用统一面板与组级提醒。 */
             if (x.thirdParty === true) o.thirdParty = true;
             return o;
@@ -468,11 +477,16 @@
         displayName: Array.from(trim(s.displayName)).length <= 20 ? trim(s.displayName) : '',
         url: trim(s.url),
         desc: trim(s.desc),
+        /* 2026-12-10：卡片上放不下的长简介，只给搜索索引和 hover 提示用 */
+        seo: trim(s.seo),
+        groupLast: s.groupLast === true,
         tags: (Array.isArray(s.tags) ? s.tags : ['external']).filter(function (t) { return TAGS.indexOf(t) > -1; }),
         icon: trim(s.icon),
         order: typeof s.order === 'number' ? s.order : 999,
         sub: trim(s.sub),
         home: s.home !== false,
+        /* 2026-12-16：站长明确不上首页推荐卡的站，只在分类页 / 搜索出现 */
+        noHome: s.noHome === true,
         lang: LANGS.indexOf(s.lang) > -1 ? s.lang : '',
         /* 没写 access 时按 cn-ok 处理：老数据只有 lang，不会因为缺字段就全变成「未知」 */
         access: ACCESS.indexOf(s.access) > -1 ? s.access : 'cn-ok',

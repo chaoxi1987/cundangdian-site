@@ -863,6 +863,41 @@
     });
     render();
   })();
+
+  /* ---------- 2026-12-10：本周新收横向滑动时，右端用渐隐代替硬裁切 ----------
+     收纳条是 overflow-x:auto 的一行；条目比容器宽时，第二项的「新」角标会正好
+     被切在容器边上，看着像坏了。这里只在真的还能往右滑时挂 is-cut，滚到底就摘掉。 */
+  (function () {
+    var row = document.querySelector('.new-sites__row');
+    if (!row) return;
+    function sync() {
+      var more = row.scrollWidth - row.clientWidth > 1;
+      var atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+      row.classList.toggle('is-cut', more && !atEnd);
+    }
+    row.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  })();
+  /* ---------- 2026-12-10：桌面侧栏比屏幕高时，不再让它在内部单独滚一条 ----------
+     .side 在桌面是 sticky + max-height 跟随视口，内容放不下就冒出第二条滚动条，
+     最新文章还会被切在侧栏视口下方。放不下时挂 side--tall 退回普通排版，
+     页面只留一条滚动条；能完整放下（大屏）时仍保持跟随。 */
+  (function () {
+    var side = document.querySelector('.side');
+    if (!side) return;
+    var desktop = window.matchMedia('(min-width: 1001px)');
+    function sync() {
+      side.classList.remove('side--tall');
+      if (desktop.matches && side.scrollHeight > side.clientHeight + 2) {
+        side.classList.add('side--tall');
+      }
+    }
+    window.addEventListener('resize', sync);
+    if (desktop.addEventListener) desktop.addEventListener('change', sync);
+    window.addEventListener('load', sync);
+    sync();
+  })();
   /* ---------- 三级类目切换（2026-11-03 / 5.15） ----------
      做法照 toolsdar：点一下 chip，下面那一片站点换成这一组，地址栏跟着写成
      #tab-<类目 id>-<子类名>，刷新和分享都能还原到同一个分组。
@@ -885,12 +920,15 @@
     var sub = subSel[groupId] || '';
     var n = 0;
     $$('.site-card', scope).forEach(function (c) {
+      /* 延伸专题卡（宝可梦专区等）也是 .site-card，但它不是收录站点：
+         计数不算它，搜索时也不当结果，免得「共 N 个站」多 1 或出现 0 个站还留一张卡。 */
+      var isHub = c.classList.contains('site-card--hub');
       var subOk = !sub || c.getAttribute('data-sub') === sub;
       var hay = normalizeSearch((c.textContent || '') + ' ' + (c.getAttribute('href') || ''));
       var searchOk = !q || hay.indexOf(q) > -1;
-      var ok = subOk && searchOk;
+      var ok = subOk && searchOk && !(isHub && q);
       c.hidden = !ok;
-      if (ok) n++;
+      if (ok && !isHub) n++;
     });
     $$('.sub-head', scope).forEach(function (h) { h.hidden = !!sub || !!q; });
     $$('.sub-group', scope).forEach(function (g) {
@@ -1252,12 +1290,12 @@
        不再拿北京坐标冒充「本地」，也不编城市。 */
     function isCN(cc) { return String(cc || '').toUpperCase() === 'CN'; }
     function locate() {
-      return getJson('https://ipwho.is/', 5000).then(function (d) {
+      return getJson('https://ipwho.is/', 3000).then(function (d) {
         if (!d || d.success === false || !isFinite(d.latitude) || !isFinite(d.longitude)) throw new Error('ipwho');
         if (!isCN(d.country_code)) throw new Error('not-cn');
         return { lat: d.latitude, lon: d.longitude, city: d.city || '' };
       }).catch(function () {
-        return getJson('https://ipinfo.io/json', 5000).then(function (d) {
+        return getJson('https://ipinfo.io/json', 3000).then(function (d) {
           var ll = String((d && d.loc) || '').split(',');
           var la = Number(ll[0]), lo = Number(ll[1]);
           if (!isFinite(la) || !isFinite(lo)) throw new Error('ipinfo');
@@ -1267,7 +1305,7 @@
       }).catch(function () {
         /* 第三层：ip.sb。ipwho 被限流、ipinfo 偶发不通时顶上。
            它的字段是 country_code / latitude / longitude / city / region。 */
-        return getJson('https://api.ip.sb/geoip', 5000).then(function (d) {
+        return getJson('https://api.ip.sb/geoip', 3000).then(function (d) {
           var la = Number(d && d.latitude), lo = Number(d && d.longitude);
           if (!isFinite(la) || !isFinite(lo)) throw new Error('ipsb');
           if (!isCN(d && d.country_code)) throw new Error('not-cn');
@@ -1276,34 +1314,52 @@
       }).catch(function () { return null; });
     }
 
-    locate().then(function (loc) {
-      /* 定位不到、或者在境外：不猜天气。 */
-      if (!loc) throw new Error('no-locate');
-      var en = '';
-      lat = loc.lat; lon = loc.lon; en = loc.city; if (en) city = en;
-      var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(lat) +
-                '&longitude=' + encodeURIComponent(lon) +
-                '&current=temperature_2m,weather_code&timezone=auto';
-      /* 2026-11-30（C4）：天气接口偶发抽风（超时/5xx），隔几秒重试一次再认输。 */
-      return getJson(url, 8000).catch(function () {
-        return new Promise(function (res) { setTimeout(res, 1500); }).then(function () { return getJson(url, 4000); });
-      }).then(function (w) {
-        var cur = (w && w.current) || {};
-        if (typeof cur.temperature_2m !== 'number') throw new Error('no data');
-        var out = { city: city, temp: cur.temperature_2m, code: cur.weather_code, t: Date.now() };
-        /* 英文城市名转中文，查不到就保留原名 */
-        var gurl = 'https://geocoding-api.open-meteo.com/v1/search?name=' +
-                   encodeURIComponent(en || '') + '&count=1&language=zh';
-        return (en ? getJson(gurl, 5000).catch(function () { return null; }) : Promise.resolve(null))
-          .then(function (g) {
-            if (g && g.results && g.results[0] && g.results[0].name) out.city = g.results[0].name;
-            return out;
-          });
-      });
-    }).then(function (out) {
-      paint(out);
-      try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) {}
-    }).catch(fail);
+    function fetchWeather() {
+      locate().then(function (loc) {
+        /* 定位不到、或者在境外：不猜天气。 */
+        if (!loc) throw new Error('no-locate');
+        var en = '';
+        lat = loc.lat; lon = loc.lon; en = loc.city; if (en) city = en;
+        var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(lat) +
+                  '&longitude=' + encodeURIComponent(lon) +
+                  '&current=temperature_2m,weather_code&timezone=auto';
+        /* 2026-11-30（C4）：天气接口偶发抽风（超时/5xx），隔几秒重试一次再认输。 */
+        return getJson(url, 5000).catch(function () {
+          return new Promise(function (res) { setTimeout(res, 1500); }).then(function () { return getJson(url, 3000); });
+        }).then(function (w) {
+          var cur = (w && w.current) || {};
+          if (typeof cur.temperature_2m !== 'number') throw new Error('no data');
+          var out = { city: city, temp: cur.temperature_2m, code: cur.weather_code, t: Date.now() };
+          /* 英文城市名转中文，查不到就保留原名 */
+          var gurl = 'https://geocoding-api.open-meteo.com/v1/search?name=' +
+                     encodeURIComponent(en || '') + '&count=1&language=zh';
+          return (en ? getJson(gurl, 3000).catch(function () { return null; }) : Promise.resolve(null))
+            .then(function (g) {
+              if (g && g.results && g.results[0] && g.results[0].name) out.city = g.results[0].name;
+              return out;
+            });
+        });
+      }).then(function (out) {
+        paint(out);
+        try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) {}
+      }).catch(fail);
+    }
+
+    /* 2026-12-10：网络请求挪到页面 load 之后，不再和首屏抢带宽；
+       load 迟迟不来（外部资源卡住）时最多等 3 秒兜底启动。
+       超时同步收紧：定位源 5s→3s、天气 8s→5s（重试 4s→3s）、地名 5s→3s。 */
+    if (document.readyState === 'complete') {
+      fetchWeather();
+    } else {
+      var weatherStarted = false;
+      var startWeather = function () {
+        if (weatherStarted) return;
+        weatherStarted = true;
+        fetchWeather();
+      };
+      window.addEventListener('load', startWeather, { once: true });
+      setTimeout(startWeather, 3000);
+    }
   })();
 
   /* ---------- 2026-11-22：分享弹窗 ----------

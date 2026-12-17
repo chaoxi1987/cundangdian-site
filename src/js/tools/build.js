@@ -30,7 +30,11 @@
     { k: 'case', label: '机箱', arr: HW.cases || [], sel: 'k-case', price: 'k-price-case' }
   ];
 
-  /* ---------------- 填下拉 ---------------- */
+  /* ---------------- 填下拉 ----------------
+     2026-12-12：电源 / 机箱 / 散热里不带 specific 的是「通用档位」——不是任何一款在售型号，
+     没有厂商官方尺寸可核。在选项上直接标出来，别让人以为这些已经核过了。
+     其余品类（CPU、主板、内存、硬盘）本来就是按档位选，不标，避免满屏后缀。 */
+  var GENERIC_PARTS = { psu: 1, 'case': 1, cooler: 1 };
   PARTS.forEach(function (p) {
     var sel = el(p.sel);
     if (!sel) return;
@@ -39,6 +43,7 @@
       var o = document.createElement('option');
       o.value = x.id;
       o.textContent = x.name + (p.meta ? ' · ' + p.meta(x) : '');
+      if (GENERIC_PARTS[p.k] && x.specific !== true) o.textContent += ' · 通用';
       o.wzBaseLabel = o.textContent;
       o.wzPhysicalNote = x.physicalNote || '';
       if (o.wzPhysicalNote) o.title = o.wzPhysicalNote;
@@ -55,12 +60,21 @@
     p.countNode = document.createElement('span');
     p.countNode.className = 'kit-pick__count';
     p.countNode.id = 'k-count-' + p.k;
+    /* 2026-12-12：电源行就地显示「当前配置建议额定多少瓦」，只读展示、不替人做选择。
+       算法仍是 hw-common.js 的 watt()，和下方检查、电源页三处同一个数。 */
+    if (p.k === 'psu') {
+      p.needNode = document.createElement('span');
+      p.needNode.className = 'kit-pick__need';
+      p.needNode.id = 'k-need-psu';
+      p.needNode.hidden = true;
+    }
     p.clearNode = document.createElement('button');
     p.clearNode.type = 'button';
     p.clearNode.className = 'kit-pick__clear';
     p.clearNode.textContent = '清除冲突选择';
     p.clearNode.hidden = true;
     p.clearNode.setAttribute('aria-label', '清除当前冲突的' + p.label + '选择');
+    if (p.needNode) foot.appendChild(p.needNode);
     foot.appendChild(p.countNode);
     foot.appendChild(p.clearNode);
     pick.appendChild(foot);
@@ -232,6 +246,19 @@
         sources.push({ url: x.physicalSource, label: (part ? part.label : key) + '官方规格', verified: x.physicalVerified || '' });
       });
       li.textContent = item.label + '：缺 ' + item.missing.join('、') + '。';
+      /* 2026-12-12：如果是「通用档位」缺尺寸，说明这是正常的——通用条目不指向哪一款在售型号，
+         本来就没有厂商官方尺寸可核，不用去查证；只有带具体型号的条目才值得按官方页核对。 */
+      var generic = 0, specificPart = 0;
+      item.keys.forEach(function (key) {
+        var x = s.parts[key];
+        if (!x) return;
+        if (x.specific === true) specificPart++; else generic++;
+      });
+      if (generic && !specificPart) {
+        li.appendChild(document.createTextNode('（选的是通用档位，本来就没有具体型号的尺寸可核，不必去查；要按尺寸做硬判断请换带具体型号的条目。）'));
+      } else if (generic) {
+        li.appendChild(document.createTextNode('（其中通用档位那条没有尺寸可核；带具体型号的请按官方规格页核对。）'));
+      }
       if (sources.length) {
         var links = document.createElement('span');
         links.className = 'kit-physical__links';
@@ -343,7 +370,7 @@
       var stat = counts[p.k];
       if (p.countNode && stat) {
         p.countNode.textContent = (stat.available === stat.total ? stat.total : stat.available + ' / ' + stat.total) +
-          ' 项通过现有检查' + (stat.pending ? ' · ' + stat.pending + ' 项待核对' : '');
+          ' 项通过现有检查' + (stat.pending ? ' · 其中 ' + stat.pending + ' 项缺尺寸数据' : '');
         p.countNode.setAttribute('data-available', String(stat.available));
         p.countNode.setAttribute('data-total', String(stat.total));
         p.countNode.setAttribute('data-pending', String(stat.pending));
@@ -354,6 +381,27 @@
       var issue = compatIssue(p.k, s.parts[p.k], s, w);
       p.clearNode.hidden = !issue;
       p.clearNode.title = issue ? issue.detail : '';
+      /* 2026-12-12：电源行就地显示当前配置算出来的建议额定功率，只读展示，不替人挑电源。
+         与下方检查、第 3 步电源页同一份 watt()，三处不会给出两个数。 */
+      if (p.needNode) {
+        var need = w || wattDetail(s);
+        var picked = s.parts.psu;
+        var rec = need.rec || 0;
+        /* 两个大头（CPU、显卡）都选齐了才算得出有意义的建议值：
+           只选 CPU 时 watt() 会落在 400W 下限上，那是兜底不是建议，不显示。 */
+        var ready = !!(s.parts.cpu && s.parts.gpu);
+        var text = '';
+        if (ready && rec && !picked) {
+          text = '当前配置建议额定 ≥ ' + rec + 'W';
+        } else if (ready && rec && picked) {
+          text = picked.watt >= rec
+            ? '选的是 ' + picked.watt + 'W，够 ' + rec + 'W'
+            : '选的是 ' + picked.watt + 'W，偏小（建议 ≥ ' + rec + 'W）';
+        }
+        p.needNode.hidden = !text;
+        p.needNode.textContent = text;
+        p.needNode.classList.toggle('is-short', !!(text && picked && rec && picked.watt < rec));
+      }
     });
   }
 

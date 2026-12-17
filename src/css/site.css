@@ -259,6 +259,8 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
   overflow-x: auto; scrollbar-width: none;
 }
 .new-sites__row::-webkit-scrollbar { display: none; }
+.new-sites__row.is-cut { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), rgba(0,0,0,.12));
+  mask-image: linear-gradient(90deg, #000 calc(100% - 20px), rgba(0,0,0,.12)); }
 .new-sites__item {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
   min-height: 32px; padding: 3px 8px 3px 3px; text-decoration: none;
@@ -912,7 +914,9 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
 .prose ol > li { counter-increment: ol; }
 .prose ol > li::before { content: counter(ol, decimal-leading-zero); position: absolute; left: 0; top: 0; font-family: var(--font-body); font-size: 12px; color: var(--accent-text); line-height: 1.9; }
 .prose li > ul, .prose li > ol { margin: 8px 0 0; }
-.prose a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+  /* 2026-12-10：来源列表里的抖音长链接 396px 宽，390 视口会撑出整页横向滚动 */
+  overflow-wrap: anywhere; word-break: break-word; }
 .prose a:hover { background: var(--inset); }
 .prose strong { color: var(--fg); font-weight: 700; }
 .prose em { font-style: italic; }
@@ -1259,6 +1263,9 @@ img.psb-ico { width: 18px; height: 20px; display: block; vertical-align: middle;
 /* ---------- 桌面端侧栏跟随滚�?---------- */
 @media (min-width: 1001px) {
   .side { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow-y: auto; overflow-x: hidden; }
+  /* 2026-12-10：内容高于视口时由 JS 挂 side--tall，退回普通文档流，
+     避免「页面一条 + 侧栏一条」双滚动条，最新文章也不会被切掉。 */
+  .side.side--tall { position: static; max-height: none; overflow: visible; }
 }
 
 /* ---------- 宽屏：外壳随视口放大，避免两侧留出大片空�?---------- */
@@ -1426,10 +1433,52 @@ a.tab.is-cur { background: var(--accent); color: var(--accent-fg); }
 .side-more { display: block; margin-top: 10px; font-size: 12px; color: var(--link); text-decoration: none; }
 .side-more:hover { text-decoration: underline; }
 
+/* ---------- 首页侧栏「关注存档点」（2026-12-13） ----------
+   二维码钉死白底：扫码识别依赖深色模块 + 浅色底的高对比，一旦跟着深色主题翻成暗底
+   就扫不出来，所以这里不消费任何随主题变化的 token（--card / --panel 一律不用）。 */
+.follow { display: grid; gap: 8px; }
+.follow-qr {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 2px auto 6px;
+  padding: 10px 10px 8px;
+  background: #fff;
+  box-shadow: 0 -4px 0 0 var(--line), 0 4px 0 0 var(--line), -4px 0 0 0 var(--line), 4px 0 0 0 var(--line);
+}
+.follow-qr img { display: block; width: 120px; height: 120px; image-rendering: pixelated; }
+.follow-qr__tip { font-family: var(--font-body); font-size: 11px; line-height: 1; color: #2a2350; }
+.follow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--card);
+  color: var(--fg);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+a.follow-row:hover { background: var(--inset); }
+a.follow-row:hover .follow-row__name { text-decoration: underline; text-underline-offset: 3px; }
+/* 百家号 / 头条号没有主页地址：收成一行说明小字，不做「像按钮但点不动」的假条（2026-12-13 站长定 A 方案） */
+.follow-note { margin: 2px 0 0; padding: 6px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.4; text-align: center; }
+.follow-row__name { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.follow-row__dot { width: 10px; height: 10px; flex: 0 0 auto; background: var(--accent2); box-shadow: 0 0 0 2px var(--line); }
+.follow-row__go { color: var(--muted); }
+
 /* ---------- 文章题图 ---------- */
 .post-cover { margin: 0 0 20px; padding: 6px; background: var(--card); box-shadow: 0 -3px 0 0 var(--line), 0 3px 0 0 var(--line), -3px 0 0 0 var(--line), 3px 0 0 0 var(--line); }
-/* 2026-11-17：去掉 max-height:300px。原来 1200×675 被裁成 1280×300 横条，
-   上下各切掉约 193px（57%），主题图内容全丢。现在按原比例完整铺开。 */
+/* 2026-12-08：恢复限高 420px。11-17 去掉限高是因为当时封面是随手图、不是按网站格式出的，
+   裁切会把主体切没；现在封面基本都按网站 1200×675 格式出，主体居中，裁上下不丢内容。
+   object-fit:cover + object-position:center 保持主体居中裁切；限高同时让正文进首屏、解决放大略糊。
+   手机端图高约 187px < 420，max-height 不触发，不受影响。 */
+/* 2026-12-11：取消 420px 限高。12-08 设限高的前提是「封面主体居中、裁上下不丢内容」，
+   但栏目封面已经改成排版型（顶部有栏头、标题贴到顶边），16:9 的图被塞进约 2.6:1 的框里
+   cover 裁切，上下各切掉约 16%，标题首行直接没了一半。改为按原比例完整显示；
+   图本身是 16:9 时 aspect-ratio 与图同比例，object-fit:cover 不会再产生裁切。 */
 .post-cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; }
 /* 2026-11-28：4L 长文单独收小封面，避免标题下方被 16:9 大图占满首屏。 */
 .post--compact .post-cover { width: calc(100% - 32px); max-width: 960px; margin-right: auto; margin-left: auto; }
@@ -1651,6 +1700,8 @@ a.tab.is-cur { background: var(--accent); color: var(--accent-fg); }
 
 /* ---------- 键鼠测试�?tools/key/�?---------- */
 .kb { margin-bottom: 18px; }
+.kb-touch { display: none; }
+@media (hover: none) and (pointer: coarse) { .kb-touch { display: block; } }
 .kb .pad-sub { display: flex; align-items: center; gap: 10px; }
 .kb-reset { margin-left: auto; min-height: 32px; font-size: 12px; padding: 4px 12px; }
 .kb-board { display: grid; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
@@ -1752,10 +1803,12 @@ a.tab.is-cur { background: var(--accent); color: var(--accent-fg); }
 
 /* ---------- 配置单的配件�?---------- */
 .kit { display: grid; gap: 6px; }
-.kit-head, .kit-row { display: grid; grid-template-columns: 50px minmax(0, 1fr) 92px; gap: 8px; align-items: center; }
-.kit-head { font-family: var(--font-body); font-size: 12px; color: var(--muted); padding: 0 2px; }
+.kit-head, .kit-row { display: grid; grid-template-columns: 50px minmax(0, 1fr) 92px; gap: 8px; }
+.kit-head { align-items: center; font-family: var(--font-body); font-size: 12px; color: var(--muted); padding: 0 2px; }
 .kit-head span:last-child { text-align: right; }
-.kit-row__label { font-family: var(--font-body); font-size: 12px; color: var(--muted); }
+/* 型号列下方有「N 项通过检查」脚注，行高比控件高；用顶部对齐，价格框才不会比下拉低一截 */
+.kit-row { align-items: start; }
+.kit-row__label { font-family: var(--font-body); font-size: 12px; color: var(--muted); line-height: 44px; }
 .kit-row .px-input {
   width: 100%; font-size: 16px; min-height: 44px; padding: 8px 10px;
   background: var(--card); color: var(--fg); font-family: var(--font-body);
@@ -1779,6 +1832,9 @@ a.tab.is-cur { background: var(--accent); color: var(--accent-fg); }
 }
 .kit-pick__count { color: var(--muted); font-size: 11.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
 .kit-pick__count.is-pending { color: var(--accent-text); }
+.kit-pick__need { color: var(--muted); font-size: 11.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.kit-pick__need.is-short { color: var(--accent-text); font-weight: 700; }
+.kit-pick__need[hidden] { display: none; }
 .kit-pick__clear {
   min-height: 32px; padding: 3px 8px; border: 1px solid var(--accent2); border-radius: 4px;
   background: var(--accent2); color: var(--accent2-fg); font: inherit; font-size: 11px; cursor: pointer;
@@ -2058,7 +2114,17 @@ body.lightbox-open { overflow: hidden; }
 .hh-detail__pic { flex: 0 0 180px; max-width: 180px; display: flex; align-items: center; justify-content: center; }
 .hh-detail__pic .hh-shot, .hh-detail__pic .hh-art { height: 132px; }
 .hh-detail__id { flex: 1 1 240px; min-width: 0; }
-.hh-detail__name { margin: 0 0 4px; font-size: 17px; }
+/* 机型名与「关闭资料」同一行：按钮靠右，标题占满剩余宽度。
+   桌面详情区是常驻的，没有这颗按钮就只能去页底折叠区里找 ×，等于出不来。 */
+.hh-detail__top { display: flex; align-items: flex-start; gap: 12px; }
+.hh-detail__name { margin: 0 0 4px; font-size: 17px; flex: 1 1 auto; min-width: 0; }
+.hh-detail__close { flex: 0 0 auto; margin-left: auto; }
+/* 缺项说明：比正文再轻一档，别抢参数的注意力 */
+.hh-detail__gap { margin: 6px 0 0; }
+/* 手机走底部 dialog，标题栏已有「关闭」；卡片里这颗重复的按钮收起来 */
+@media (max-width: 699px) {
+  .hh-detail__close { display: none; }
+}
 .hh-detail__groups {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 28px; margin-top: 12px;
 }
@@ -2263,10 +2329,13 @@ body.lightbox-open { overflow: hidden; }
   .hh-guide__opts .seg--btn, .hh-state__tabs .seg--btn, .hh-guide__clear { min-height: 44px; }
   .hh-state__note { flex: 1 1 100%; margin-left: 0; }
 }
-/* type=search 在 WebKit 下自带圆角清除按钮，跟站内像素方框不搭 */
-.field input[type="search"].px-input { -webkit-appearance: none; appearance: none; }
-.field input[type="search"].px-input::-webkit-search-decoration,
-.field input[type="search"].px-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+/* type=search 在 WebKit 下自带圆角清除按钮，跟站内像素方框不搭。
+   2026-12-10：只关掉有站点自定义清除按钮的首页 / 分类页搜索框，
+   图鉴、史低、文章列表的搜索框本来就只有原生那个 ×，别一起拿掉。 */
+#site-search::-webkit-search-decoration,
+#site-search::-webkit-search-cancel-button,
+#cat-search-q::-webkit-search-decoration,
+#cat-search-q::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 
 /* ����ҳ���������ೣ�á���ԭ��ҳ������ĸ���ͷ������� */
 .cat-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; }
@@ -2349,7 +2418,7 @@ body.lightbox-open { overflow: hidden; }
     grid-template-areas: "lab sel" ". price";
     gap: 4px 6px;
   }
-  .kit-row__label { grid-area: lab; align-self: center; }
+  .kit-row__label { grid-area: lab; align-self: center; line-height: normal; }
   .kit-pick { grid-area: sel; }
   .kit-pick select.px-input { font-size: 15px; padding: 6px 8px; }
   .kit-pick__clear { min-height: 44px; }
@@ -4194,7 +4263,7 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
   .deal-hero__name { font-size: 14px; line-height: 1.25; }
   .deal-hero__zero { font-size: 21px; }
   .deal-hero__orig { font-size: 12px; }
-  .deal-hero__until { font-size: 11px; width: 100%; }
+  .deal-hero__until { font-size: 12px; width: 100%; }
   .deal-hero__claim { padding: 4px 12px; font-size: 12px; }
 
   /* 明细表：手机卡由 deals.js 从同一张表生成；全部成功后才收起表格。
@@ -4245,7 +4314,8 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
    「下面文字间隔更大、更占用手机屏幕空间」，按方案 R 撤销，理由：
    .pagefoot__links 是 flex 容器，给 <a> 加 inline-flex + min-height:44px 会把每一行
    从 20px 撑到 44px（页脚 166px → 237px）；换 ::after 隐形热区实测向下 +6px 就命中
-   下一行链接（两行行距仅约 24px），会误触。故这三类链接保持原高度，不再加 44px。 */
+   下一行链接（两行行距仅约 24px），会误触。故这三类链接保持原高度，不再加 44px。
+   2026-12-17：仅页脚「分享本站」按钮在手机端单独设为 44px 高，其余页脚链接仍保持原高度。 */
 .side-post__summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-family: var(--font-body); font-size: 12px; line-height: 1.45; color: var(--muted); }
 .pagefoot__updated { color: var(--muted); }
 
@@ -4370,9 +4440,17 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
 .pagefoot__share, .post-share { padding: 0; border: 0; background: none; font: inherit; color: var(--link); cursor: pointer; }
 .pagefoot__share:hover, .post-share:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pagefoot__share:focus-visible, .post-share:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .pagefoot__links { align-items: center; }
+  .pagefoot__share {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 6px; margin: 0 -6px;
+  }
+}
 /* 2026-12-01：文章头分享按钮放大成 13px 描边小按钮。
    桌面可见高度 28px，手机 36px；手机再用 ::after 把触控区补到 44px。
-   页脚「分享本站」保持原文字链，不动。 */
+   2026-12-17：页脚「分享本站」在手机端单独设为 44px 高并居中；
+   其余页脚密集链接仍保持原高度，避免整块页脚变高或热区互相重叠。 */
 .post-share {
   display: inline-flex; align-items: center; justify-content: center;
   box-sizing: border-box; min-height: 28px; margin-left: 8px; padding: 0 10px;
@@ -4435,10 +4513,14 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
   .blog-tags .tag-chip::after, .post-tile__tags .tag-chip::after {
     content: ""; position: absolute; inset: -6px;
   }
+  /* 2026-12-08 UI 预览：原来「↑ 回顶部」带文字约 91px 宽，滚动后一直压住卡片/表格/正文。
+     手机端改成 40×40 方块、只留箭头（文案用 font-size:0 藏起来，箭头用 ::before 画，保证可访问名仍在）。 */
   .totop {
-    min-width: 44px; min-height: 44px; padding: 0 14px;
+    min-width: 40px; min-height: 40px; width: 40px; height: 40px; padding: 0;
     display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+    font-size: 0; line-height: 1;
   }
+  .totop::before { content: "↑"; font-size: 18px; }
 }
 /* 触屏设备的主要筛选按钮补足 44px；首页紧凑分组 chip 保持原高度，避免把首屏撑高。 */
 @media (pointer: coarse) {
@@ -4476,6 +4558,12 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
 
   .found__link { position: relative; }
   .found__link::after { content: ""; position: absolute; inset: -11px 0; pointer-events: auto; }
+
+  /* 2026-12-08 巡检第二批（点击区）：史低页分区导航标签原 padding:9px 12px、
+     line-height:1 → 约 30px 高，是 coarse pointer 规则里唯一没覆盖到的可点元素。
+     页脚链接沿用 11-14 站长方案 R（撤销 44px，避免撑高+误触），热词已有 ::after
+     隐形热区、掌机折叠条 min-height≥74px，均不重复处理。这里只补分区导航到 44px。 */
+  .deal-nav__a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 /* =========================================================
@@ -4543,8 +4631,8 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
 .deal-hero__meta { gap: 4px 7px; }
 .deal-hero__zero { font-size: 20px; }
 .deal-hero__item--lead .deal-hero__zero { font-size: 28px; }
-.deal-hero__orig { font-size: 10px; }
-.deal-hero__until { font-size: 10px; }
+.deal-hero__orig { font-size: 12px; }
+.deal-hero__until { font-size: 12px; }
 .deal-hero__claim { margin-top: 3px; padding: 4px 9px; font-size: 11px; }
 .deal-hero__item--lead { box-shadow: 0 -4px 0 0 var(--deal-hot), 0 4px 0 0 var(--deal-hot), -4px 0 0 0 var(--deal-hot), 4px 0 0 0 var(--deal-hot); }
 .deal-hero--single { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
@@ -4564,18 +4652,18 @@ html[data-palette="mustard"][data-theme="dark"] .page-hero__title { text-shadow:
 .deal-price__main { display: inline-block; color: var(--accent-text); font-size: 20px; font-weight: 850; line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .deal-row__price .deal-off { display: inline-block; margin-left: 8px; vertical-align: 2px; }
 .deal-row__price .deal-off__v { min-width: 50px; padding: 2px 6px; font-size: 12px; }
-.deal-row__orig { display: block; margin-top: 3px; color: var(--muted) !important; font-size: 10.5px !important; font-weight: 400; line-height: 1.3; }
+.deal-row__orig { display: block; margin-top: 3px; color: var(--muted) !important; font-size: 12px !important; font-weight: 400; line-height: 1.3; }
 .deal-row__low { position: relative; }
 .deal-low__badge { display: inline-flex; align-items: center; min-height: 20px; margin: 0; padding: 2px 6px; font-size: 10.5px; line-height: 1.4; }
-.deal-low__price { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.deal-low__price { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; }
 .deal-low__badge--new { color: #fff; background: var(--deal-hot); }
 [data-theme="dark"] .deal-low__badge--new { color: #1a0f08; }
 .deal-low__badge--match { color: var(--accent2-fg); background: var(--accent2); }
 .deal-low__badge--near { color: var(--muted); box-shadow: inset 0 0 0 1px var(--divider); }
 .deal-low__badge--free { color: var(--chip-fg); background: var(--chip-teal); }
 .deal-low__empty { color: var(--muted); }
-.deal-row__until { font-size: 11.5px; line-height: 1.45; white-space: normal; font-variant-numeric: tabular-nums; }
-.deal-row__src { font-size: 11.5px; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
+.deal-row__until { font-size: 12px; line-height: 1.45; white-space: normal; font-variant-numeric: tabular-nums; }
+.deal-row__src { font-size: 12px; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
 .deal-row.is-ending > td:first-child { box-shadow: inset 3px 0 0 var(--deal-hot); }
 .deal-row.is-ending .deal-row__until { color: var(--fg); font-weight: 700; }
 .deal-row--empty td { padding: 22px 12px; color: var(--muted); text-align: center; }
@@ -5074,6 +5162,13 @@ a.route-card:focus-visible { outline: 2px solid var(--link); outline-offset: 2px
   .pagefoot { padding-bottom: 12px; }
   .hh-selection { bottom: var(--mobile-nav-clear); }
   .totop { bottom: var(--mobile-nav-clear); }
+  /* 2026-12-10：40px 方块会盖住正文行末的字，平时压到半透明让字透出来；
+     按下或键盘聚焦时恢复不透明，操作反馈仍清楚。 */
+  .totop.is-on { opacity: .55; }
+  .totop.is-on:active, .totop.is-on:focus-visible { opacity: 1; }
+  /* 2026-12-10：面包屑文字只有 18px 高，用伪元素把可点高度补到 44px。 */
+  .crumb a { position: relative; }
+  .crumb a::after { content: ""; position: absolute; left: -4px; right: -4px; top: -13px; bottom: -13px; }
 }
 
 /* 手机文章：轨道收成一条细线 + 可展开目录，正文继续占满可用宽度。 */
@@ -5108,7 +5203,187 @@ a.route-card:focus-visible { outline: 2px solid var(--link); outline-offset: 2px
   .step-detail__body { padding: 2px 12px 12px; }
 }
 
+/* 2026-12-08 UI 预览：手机端所有输入框字号统一 16px，避免 iPhone 聚焦时自动放大整页。
+   只改字号、不改框的尺寸；.home-hero .px-input 已是 16px，这里兜住其余 search/select/textarea。 */
+@media (max-width: 640px) {
+  input.px-input, select.px-input, textarea.px-input,
+  .deal-tools input, .deal-tools select,
+  .field input, .field select, .field textarea { font-size: 16px; }
+  /* 首页搜索框有 .home-hero .searchbar .px-input（0,3,0）的 15px，特异性高于上面，需单独盖过 */
+  .home-hero .searchbar input.px-input { font-size: 16px; }
+}
+
 /* 动效偏好关闭时不增加任何滚动或状态动画；颜色和结构反馈仍然保留。 */
 html[data-motion="off"] .post-prose h2,
 html[data-motion="off"] .post-toc__list a,
 html[data-motion="off"] .rec-rail { scroll-behavior: auto; }
+
+
+/* ================================================================
+   2026-12-17：Steam 冬促稿专用表（tools/md.js 构建期输出）
+   .guide-table-wrap 14 款细目：桌面四列，手机逐款卡片；
+   .rank-table-wrap 64 款榜单：桌面紧凑三列，手机两行一条，都不横滑。
+   只在文章 HTML 出现这些类时进入 tpl-post 子集；不影响 .table-wide。
+   ================================================================ */
+.prose .guide-table-wrap,
+.prose .rank-table-wrap {
+  margin: 22px 0 30px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  scrollbar-color: var(--line) var(--inset);
+}
+.prose table.guide-table,
+.prose table.rank-table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.prose table.guide-table th,
+.prose table.rank-table th {
+  background: var(--bar);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .04em;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--line);
+}
+.prose table.guide-table th,
+.prose table.guide-table td { padding: 13px 14px; vertical-align: top; border-bottom: 1px solid var(--divider); text-align: left; }
+.prose table.guide-table tbody tr { background: var(--card); }
+.prose table.guide-table tbody tr:nth-child(even) { background: var(--panel); }
+.prose table.guide-table tbody tr:hover { background: var(--inset); }
+.prose table.guide-table tbody tr:last-child td,
+.prose table.rank-table tbody tr:last-child td { border-bottom: 0; }
+.prose table.guide-table th.gd-name,
+.prose table.guide-table td.gd-name { width: 25%; }
+.prose table.guide-table th.gd-price,
+.prose table.guide-table td.gd-price { width: 148px; }
+.prose table.guide-table th.gd-deadline,
+.prose table.guide-table td.gd-deadline { width: 112px; }
+.prose table.guide-table tbody td { background: transparent; }
+.prose table.guide-table td.gd-name { color: var(--fg); font-size: 14.5px; font-weight: 750; line-height: 1.45; overflow-wrap: anywhere; }
+.prose table.guide-table .price-main { display: block; color: var(--accent-text); font-size: 15.5px; font-weight: 850; line-height: 1.3; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prose table.guide-table .price-sub { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
+.prose table.guide-table .tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 1px 6px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.2;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.prose table.guide-table .tag--new { border-color: var(--accent); background: var(--bar); color: var(--accent-text); }
+.prose table.guide-table .tag--normal { border-color: var(--divider); background: var(--inset); color: var(--muted); }
+.prose table.guide-table .tag--low { border-color: var(--accent); background: transparent; color: var(--accent-text); }
+.prose table.guide-table td.gd-deadline { color: var(--muted); font-size: 12px; font-weight: 500; line-height: 1.55; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prose table.guide-table td.gd-notes { overflow-wrap: anywhere; }
+.prose table.guide-table .gd-meta { display: flex; flex-wrap: wrap; gap: 4px 5px; margin: 0; }
+.prose table.guide-table .gd-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border: 1px solid var(--divider);
+  border-radius: 4px;
+  background: var(--inset);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.prose table.guide-table .gd-note { margin: 7px 0 0; color: var(--fg); font-size: 12.5px; line-height: 1.65; }
+
+.prose table.rank-table th,
+.prose table.rank-table td { padding: 8px 14px; text-align: left; border-bottom: 1px solid var(--divider); vertical-align: middle; }
+.prose table.rank-table th { padding-top: 11px; padding-bottom: 11px; }
+.prose table.rank-table tbody tr { background: var(--card); }
+.prose table.rank-table tbody tr:nth-child(even) { background: var(--panel); }
+.prose table.rank-table tbody tr:hover { background: var(--inset); }
+.prose table.rank-table tbody td { background: transparent; border-top: 0; }
+.prose table.rank-table th.rk-name,
+.prose table.rank-table td.rk-name { width: 48%; color: var(--fg); font-weight: 650; overflow-wrap: anywhere; }
+.prose table.rank-table th.rk-price,
+.prose table.rank-table td.rk-price { width: 124px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prose table.rank-table td.rk-price { color: var(--accent-text); font-size: 15px; font-weight: 850; letter-spacing: -.01em; }
+.prose table.rank-table td.rk-type { color: var(--muted); font-size: 12.5px; }
+
+@media (max-width: 640px) {
+  /* 细目表：14 款逐条卡片，游戏名整行，价格与截止同行，备注在下方。 */
+  .prose .guide-table-wrap {
+    margin: 18px 0 24px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .prose table.guide-table { display: block; width: 100%; min-width: 0; table-layout: auto; font-size: 13px; line-height: 1.55; }
+  .prose table.guide-table thead { display: none; }
+  .prose table.guide-table tbody { display: block; }
+  .prose table.guide-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 10px;
+    align-items: start;
+    margin: 0 0 10px;
+    padding: 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+  }
+  .prose table.guide-table tbody tr:nth-child(even),
+  .prose table.guide-table tbody tr:hover { background: var(--card); }
+  .prose table.guide-table td { display: block; width: auto; padding: 0; border: 0; background: transparent !important; }
+  .prose table.guide-table td.gd-name { grid-column: 1 / -1; width: auto; color: var(--fg); font-size: 15px; font-weight: 750; line-height: 1.45; }
+  .prose table.guide-table td.gd-price { grid-column: 1; width: auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .prose table.guide-table .price-main { display: inline; font-size: 19px; font-weight: 850; line-height: 1.25; }
+  .prose table.guide-table .price-sub { display: inline; margin-top: 0; font-size: 11px; line-height: 1.4; }
+  .prose table.guide-table td.gd-deadline { grid-column: 2; width: auto; justify-self: end; padding: 2px 7px; border: 1px solid var(--divider); border-radius: 4px; background: var(--inset) !important; color: var(--muted); font-size: 11px; font-weight: 600; line-height: 1.5; }
+  .prose table.guide-table td.gd-deadline::before { content: "截止"; margin-right: 4px; color: var(--muted); font-weight: 400; }
+  .prose table.guide-table td.gd-notes { grid-column: 1 / -1; width: auto; margin-top: 5px; padding-top: 8px; border-top: 1px dashed var(--divider); }
+  .prose table.guide-table .gd-meta { gap: 4px; }
+  .prose table.guide-table .gd-tag { font-size: 10.5px; }
+  .prose table.guide-table .gd-note { margin-top: 6px; font-size: 12.5px; line-height: 1.65; }
+
+  /* 榜单表：64 款收进一张圆角列表，每条上行游戏名 + 价格、下行类型。 */
+  .prose .rank-table-wrap {
+    margin: 18px 0 24px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    overflow: hidden;
+  }
+  .prose table.rank-table { display: block; width: 100%; min-width: 0; table-layout: auto; font-size: 13px; line-height: 1.5; }
+  .prose table.rank-table thead { display: none; }
+  .prose table.rank-table tbody { display: block; }
+  .prose table.rank-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1px 10px;
+    align-items: baseline;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--divider);
+    background: var(--card);
+  }
+  .prose table.rank-table tbody tr:nth-child(even) { background: var(--panel); }
+  .prose table.rank-table tbody tr:hover { background: var(--inset); }
+  .prose table.rank-table tbody tr:last-child { border-bottom: 0; }
+  .prose table.rank-table td { display: block; width: auto; padding: 0; border: 0; background: transparent !important; }
+  .prose table.rank-table td.rk-name { grid-column: 1; grid-row: 1; width: auto; color: var(--fg); font-size: 13.5px; font-weight: 700; line-height: 1.45; }
+  .prose table.rank-table td.rk-price { grid-column: 2; grid-row: 1; width: auto; color: var(--accent-text); font-size: 15px; font-weight: 850; line-height: 1.4; text-align: right; }
+  .prose table.rank-table td.rk-type { grid-column: 1 / -1; grid-row: 2; width: auto; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+}

@@ -36,6 +36,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def _find_proj():
     cur = HERE
     while True:
+        if (os.path.isfile(os.path.join(cur, "tools", "build.js"))
+                and os.path.isfile(os.path.join(cur, "data", "config.json"))):
+            return cur
         if os.path.basename(cur) == "网站项目":
             return cur
         up = os.path.dirname(cur)

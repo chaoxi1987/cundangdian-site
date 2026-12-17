@@ -136,6 +136,20 @@
       "verified": ""
     },
     {
+      "id": "i3-13100f",
+      "name": "i3-13100F",
+      "brand": "Intel",
+      "tier": "T1",
+      "tdp": 58,
+      "maxW": 110,
+      "igpu": false,
+      "socket": "LGA1700",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/230576/intel-core-i313100f-processor-12m-cache-up-to-4-50-ghz/specifications.html",
+      "verified": "2026-12"
+    },
+    {
       "id": "i5-12400f",
       "name": "i5-12400F",
       "brand": "Intel",
@@ -206,6 +220,20 @@
       "verified": ""
     },
     {
+      "id": "i5-14490f",
+      "name": "i5-14490F",
+      "brand": "Intel",
+      "tier": "T3",
+      "tdp": 65,
+      "maxW": 148,
+      "igpu": false,
+      "socket": "LGA1700",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/236792/intel-core-i5-processor-14490f-24m-cache-up-to-4-90-ghz/specifications.html",
+      "verified": "2026-12"
+    },
+    {
       "id": "i5-14400",
       "name": "i5-14400",
       "brand": "Intel",
@@ -248,6 +276,20 @@
       "verified": ""
     },
     {
+      "id": "i5-12600kf",
+      "name": "i5-12600KF",
+      "brand": "Intel",
+      "tier": "T4",
+      "tdp": 125,
+      "maxW": 150,
+      "igpu": false,
+      "socket": "LGA1700",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/134590/intel-core-i512600kf-processor-20m-cache-up-to-4-90-ghz/specifications.html",
+      "verified": "2026-12"
+    },
+    {
       "id": "i5-13600k",
       "name": "i5-13600K",
       "brand": "Intel",
@@ -262,6 +304,20 @@
       "verified": ""
     },
     {
+      "id": "i5-13600kf",
+      "name": "i5-13600KF",
+      "brand": "Intel",
+      "tier": "T5",
+      "tdp": 125,
+      "maxW": 181,
+      "igpu": false,
+      "socket": "LGA1700",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/230494/intel-core-i513600kf-processor-24m-cache-up-to-5-10-ghz/specifications.html",
+      "verified": "2026-12"
+    },
+    {
       "id": "i5-14600k",
       "name": "i5-14600K",
       "brand": "Intel",
@@ -274,6 +330,20 @@
       "buyUrl": "",
       "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
       "verified": ""
+    },
+    {
+      "id": "i5-14600kf",
+      "name": "i5-14600KF",
+      "brand": "Intel",
+      "tier": "T5",
+      "tdp": 125,
+      "maxW": 181,
+      "igpu": false,
+      "socket": "LGA1700",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/236778/intel-core-i5-processor-14600kf-24m-cache-up-to-5-30-ghz/specifications.html",
+      "verified": "2026-12"
     },
     {
       "id": "i7-12700",
@@ -332,6 +402,20 @@
       "verified": ""
     },
     {
+      "id": "i7-14700kf",
+      "name": "i7-14700KF",
+      "brand": "Intel",
+      "tier": "T7",
+      "tdp": 125,
+      "maxW": 253,
+      "igpu": false,
+      "socket": "LGA1700",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/236789/intel-core-i7-processor-14700kf-33m-cache-up-to-5-60-ghz/specifications.html",
+      "verified": "2026-12"
+    },
+    {
       "id": "i9-12900k",
       "name": "i9-12900K",
       "brand": "Intel",
@@ -386,6 +470,20 @@
       "buyUrl": "",
       "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
       "verified": ""
+    },
+    {
+      "id": "ultra5-245kf",
+      "name": "Ultra 5 245KF",
+      "brand": "Intel",
+      "tier": "T5",
+      "tdp": 125,
+      "maxW": 159,
+      "igpu": false,
+      "socket": "LGA1851",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/specifications.html",
+      "verified": "2026-12"
     },
     {
       "id": "ultra7-265k",
@@ -486,6 +584,20 @@
       "verified": ""
     },
     {
+      "id": "r5-5500x3d",
+      "name": "R5 5500X3D",
+      "brand": "AMD",
+      "tier": "T4",
+      "tdp": 105,
+      "maxW": 142,
+      "igpu": false,
+      "socket": "AM4",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5500x3d.html",
+      "verified": "2026-12"
+    },
+    {
       "id": "r7-5800x3d",
       "name": "锐龙 7 5800X3D",
       "brand": "AMD",
@@ -514,6 +626,20 @@
       "verified": "2026-12"
     },
     {
+      "id": "r5-7400f",
+      "name": "R5 7400F",
+      "brand": "AMD",
+      "tier": "T3",
+      "tdp": 65,
+      "maxW": 88,
+      "igpu": false,
+      "socket": "AM5",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7400f.html",
+      "verified": "2026-12"
+    },
+    {
       "id": "r5-7600",
       "name": "锐龙 5 7600",
       "brand": "AMD",
@@ -528,6 +654,20 @@
       "verified": "2026-12"
     },
     {
+      "id": "r5-7600x",
+      "name": "R5 7600X",
+      "brand": "AMD",
+      "tier": "T4",
+      "tdp": 105,
+      "maxW": 142,
+      "igpu": true,
+      "socket": "AM5",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
+      "verified": "2026-12"
+    },
+    {
       "id": "r5-9600x",
       "name": "锐龙 5 9600X",
       "brand": "AMD",
@@ -539,6 +679,20 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
+      "verified": "2026-12"
+    },
+    {
+      "id": "r5-9500f",
+      "name": "R5 9500F",
+      "brand": "AMD",
+      "tier": "T4",
+      "tdp": 65,
+      "maxW": 88,
+      "igpu": false,
+      "socket": "AM5",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9500f.html",
       "verified": "2026-12"
     },
     {
@@ -584,6 +738,20 @@
       "verified": "2026-12"
     },
     {
+      "id": "r7-7700x3d",
+      "name": "R7 7700X3D",
+      "brand": "AMD",
+      "tier": "T6",
+      "tdp": 120,
+      "maxW": 162,
+      "igpu": true,
+      "socket": "AM5",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x3d.html",
+      "verified": "2026-12"
+    },
+    {
       "id": "r7-9800x3d",
       "name": "锐龙 7 9800X3D",
       "brand": "AMD",
@@ -595,6 +763,20 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen.html",
+      "verified": "2026-12"
+    },
+    {
+      "id": "r7-9850x3d",
+      "name": "R7 9850X3D",
+      "brand": "AMD",
+      "tier": "T7",
+      "tdp": 120,
+      "maxW": 162,
+      "igpu": true,
+      "socket": "AM5",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9850x3d.html",
       "verified": "2026-12"
     },
     {
@@ -771,6 +953,20 @@
       "used": true
     },
     {
+      "id": "r5-8500g",
+      "name": "R5 8500G",
+      "brand": "AMD",
+      "tier": "T3",
+      "tdp": 65,
+      "maxW": 88,
+      "igpu": true,
+      "socket": "AM5",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8500g.html",
+      "verified": "2026-12"
+    },
+    {
       "id": "i3-13100",
       "name": "i3-13100",
       "brand": "Intel",
@@ -825,6 +1021,20 @@
       "buyUrl": "",
       "source": "https://www.intel.com/content/www/cn/zh/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
       "verified": "2026-11-25"
+    },
+    {
+      "id": "ultra5-225f",
+      "name": "Ultra 5 225F",
+      "brand": "Intel",
+      "tier": "T3",
+      "tdp": 65,
+      "maxW": 121,
+      "igpu": false,
+      "socket": "LGA1851",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/241069/intel-core-ultra-5-processor-225f-20m-cache-up-to-4-90-ghz/specifications.html",
+      "verified": "2026-12"
     },
     {
       "id": "ultra5-245",

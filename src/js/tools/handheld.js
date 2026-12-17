@@ -472,7 +472,11 @@
     { k: 'released', label: '发布', get: releaseText },
     { k: 'announced', label: '官宣日期', get: function (h) { return h.announced || '—'; } },
     { k: 'vendor', label: '厂商', get: function (h) { return h.vendor; } },
-    { k: 'frozen', label: '数据状态', get: function (h) { return h.frozen ? '老型号，数据不再更新' : '在维护'; } }
+    { k: 'frozen', label: '数据状态', get: function (h) { return h.frozen ? '老型号，数据不再更新' : '在维护'; } },
+    /* 2026-12-15：备注（核验说明）与官网链接放进详情/对比；空值由渲染层跳过，不显示「—」 */
+    { g: '备注与链接' },
+    { k: 'note', label: '备注', get: function (h) { return h.note || ''; } },
+    { k: 'url', label: '官网', get: function (h) { return h.url ? '<a href="' + h.url + '" target="_blank" rel="noopener noreferrer">官网</a>' : ''; } }
   ];
 
   function bestValue(row, picked) {
@@ -554,16 +558,28 @@
         return;
       }
       var v = r.get(p);
-      gs += '<div><dt>' + r.label + '</dt><dd>' + (v || '—') + '</dd></div>';
+      if (!v || v === '—') return; /* 详情空值不显示，减少一排「—」的噪音；对比表仍保留以显示差异 */
+      gs += '<div><dt>' + r.label + '</dt><dd>' + v + '</dd></div>';
     });
     if (open) gs += '</dl></div>';
+    /* 8 项核心参数缺 3 项以上，多半是官方还没公布（官宣机）或老机型资料残缺。
+       只显示一排「—」会让人以为是抓漏了，补一句解释：宁缺毋假，不猜。
+       note 现已在详情展示；这句缺项提示仍从 8 项核心参数的缺项数推出。 */
+    var gaps = ['ram', 'storage', 'weight', 'dimensions', 'battery', 'soc', 'screen', 'resolution']
+      .filter(function (k) { return !p[k] || p[k] === '—'; }).length;
+    /* 桌面详情区常驻在页面上，必须有明确的关闭出口；
+       手机走底部 dialog，本身已有「关闭」，这颗按钮在 CSS 里隐藏。 */
     return '<div class="hh-detail__card">' +
       '<div class="hh-detail__head"><div class="hh-detail__pic">' + shotOf(p) + '</div>' +
-      '<div class="hh-detail__id"><h3 class="hh-detail__name">' + p.name + '</h3>' +
+      '<div class="hh-detail__id"><div class="hh-detail__top">' +
+      '<h3 class="hh-detail__name">' + p.name + '</h3>' +
+      '<button type="button" class="seg seg--btn hh-detail__close" data-detail-close' +
+      ' aria-label="关闭 ' + escT(p.name) + ' 的资料">关闭资料</button></div>' +
       '<p class="hh-one__sub">' + sub + '</p>' +
-      '<p class="spec-note hh-one__hint">想并排比：关闭资料后，再点列表里另一台的「对比」。' +
-      (p.url ? ' <a href="' + p.url + '" target="_blank" rel="noopener noreferrer">官方页面</a>' : '') +
-      '</p></div></div>' +
+      '<p class="spec-note hh-one__hint">想并排比：关闭资料后，再点列表里另一台的「对比」。</p>' +
+      (gaps >= 3 ? '<p class="spec-note hh-detail__gap">标「—」的是还没核对到官方公布值，' +
+        '不猜；官宣机型要等官方页面更新。</p>' : '') +
+      '</div></div>' +
       '<div class="hh-detail__groups">' + gs + '</div></div>';
   }
 
@@ -597,11 +613,7 @@
       h += '</tr>';
     });
 
-    h += '<tr><th scope="row">官方页面</th>';
-    picked.forEach(function (p) {
-      h += '<td><a href="' + p.url + '" target="_blank" rel="noopener noreferrer">打开</a></td>';
-    });
-    h += '</tr></tbody></table></div>';
+    h += '</tbody></table></div>';
     h += '<p class="tool-note-inline">只比较高亮那一项的数值大小，不代表哪个更好。空着的是还没从官网确认，不是没有。' +
       '主屏像素密度 = 主屏对角线像素数 ÷ 屏幕英寸数，由主屏分辨率与尺寸算出来，不是厂商给的数。</p>';
     if (picked.some(function (p) { return !p.verified; })) {
@@ -1084,6 +1096,15 @@
     render();
   });
 
+  /* 关掉桌面常驻详情：清掉正在看的那一台所在的槽。
+     详情区只在「只剩一台」时出现，那台可能在 A 也可能在 B（先清 A 再选 B 就会落在 B）。 */
+  function closeDetail() {
+    var p = pickedList()[0];
+    if (!p) return;
+    var slot = PICK['h-2'] === p.id ? 'h-2' : 'h-1';
+    setPick(slot, '');
+  }
+
   /* 点整行 = 看这一台：占住 A 槽、清掉 B，详情区立刻填满。
      已经在 A 槽且没有 B 时再点一次不动，免得手抖把刚看的清掉。 */
   function onViewRow(id) {
@@ -1141,6 +1162,7 @@
       setGuideValue(gp[0], gp.slice(1).join('|'));
       return;
     }
+    if (t.hasAttribute('data-detail-close')) { closeDetail(); return; }
     if (t.hasAttribute('data-panel-close')) { closePanel(); return; }
     if (t.hasAttribute('data-tray-clear')) { setPick(t.getAttribute('data-tray-clear'), ''); return; }
     if (t.hasAttribute('data-tray-view')) { openPanel('detail:' + t.getAttribute('data-tray-view')); return; }

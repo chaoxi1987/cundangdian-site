@@ -184,7 +184,7 @@
                 return '<button type="button" class="tagpick__b" data-ctag="' + p[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + p[1] + '</button>';
               }).join('') +
             '</div>' +
-            '<p class="adm-muted">本类推荐 ' + pickCount(s.cat) + ' / 2；近两周新收自动加「新」，不占手动名额。</p></div>' +
+            '<p class="adm-muted">本类推荐 ' + pickCount(s.cat) + ' / 2；最近新收自动加「新」，不占手动名额。</p></div>' +
           '<div class="adm-field"><span>其他</span><div class="ck-grid ck-grid--row">' +
             '<label class="ck"><input type="checkbox" data-f="home"' + (s.home ? ' checked' : '') + '> 上首页</label>' +
             '<label class="ck"><input type="checkbox" data-f="owner_pick"' + (s.owner_pick ? ' checked' : '') + '> 站长自选</label>' +

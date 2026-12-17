@@ -165,7 +165,7 @@ TCRF 还列出四张和正式版重复的地图：华蓝市被火箭队占的房
 3. 发售与早期开发：[维基百科《Pokémon Red and Blue》](https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red_and_Blue)、[维基百科《田尻智》](https://en.wikipedia.org/wiki/Satoshi_Tajiri)
 4. 废案整理与 Gorochu：[Bulbagarden 废案整理帖](https://bulbagarden.net/threads/the-cut-content-of-pokemon.284077/)、[CBR：Gorochu 考](https://www.cbr.com/pokemon-pikachu-unused-final-form-gorochu-explained/)、[Final Wonder：37 只被砍设计](https://finalwonder.com/cut-pokemon-designs/)
 5. 皮皮与招牌交替：[Smogon：皮皮招牌史](https://www.smogon.com/forums/threads/the-history-of-pok%C3%A9mon-mascots-clefairy-origins.3649788/)、[CBR：皮皮差点当招牌](https://www.cbr.com/pokemon-clefairy-almost-mascot-pikachu/)
-6. 谣言清理：[Dogasu 的谣言指南](https://dogasu.bulbagarden.net/comparison/rumor_guide.html)、[Final Boss：卡车谣言](https://finalboss.io/pokemon-mew-truck-myth/)
+6. 谣言清理：[Dogasu 的谣言指南](https://dogasu.bulbagarden.net/comparison/rumor_guide.html)、Final Boss：卡车谣言
 7. 1996 年 4 月号《快快乐乐》的梦幻赠送活动，见上述多处英文报道转述。
 
 ### 免责

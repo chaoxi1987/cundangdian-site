@@ -75,7 +75,7 @@
         },
         {
           "name": "工具",
-          "home": false,
+          "homeLimit": 2,
           "link": {
             "href": "emulators",
             "label": "掌机模拟器总表",
@@ -88,7 +88,7 @@
         },
         {
           "name": "厂商",
-          "home": false,
+          "homeLimit": 2,
           "intro": "掌机与开源掌机厂商的官方入口。"
         }
       ],

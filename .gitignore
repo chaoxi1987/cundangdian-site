@@ -29,7 +29,8 @@ node_modules/
 /_verify/_fontsrc/_chars.tmp.txt
 /_verify/_bak_pokemon_beforeevo/
 /_verify/_bak_pokemon_beforeflavor/
-/_verify/_deals/
+/_verify/_deals/*
+!/_verify/_deals/pc-stores.json
 /_verify/_covers_preview/
 /_verify/_hhimg/
 /_verify/ref/
@@ -52,3 +53,14 @@ __pycache__/
 /_verify/_tmp_hhc/
 /_verify/_pc_names_lookup.json
 /_verify/_pal4_contact.png
+
+# ── 2026-12-17 本地截图 / 临时预览（不入库）──
+/_preview/
+/_tmp_*
+/_verify/_cover_tmp/
+/_verify/_live_*
+/_verify/_mob_*
+/_verify/_pv_*
+/_verify/_shot_*
+/_verify/previews/
+/_verify/names.txt

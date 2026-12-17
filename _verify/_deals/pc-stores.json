@@ -1,0 +1,18 @@
+{
+  "_说明": "主流 PC 商店白名单（2026-11-15 方案 C）。mode=whitelist 只收 stores 里的店；改成 all 就是 ITAD 里所有非 Steam 店全收。Steam 单独成节，不靠这份名单。0 元领取（free 节）不受名单限制，免得限免被误删。改完直接生效，不用改代码。",
+  "mode": "whitelist",
+  "stores": [
+    "Steam",
+    "Epic Games Store",
+    "Epic Game Store",
+    "GOG",
+    "Humble Bundle",
+    "Humble Store",
+    "Fanatical",
+    "GreenManGaming",
+    "Microsoft Store",
+    "GamesPlanet",
+    "GamersGate",
+    "GameBillet"
+  ]
+}

@@ -1,0 +1,100 @@
+name: PC 史低采集试跑（仅采集验收，不上传）
+
+# 试跑阶段只跑：初始构建 -> PC 史低采集写盘 -> 字体子集（必要时）-> 构建 -> check.cjs 全量检查。
+# 不调用 _deploy.py，不连服务器，不推 IndexNow / 百度；线上网站完全不变。
+# 稳定后再另开正式上传 workflow，并停掉本机 19:00 定时任务。
+
+on:
+  # 试跑期先手动触发（Actions 页面点 Run workflow）；稳定后再加 schedule，并与本机 19:00 任务切换。
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pc-deals-trial
+  cancel-in-progress: false
+
+jobs:
+  collect-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: Asia/Shanghai
+      PYTHONIOENCODING: utf-8
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install font subsetting dependencies
+        run: python -m pip install --disable-pip-version-check fonttools brotli
+
+      - name: Check ITAD API key secret
+        env:
+          ITAD_API_KEY: ${{ secrets.ITAD_API_KEY }}
+        run: |
+          if [ -z "$ITAD_API_KEY" ]; then
+            echo "::error::缺少仓库 Secret ITAD_API_KEY，请到 Settings -> Secrets and variables -> Actions 添加"
+            exit 1
+          fi
+
+      - name: Initial build (dist baseline; fresh checkout has no dist)
+        env:
+          SKIP_LINKCHECK: '1'
+        run: node _verify/build.cjs
+
+      - name: Collect + build + check (no deploy)
+        env:
+          ITAD_API_KEY: ${{ secrets.ITAD_API_KEY }}
+        run: python _verify/deal_auto.py
+
+      - name: Summarize run
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          lines = []
+          for name in ("data/deals.json", "data/week-deals.json"):
+              if os.path.isfile(name):
+                  try:
+                      d = json.load(open(name, encoding="utf-8"))
+                      if "sections" in d:
+                          c = {k: len(v or []) for k, v in d["sections"].items()}
+                          lines.append(f"- {name}: 共 {sum(c.values())} 条 {c}，更新于 {d.get('updatedAt') or d.get('updated') or '?'}")
+                      else:
+                          lines.append(f"- {name}: {len(d)} 条")
+                  except Exception as e:
+                      lines.append(f"- {name}: 读取失败 {e}")
+          out = os.environ.get("GITHUB_STEP_SUMMARY")
+          if out:
+              with open(out, "a", encoding="utf-8") as f:
+                  f.write("## PC 史低采集试跑摘要（仅验收，未上传）\n\n")
+                  f.write("\n".join(lines) + "\n\n")
+                  f.write("- 详情见本次运行日志与 Artifact。\n")
+          print("\n".join(lines))
+          PY
+
+      - name: Upload trial artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pc-deals-trial-${{ github.run_number }}
+          path: |
+            _verify/_deals/auto.log
+            _verify/_deals/hub.json
+            data/deals.json
+            data/week-deals.json
+            网站版本/
+          if-no-files-found: warn
+          retention-days: 14

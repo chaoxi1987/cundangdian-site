@@ -214,7 +214,12 @@
 
     var num = document.createElement('span');
     num.className = 'dex-cell__no';
-    num.textContent = 'No.' + no;
+    /* 「No.」单独包一层，手机上能藏掉前缀，只留编号数字，避开 ☆ 按钮 */
+    var numK = document.createElement('span');
+    numK.className = 'dex-cell__no-k';
+    numK.textContent = 'No.';
+    num.appendChild(numK);
+    num.appendChild(document.createTextNode(no));
 
     var img = document.createElement('img');
     img.className = 'dex-cell__img';

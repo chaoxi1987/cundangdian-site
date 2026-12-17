@@ -59,12 +59,15 @@ for _stream in (sys.stdout, sys.stderr):
 
 # ---------------------------------------------------------------- 路径
 
-def _ws_root(p):
-    """向上找到名为「网站项目」的目录，返回它的父级（跟老采集器一致）。"""
+def _proj_root(p):
+    """向上找项目根：优先看 tools/build.js + data/config.json，兼容仓库目录改名。"""
     cur = os.path.abspath(p)
     while True:
+        if (os.path.isfile(os.path.join(cur, "tools", "build.js"))
+                and os.path.isfile(os.path.join(cur, "data", "config.json"))):
+            return cur
         if os.path.basename(cur) == "网站项目":
-            return os.path.dirname(cur)
+            return cur
         parent = os.path.dirname(cur)
         if parent == cur:
             return os.path.dirname(os.path.abspath(p))
@@ -72,8 +75,8 @@ def _ws_root(p):
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = _ws_root(HERE)                       # F:\AI\网站
-PROJ = os.path.join(ROOT, "网站项目")
+PROJ = _proj_root(HERE)
+ROOT = os.path.dirname(PROJ)
 OUT_DIR = os.path.join(HERE, "_deals")
 STAGE = os.path.join(OUT_DIR, "hub.json")
 DATA_DIR = os.path.join(PROJ, "data")
@@ -1417,7 +1420,7 @@ def filter_expired(rows, label):
 # ---------------------------------------------------------------- 汇总
 
 SECTIONS = ["free", "steam", "third", "eshop", "cartridge", "ps", "xbox"]
-LIMITS = {"free": 12, "steam": 24, "third": 24, "eshop": 20,
+LIMITS = {"free": 12, "steam": 40, "third": 24, "eshop": 20,
           "cartridge": 60, "ps": 20, "xbox": 20}
 
 
@@ -1646,9 +1649,12 @@ def main():
     if run_steam:
         log("[B] Steam 推荐位（热度）")
         steam_heat, _, err = collect_steam_featured()
+        # 2026-12-15：这一路只当热度补充，失败不进 errors。
+        # 实测 12-15 那轮 70 行里 heatFrom=Steam 的 0 行（全来自 ITAD 热度榜），
+        # 它挂了却让整页挂「部分来源本轮未更新」，等于拿内部告警吓读者。
+        # 失败只写日志，站长看日志就知道，页面不再提。
         if err:
-            errs.append(err)
-            log("  ! " + err)
+            log("  · 忽略（只记日志，不影响页面）：" + err)
 
     if run_keylol:
         log("[C] 其乐社区（玩家整理的当天史低）")

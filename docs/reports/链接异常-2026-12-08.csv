@@ -1,2 +1,5 @@
 ﻿站点,分类,结果,状态码,网址,备注
-
+触乐,games,异常,ERR,https://www.chuapp.com/,ECONNREFUSED
+Steam,games,异常,TIMEOUT,https://store.steampowered.com/,超过 15 秒没响应
+Game Jolt,games,异常,TIMEOUT,https://gamejolt.com/,超过 15 秒没响应
+Tom's Hardware,hardware,异常,TIMEOUT,https://www.tomshardware.com/,超过 15 秒没响应

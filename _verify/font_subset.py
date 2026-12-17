@@ -25,21 +25,24 @@ import re
 import subprocess
 import sys
 
-def _ws_root(p):
-    """从任意位置的脚本回到工作区根（含 网站项目 的那一层）。"""
-    d = os.path.dirname(os.path.abspath(p))
+def _find_proj(p):
+    """从脚本位置向上找项目根，优先看项目标记文件，兼容 checkout 目录改名。"""
+    cur = os.path.dirname(os.path.abspath(p))
     while True:
-        if os.path.basename(d) == '网站项目':
-            return os.path.dirname(d)
-        up = os.path.dirname(d)
-        if up == d:
+        if (os.path.isfile(os.path.join(cur, 'tools', 'build.js'))
+                and os.path.isfile(os.path.join(cur, 'data', 'config.json'))):
+            return cur
+        if os.path.basename(cur) == '网站项目':
+            return cur
+        up = os.path.dirname(cur)
+        if up == cur:
             return os.path.dirname(os.path.dirname(os.path.abspath(p)))
-        d = up
+        cur = up
 
 
-ROOT = _ws_root(__file__)
-PROJ = os.path.join(ROOT, '网站项目')
-SRC_FONT = os.path.join(ROOT, '_verify', '_fontsrc', 'fusion-pixel-12px-proportional-zh_hans.ttf.woff2')
+PROJ = _find_proj(__file__)
+ROOT = os.path.dirname(PROJ)
+SRC_FONT = os.path.join(PROJ, '_verify', '_fontsrc', 'fusion-pixel-12px-proportional-zh_hans.ttf.woff2')
 OUT_FONT = os.path.join(PROJ, 'src', 'fonts', 'fusion-pixel-12px-zh_hans-subset.woff2')
 OUT_CHARS = os.path.join(PROJ, 'src', 'fonts', 'charset.txt')
 
@@ -127,7 +130,7 @@ def main():
         return
 
     # 临时字符文件给 pyftsubset 用（它只认文件，不认参数）
-    tmpdir = os.path.join(ROOT, '_verify', '_fontsrc')
+    tmpdir = os.path.join(PROJ, '_verify', '_fontsrc')
     os.makedirs(tmpdir, exist_ok=True)
     tmp = os.path.join(tmpdir, '_chars.tmp.txt')
     with open(tmp, 'w', encoding='utf-8', newline='\n') as f:

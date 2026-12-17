@@ -37,6 +37,13 @@
       "desc": "收发邮件"
     },
     {
+      "name": "QQ 邮箱",
+      "url": "https://mail.qq.com/",
+      "orb": "sky",
+      "track": "quick/qq-mail",
+      "desc": "收发邮件"
+    },
+    {
       "name": "GitHub",
       "url": "https://github.com/",
       "orb": "sky",
@@ -44,11 +51,18 @@
       "desc": "开源项目与代码"
     },
     {
-      "name": "码云 Gitee",
-      "url": "https://gitee.com/",
+      "name": "淘宝",
+      "url": "https://www.taobao.com/",
       "orb": "coral",
-      "track": "quick/gitee",
-      "desc": "国内代码托管"
+      "track": "quick/taobao",
+      "desc": "网购与比价"
+    },
+    {
+      "name": "京东",
+      "url": "https://www.jd.com/",
+      "orb": "grape",
+      "track": "quick/jd",
+      "desc": "网购与数码家电"
     },
     {
       "name": "百度网盘",
@@ -152,12 +166,12 @@
     "blog/c/": "blog/"
   },
   "hotWords": [
-    "Steam 史低",
-    "掌机对比",
-    "GBA 在线玩",
-    "免费领游戏",
-    "装机预算",
-    "红警"
+    "掌机",
+    "模拟器",
+    "宝可梦",
+    "在线玩",
+    "攻略",
+    "显卡"
   ],
   "friendLinks": [
     {
@@ -193,13 +207,6 @@
         "icon": "tv"
       },
       {
-        "name": "爱奇艺",
-        "url": "https://www.iqiyi.com/",
-        "desc": "剧集和电影，综艺多",
-        "orb": "yellow",
-        "icon": "tv"
-      },
-      {
         "name": "FreeOK",
         "url": "https://www.freeokk.pro/",
         "desc": "在线追剧，新片更新快",
@@ -211,6 +218,20 @@
         "url": "https://www.dygangs.me/",
         "desc": "高清电影下载，1080p 为主",
         "orb": "sky",
+        "icon": "tv"
+      },
+      {
+        "name": "抖音",
+        "url": "https://www.douyin.com/",
+        "desc": "短视频平台，游戏和生活内容多",
+        "orb": "coral",
+        "icon": "tv"
+      },
+      {
+        "name": "红果短剧",
+        "url": "https://hongguoduanju.com/",
+        "desc": "抖音旗下免费短剧平台",
+        "orb": "grape",
         "icon": "tv"
       }
     ],
@@ -234,6 +255,13 @@
         "url": "https://www.kugou.com/",
         "desc": "老牌音乐平台，曲库全",
         "orb": "teal",
+        "icon": "music"
+      },
+      {
+        "name": "喜马拉雅",
+        "url": "https://www.ximalaya.com/",
+        "desc": "听书和音频节目为主",
+        "orb": "yellow",
         "icon": "music"
       }
     ]
