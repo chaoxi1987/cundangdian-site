@@ -2,14 +2,17 @@ name: PC 史低采集试跑（仅采集验收，不上传）
 
 # 试跑阶段只跑：初始构建 -> PC 史低采集写盘 -> 字体子集（必要时）-> 构建 -> check.cjs 全量检查。
 # 不调用 _deploy.py，不连服务器，不推 IndexNow / 百度；线上网站完全不变。
+# 采集新补到的游戏中文译名（data/pc-names.json）会提交回仓库，下一轮直接复用。
 # 稳定后再另开正式上传 workflow，并停掉本机 19:00 定时任务。
 
 on:
-  # 试跑期先手动触发（Actions 页面点 Run workflow）；稳定后再加 schedule，并与本机 19:00 任务切换。
   workflow_dispatch:
+  schedule:
+    # 每天北京时间 12:00（GitHub Actions 用 UTC，04:00 UTC = 12:00 北京时间）
+    - cron: '0 4 * * *'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: pc-deals-trial
@@ -84,6 +87,23 @@ jobs:
           ITAD_API_KEY: ${{ secrets.ITAD_API_KEY }}
         run: python _verify/deal_auto.py
 
+      - name: Persist PC name translations
+        run: |
+          if git diff --quiet -- data/pc-names.json; then
+            echo "data/pc-names.json 无变化，跳过回写"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pc-names.json
+          git commit -m "chore: 自动补全 PC 游戏中文译名"
+          if ! git push origin HEAD:main; then
+            git fetch --unshallow origin main || git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
+          echo "已将新的中文译名提交回 data/pc-names.json"
+
       - name: Summarize run
         if: always()
         run: |
@@ -101,6 +121,12 @@ jobs:
                           lines.append(f"- {name}: {len(d)} 条")
                   except Exception as e:
                       lines.append(f"- {name}: 读取失败 {e}")
+          if os.path.isfile("data/pc-names.json"):
+              try:
+                  m = json.load(open("data/pc-names.json", encoding="utf-8"))
+                  lines.append(f"- data/pc-names.json: 中文译名 {len([k for k in m if k != '_comment'])} 条")
+              except Exception as e:
+                  lines.append(f"- data/pc-names.json: 读取失败 {e}")
           out = os.environ.get("GITHUB_STEP_SUMMARY")
           if out:
               with open(out, "a", encoding="utf-8") as f:
