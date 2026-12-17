@@ -49,6 +49,31 @@ jobs:
             exit 1
           fi
 
+      - name: Diagnose ITAD API access (no key output)
+        env:
+          ITAD_API_KEY: ${{ secrets.ITAD_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, urllib.request, urllib.error
+          k = (os.environ.get("ITAD_API_KEY") or "").strip()
+          print("key length:", len(k), "| ascii:", k.isascii(), "| has whitespace:", any(ch.isspace() for ch in k))
+          url = "https://api.isthereanydeal.com/stats/most-popular/v1?key=%s&offset=0&limit=5" % k
+          req = urllib.request.Request(url, headers={
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+              "Accept": "application/json",
+          })
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print("status:", r.status, "| bytes:", len(r.read()))
+          except urllib.error.HTTPError as e:
+              body = e.read()[:400].decode("utf-8", "replace")
+              print("HTTPError:", e.code)
+              print("server:", e.headers.get("Server"), "| cf-ray:", e.headers.get("CF-RAY"), "| content-type:", e.headers.get("Content-Type"))
+              print("body:", body.replace(k, "***") if k else body)
+          except Exception as e:
+              print("error:", type(e).__name__, str(e).replace(k, "***") if k else str(e))
+          PY
+
       - name: Initial build (dist baseline; fresh checkout has no dist)
         env:
           SKIP_LINKCHECK: '1'
