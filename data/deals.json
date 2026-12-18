@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18 19:02",
+  "updated": "2026-12-18 19:59",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -217,6 +217,22 @@
         "origName": "Outlast"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 75,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "影子武士",
         "orig": "¥108.00",
         "price": "¥10.80",
@@ -292,7 +308,7 @@
         "url": "https://itad.link/018d9386-4c18-72a7-9563-451720e3db6d/?app=12d5p4",
         "src": "Steam",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 176",
+        "heatFrom": "ITAD 热度榜第 177",
         "cover": "",
         "origName": "Detroit: Become Human"
       },
@@ -484,7 +500,7 @@
         "url": "https://itad.link/018d9386-2b2f-7226-8ec0-bac175b0428e/?app=12d5p4",
         "src": "Steam",
         "heat": 31,
-        "heatFrom": "ITAD 热度榜第 322",
+        "heatFrom": "ITAD 热度榜第 321",
         "cover": "",
         "origName": "Atomic Heart"
       },
@@ -649,22 +665,6 @@
         "origName": "Sekiro™: Shadows Die Twice - GOTY Edition"
       },
       {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 25,
-        "heatFrom": "ITAD 热度榜第 483",
-        "cover": "",
-        "origName": "Sons Of The Forest"
-      },
-      {
         "name": "咩咩启示录",
         "orig": "¥118.00",
         "price": "¥47.20",
@@ -806,7 +806,7 @@
         "url": "https://itad.link/018d959f-81ce-7260-a80a-67a280703c10/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 59,
-        "heatFrom": "ITAD 热度榜第 110",
+        "heatFrom": "ITAD 热度榜第 109",
         "cover": "",
         "origName": "Metro 2033 Redux"
       },
@@ -821,7 +821,7 @@
         "isLow": true,
         "url": "https://itad.link/018d9386-30f5-70d9-b3ab-0d6e939be15d/?app=12d5p4",
         "src": "GOG",
-        "heat": 63,
+        "heat": 64,
         "heatFrom": "ITAD 热度榜第 84",
         "cover": "",
         "origName": "BioShock 2 Remastered"
@@ -1126,7 +1126,7 @@
         "url": "https://itad.link/018d9386-76da-70cf-a2c1-c14ef8c291ae/?app=12d5p4",
         "src": "GOG",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 405",
+        "heatFrom": "ITAD 热度榜第 404",
         "cover": "",
         "origName": "Hotline Miami 2: Wrong Number"
       },
