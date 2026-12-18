@@ -91,6 +91,25 @@
     return card;
   }
 
+  /* 桌面端游戏名做成和来源列同址的外链：复用来源列的 href，不重复写 URL。 */
+  function linkGameNames(rows) {
+    rows.forEach(function (row) {
+      var nameCell = row.querySelector('[data-field="name"]');
+      var srcLink = row.querySelector('[data-field="src"] a[href]');
+      if (!nameCell || !srcLink || nameCell.querySelector('a.deal-row__name')) return;
+      var href = srcLink.getAttribute('href');
+      if (!href) return;
+      var a = document.createElement('a');
+      a.className = 'deal-row__name';
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = nameCell.textContent.trim();
+      nameCell.textContent = '';
+      nameCell.appendChild(a);
+    });
+  }
+
   /* 两阶段生成：先把所有分节的卡片建在内存里，任一节失败就整体退出，
      不显示半套手机卡；全部成功后才解除 hidden 并让 CSS 收起静态表格。 */
   var prepared = [];
@@ -119,6 +138,7 @@
     group.list.appendChild(fragment);
     group.list.hidden = false;
     group.section.classList.add('is-card-ready');
+    linkGameNames(group.rows);
     group.rows.forEach(function (row, index) {
       var key = row.getAttribute('data-deal-key');
       var number = function (name, fallback) {
@@ -207,6 +227,7 @@
       if (query && normalized(record.name + ' ' + record.origName).indexOf(query) < 0) return false;
       if (store.value && record.store !== store.value) return false;
       if (filter.value === 'low' && record.lowKind !== 'new' && record.lowKind !== 'match') return false;
+      if (filter.value === 'new' && record.lowKind !== 'new') return false;
       if (filter.value === 'free' && !record.free) return false;
       return true;
     }).sort(function (a, b) { return compareRecords(sort.value, a, b); });

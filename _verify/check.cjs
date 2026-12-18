@@ -2316,6 +2316,50 @@ function nameNoindex(p){
     if (!/<details class="deal-howto__more">/.test(pcPage)) miss.push('PC 页五条读法没有默认折叠');
   }
 
+  /* 2026-12-18：Steam 冬促三态提示条、冬促速览 + 分区跳转、只看新史低、桌面游戏名外链。
+     断言跟着时间窗口走：过了 2027-01-05 02:00（北京时间）不应再要求速览与冬促文案。 */
+  const winterStart = Date.UTC(2026, 11, 17, 18, 0);
+  const winterEnd = Date.UTC(2027, 0, 4, 18, 0);
+  const winterNow = Date.now();
+  const winterLive = winterNow >= winterStart && winterNow < winterEnd;
+  if (pcWant) {
+    if (winterNow < winterStart) {
+      if (!/Steam 冬季特卖 <b>北京时间 12 月 18 日凌晨 2 点<\/b>开始/.test(pcPage)) {
+        miss.push('PC 页冬促开始前提示条不对');
+      }
+    } else if (winterLive) {
+      if (!/Steam 冬季特卖 <b>已开跑<\/b>/.test(pcPage)) miss.push('PC 页冬促进行中提示条仍写未开始');
+      if (/12 月 18 日凌晨 2 点<\/b>开始/.test(pcPage)) miss.push('PC 页冬促已开跑却还写开始时间');
+      const glanceN = (pcPage.match(/class="deal-glance"/g) || []).length;
+      if (glanceN !== 1) miss.push('PC 页冬促速览出现 ' + glanceN + ' 次，应为 1 次');
+      const jumpM = /<nav class="deal-jump"[\s\S]*?<\/nav>/.exec(pcPage);
+      if (!jumpM || !/href="#deal-sec-free"/.test(jumpM[0]) || !/href="#deal-sec-steam"/.test(jumpM[0]) ||
+          !/href="#deal-sec-third"/.test(jumpM[0])) miss.push('PC 页冬促速览缺分区跳转链接');
+      ['free', 'steam', 'third', 'foot'].forEach(k => {
+        if (!new RegExp('id="deal-sec-' + k + '"').test(pcPage)) miss.push('PC 页缺章节锚点 deal-sec-' + k);
+      });
+      const glanceBlock = /<ul class="deal-glance__stats">[\s\S]*?<\/ul>/.exec(pcPage) || [''];
+      const statN = (glanceBlock[0].match(/<li>/g) || []).length;
+      if (statN !== 6) miss.push('PC 页冬促速览统计项 ' + statN + ' 个，应为 6 个');
+      const seoDesc = (/<meta name="description" content="([^"]*)"/.exec(pcPage) || [])[1] || '';
+      if (!/Steam 冬季特卖进行中/.test(seoDesc)) miss.push('PC 页冬促进行中 description 没切到冬促版本');
+    } else {
+      if (/Steam 冬季特卖/.test(pcPage)) miss.push('PC 页冬促已结束，提示条或速览没撤下');
+    }
+    const seoTitle = (/<title>([^<]*)<\/title>/.exec(pcPage) || [])[1] || '';
+    if (winterLive && !/Steam 冬促史低/.test(seoTitle)) miss.push('PC 页冬促进行中 title 没带冬促关键词：' + seoTitle);
+    if (!winterLive && !/^PC 史低 -/.test(seoTitle)) miss.push('PC 页非冬促期 title 没回到基础版本：' + seoTitle);
+  }
+  const dealsJsSrc = out['assets/js/deals.js'] || '';
+  if (!/function linkGameNames\(rows\)/.test(dealsJsSrc) || !/linkGameNames\(group\.rows\)/.test(dealsJsSrc)) {
+    miss.push('PC 页缺桌面游戏名外链增强（deals.js linkGameNames）');
+  }
+  if (!/\.deal-table td\.deal-row__game a\.deal-row__name/.test(out['assets/css/tpl-deals.css'] || '')) {
+    miss.push('PC 页缺桌面游戏名外链样式');
+  }
+  if (!/<option value="new">只看新史低<\/option>/.test(pcPage)) miss.push('PC 页筛选缺「只看新史低」选项');
+  if (!/filter\.value === 'new'/.test(out['assets/js/deals.js'] || '')) miss.push('deals.js 没实现只看新史低筛选');
+
   /* 2026-11-26：筛选排序是渐进增强。静态 HTML 必须仍保留三节完整数据。
      2026-11-30：手机卡不再重复写进 HTML，只留隐藏容器，由 deals.js 从桌面行生成；
      无脚本 / 生成失败时 CSS 保留完整表格，有真实历史金额时徽标仍与金额一致。 */

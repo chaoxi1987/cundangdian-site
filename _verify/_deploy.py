@@ -42,6 +42,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -52,7 +53,7 @@ VERS = os.path.join(ROOT, "网站版本")
 AI_ROOT = r"F:\AI\AI羊毛DEMO"
 AI_PKG = os.path.join(AI_ROOT, "_上线包")
 
-SSH_KEY = r"C:\Users\chaoxi\.ssh\cundangdian_deploy"
+SSH_KEY = os.environ.get("DEPLOY_SSH_KEY_PATH") or r"C:\Users\chaoxi\.ssh\cundangdian_deploy"
 HOST = "root@39.96.82.205"
 REMOTE_ROOT = "/www/wwwroot/www.cundangdian.com"
 BACKUP_DIR = "/www/backup/cundangdian"
@@ -111,6 +112,9 @@ def logline(msg):
 
 def stamp_handover(leg, status, detail):
     """采集部署只更新交接里的自动状态，不把服务器内部信息写进文档。"""
+    if os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("DEPLOY_SKIP_HANDOVER") == "1":
+        say("  [CI] 跳过交接文档自动状态更新")
+        return
     payload = {
         "kind": "deploy",
         "time": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -374,7 +378,8 @@ def upload_stream(src_dir, files, remote_root=None):
     仍然解到网站根（因为包里路径本身就是 ai/xxx）。
     """
     remote_root = remote_root or REMOTE_ROOT
-    tar_cmd = ["C:\\Windows\\System32\\tar.exe", "czf", "-", "-C", src_dir] + files
+    tar_exe = r"C:\Windows\System32\tar.exe" if os.name == "nt" else (shutil.which("tar") or "tar")
+    tar_cmd = [tar_exe, "czf", "-", "-C", src_dir] + files
 
     # 解包后把那几个文件交给 www:www（nginx 以 www 身份读，属主不对会 403）。
     # 注意必须 cd 到站点根再 chown，否则相对路径是相对 root 用户的家目录，
@@ -554,6 +559,9 @@ def push_deal_indexnow(dry_run=False):
 
 def run_deal_indexnow(dry_run):
     """调用推送入口；意外异常只记日志，绝不让采集部署回滚。"""
+    if os.environ.get("DEPLOY_SKIP_INDEXNOW") == "1":
+        say("  IndexNow：按 DEPLOY_SKIP_INDEXNOW=1 跳过")
+        return ""
     try:
         return push_deal_indexnow(dry_run)
     except Exception as e:
@@ -655,11 +663,14 @@ def do_deal(dry_run):
     say("  校验通过：%d 个文件线上与本地逐字节一致" % len(changed))
 
     if removed:
-        err = remote_delete(removed)
-        if err:
-            say("  ！" + err)
-            return 1, err
-        say("  已删除 %d 个旧文件" % len(removed))
+        if os.environ.get("DEPLOY_NO_DELETE") == "1":
+            say("  跳过删除 %d 个旧文件（DEPLOY_NO_DELETE=1，保留远端文件）" % len(removed))
+        else:
+            err = remote_delete(removed)
+            if err:
+                say("  ！" + err)
+                return 1, err
+            say("  已删除 %d 个旧文件" % len(removed))
 
     msg = "主站部署成功：传 %d / 删 %d（备份 %s）" % (len(changed), len(removed), tag)
     say("  " + msg)

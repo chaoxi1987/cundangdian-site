@@ -186,9 +186,9 @@
   "leisure": {
     "film": [
       {
-        "name": "央视频",
-        "url": "https://www.yangshipin.cn/",
-        "desc": "央视的视频站，直播和节目回放多",
+        "name": "好片严选",
+        "url": "https://haopianwang.com/",
+        "desc": "高分影视在线看，电影剧集综艺多",
         "orb": "teal",
         "icon": "tv"
       },

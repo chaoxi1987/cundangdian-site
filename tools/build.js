@@ -2294,6 +2294,8 @@
       var n = parseInt(m[1], 10);
       return n >= 80 ? 'top' : (n >= 70 ? 'hi' : (n >= 40 ? 'mid' : 'lo'));
     }
+    /* 2026-12-18：桌面端游戏名外链由 deals.js 复用来源列 href 补上，
+       静态 HTML 不再重复输出一份商店 URL（否则 PC 页会越过 120KB 体积预算）。 */
     function dealRowsHtml(sec) {
       var rows = dealRows(sec.key);
       if (!rows.length) return dealRowHtml(sec.src);
@@ -2420,12 +2422,93 @@
        折成北京时间是 12-18 02:00 至 2027-01-05 02:00，不写折扣力度和名单（官方没放）。
        提示条属临时内容，按结束时间自己撤：过了 1 月 5 日 02:00（北京时间）就不再渲染，
        不靠人工记得回来删。 */
+    /* 2026-12-18：冬促提示条按时间自动切三态（未开始 / 进行中 / 已结束撤下），
+       不再在开卖后还写「12 月 18 日开始」。窗口同样固定为官方日历。 */
+    var DEAL_WINTER = {
+      start: Date.UTC(2026, 11, 17, 18, 0),   // 2026-12-18 02:00 北京时间
+      end: Date.UTC(2027, 0, 4, 18, 0)        // 2027-01-05 02:00 北京时间
+    };
+    function dealWinterPhase() {
+      var t = Date.now();
+      if (t >= DEAL_WINTER.end) return 'after';
+      return t >= DEAL_WINTER.start ? 'live' : 'before';
+    }
     function dealWinterNoticeHtml() {
-      var end = Date.UTC(2027, 0, 4, 18, 0);   // 2027-01-04 10:00 PT
-      if (Date.now() >= end) return '';
+      var phase = dealWinterPhase();
+      if (phase === 'after') return '';
+      var guide = '<a href="../../blog/2026-12-03-pc-deals-guide/index.html">买之前先看史低怎么判断 ›</a>';
+      if (phase === 'live') {
+        return '<p class="deal-notice">Steam 冬季特卖 <b>已开跑</b>，' +
+          '<b>2027 年 1 月 5 日凌晨 2 点</b>结束（北京时间）；这页清单按每天采集更新，' +
+          guide + '</p>';
+      }
       return '<p class="deal-notice">Steam 冬季特卖 <b>北京时间 12 月 18 日凌晨 2 点</b>开始，' +
         '<b>2027 年 1 月 5 日凌晨 2 点</b>结束；开卖后这页的清单按当天采集换新。' +
-        '<a href="../../blog/2026-12-03-pc-deals-guide/index.html">买之前先看史低怎么判断 ›</a></p>';
+        guide + '</p>';
+    }
+    /* 2026-12-18：冬促进行中才出现的速览统计 + 分区快捷跳转，全部从当前数据算，
+       过了窗口自动撤下，不写死数字。 */
+    function dealGlanceHtml() {
+      if (dealWinterPhase() !== 'live') return '';
+      var rows = dealRows('free').concat(dealRows('steam'), dealRows('third'));
+      if (!rows.length) return '';
+      var freeN = dealRows('free').length, newN = 0, matchN = 0, deepN = 0, minPaid = null;
+      rows.forEach(function (r) {
+        var info = dealLowInfo(r), p = dealPriceNum(r.price);
+        if (info.kind === 'new') newN += 1;
+        else if (info.kind === 'match') matchN += 1;
+        if (p !== null && p > 0) {
+          if (dealCutNum(r.off) >= 80) deepN += 1;
+          if (minPaid === null || p < minPaid) minPaid = p;
+        }
+      });
+      var stats = [
+        ['在列折扣', String(rows.length), '条'],
+        ['免费 / 限免', String(freeN), '款'],
+        ['新史低', String(newN), '条'],
+        ['持平史低', String(matchN), '条'],
+        ['≥80% 折扣', String(deepN), '条'],
+        ['最低付费价', minPaid === null ? '—' : '¥' + minPaid.toFixed(2), '']
+      ];
+      return '<section class="deal-glance" aria-label="Steam 冬促速览">' +
+        '<div class="deal-glance__head">' +
+        '<h2 class="label-tab">Steam 冬促速览</h2>' +
+        '<p class="deal-glance__note">本页按当前采集自动统计；Steam 冬促折扣多在 <b>2027 年 1 月 5 日凌晨 2 点</b>（北京时间）截止，其他商店以各行截止时间为准。</p>' +
+        '</div>' +
+        '<ul class="deal-glance__stats">' + stats.map(function (s) {
+          return '<li><span>' + esc(s[0]) + '</span><b>' + esc(s[1]) + '</b>' +
+            (s[2] ? '<small>' + esc(s[2]) + '</small>' : '') + '</li>';
+        }).join('') + '</ul>' +
+        '<nav class="deal-jump" aria-label="本页分区快捷跳转">' +
+        '<a href="#deal-sec-free">免费 / 限免 <b>' + freeN + '</b></a>' +
+        '<a href="#deal-sec-steam">Steam 史低 <b>' + dealRows('steam').length + '</b></a>' +
+        '<a href="#deal-sec-third">其他 PC 商店 <b>' + dealRows('third').length + '</b></a>' +
+        '<a href="#deal-sec-foot">官方购买地址</a>' +
+        '</nav></section>';
+    }
+    var DEAL_PC_SEO_TITLE_BASE = 'PC 史低 - Epic 免费、Steam 史低与第三方商店 · ' + C.siteName;
+    var DEAL_PC_SEO_DESC_BASE = '本周 PC 平台的折扣：Epic 免费领与限时免费、Steam 的历史低价、Fanatical 与 GreenManGaming 等'
+      + '第三方商店的激活码折扣，含折后价、真实历史最低价与截止日期，按免费、史低、折扣和热度综合排序。';
+    function dealPcSeoTitle() {
+      if (dealWinterPhase() === 'live') {
+        return 'Steam 冬促史低与 Epic 免费 - PC 史低清单 · ' + C.siteName;
+      }
+      return DEAL_PC_SEO_TITLE_BASE;
+    }
+    function dealPcSeoDesc() {
+      if (dealWinterPhase() !== 'live') return DEAL_PC_SEO_DESC_BASE;
+      var rows = dealRows('free').concat(dealRows('steam'), dealRows('third'));
+      if (!rows.length) return DEAL_PC_SEO_DESC_BASE;
+      var newN = 0, matchN = 0, deepN = 0;
+      rows.forEach(function (r) {
+        var info = dealLowInfo(r), p = dealPriceNum(r.price);
+        if (info.kind === 'new') newN += 1;
+        else if (info.kind === 'match') matchN += 1;
+        if (p !== null && p > 0 && dealCutNum(r.off) >= 80) deepN += 1;
+      });
+      return 'Steam 冬季特卖进行中（至 2027 年 1 月 5 日凌晨 2 点）：本页整理 ' + rows.length +
+        ' 条 PC 折扣，其中新史低 ' + newN + ' 条、持平史低 ' + matchN + ' 条、≥80% 折扣 ' + deepN +
+        ' 条；另含 Epic 免费领取与第三方商店激活码好价，附折后价、真实历史最低价与截止时间。';
     }
     /* 页面头部只报数据文件的更新时间（由 deals.json 的 updated 自动带出），
        不写「试采 / 已采 / 待接入」这类内部口径。2026-11-15 站长拍板。 */
@@ -2512,7 +2595,7 @@
           return '<option value="' + esc(n) + '">' + esc(n) + '</option>';
         }).join('') + '</select></label>' +
         '<label class="deal-tools__field"><span>范围</span><select data-deal-filter>' +
-        '<option value="all">全部价格</option><option value="low">只看史低</option><option value="free">只看免费</option>' +
+        '<option value="all">全部价格</option><option value="low">只看史低</option><option value="new">只看新史低</option><option value="free">只看免费</option>' +
         '</select></label>' +
         '<label class="deal-tools__field"><span>排序</span><select data-deal-sort>' +
         '<option value="recommended">默认推荐</option><option value="price">现价最低</option>' +
@@ -2539,16 +2622,16 @@
     }
     function dealPageBody(d) {
       var h = dealNavHtml(d.slug);
-      if (d.slug === 'pc') h += dealWinterNoticeHtml() + dealEpicNoticeHtml() + dealHeroHtml(d) + dealHowtoHtml() + dealToolsHtml() + dealResultsHtml();
+      if (d.slug === 'pc') h += dealWinterNoticeHtml() + dealEpicNoticeHtml() + dealGlanceHtml() + dealHeroHtml(d) + dealHowtoHtml() + dealToolsHtml() + dealResultsHtml();
       d.sections.forEach(function (s) {
-        h += '<section class="deal-sec" data-deal-section="' + esc(s.key) + '">' +
+        h += '<section class="deal-sec" id="deal-sec-' + esc(s.key) + '" data-deal-section="' + esc(s.key) + '">' +
           '<h2 class="label-tab">' + esc(s.name) + '</h2>' +
           '<p class="deal-sec__note">' + esc(s.note) + '</p>' +
           dealTableHtml(s) +
           (s.extra || '') +
           '</section>';
       });
-      h += '<section class="deal-sec deal-sec--foot">' +
+      h += '<section class="deal-sec deal-sec--foot" id="deal-sec-foot">' +
         '<h2 class="label-tab">官方购买地址</h2>' +
         '<div class="week-deals__shops">' + d.foot.map(function (f) {
           return '<a class="week-shop px-frame sel" href="' + esc(f.url) + '" target="_blank" rel="noopener">' +
@@ -3803,8 +3886,8 @@
         DEAL_BODY: dealPageBody(d)
       }, 'week/' + d.slug + '/index.html', {
         cat: 'deals',
-        title: d.seoTitle || (d.title + ' · ' + C.siteName),
-        desc: d.seoDesc || d.intro,
+        title: (d.slug === 'pc' ? dealPcSeoTitle() : d.seoTitle) || (d.title + ' · ' + C.siteName),
+        desc: (d.slug === 'pc' ? dealPcSeoDesc() : d.seoDesc) || d.intro,
         extraHead: crumbJsonLd([
           { name: '首页', url: C.domain + '/' },
           { name: '本周史低', url: C.domain + '/week/' },

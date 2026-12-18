@@ -5387,3 +5387,46 @@ html[data-motion="off"] .rec-rail { scroll-behavior: auto; }
   .prose table.rank-table td.rk-price { grid-column: 2; grid-row: 1; width: auto; color: var(--accent-text); font-size: 15px; font-weight: 850; line-height: 1.4; text-align: right; }
   .prose table.rank-table td.rk-type { grid-column: 1 / -1; grid-row: 2; width: auto; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
 }
+
+/* 2026-12-18：PC 史低页冬促速览 + 分区跳转 + 桌面游戏名外链 */
+.deal-table td.deal-row__game a.deal-row__name { color: var(--fg); text-decoration: none; }
+.deal-table td.deal-row__game a.deal-row__name:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.deal-table td.deal-row__game a.deal-row__name:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.deal-sec[id] { scroll-margin-top: 84px; }
+.deal-glance {
+  margin: 0 0 20px; padding: 12px 14px;
+  background: var(--panel);
+  box-shadow: 0 -3px 0 0 var(--line), 0 3px 0 0 var(--line), -3px 0 0 0 var(--line), 3px 0 0 0 var(--line);
+}
+.deal-glance__head { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; align-items: center; margin-bottom: 10px; }
+.deal-glance__head .label-tab { margin: 0; }
+.deal-glance__note { margin: 0; font-family: var(--font-body); font-size: 12px; line-height: 1.55; color: var(--muted); }
+.deal-glance__note b { color: var(--fg); font-weight: 700; }
+.deal-glance__stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+.deal-glance__stats li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 4px; min-width: 0; padding: 7px 8px; background: var(--card); border-left: 3px solid var(--accent); }
+.deal-glance__stats span { flex: 1 0 100%; font-family: var(--font-body); font-size: 11px; line-height: 1.3; color: var(--muted); }
+.deal-glance__stats b { font-family: var(--font-body); font-size: 18px; line-height: 1.1; font-weight: 800; color: var(--fg); font-variant-numeric: tabular-nums; }
+.deal-glance__stats small { font-family: var(--font-body); font-size: 11px; color: var(--muted); }
+.deal-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.deal-jump a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px;
+  background: var(--card); color: var(--fg); font-family: var(--font-body); font-size: 12px; line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 -2px 0 0 var(--line), 0 2px 0 0 var(--line), -2px 0 0 0 var(--line), 2px 0 0 0 var(--line);
+}
+.deal-jump a:hover { background: var(--hit-card); }
+.deal-jump a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.deal-jump b { color: var(--accent-text); font-weight: 800; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .deal-glance__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .deal-sec[id] { scroll-margin-top: 70px; }
+  .deal-glance { padding: 10px 11px; margin-bottom: 14px; }
+  .deal-glance__head { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .deal-glance__head .label-tab { justify-self: start; }
+  .deal-glance__stats { gap: 6px; margin-bottom: 8px; }
+  .deal-glance__stats li { padding: 6px 7px; }
+  .deal-glance__stats b { font-size: 16px; }
+  .deal-jump a { min-height: 44px; padding: 8px 10px; }
+}

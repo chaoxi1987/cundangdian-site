@@ -374,8 +374,10 @@ def main():
         notes.append("没有新中文字符，字库没动，?v= 不变")
         say("  没有新中文字符，跳过字体子集")
 
+    # 2026-12-17：站点涨到 2920 文件后 build.cjs 默认堆也会 OOM（退出码 134），
+    # 与 check.cjs 一样补 8G 堆；恢复性构建同样要带，否则 dist 还原不完整。
     rc, _ = run(["node", os.path.join("_verify", "build.cjs")], "构建",
-                {"SKIP_LINKCHECK": "1"})
+                {"SKIP_LINKCHECK": "1", "NODE_OPTIONS": "--max-old-space-size=8192"})
     if rc != 0:
         return fail(tag, pre, "build.cjs 失败")
 
@@ -449,7 +451,7 @@ def fail(tag, pre, why):
     try:
         restore_data(tag)
         run(["node", os.path.join("_verify", "build.cjs")], "恢复性构建",
-            {"SKIP_LINKCHECK": "1"})
+            {"SKIP_LINKCHECK": "1", "NODE_OPTIONS": "--max-old-space-size=8192"})
         after = fingerprints()
         same = (after == pre)
         say("  恢复后 dist %s（%d 文件）" % ("与跑之前逐字节一致" if same else "没完全还原", len(after)))
