@@ -202,7 +202,8 @@ def new_cjk_chars(paths):
         with open(p, encoding="utf-8") as f:
             for c in f.read():
                 cp = ord(c)
-                if c not in have and any(a <= cp <= b for a, b in CJK_RANGES):
+                if (c not in have and c.isprintable() and not c.isspace()
+                        and any(a <= cp <= b for a, b in CJK_RANGES)):
                     need.add(c)
     return sorted(need)
 

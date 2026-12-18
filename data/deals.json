@@ -7,7 +7,7 @@
   "sections": {
     "free": [
       {
-        "name": "Train Sim World® 7: Metrolink Holiday Train Pack",
+        "name": "模拟火车世界 7：Metrolink 假日列车包",
         "orig": "¥26.00",
         "price": "¥0.00",
         "off": "-100%",
@@ -19,10 +19,11 @@
         "src": "Steam",
         "heat": 0,
         "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/01a03a06-d2a0-7318-95e0-01f13abef9b8/banner300.jpg?t=1797549066"
+        "cover": "https://assets.isthereanydeal.com/01a03a06-d2a0-7318-95e0-01f13abef9b8/banner300.jpg?t=1797549066",
+        "origName": "Train Sim World® 7: Metrolink Holiday Train Pack"
       },
       {
-        "name": "Train Simulator: The Holiday Express",
+        "name": "模拟火车：假日特快",
         "orig": "¥28.00",
         "price": "¥0.00",
         "off": "-100%",
@@ -34,7 +35,8 @@
         "src": "Steam",
         "heat": 0,
         "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/018d937f-0850-70ce-917e-0f94ee884db4/banner300.jpg?t=1796594414"
+        "cover": "https://assets.isthereanydeal.com/018d937f-0850-70ce-917e-0f94ee884db4/banner300.jpg?t=1796594414",
+        "origName": "Train Simulator: The Holiday Express"
       },
       {
         "name": "战舰世界 — 新手礼包：石锤",
@@ -359,7 +361,7 @@
         "origName": "Crypt of the Necrodancer"
       },
       {
-        "name": "Slime Rancher",
+        "name": "史莱姆牧场",
         "orig": "¥70.00",
         "price": "¥7.00",
         "off": "-90%",
@@ -371,7 +373,8 @@
         "src": "Steam",
         "heat": 37,
         "heatFrom": "ITAD 热度榜第 340",
-        "cover": ""
+        "cover": "",
+        "origName": "Slime Rancher"
       },
       {
         "name": "异星探险家",
@@ -390,7 +393,7 @@
         "origName": "ASTRONEER"
       },
       {
-        "name": "Endless Space 2",
+        "name": "无尽空间 2",
         "orig": "¥168.00",
         "price": "¥16.80",
         "off": "-90%",
@@ -402,7 +405,8 @@
         "src": "Steam",
         "heat": 35,
         "heatFrom": "ITAD 热度榜第 422",
-        "cover": ""
+        "cover": "",
+        "origName": "Endless Space 2"
       },
       {
         "name": "风暴之城 Against the Storm",
@@ -453,7 +457,7 @@
         "origName": "FINAL FANTASY VII REMAKE INTERGRADE"
       },
       {
-        "name": "Wasteland 2: Director's Cut",
+        "name": "废土2：导演剪辑版",
         "orig": "¥90.00",
         "price": "¥18.00",
         "off": "-80%",
@@ -465,7 +469,8 @@
         "src": "Steam",
         "heat": 33,
         "heatFrom": "ITAD 热度榜第 475",
-        "cover": ""
+        "cover": "",
+        "origName": "Wasteland 2: Director's Cut"
       },
       {
         "name": "原子之心",
@@ -628,7 +633,7 @@
         "origName": "Sea of Thieves"
       },
       {
-        "name": "Sekiro™: Shadows Die Twice - GOTY Edition",
+        "name": "只狼：影逝二度 年度版",
         "orig": "¥268.00",
         "price": "¥134.00",
         "off": "-50%",
@@ -640,10 +645,11 @@
         "src": "Steam",
         "heat": 57,
         "heatFrom": "ITAD 热度榜第 14",
-        "cover": ""
+        "cover": "",
+        "origName": "Sekiro™: Shadows Die Twice - GOTY Edition"
       },
       {
-        "name": "Sons Of The Forest",
+        "name": "森林之子",
         "orig": "¥108.00",
         "price": "¥29.16",
         "off": "-73%",
@@ -655,7 +661,8 @@
         "src": "Steam",
         "heat": 25,
         "heatFrom": "ITAD 热度榜第 483",
-        "cover": ""
+        "cover": "",
+        "origName": "Sons Of The Forest"
       },
       {
         "name": "咩咩启示录",
@@ -996,7 +1003,7 @@
         "origName": "Hacknet"
       },
       {
-        "name": "Divinity: Original Sin 2 - Definitive Edition",
+        "name": "神界：原罪2 - 终极版",
         "orig": "¥133.00",
         "price": "¥33.00",
         "off": "-75%",
@@ -1008,7 +1015,8 @@
         "src": "GOG",
         "heat": 63,
         "heatFrom": "ITAD 热度榜第 23",
-        "cover": ""
+        "cover": "",
+        "origName": "Divinity: Original Sin 2 - Definitive Edition"
       },
       {
         "name": "心灵杀手：美国噩梦",
