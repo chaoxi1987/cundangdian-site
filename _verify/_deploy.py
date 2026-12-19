@@ -334,7 +334,7 @@ def remote_backup(files, tag):
     """把将被覆盖的现有文件打包备份到服务器 /www/backup/cundangdian/。"""
     exists = []
     # 只备份服务器上真实存在的（新增文件不用备）
-    rc, out, err = ssh("cd %s && for f in %s; do [ -f \"$f\" ] && echo \"$f\"; done"
+    rc, out, err = ssh("cd %s && for f in %s; do [ -f \"$f\" ] && echo \"$f\"; done; true"
                        % (REMOTE_ROOT, " ".join("'%s'" % f for f in files)), timeout=60)
     if rc != 0:
         return None, "探测现有文件失败：%s" % (err or out).strip()
