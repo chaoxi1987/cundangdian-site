@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 17:06",
+  "updated": "2026-12-19 20:50",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -297,6 +297,22 @@
         "origName": "Trine Enchanted Edition"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 65,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "底特律：化身为人",
         "orig": "¥136.00",
         "price": "¥13.60",
@@ -425,22 +441,6 @@
         "origName": "Endless Space 2"
       },
       {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 55,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
-      },
-      {
         "name": "风暴之城 Against the Storm",
         "orig": "¥99.00",
         "price": "¥9.90",
@@ -500,7 +500,7 @@
         "url": "https://itad.link/018d9386-f3bc-70a7-9e9f-b6a1d0d00106/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 475",
+        "heatFrom": "ITAD 热度榜第 474",
         "cover": "",
         "origName": "Wasteland 2: Director's Cut"
       },
@@ -548,7 +548,7 @@
         "url": "https://itad.link/018d9386-7f75-7079-814c-d9323e7a87de/?app=12d5p4",
         "src": "Steam",
         "heat": 35,
-        "heatFrom": "ITAD 热度榜第 246",
+        "heatFrom": "ITAD 热度榜第 247",
         "cover": "",
         "origName": "Inscryption"
       },
@@ -756,7 +756,7 @@
         "url": "https://itad.link/018d9386-ab69-7259-a00d-8e36a988cbe8/?app=12d5p4",
         "src": "Steam",
         "heat": 24,
-        "heatFrom": "ITAD 热度榜第 417",
+        "heatFrom": "ITAD 热度榜第 418",
         "cover": "",
         "origName": "Persona 3 Reload"
       },
@@ -870,7 +870,7 @@
         "url": "https://itad.link/018d959f-81cd-7093-8988-966a171b7cab/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 54,
-        "heatFrom": "ITAD 热度榜第 154",
+        "heatFrom": "ITAD 热度榜第 155",
         "cover": "",
         "origName": "Super Meat Boy"
       },
@@ -1014,7 +1014,7 @@
         "url": "https://itad.link/018d9386-d39f-72af-8772-60710c9a0098/?app=12d5p4",
         "src": "GOG",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 358",
+        "heatFrom": "ITAD 热度榜第 356",
         "cover": "",
         "origName": "SteamWorld Dig"
       },
@@ -1030,7 +1030,7 @@
         "url": "https://itad.link/018d959f-141f-73c5-a1d7-8e54902532c5/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 371",
+        "heatFrom": "ITAD 热度榜第 370",
         "cover": "",
         "origName": "Killing Floor 2"
       },
@@ -1190,7 +1190,7 @@
         "url": "https://itad.link/018d959c-5b79-71ff-9216-783f379da3df/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 29,
-        "heatFrom": "ITAD 热度榜第 485",
+        "heatFrom": "ITAD 热度榜第 484",
         "cover": "",
         "origName": "Remnant II"
       },
