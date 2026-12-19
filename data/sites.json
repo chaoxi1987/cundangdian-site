@@ -747,6 +747,30 @@
       "sub": "网页小游戏"
     },
     {
+      "id": "jinxed",
+      "cat": "playonline",
+      "name": "Jinxed",
+      "url": "https://jinxed.game/zh-hans/",
+      "desc": "30 秒按题写词，越冷门分越高，撞词平分",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 300,
+      "home": false,
+      "noHome": true,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-19",
+      "added": "2026-12-19",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "网页小游戏"
+    },
+    {
       "id": "tgbus",
       "cat": "retro",
       "name": "电玩巴士",
