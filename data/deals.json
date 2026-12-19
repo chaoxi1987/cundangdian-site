@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 16:48",
+  "updated": "2026-12-19 17:06",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -740,7 +740,7 @@
         "url": "https://itad.link/018d9386-f072-7024-861b-3619d7c974b7/?app=12d5p4",
         "src": "Steam",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 242",
+        "heatFrom": "ITAD 热度榜第 241",
         "cover": "",
         "origName": "V Rising"
       },
@@ -870,7 +870,7 @@
         "url": "https://itad.link/018d959f-81cd-7093-8988-966a171b7cab/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 54,
-        "heatFrom": "ITAD 热度榜第 155",
+        "heatFrom": "ITAD 热度榜第 154",
         "cover": "",
         "origName": "Super Meat Boy"
       },
@@ -902,7 +902,7 @@
         "url": "https://itad.link/018d959f-81be-70aa-9834-ec2b0f69e2e6/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 50,
-        "heatFrom": "ITAD 热度榜第 187",
+        "heatFrom": "ITAD 热度榜第 186",
         "cover": "",
         "origName": "Metro Last Light Redux"
       },
@@ -1014,7 +1014,7 @@
         "url": "https://itad.link/018d9386-d39f-72af-8772-60710c9a0098/?app=12d5p4",
         "src": "GOG",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 357",
+        "heatFrom": "ITAD 热度榜第 358",
         "cover": "",
         "origName": "SteamWorld Dig"
       },
@@ -1030,7 +1030,7 @@
         "url": "https://itad.link/018d959f-141f-73c5-a1d7-8e54902532c5/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 370",
+        "heatFrom": "ITAD 热度榜第 371",
         "cover": "",
         "origName": "Killing Floor 2"
       },
