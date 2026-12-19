@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 20:50",
+  "updated": "2026-12-19 23:56",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -313,6 +313,22 @@
         "origName": "Sons Of The Forest"
       },
       {
+        "name": "友尽高尔夫",
+        "orig": "¥70.00",
+        "price": "¥7.00",
+        "off": "-90%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥7.00",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-6cac-70fd-8182-99a8cc1a932f/?app=12d5p4",
+        "src": "Steam",
+        "heat": 40,
+        "heatFrom": "ITAD 热度榜第 368",
+        "cover": "",
+        "origName": "Golf With Your Friends"
+      },
+      {
         "name": "底特律：化身为人",
         "orig": "¥136.00",
         "price": "¥13.60",
@@ -327,22 +343,6 @@
         "heatFrom": "ITAD 热度榜第 177",
         "cover": "",
         "origName": "Detroit: Become Human"
-      },
-      {
-        "name": "友尽高尔夫",
-        "orig": "¥70.00",
-        "price": "¥7.00",
-        "off": "-90%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥7.00",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-6cac-70fd-8182-99a8cc1a932f/?app=12d5p4",
-        "src": "Steam",
-        "heat": 39,
-        "heatFrom": "ITAD 热度榜第 368",
-        "cover": "",
-        "origName": "Golf With Your Friends"
       },
       {
         "name": "围攻",
@@ -548,7 +548,7 @@
         "url": "https://itad.link/018d9386-7f75-7079-814c-d9323e7a87de/?app=12d5p4",
         "src": "Steam",
         "heat": 35,
-        "heatFrom": "ITAD 热度榜第 247",
+        "heatFrom": "ITAD 热度榜第 246",
         "cover": "",
         "origName": "Inscryption"
       },
@@ -740,7 +740,7 @@
         "url": "https://itad.link/018d9386-f072-7024-861b-3619d7c974b7/?app=12d5p4",
         "src": "Steam",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 241",
+        "heatFrom": "ITAD 热度榜第 242",
         "cover": "",
         "origName": "V Rising"
       },
@@ -756,7 +756,7 @@
         "url": "https://itad.link/018d9386-ab69-7259-a00d-8e36a988cbe8/?app=12d5p4",
         "src": "Steam",
         "heat": 24,
-        "heatFrom": "ITAD 热度榜第 418",
+        "heatFrom": "ITAD 热度榜第 417",
         "cover": "",
         "origName": "Persona 3 Reload"
       },
@@ -870,7 +870,7 @@
         "url": "https://itad.link/018d959f-81cd-7093-8988-966a171b7cab/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 54,
-        "heatFrom": "ITAD 热度榜第 155",
+        "heatFrom": "ITAD 热度榜第 154",
         "cover": "",
         "origName": "Super Meat Boy"
       },
@@ -1030,7 +1030,7 @@
         "url": "https://itad.link/018d959f-141f-73c5-a1d7-8e54902532c5/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 370",
+        "heatFrom": "ITAD 热度榜第 371",
         "cover": "",
         "origName": "Killing Floor 2"
       },
