@@ -7,7 +7,7 @@
   "sections": {
     "free": [
       {
-        "name": "HITMAN WOA - The Undying Pack Free For Limited Time",
+        "name": "HITMAN WOA - The Undying Pack（杀手暗杀世界·不死者礼包）",
         "orig": "¥22.00",
         "price": "¥0.00",
         "off": "-100%",
@@ -19,10 +19,11 @@
         "src": "Steam",
         "heat": 0,
         "heatFrom": "",
-        "cover": ""
+        "cover": "",
+        "origName": "HITMAN WOA - The Undying Pack Free For Limited Time"
       },
       {
-        "name": "Vampire Party",
+        "name": "Vampire Party（吸血鬼派对）",
         "orig": "¥6.00",
         "price": "¥0.00",
         "off": "-100%",
@@ -34,7 +35,8 @@
         "src": "Steam",
         "heat": 0,
         "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/01a288cf-8d78-737b-b628-a9f791b894a1/banner300.jpg?t=1797650711"
+        "cover": "https://assets.isthereanydeal.com/01a288cf-8d78-737b-b628-a9f791b894a1/banner300.jpg?t=1797650711",
+        "origName": "Vampire Party"
       },
       {
         "name": "模拟火车世界 7：Metrolink 假日列车包",

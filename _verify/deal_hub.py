@@ -84,7 +84,7 @@ DATA_DEALS = os.path.join(DATA_DIR, "deals.json")
 DATA_WEEK = os.path.join(DATA_DIR, "week-deals.json")
 COVERS_DIR = os.path.join(DATA_DIR, "deal-covers")
 COVER_DAYS = 90          # 封面本地留档 90 天（站长 2026-11-13 确认）；线上只发当周用的几张
-COVER_MAX = 6            # 每轮最多下几张（限免 hero 卡只展示 3 张，多留 3 张余量）
+COVER_MAX = 12           # free 最多 12 条；hero 按截止时间重排，不能只下原顺序前 6 条
 
 # ---- 2026-11-15 方案 C：PC-only 采集 + ITAD KEY + 商店白名单 ----------------
 # 站长拍板：只采主流 PC 商店，主机 / 任天堂三条线不再跑。
@@ -1530,6 +1530,35 @@ def backup(path):
 
 # ---------------------------------------------------------------- 封面下载
 
+def _steam_header_for_deal(deal_url):
+    """ITAD 条目没带 banner300 时，顺着 itad.link 找 Steam 商店页并取官方头图。"""
+    if not deal_url:
+        return "", "没有跳转链接"
+    try:
+        req = urllib.request.Request(deal_url, headers={
+            "User-Agent": UA, "Accept": "text/html, */*",
+        })
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            final_url = r.geturl()
+    except Exception as e:
+        return "", "解析跳转失败 %s" % type(e).__name__
+    m = re.search(r"store\.steampowered\.com/app/(\d+)", final_url or "")
+    if not m:
+        return "", "跳转目标不是 Steam 商店页"
+    raw, st = http_get(
+        "https://store.steampowered.com/api/appdetails?appids=%s&l=english&cc=CN"
+        % m.group(1)
+    )
+    if not raw:
+        return "", "Steam 详情失败 %s" % st
+    try:
+        j = json.loads(raw.decode("utf-8", "replace"))
+        d = ((j.get(m.group(1)) or {}).get("data") or {})
+        return (d.get("header_image") or "").strip(), ""
+    except Exception as e:
+        return "", "Steam 详情解析失败 %s" % type(e).__name__
+
+
 def fetch_covers(sections):
     """把免费领（free 节）前几条的 banner300 下载进 data/deal-covers/。
 
@@ -1571,9 +1600,13 @@ def fetch_covers(sections):
             continue
         banner = (r.get("cover") or "").strip()
         if not banner:
-            log("  封面 %s… 这条没带 banner300（%s），build 会用字母色块"
-                % (uuid[:8], (r.get("name") or "")[:24]))
-            continue
+            banner, why = _steam_header_for_deal(r.get("url") or "")
+            if banner:
+                log("  封面 %s… ITAD 没带 banner300，改用 Steam 官方头图" % uuid[:8])
+            else:
+                log("  封面 %s… 这条没带 banner300，Steam 回退也没有（%s），build 会用字母色块"
+                    % (uuid[:8], why))
+                continue
         raw, st = http_get(banner)
         if not raw or len(raw) < 1024:
             log("  封面 %s… 下载失败（%s，%d 字节），build 会用字母色块"
