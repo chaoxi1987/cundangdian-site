@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 16:42",
+  "updated": "2026-12-20 18:10",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -435,7 +435,7 @@
         "url": "https://itad.link/018d9386-171b-71b4-a5ac-f5478a5b8b6a/?app=12d5p4",
         "src": "Steam",
         "heat": 29,
-        "heatFrom": "ITAD 热度榜第 483",
+        "heatFrom": "ITAD 热度榜第 484",
         "cover": "",
         "origName": "Against the Storm"
       },
@@ -483,7 +483,7 @@
         "url": "https://itad.link/018d9386-f3bc-70a7-9e9f-b6a1d0d00106/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 473",
+        "heatFrom": "ITAD 热度榜第 474",
         "cover": "",
         "origName": "Wasteland 2: Director's Cut"
       },
@@ -643,7 +643,7 @@
         "url": "https://itad.link/018d9386-c294-720d-9964-4124692190f3/?app=12d5p4",
         "src": "Steam",
         "heat": 26,
-        "heatFrom": "ITAD 热度榜第 446",
+        "heatFrom": "ITAD 热度榜第 447",
         "cover": "",
         "origName": "Sea of Thieves"
       },
@@ -1061,7 +1061,7 @@
         "url": "https://itad.link/018d959f-81cb-7314-a2e5-fcf54309251e/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 372",
+        "heatFrom": "ITAD 热度榜第 373",
         "cover": "",
         "origName": "Alan Wake's American Nightmare"
       },
