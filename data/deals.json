@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 18:10",
+  "updated": "2026-12-20 19:17",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -515,7 +515,7 @@
         "url": "https://itad.link/018d9386-4a3d-7172-be35-8d7256f32e8c/?app=12d5p4",
         "src": "Steam",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 295",
+        "heatFrom": "ITAD 热度榜第 294",
         "cover": "",
         "origName": "DEATH STRANDING DIRECTOR'S CUT"
       },
@@ -563,7 +563,7 @@
         "url": "https://itad.link/018d9386-b8da-7127-8f10-5bd3628d64bf/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 262",
+        "heatFrom": "ITAD 热度榜第 260",
         "cover": "",
         "origName": "Resident Evil 4 (2023)"
       },
@@ -611,7 +611,7 @@
         "url": "https://itad.link/018d9386-da9b-71a3-a8c8-c73e880c1aba/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 248",
+        "heatFrom": "ITAD 热度榜第 249",
         "cover": "",
         "origName": "System Shock"
       },
@@ -707,7 +707,7 @@
         "url": "https://itad.link/018d9386-fba2-7375-bdbf-37721c32e069/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 360",
+        "heatFrom": "ITAD 热度榜第 359",
         "cover": "",
         "origName": "Yakuza: Like a Dragon"
       },
@@ -771,7 +771,7 @@
         "url": "https://itad.link/018d9386-daa7-708e-9c74-238c6911de9d/?app=12d5p4",
         "src": "Steam",
         "heat": 24,
-        "heatFrom": "ITAD 热度榜第 359",
+        "heatFrom": "ITAD 热度榜第 360",
         "cover": "",
         "origName": "Tainted Grail: The Fall of Avalon"
       },
