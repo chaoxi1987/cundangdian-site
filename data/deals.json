@@ -1,27 +1,11 @@
 {
-  "updated": "2026-12-19 23:56",
+  "updated": "2026-12-20 16:42",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
   "errors": [],
   "sections": {
     "free": [
-      {
-        "name": "HITMAN WOA - The Undying Pack（杀手暗杀世界·不死者礼包）",
-        "orig": "¥22.00",
-        "price": "¥0.00",
-        "off": "-100%",
-        "until": "12-20 02:00",
-        "low": "是",
-        "histLow": "",
-        "isLow": true,
-        "url": "https://itad.link/01a28a5d-d272-7183-9502-cd1067189983/?app=12d5p4",
-        "src": "Steam",
-        "heat": 0,
-        "heatFrom": "",
-        "cover": "",
-        "origName": "HITMAN WOA - The Undying Pack Free For Limited Time"
-      },
       {
         "name": "Vampire Party（吸血鬼派对）",
         "orig": "¥6.00",
@@ -147,7 +131,7 @@
         "src": "Epic Game Store",
         "heat": 0,
         "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/019fa481-e3d9-71c2-bffe-dfa9b1221e96/banner300.jpg?t=1797277814",
+        "cover": "https://assets.isthereanydeal.com/019fa481-e3d9-71c2-bffe-dfa9b1221e96/banner300.jpg?t=1797752426",
         "origName": "Bunnyhop"
       },
       {
@@ -167,20 +151,19 @@
         "origName": "Courier of the Dead"
       },
       {
-        "name": "速速上菜！",
+        "name": "1000xRESIST",
         "orig": "¥62.00",
         "price": "¥0.00",
         "off": "-100%",
-        "until": "12-20 00:00",
+        "until": "12-21 00:00",
         "low": "是",
-        "histLow": "¥6.80",
+        "histLow": "¥37.20",
         "isLow": true,
-        "url": "https://itad.link/0199ee12-ba52-7273-9993-e95a8843da51/?app=12d5p4",
+        "url": "https://itad.link/018d9591-5056-7246-8ec4-2b74fba29686/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 0,
         "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/018d937f-500f-706a-9e9d-32a6ed2b9032/banner300.jpg?t=1796932517",
-        "origName": "PlateUp!"
+        "cover": "https://assets.isthereanydeal.com/018d937f-64d6-7215-a39f-2995740a57bf/banner300.jpg?t=1797732014"
       }
     ],
     "steam": [
@@ -228,7 +211,7 @@
         "url": "https://itad.link/018d9386-344d-7243-a7b2-359c878431bf/?app=12d5p4",
         "src": "Steam",
         "heat": 54,
-        "heatFrom": "ITAD 热度榜第 161",
+        "heatFrom": "ITAD 热度榜第 162",
         "cover": "",
         "origName": "Borderlands: Game of the Year Enhanced"
       },
@@ -247,6 +230,38 @@
         "heatFrom": "ITAD 热度榜第 190",
         "cover": "",
         "origName": "Shadow Warrior"
+      },
+      {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 70,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
+        "name": "三位一体：增强版",
+        "orig": "¥48.00",
+        "price": "¥4.80",
+        "off": "-90%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥4.80",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-e8a1-71a1-8683-ff5bdfc5f239/?app=12d5p4",
+        "src": "Steam",
+        "heat": 44,
+        "heatFrom": "ITAD 热度榜第 333",
+        "cover": "",
+        "origName": "Trine Enchanted Edition"
       },
       {
         "name": "哈迪斯",
@@ -276,41 +291,9 @@
         "url": "https://itad.link/018d9386-4252-7021-8f5d-f2881cf22b54/?app=12d5p4",
         "src": "Steam",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 280",
+        "heatFrom": "ITAD 热度榜第 281",
         "cover": "",
         "origName": "Control Ultimate Edition"
-      },
-      {
-        "name": "三位一体：增强版",
-        "orig": "¥48.00",
-        "price": "¥4.80",
-        "off": "-90%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥4.80",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-e8a1-71a1-8683-ff5bdfc5f239/?app=12d5p4",
-        "src": "Steam",
-        "heat": 43,
-        "heatFrom": "ITAD 热度榜第 333",
-        "cover": "",
-        "origName": "Trine Enchanted Edition"
-      },
-      {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 65,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
       },
       {
         "name": "友尽高尔夫",
@@ -388,7 +371,7 @@
         "url": "https://itad.link/018d9386-44ab-7050-a26f-ba3867524590/?app=12d5p4",
         "src": "Steam",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 378",
+        "heatFrom": "ITAD 热度榜第 379",
         "cover": "",
         "origName": "Crypt of the Necrodancer"
       },
@@ -404,7 +387,7 @@
         "url": "https://itad.link/018d9386-cb2b-70fd-aec6-d0b78f2ac3d3/?app=12d5p4",
         "src": "Steam",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 338",
+        "heatFrom": "ITAD 热度榜第 337",
         "cover": "",
         "origName": "Slime Rancher"
       },
@@ -500,7 +483,7 @@
         "url": "https://itad.link/018d9386-f3bc-70a7-9e9f-b6a1d0d00106/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 474",
+        "heatFrom": "ITAD 热度榜第 473",
         "cover": "",
         "origName": "Wasteland 2: Director's Cut"
       },
@@ -628,7 +611,7 @@
         "url": "https://itad.link/018d9386-da9b-71a3-a8c8-c73e880c1aba/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 249",
+        "heatFrom": "ITAD 热度榜第 248",
         "cover": "",
         "origName": "System Shock"
       },
@@ -660,7 +643,7 @@
         "url": "https://itad.link/018d9386-c294-720d-9964-4124692190f3/?app=12d5p4",
         "src": "Steam",
         "heat": 26,
-        "heatFrom": "ITAD 热度榜第 448",
+        "heatFrom": "ITAD 热度榜第 446",
         "cover": "",
         "origName": "Sea of Thieves"
       },
@@ -740,7 +723,7 @@
         "url": "https://itad.link/018d9386-f072-7024-861b-3619d7c974b7/?app=12d5p4",
         "src": "Steam",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 242",
+        "heatFrom": "ITAD 热度榜第 241",
         "cover": "",
         "origName": "V Rising"
       },
@@ -1014,7 +997,7 @@
         "url": "https://itad.link/018d9386-d39f-72af-8772-60710c9a0098/?app=12d5p4",
         "src": "GOG",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 356",
+        "heatFrom": "ITAD 热度榜第 358",
         "cover": "",
         "origName": "SteamWorld Dig"
       },
@@ -1094,7 +1077,7 @@
         "url": "https://itad.link/018d9386-320d-713c-bedd-73acfe969f45/?app=12d5p4",
         "src": "GOG",
         "heat": 41,
-        "heatFrom": "ITAD 热度榜第 303",
+        "heatFrom": "ITAD 热度榜第 304",
         "cover": "",
         "origName": "Blasphemous"
       },
@@ -1142,7 +1125,7 @@
         "url": "https://itad.link/018d9386-c6e5-73c2-a661-23fd752a364c/?app=12d5p4",
         "src": "GOG",
         "heat": 49,
-        "heatFrom": "ITAD 热度榜第 270",
+        "heatFrom": "ITAD 热度榜第 271",
         "cover": "",
         "origName": "Sid Meier's Civilization® III: Complete"
       },
@@ -1158,7 +1141,7 @@
         "url": "https://itad.link/018d959d-49f4-72ca-bb48-69a92b79a691/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 36,
-        "heatFrom": "ITAD 热度榜第 257",
+        "heatFrom": "ITAD 热度榜第 256",
         "cover": "",
         "origName": "Dead Space (2023)"
       },
@@ -1189,8 +1172,8 @@
         "isLow": true,
         "url": "https://itad.link/018d959c-5b79-71ff-9216-783f379da3df/?app=12d5p4",
         "src": "Epic Game Store",
-        "heat": 29,
-        "heatFrom": "ITAD 热度榜第 484",
+        "heat": 30,
+        "heatFrom": "ITAD 热度榜第 482",
         "cover": "",
         "origName": "Remnant II"
       },
