@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 19:17",
+  "updated": "2026-12-21 00:12",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -7,20 +7,19 @@
   "sections": {
     "free": [
       {
-        "name": "Vampire Party（吸血鬼派对）",
-        "orig": "¥6.00",
+        "name": "Graveyard Keeper",
+        "orig": "¥62.00",
         "price": "¥0.00",
         "off": "-100%",
-        "until": "12-21 00:00",
+        "until": "12-22 00:00",
         "low": "是",
-        "histLow": "",
+        "histLow": "¥12.92",
         "isLow": true,
-        "url": "https://itad.link/01a28a18-f78d-7208-a126-507167e58b0b/?app=12d5p4",
-        "src": "Steam",
-        "heat": 0,
-        "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/01a288cf-8d78-737b-b628-a9f791b894a1/banner300.jpg?t=1797650711",
-        "origName": "Vampire Party"
+        "url": "https://itad.link/01a2940f-5cc7-70fd-a9f0-cdc4b87cf37b/?app=12d5p4",
+        "src": "Epic Game Store",
+        "heat": 50,
+        "heatFrom": "ITAD 热度榜第 176",
+        "cover": ""
       },
       {
         "name": "模拟火车世界 7：Metrolink 假日列车包",
@@ -149,21 +148,6 @@
         "heatFrom": "",
         "cover": "https://assets.isthereanydeal.com/019e50cb-3a4f-7226-bc10-3271a9e56577/banner300.png?t=1782490223",
         "origName": "Courier of the Dead"
-      },
-      {
-        "name": "1000xRESIST",
-        "orig": "¥62.00",
-        "price": "¥0.00",
-        "off": "-100%",
-        "until": "12-21 00:00",
-        "low": "是",
-        "histLow": "¥37.20",
-        "isLow": true,
-        "url": "https://itad.link/018d9591-5056-7246-8ec4-2b74fba29686/?app=12d5p4",
-        "src": "Epic Game Store",
-        "heat": 0,
-        "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/018d937f-64d6-7215-a39f-2995740a57bf/banner300.jpg?t=1797732014"
       }
     ],
     "steam": [
@@ -467,7 +451,7 @@
         "url": "https://itad.link/018d9386-63d7-7309-b125-fcda69f26a48/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 226",
+        "heatFrom": "ITAD 热度榜第 227",
         "cover": "",
         "origName": "FINAL FANTASY VII REMAKE INTERGRADE"
       },
@@ -482,8 +466,8 @@
         "isLow": true,
         "url": "https://itad.link/018d9386-f3bc-70a7-9e9f-b6a1d0d00106/?app=12d5p4",
         "src": "Steam",
-        "heat": 33,
-        "heatFrom": "ITAD 热度榜第 474",
+        "heat": 34,
+        "heatFrom": "ITAD 热度榜第 473",
         "cover": "",
         "origName": "Wasteland 2: Director's Cut"
       },
@@ -611,7 +595,7 @@
         "url": "https://itad.link/018d9386-da9b-71a3-a8c8-c73e880c1aba/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 249",
+        "heatFrom": "ITAD 热度榜第 248",
         "cover": "",
         "origName": "System Shock"
       },
@@ -691,7 +675,7 @@
         "url": "https://itad.link/01926a56-ba2f-7263-bde4-aef38812b956/?app=12d5p4",
         "src": "Steam",
         "heat": 25,
-        "heatFrom": "ITAD 热度榜第 341",
+        "heatFrom": "ITAD 热度榜第 340",
         "cover": "",
         "origName": "SILENT HILL 2"
       },
@@ -707,7 +691,7 @@
         "url": "https://itad.link/018d9386-fba2-7375-bdbf-37721c32e069/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 359",
+        "heatFrom": "ITAD 热度榜第 360",
         "cover": "",
         "origName": "Yakuza: Like a Dragon"
       },
@@ -771,7 +755,7 @@
         "url": "https://itad.link/018d9386-daa7-708e-9c74-238c6911de9d/?app=12d5p4",
         "src": "Steam",
         "heat": 24,
-        "heatFrom": "ITAD 热度榜第 360",
+        "heatFrom": "ITAD 热度榜第 359",
         "cover": "",
         "origName": "Tainted Grail: The Fall of Avalon"
       },
@@ -1061,7 +1045,7 @@
         "url": "https://itad.link/018d959f-81cb-7314-a2e5-fcf54309251e/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 373",
+        "heatFrom": "ITAD 热度榜第 372",
         "cover": "",
         "origName": "Alan Wake's American Nightmare"
       },
@@ -1077,7 +1061,7 @@
         "url": "https://itad.link/018d9386-320d-713c-bedd-73acfe969f45/?app=12d5p4",
         "src": "GOG",
         "heat": 41,
-        "heatFrom": "ITAD 热度榜第 304",
+        "heatFrom": "ITAD 热度榜第 303",
         "cover": "",
         "origName": "Blasphemous"
       },
@@ -1109,7 +1093,7 @@
         "url": "https://itad.link/018d9386-241c-719f-aef5-9e1b1da17855/?app=12d5p4",
         "src": "GOG",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 314",
+        "heatFrom": "ITAD 热度榜第 315",
         "cover": "",
         "origName": "A Plague Tale: Innocence"
       },
