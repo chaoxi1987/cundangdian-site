@@ -2439,11 +2439,11 @@
       var guide = '<a href="../../blog/2026-12-03-pc-deals-guide/index.html">买之前先看史低怎么判断 ›</a>';
       if (phase === 'live') {
         return '<p class="deal-notice">Steam 冬季特卖 <b>已开跑</b>，' +
-          '<b>2027 年 1 月 5 日凌晨 2 点</b>结束（北京时间）；这页清单按每天采集更新，' +
+          '<b>2027 年 1 月 5 日凌晨 2 点</b>结束（北京时间）；这页清单每天更新，' +
           guide + '</p>';
       }
       return '<p class="deal-notice">Steam 冬季特卖 <b>北京时间 12 月 18 日凌晨 2 点</b>开始，' +
-        '<b>2027 年 1 月 5 日凌晨 2 点</b>结束；开卖后这页的清单按当天采集换新。' +
+        '<b>2027 年 1 月 5 日凌晨 2 点</b>结束；开卖后这页的清单每天换新。' +
         guide + '</p>';
     }
     /* 2026-12-18：冬促进行中才出现的速览统计 + 分区快捷跳转，全部从当前数据算，
@@ -2473,7 +2473,7 @@
       return '<section class="deal-glance" aria-label="Steam 冬促速览">' +
         '<div class="deal-glance__head">' +
         '<h2 class="label-tab">Steam 冬促速览</h2>' +
-        '<p class="deal-glance__note">本页按当前采集自动统计；Steam 冬促折扣多在 <b>2027 年 1 月 5 日凌晨 2 点</b>（北京时间）截止，其他商店以各行截止时间为准。</p>' +
+        '<p class="deal-glance__note">本页按当前在列折扣自动统计；Steam 冬促折扣多在 <b>2027 年 1 月 5 日凌晨 2 点</b>（北京时间）截止，其他商店以各行截止时间为准。</p>' +
         '</div>' +
         '<ul class="deal-glance__stats">' + stats.map(function (s) {
           return '<li><span>' + esc(s[0]) + '</span><b>' + esc(s[1]) + '</b>' +

@@ -7,7 +7,7 @@
   "sections": {
     "free": [
       {
-        "name": "Graveyard Keeper",
+        "name": "守墓人",
         "orig": "¥62.00",
         "price": "¥0.00",
         "off": "-100%",
@@ -19,7 +19,8 @@
         "src": "Epic Game Store",
         "heat": 50,
         "heatFrom": "ITAD 热度榜第 176",
-        "cover": "https://assets.isthereanydeal.com/018d937f-2e7b-7133-b8fc-15dbd2f1f035/banner300.jpg?t=1797804313"
+        "cover": "https://assets.isthereanydeal.com/018d937f-2e7b-7133-b8fc-15dbd2f1f035/banner300.jpg?t=1797804313",
+        "origName": "Graveyard Keeper"
       },
       {
         "name": "模拟火车世界 7：Metrolink 假日列车包",
