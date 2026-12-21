@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21 12:17",
+  "updated": "2026-12-21 19:17",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -216,6 +216,22 @@
         "origName": "Shadow Warrior"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 70,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "三位一体：增强版",
         "orig": "¥48.00",
         "price": "¥4.80",
@@ -262,22 +278,6 @@
         "heatFrom": "ITAD 热度榜第 279",
         "cover": "",
         "origName": "Control Ultimate Edition"
-      },
-      {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 65,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
       },
       {
         "name": "友尽高尔夫",
@@ -371,7 +371,7 @@
         "url": "https://itad.link/018d9386-cb2b-70fd-aec6-d0b78f2ac3d3/?app=12d5p4",
         "src": "Steam",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 337",
+        "heatFrom": "ITAD 热度榜第 336",
         "cover": "",
         "origName": "Slime Rancher"
       },
@@ -403,7 +403,7 @@
         "url": "https://itad.link/018d9386-582b-7101-97d1-742353093ba4/?app=12d5p4",
         "src": "Steam",
         "heat": 35,
-        "heatFrom": "ITAD 热度榜第 422",
+        "heatFrom": "ITAD 热度榜第 423",
         "cover": "",
         "origName": "Endless Space 2"
       },
@@ -419,7 +419,7 @@
         "url": "https://itad.link/018d9386-171b-71b4-a5ac-f5478a5b8b6a/?app=12d5p4",
         "src": "Steam",
         "heat": 29,
-        "heatFrom": "ITAD 热度榜第 484",
+        "heatFrom": "ITAD 热度榜第 483",
         "cover": "",
         "origName": "Against the Storm"
       },
@@ -451,7 +451,7 @@
         "url": "https://itad.link/018d9386-63d7-7309-b125-fcda69f26a48/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 224",
+        "heatFrom": "ITAD 热度榜第 223",
         "cover": "",
         "origName": "FINAL FANTASY VII REMAKE INTERGRADE"
       },
@@ -531,7 +531,7 @@
         "url": "https://itad.link/0191d791-7141-7153-a266-f4a6375b4ec7/?app=12d5p4",
         "src": "Steam",
         "heat": 32,
-        "heatFrom": "ITAD 热度榜第 235",
+        "heatFrom": "ITAD 热度榜第 236",
         "cover": "",
         "origName": "Warhammer 40,000: Space Marine 2"
       },
@@ -627,7 +627,7 @@
         "url": "https://itad.link/018d9386-c294-720d-9964-4124692190f3/?app=12d5p4",
         "src": "Steam",
         "heat": 26,
-        "heatFrom": "ITAD 热度榜第 444",
+        "heatFrom": "ITAD 热度榜第 445",
         "cover": "",
         "origName": "Sea of Thieves"
       },
@@ -723,7 +723,7 @@
         "url": "https://itad.link/018d9386-ab69-7259-a00d-8e36a988cbe8/?app=12d5p4",
         "src": "Steam",
         "heat": 24,
-        "heatFrom": "ITAD 热度榜第 416",
+        "heatFrom": "ITAD 热度榜第 415",
         "cover": "",
         "origName": "Persona 3 Reload"
       },
@@ -1077,7 +1077,7 @@
         "url": "https://itad.link/018d9386-b9d9-7358-81de-79088b7cd588/?app=12d5p4",
         "src": "Microsoft Store",
         "heat": 42,
-        "heatFrom": "ITAD 热度榜第 311",
+        "heatFrom": "ITAD 热度榜第 312",
         "cover": "",
         "origName": "Rise of the Tomb Raider™"
       },
@@ -1093,7 +1093,7 @@
         "url": "https://itad.link/018d9386-241c-719f-aef5-9e1b1da17855/?app=12d5p4",
         "src": "GOG",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 314",
+        "heatFrom": "ITAD 热度榜第 313",
         "cover": "",
         "origName": "A Plague Tale: Innocence"
       },
@@ -1173,7 +1173,7 @@
         "url": "https://itad.link/018d959d-d266-71b4-9f42-9ab7b2743534/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 35,
-        "heatFrom": "ITAD 热度榜第 240",
+        "heatFrom": "ITAD 热度榜第 239",
         "cover": "",
         "origName": "It Takes Two"
       }
