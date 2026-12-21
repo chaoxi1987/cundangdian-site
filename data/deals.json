@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21 19:51",
+  "updated": "2026-12-21 21:00",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -201,22 +201,6 @@
         "origName": "Borderlands: Game of the Year Enhanced"
       },
       {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 75,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
-      },
-      {
         "name": "影子武士",
         "orig": "¥108.00",
         "price": "¥10.80",
@@ -231,6 +215,22 @@
         "heatFrom": "ITAD 热度榜第 190",
         "cover": "",
         "origName": "Shadow Warrior"
+      },
+      {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 70,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
       },
       {
         "name": "三位一体：增强版",
@@ -404,7 +404,7 @@
         "url": "https://itad.link/018d9386-582b-7101-97d1-742353093ba4/?app=12d5p4",
         "src": "Steam",
         "heat": 35,
-        "heatFrom": "ITAD 热度榜第 423",
+        "heatFrom": "ITAD 热度榜第 422",
         "cover": "",
         "origName": "Endless Space 2"
       },
@@ -420,7 +420,7 @@
         "url": "https://itad.link/018d9386-171b-71b4-a5ac-f5478a5b8b6a/?app=12d5p4",
         "src": "Steam",
         "heat": 29,
-        "heatFrom": "ITAD 热度榜第 483",
+        "heatFrom": "ITAD 热度榜第 484",
         "cover": "",
         "origName": "Against the Storm"
       },
@@ -452,7 +452,7 @@
         "url": "https://itad.link/018d9386-63d7-7309-b125-fcda69f26a48/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 223",
+        "heatFrom": "ITAD 热度榜第 226",
         "cover": "",
         "origName": "FINAL FANTASY VII REMAKE INTERGRADE"
       },
@@ -676,7 +676,7 @@
         "url": "https://itad.link/01926a56-ba2f-7263-bde4-aef38812b956/?app=12d5p4",
         "src": "Steam",
         "heat": 25,
-        "heatFrom": "ITAD 热度榜第 340",
+        "heatFrom": "ITAD 热度榜第 339",
         "cover": "",
         "origName": "SILENT HILL 2"
       },
@@ -724,7 +724,7 @@
         "url": "https://itad.link/018d9386-ab69-7259-a00d-8e36a988cbe8/?app=12d5p4",
         "src": "Steam",
         "heat": 24,
-        "heatFrom": "ITAD 热度榜第 415",
+        "heatFrom": "ITAD 热度榜第 416",
         "cover": "",
         "origName": "Persona 3 Reload"
       },
@@ -1094,7 +1094,7 @@
         "url": "https://itad.link/018d9386-241c-719f-aef5-9e1b1da17855/?app=12d5p4",
         "src": "GOG",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 313",
+        "heatFrom": "ITAD 热度榜第 314",
         "cover": "",
         "origName": "A Plague Tale: Innocence"
       },
@@ -1158,7 +1158,7 @@
         "url": "https://itad.link/018d959c-5b79-71ff-9216-783f379da3df/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 30,
-        "heatFrom": "ITAD 热度榜第 482",
+        "heatFrom": "ITAD 热度榜第 483",
         "cover": "",
         "origName": "Remnant II"
       },
