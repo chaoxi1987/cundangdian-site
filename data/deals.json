@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21 00:12",
+  "updated": "2026-12-21 12:17",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -19,7 +19,7 @@
         "src": "Epic Game Store",
         "heat": 50,
         "heatFrom": "ITAD 热度榜第 176",
-        "cover": ""
+        "cover": "https://assets.isthereanydeal.com/018d937f-2e7b-7133-b8fc-15dbd2f1f035/banner300.jpg?t=1797804313"
       },
       {
         "name": "模拟火车世界 7：Metrolink 假日列车包",
@@ -216,22 +216,6 @@
         "origName": "Shadow Warrior"
       },
       {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 70,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
-      },
-      {
         "name": "三位一体：增强版",
         "orig": "¥48.00",
         "price": "¥4.80",
@@ -275,9 +259,25 @@
         "url": "https://itad.link/018d9386-4252-7021-8f5d-f2881cf22b54/?app=12d5p4",
         "src": "Steam",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 281",
+        "heatFrom": "ITAD 热度榜第 279",
         "cover": "",
         "origName": "Control Ultimate Edition"
+      },
+      {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 65,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
       },
       {
         "name": "友尽高尔夫",
@@ -355,7 +355,7 @@
         "url": "https://itad.link/018d9386-44ab-7050-a26f-ba3867524590/?app=12d5p4",
         "src": "Steam",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 379",
+        "heatFrom": "ITAD 热度榜第 380",
         "cover": "",
         "origName": "Crypt of the Necrodancer"
       },
@@ -451,7 +451,7 @@
         "url": "https://itad.link/018d9386-63d7-7309-b125-fcda69f26a48/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 227",
+        "heatFrom": "ITAD 热度榜第 224",
         "cover": "",
         "origName": "FINAL FANTASY VII REMAKE INTERGRADE"
       },
@@ -627,7 +627,7 @@
         "url": "https://itad.link/018d9386-c294-720d-9964-4124692190f3/?app=12d5p4",
         "src": "Steam",
         "heat": 26,
-        "heatFrom": "ITAD 热度榜第 447",
+        "heatFrom": "ITAD 热度榜第 444",
         "cover": "",
         "origName": "Sea of Thieves"
       },
@@ -723,7 +723,7 @@
         "url": "https://itad.link/018d9386-ab69-7259-a00d-8e36a988cbe8/?app=12d5p4",
         "src": "Steam",
         "heat": 24,
-        "heatFrom": "ITAD 热度榜第 417",
+        "heatFrom": "ITAD 热度榜第 416",
         "cover": "",
         "origName": "Persona 3 Reload"
       },
@@ -739,7 +739,7 @@
         "url": "https://itad.link/018d9386-74da-7132-b32a-a6cda1edbde8/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 289",
+        "heatFrom": "ITAD 热度榜第 288",
         "cover": "",
         "origName": "Hi-Fi RUSH"
       },
@@ -771,7 +771,7 @@
         "url": "https://itad.link/018d9386-ab6b-7286-b947-4631a15918ba/?app=12d5p4",
         "src": "Steam",
         "heat": 36,
-        "heatFrom": "ITAD 热度榜第 292",
+        "heatFrom": "ITAD 热度榜第 293",
         "cover": "",
         "origName": "Persona 4 Golden"
       },
@@ -894,7 +894,7 @@
         "orig": "¥50.00",
         "price": "¥5.00",
         "off": "-90%",
-        "until": "12-21 06:59",
+        "until": "01-04 06:59",
         "low": "是",
         "histLow": "¥5.00",
         "isLow": true,
@@ -904,6 +904,22 @@
         "heatFrom": "ITAD 热度榜第 138",
         "cover": "",
         "origName": "Call of Juarez: Gunslinger"
+      },
+      {
+        "name": "心灵杀手",
+        "orig": "¥45.00",
+        "price": "¥4.50",
+        "off": "-90%",
+        "until": "01-08 00:00",
+        "low": "是",
+        "histLow": "¥4.50",
+        "isLow": true,
+        "url": "https://itad.link/018d959f-81b6-7174-9ad4-4d23a36e3659/?app=12d5p4",
+        "src": "Epic Game Store",
+        "heat": 54,
+        "heatFrom": "ITAD 热度榜第 147",
+        "cover": "",
+        "origName": "Alan Wake"
       },
       {
         "name": "逃生",
@@ -920,22 +936,6 @@
         "heatFrom": "ITAD 热度榜第 148",
         "cover": "",
         "origName": "Outlast"
-      },
-      {
-        "name": "心灵杀手",
-        "orig": "¥45.00",
-        "price": "¥4.50",
-        "off": "-90%",
-        "until": "01-08 00:00",
-        "low": "是",
-        "histLow": "¥4.50",
-        "isLow": true,
-        "url": "https://itad.link/018d959f-81b6-7174-9ad4-4d23a36e3659/?app=12d5p4",
-        "src": "Epic Game Store",
-        "heat": 53,
-        "heatFrom": "ITAD 热度榜第 147",
-        "cover": "",
-        "origName": "Alan Wake"
       },
       {
         "name": "地铁：离乡",
@@ -1061,7 +1061,7 @@
         "url": "https://itad.link/018d9386-320d-713c-bedd-73acfe969f45/?app=12d5p4",
         "src": "GOG",
         "heat": 41,
-        "heatFrom": "ITAD 热度榜第 303",
+        "heatFrom": "ITAD 热度榜第 304",
         "cover": "",
         "origName": "Blasphemous"
       },
@@ -1093,7 +1093,7 @@
         "url": "https://itad.link/018d9386-241c-719f-aef5-9e1b1da17855/?app=12d5p4",
         "src": "GOG",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 315",
+        "heatFrom": "ITAD 热度榜第 314",
         "cover": "",
         "origName": "A Plague Tale: Innocence"
       },
@@ -1109,7 +1109,7 @@
         "url": "https://itad.link/018d9386-c6e5-73c2-a661-23fd752a364c/?app=12d5p4",
         "src": "GOG",
         "heat": 49,
-        "heatFrom": "ITAD 热度榜第 271",
+        "heatFrom": "ITAD 热度榜第 272",
         "cover": "",
         "origName": "Sid Meier's Civilization® III: Complete"
       },
