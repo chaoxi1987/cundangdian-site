@@ -696,6 +696,20 @@
       "verified": "2026-12"
     },
     {
+      "id": "r5-8400f",
+      "name": "R5 8400F",
+      "brand": "AMD",
+      "tier": "T3",
+      "tdp": 65,
+      "maxW": 88,
+      "igpu": false,
+      "socket": "AM5",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8400f.html",
+      "verified": "2026-12-22"
+    },
+    {
       "id": "r7-7700",
       "name": "锐龙 7 7700",
       "brand": "AMD",
@@ -1277,6 +1291,19 @@
       "verified": ""
     },
     {
+      "id": "rx7650gre",
+      "name": "Radeon RX 7650 GRE",
+      "brand": "AMD",
+      "tier": "T3",
+      "tdp": 170,
+      "psuRec": 550,
+      "vram": 8,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7650-gre.html",
+      "verified": "2026-12-22"
+    },
+    {
       "id": "rx9060xt16",
       "name": "Radeon RX 9060 XT 16GB",
       "brand": "AMD",
@@ -1647,6 +1674,19 @@
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/",
       "verified": ""
+    },
+    {
+      "id": "rtx5090dv2",
+      "name": "RTX 5090D V2",
+      "brand": "NVIDIA",
+      "tier": "T8",
+      "tdp": 575,
+      "psuRec": 1000,
+      "vram": 24,
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5090-d-v2/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rx580-8g",

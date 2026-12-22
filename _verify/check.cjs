@@ -5232,6 +5232,33 @@ function nameNoindex(p){
     : '通过（来源区块 / 核对徽标 / 通用档位口径 / 天梯状态 / 价格仍留空）');
 }
 
+/* ---- 2026-12-22：装机向导补 3 个行情文里出现过的型号 + 近期行情提示区块 ---- */
+{
+  const miss = [];
+  const hw = JSON.parse(src['data/hardware.json'] || '{}');
+  const page = out['tools/build/index.html'] || '';
+  [['gpus', 'rx7650gre', 'Radeon RX 7650 GRE', 8, 170, 550],
+   ['gpus', 'rtx5090dv2', 'RTX 5090D V2', 24, 575, 1000],
+   ['cpus', 'r5-8400f', 'R5 8400F', null, 65, null]].forEach(function (n) {
+    const x = (hw[n[0]] || []).filter(function (y) { return y.id === n[1]; })[0];
+    if (!x) { miss.push('缺 ' + n[1]); return; }
+    if (x.name !== n[2] || !/^https?:\/\//.test(x.source || '') || !/^\d{4}-\d{2}-\d{2}$/.test(x.verified || '')) {
+      miss.push(n[1] + ' 名称 / 来源 / 核对日期不全');
+    }
+    if (x.tdp !== n[4] || (n[0] === 'gpus' && (x.vram !== n[3] || x.psuRec !== n[5]))) {
+      miss.push(n[1] + ' 官方参数不一致');
+    }
+    if (page.indexOf(n[2]) < 0) miss.push('向导静态表缺 ' + n[2]);
+  });
+  ['2026-12-04-memory-storage-review', '2026-12-09-ssd-market-watch',
+   '2026-12-15-gpu-market-watch', '2026-12-22-amd-gddr6-hike'].forEach(function (s) {
+    if (page.indexOf('../../blog/' + s + '/') < 0) miss.push('行情提示缺 ' + s);
+    if (!out['blog/' + s + '/index.html']) miss.push('行情文没出页 ' + s);
+  });
+  console.log('装机向导行情与新增型号:', miss.length ? ('缺：' + miss.join(' / '))
+    : '通过（3 款官方参数 + 4 篇行情提示）');
+}
+
 console.log=__rawLog;
 console.log('验收汇总: 通过 '+__tally.ok+' 条 / 失败 '+__tally.fail+' 条 / 信息 '+__tally.info+' 条');
 if(__tally.fail){
