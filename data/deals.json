@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21 21:00",
+  "updated": "2026-12-22 19:47",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -7,20 +7,35 @@
   "sections": {
     "free": [
       {
-        "name": "守墓人",
-        "orig": "¥62.00",
+        "name": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+        "orig": "¥27.00",
         "price": "¥0.00",
         "off": "-100%",
-        "until": "12-22 00:00",
+        "until": "12-29 01:00",
         "low": "是",
-        "histLow": "¥12.92",
+        "histLow": "",
         "isLow": true,
-        "url": "https://itad.link/01a2940f-5cc7-70fd-a9f0-cdc4b87cf37b/?app=12d5p4",
+        "url": "https://itad.link/01a29999-d123-7233-ac0b-f0113ebf7444/?app=12d5p4",
+        "src": "Steam",
+        "heat": 0,
+        "heatFrom": "",
+        "cover": "https://assets.isthereanydeal.com/01a29999-d122-71ef-b81b-ddd2d50a4a5d/banner300.jpg?t=1797910811"
+      },
+      {
+        "name": "我在地府打麻将 - Demonic Mahjong",
+        "orig": "¥53.00",
+        "price": "¥0.00",
+        "off": "-100%",
+        "until": "12-23 00:00",
+        "low": "是",
+        "histLow": "¥43.50",
+        "isLow": true,
+        "url": "https://itad.link/01a2996c-7b8c-7151-b302-f4c1a29343db/?app=12d5p4",
         "src": "Epic Game Store",
-        "heat": 50,
-        "heatFrom": "ITAD 热度榜第 176",
-        "cover": "https://assets.isthereanydeal.com/018d937f-2e7b-7133-b8fc-15dbd2f1f035/banner300.jpg?t=1797804313",
-        "origName": "Graveyard Keeper"
+        "heat": 0,
+        "heatFrom": "",
+        "cover": "https://assets.isthereanydeal.com/019816d1-9ae2-7182-9f8a-c94cb87b918b/banner300.jpg?t=1793352637",
+        "origName": "Demonic Mahjong"
       },
       {
         "name": "模拟火车世界 7：Metrolink 假日列车包",
@@ -180,7 +195,7 @@
         "url": "https://itad.link/018d9386-c6eb-7053-be7f-e7e57c47789c/?app=12d5p4",
         "src": "Steam",
         "heat": 69,
-        "heatFrom": "ITAD 热度榜第 50",
+        "heatFrom": "ITAD 热度榜第 51",
         "cover": "",
         "origName": "Sid Meier's Civilization V"
       },
@@ -215,22 +230,6 @@
         "heatFrom": "ITAD 热度榜第 190",
         "cover": "",
         "origName": "Shadow Warrior"
-      },
-      {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 70,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
       },
       {
         "name": "三位一体：增强版",
@@ -276,7 +275,7 @@
         "url": "https://itad.link/018d9386-4252-7021-8f5d-f2881cf22b54/?app=12d5p4",
         "src": "Steam",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 279",
+        "heatFrom": "ITAD 热度榜第 281",
         "cover": "",
         "origName": "Control Ultimate Edition"
       },
@@ -404,7 +403,7 @@
         "url": "https://itad.link/018d9386-582b-7101-97d1-742353093ba4/?app=12d5p4",
         "src": "Steam",
         "heat": 35,
-        "heatFrom": "ITAD 热度榜第 422",
+        "heatFrom": "ITAD 热度榜第 423",
         "cover": "",
         "origName": "Endless Space 2"
       },
@@ -436,7 +435,7 @@
         "url": "https://itad.link/018d9386-b7e6-739d-8ea9-54d14e061d15/?app=12d5p4",
         "src": "Steam",
         "heat": 41,
-        "heatFrom": "ITAD 热度榜第 211",
+        "heatFrom": "ITAD 热度榜第 210",
         "cover": "",
         "origName": "RESIDENT EVIL 2 (2019)"
       },
@@ -452,7 +451,7 @@
         "url": "https://itad.link/018d9386-63d7-7309-b125-fcda69f26a48/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 226",
+        "heatFrom": "ITAD 热度榜第 223",
         "cover": "",
         "origName": "FINAL FANTASY VII REMAKE INTERGRADE"
       },
@@ -484,7 +483,7 @@
         "url": "https://itad.link/018d9386-2b2f-7226-8ec0-bac175b0428e/?app=12d5p4",
         "src": "Steam",
         "heat": 31,
-        "heatFrom": "ITAD 热度榜第 322",
+        "heatFrom": "ITAD 热度榜第 321",
         "cover": "",
         "origName": "Atomic Heart"
       },
@@ -596,7 +595,7 @@
         "url": "https://itad.link/018d9386-da9b-71a3-a8c8-c73e880c1aba/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 248",
+        "heatFrom": "ITAD 热度榜第 247",
         "cover": "",
         "origName": "System Shock"
       },
@@ -628,7 +627,7 @@
         "url": "https://itad.link/018d9386-c294-720d-9964-4124692190f3/?app=12d5p4",
         "src": "Steam",
         "heat": 26,
-        "heatFrom": "ITAD 热度榜第 445",
+        "heatFrom": "ITAD 热度榜第 444",
         "cover": "",
         "origName": "Sea of Thieves"
       },
@@ -647,6 +646,22 @@
         "heatFrom": "ITAD 热度榜第 14",
         "cover": "",
         "origName": "Sekiro™: Shadows Die Twice - GOTY Edition"
+      },
+      {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 25,
+        "heatFrom": "ITAD 热度榜第 483",
+        "cover": "",
+        "origName": "Sons Of The Forest"
       },
       {
         "name": "咩咩启示录",
@@ -676,7 +691,7 @@
         "url": "https://itad.link/01926a56-ba2f-7263-bde4-aef38812b956/?app=12d5p4",
         "src": "Steam",
         "heat": 25,
-        "heatFrom": "ITAD 热度榜第 339",
+        "heatFrom": "ITAD 热度榜第 338",
         "cover": "",
         "origName": "SILENT HILL 2"
       },
@@ -708,7 +723,7 @@
         "url": "https://itad.link/018d9386-f072-7024-861b-3619d7c974b7/?app=12d5p4",
         "src": "Steam",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 241",
+        "heatFrom": "ITAD 热度榜第 242",
         "cover": "",
         "origName": "V Rising"
       },
@@ -1046,7 +1061,7 @@
         "url": "https://itad.link/018d959f-81cb-7314-a2e5-fcf54309251e/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 372",
+        "heatFrom": "ITAD 热度榜第 373",
         "cover": "",
         "origName": "Alan Wake's American Nightmare"
       },
@@ -1062,7 +1077,7 @@
         "url": "https://itad.link/018d9386-320d-713c-bedd-73acfe969f45/?app=12d5p4",
         "src": "GOG",
         "heat": 41,
-        "heatFrom": "ITAD 热度榜第 304",
+        "heatFrom": "ITAD 热度榜第 303",
         "cover": "",
         "origName": "Blasphemous"
       },
@@ -1094,7 +1109,7 @@
         "url": "https://itad.link/018d9386-241c-719f-aef5-9e1b1da17855/?app=12d5p4",
         "src": "GOG",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 314",
+        "heatFrom": "ITAD 热度榜第 313",
         "cover": "",
         "origName": "A Plague Tale: Innocence"
       },
@@ -1158,7 +1173,7 @@
         "url": "https://itad.link/018d959c-5b79-71ff-9216-783f379da3df/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 30,
-        "heatFrom": "ITAD 热度榜第 483",
+        "heatFrom": "ITAD 热度榜第 482",
         "cover": "",
         "origName": "Remnant II"
       },
@@ -1174,7 +1189,7 @@
         "url": "https://itad.link/018d959d-d266-71b4-9f42-9ab7b2743534/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 35,
-        "heatFrom": "ITAD 热度榜第 239",
+        "heatFrom": "ITAD 热度榜第 238",
         "cover": "",
         "origName": "It Takes Two"
       }
