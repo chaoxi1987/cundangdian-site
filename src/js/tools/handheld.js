@@ -48,6 +48,18 @@
     return h.released + ' ' + releaseLabel(h);
   }
 
+  /* 核验月份只认 YYYY-MM；没填的老型号或未复查机型不能写成「已核对」。
+     月度复核记录落在 verified，冻结老型号不要求复查，Windows 机型按验收规则不写。 */
+  function verifiedOf(h) {
+    var v = String(h.verified || '').trim();
+    return /^\d{4}-\d{2}$/.test(v) ? v : '';
+  }
+  function verifyText(h) {
+    var v = verifiedOf(h);
+    if (v) return '本站核对 ' + v;
+    return h.frozen ? '老型号 · 资料冻结' : '未逐条复核';
+  }
+
   function osOf(h) {
     var s = String(h.os || '');
     if (/Android/i.test(s)) return 'Android';
@@ -79,15 +91,31 @@
       return n.replace(/\s+/g, ' ').trim();
     }).filter(Boolean);
   }
+  /* cfw 在数据里有两种空：写「—」是逐台核对过固件名单但没有适配，
+     留空是还没核对到（Windows 机按验收规则不填固件，不套用这批 Linux/安卓名单）。
+     以前两者都显示成「—」，访客会把「没核对」当成「不支持」，这里分开。 */
+  function cfwState(h) {
+    if (fwList(h).length) return 'list';
+    if (/Windows/i.test(String(h.os || ''))) return 'na';
+    var s = String(h.cfw || '').trim();
+    if (s === '—') return 'none';
+    return 'unknown';
+  }
+  function fwMissingText(h) {
+    var st = cfwState(h);
+    return st === 'na' ? '不适用' : (st === 'unknown' ? '未收录' : '—');
+  }
   function fwText(h) {
     var a = fwList(h);
-    return a.length ? a.join(' / ') : '—';
+    return a.length ? a.join(' / ') : fwMissingText(h);
   }
   function fwHtml(h) {
-    return fwList(h).map(function (k) {
+    var a = fwList(h);
+    if (!a.length) return fwMissingText(h);
+    return a.map(function (k) {
       var u = FW_HOME[k];
       return u ? '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + k + '</a>' : k;
-    }).join(' / ') || '—';
+    }).join(' / ');
   }
   /* 2026-11-22：芯片厂商取芯片名第一个词；高通骁龙 / 高通跃龙都算高通，联发科天玑算联发科。
      台数少于 3 的厂商并进「其他」，免得一排全是只有 1 台的按钮。
@@ -145,6 +173,27 @@
     if (!v2 || (VENDOR_COUNT[v2] || 0) < 3) return VENDOR_OTHER;
     return v2;
   }
+  /* 分享链接只接受前端真会产出的品牌 / 芯片值，防止旧链接或手改参数筛出空结果。 */
+  var VALID_VENDOR = {}, VALID_CHIP = {};
+  list.forEach(function (h) {
+    VALID_VENDOR[vendorOf(h)] = 1;
+    VALID_CHIP[chipOf(h)] = 1;
+  });
+  /* 核对口径：只用数据里现有 verified 与 frozen 实算，不把未复核机型说成已核对。 */
+  (function () {
+    var note = el('hh-verify-note');
+    if (!note) return;
+    var cur = list.filter(function (h) { return !h.frozen; });
+    var curV = cur.filter(function (h) { return !!verifiedOf(h); }).length;
+    var oldV = list.filter(function (h) { return h.frozen && verifiedOf(h); }).length;
+    var months = {};
+    cur.forEach(function (h) { var v = verifiedOf(h); if (v) months[v] = 1; });
+    var latest = Object.keys(months).sort().pop() || '';
+    note.textContent = '核对口径：当前维护 ' + cur.length + ' 台里 ' + curV + ' 台标注了最近核对月份' +
+      (latest ? '（最新 ' + latest + '）' : '') + '，其余取自官网与掌机圈收录原文，未逐条复核；' +
+      '冻结老型号 ' + (list.length - cur.length) + ' 台不更新' +
+      (oldV ? '（其中 ' + oldV + ' 台有历史核对月份）' : '') + '。';
+  })();
 
   /* 品牌 / 芯片改成可搜索下拉：选项再多也只占一行，手机不用再横滑两千米。
      输入框是静态节点，render 只更新候选，不会把正在输入的字清掉。 */
@@ -473,6 +522,7 @@
     { k: 'announced', label: '官宣日期', get: function (h) { return h.announced || '—'; } },
     { k: 'vendor', label: '厂商', get: function (h) { return h.vendor; } },
     { k: 'frozen', label: '数据状态', get: function (h) { return h.frozen ? '老型号，数据不再更新' : '在维护'; } },
+    { k: 'verified', label: '最近核对', get: function (h) { return verifiedOf(h) || (h.frozen ? '老型号未复核' : '未逐条复核'); } },
     /* 2026-12-15：备注（核验说明）与官网链接放进详情/对比；空值由渲染层跳过，不显示「—」 */
     { g: '备注与链接' },
     { k: 'note', label: '备注', get: function (h) { return h.note || ''; } },
@@ -547,7 +597,9 @@
      而且默认折叠成一条窄条，等于看不到。现在填进常驻的 #hh-detail，
      字段直接复用 ROWS，以后增删字段只改一处。 */
   function detailBlock(p) {
-    var sub = p.vendor + (p.released ? ' · ' + releaseText(p) : '');
+    var v = verifiedOf(p);
+    var sub = p.vendor + (p.released ? ' · ' + releaseText(p) : '') +
+      ' <span class="hh-vtag' + (v ? ' hh-vtag--ok' : '') + '">' + escT(verifyText(p)) + '</span>';
     var gs = '', open = false;
     ROWS.forEach(function (r) {
       if (r.g) {
@@ -558,7 +610,8 @@
         return;
       }
       var v = r.get(p);
-      if (!v || v === '—') return; /* 详情空值不显示，减少一排「—」的噪音；对比表仍保留以显示差异 */
+      /* 固件栏的「—」表示名单已核对但未匹配，不是缺资料，详情里也要保留。 */
+      if ((!v || v === '—') && r.k !== 'cfw') return; /* 其余空值不显示，减少一排「—」的噪音；对比表仍保留以显示差异 */
       gs += '<div><dt>' + r.label + '</dt><dd>' + v + '</dd></div>';
     });
     if (open) gs += '</dl></div>';
@@ -614,10 +667,15 @@
     });
 
     h += '</tbody></table></div>';
-    h += '<p class="tool-note-inline">只比较高亮那一项的数值大小，不代表哪个更好。空着的是还没从官网确认，不是没有。' +
+    h += '<p class="tool-note-inline">只比较高亮那一项的数值大小，不代表哪个更好。空着或标「—」的是还没从官网确认，不是没有；固件栏「—」= 已核对名单中未匹配，「未收录」= 尚未核对（不代表不能刷），「不适用」= Windows 掌机不套用这批固件名单。' +
       '主屏像素密度 = 主屏对角线像素数 ÷ 屏幕英寸数，由主屏分辨率与尺寸算出来，不是厂商给的数。</p>';
-    if (picked.some(function (p) { return !p.verified; })) {
-      h += '<p class="spec-note">参数取自厂商页面与公开资料，还没有逐条人工复核；标注「—」的项以官网为准。</p>';
+    var unverified = picked.filter(function (p) { return !verifiedOf(p); });
+    if (unverified.length) {
+      h += '<p class="spec-note">' + (unverified.length === picked.length
+        ? '两台都没有近期核对标记；参数取自厂商页面与公开资料，还没有逐条人工复核；标注「—」的项以官网为准。'
+        : '标「未逐条复核」的那台参数取自厂商页面与公开资料，还没有逐条人工复核；标注「—」的项以官网为准。') + '</p>';
+    } else {
+      h += '<p class="spec-note">两台都标注了本站最近核对月份；参数仍以厂商官网最新页面为准。</p>';
     }
     return h;
   }
@@ -794,7 +852,9 @@
         '<div class="hh-card__head"><div class="hh-card__pic">' + thumbOf(p) + '</div>' +
         '<div class="hh-card__id"><h4 class="hh-card__name">' + escT(p.name) + '</h4>' +
         '<p class="hh-card__vendor">' + escT(p.vendor) + '</p>' +
-        (p.frozen ? '<span class="hh-pick__old">老型号</span>' : '') + statusBadge(p) + '</div></div>' +
+        (p.frozen ? '<span class="hh-pick__old">老型号</span>' : '') + statusBadge(p) +
+        (verifiedOf(p) ? '<span class="hh-vtag hh-vtag--ok">已核对 ' + escT(verifiedOf(p)) + '</span>' : '') +
+        '</div></div>' +
         '<dl class="hh-card__specs">' +
         '<div><dt>屏幕</dt><dd>' + escT(p.screen || '—') + '</dd></div>' +
         '<div><dt>分辨率</dt><dd>' + escT(p.resolution || '—') + '</dd></div>' +
@@ -802,7 +862,8 @@
         '<div><dt>主屏密度</dt><dd>' + (r.ppi ? r.ppi + ' PPI' : '—') + '</dd></div>' +
         '<div><dt>' + releaseLabel(p) + '</dt><dd>' + escT(p.released || '—') + '</dd></div>' +
         '<div><dt>固件</dt><dd>' + escT(fwText(p)) + '</dd></div>' +
-        '<div><dt>比例</dt><dd>' + escT(aspectOf(p) || '—') + '</dd></div></dl>' +
+        '<div><dt>比例</dt><dd>' + escT(aspectOf(p) || '—') + '</dd></div>' +
+        '<div><dt>核对</dt><dd>' + escT(verifiedOf(p) || '未逐条复核') + '</dd></div></dl>' +
         '<div class="hh-card__foot"><span>点卡片看完整参数</span>' +
         '<button type="button" class="seg seg--btn hh-card__pick' + (inAny ? ' is-on' : '') +
         '" data-pick="' + p.id + '" aria-pressed="' + inAny + '">' + lab + '</button></div></article>';
@@ -966,7 +1027,9 @@
         h += '<tr class="hh-row' + (inAny ? ' is-on' : '') + '" data-row="' + r.h.id + '" tabindex="0"' +
           ' aria-label="查看 ' + escT(r.h.name) + ' 的参数">' +
           '<td class="hh-rank__name">' + (r.h.img ? '<img class="hh-mini' + (isPhoto(r.h.img) ? ' hh-mini--photo' : '') + '" src="../../assets/img/handhelds/' + r.h.img + '" alt="" loading="lazy" decoding="async">' : '') +
-          '<span>' + r.h.name + statusBadge(r.h) + '<span class="hh-rank__vendor">' + r.h.vendor + '</span></span></td>' +
+          '<span>' + r.h.name + statusBadge(r.h) +
+          (verifiedOf(r.h) ? '<span class="hh-vtag hh-vtag--ok">已核对 ' + escT(verifiedOf(r.h)) + '</span>' : '') +
+          '<span class="hh-rank__vendor">' + r.h.vendor + '</span></span></td>' +
           '<td>' + (r.h.screen || '—') + '</td><td>' + (r.h.resolution || '—') + '</td>' +
           '<td>' + (aspectOf(r.h) || '—') + '</td><td>' + (osOf(r.h) || '—') + '</td>' +
           '<td class="num">' + (r.ppi ? r.ppi : '—') + '</td>' +
@@ -993,6 +1056,7 @@
     }
     renderSelection();
     renderPanel();
+    syncHash();
 
     /* 桌面仍滚到常驻详情 / 对比；手机面板覆盖在列表上，不改变滚动位置。 */
     if (needScroll && !isMobile()) {
@@ -1074,6 +1138,68 @@
     }
   });
 
+  /* ---------------- 筛选 / 对比条件同步到地址栏 ----------------
+     只带筛选、排序与 A/B 对比机型，不含任何个人信息；默认视图不写 hash。
+     收藏或发给别人，打开就是同一组条件；hashchange 让手动改地址也生效。 */
+  var VALID_STATUS = ['released', 'preorder', 'announced', 'watch'];
+  var VALID_OS = ['Linux', 'Android', 'Windows'];
+  var VALID_FORM = ['横屏', '竖屏'];
+  var VALID_ASPECT = ASP_ORDER.concat(['__other__']);
+  var VALID_SORT = ['released', 'ppi', 'screen'];
+
+  function stateHash() {
+    var params = new URLSearchParams();
+    var q = String(Q || '').trim();
+    if (q) params.set('q', q);
+    if (F_STATE === 'old') params.set('st', 'old');
+    if (F_STATUS) params.set('status', F_STATUS);
+    if (F_ASPECT) params.set('asp', F_ASPECT);
+    if (F_OS) params.set('os', F_OS);
+    if (F_FORM) params.set('form', F_FORM);
+    if (F_FW) params.set('fw', F_FW);
+    if (F_VENDOR) params.set('fv', F_VENDOR);
+    if (F_CHIP) params.set('fc', F_CHIP);
+    if (F_SORT !== 'released') params.set('sort', F_SORT);
+    if (PICK['h-1']) params.set('a', PICK['h-1']);
+    if (PICK['h-2']) params.set('b', PICK['h-2']);
+    var s = params.toString();
+    return s ? '#' + s : '';
+  }
+  function syncHash() {
+    if (!window.history || !history.replaceState) return;
+    var h = stateHash();
+    if (window.location.hash === h) return;
+    history.replaceState(null, '', window.location.pathname + window.location.search + h);
+  }
+  function readHash() {
+    var raw = String(window.location.hash || '').replace(/^#/, '');
+    var params = new URLSearchParams(raw);
+    var q = params.get('q');
+    Q = q != null ? q.trim().slice(0, 120) : '';
+    F_STATE = params.get('st') === 'old' ? 'old' : 'current';
+    var st = params.get('status'); F_STATUS = VALID_STATUS.indexOf(st) >= 0 ? st : '';
+    var asp = params.get('asp'); F_ASPECT = VALID_ASPECT.indexOf(asp) >= 0 ? asp : '';
+    var os = params.get('os'); F_OS = VALID_OS.indexOf(os) >= 0 ? os : '';
+    var fm = params.get('form'); F_FORM = VALID_FORM.indexOf(fm) >= 0 ? fm : '';
+    var fw = params.get('fw'); F_FW = fw && FW_ORDER.indexOf(fw) >= 0 ? fw : '';
+    var fv = params.get('fv'); F_VENDOR = fv && VALID_VENDOR[fv] ? fv : '';
+    var fc = params.get('fc'); F_CHIP = fc && VALID_CHIP[fc] ? fc : '';
+    var so = params.get('sort'); F_SORT = VALID_SORT.indexOf(so) >= 0 ? so : 'released';
+    var a = params.get('a'), b = params.get('b');
+    PICK['h-1'] = a && byId(a) ? a : '';
+    PICK['h-2'] = b && byId(b) ? b : '';
+    if (PICK['h-1'] && PICK['h-1'] === PICK['h-2']) PICK['h-2'] = '';
+    if (qEl && qEl.value !== Q) qEl.value = Q;
+  }
+  function applyHashFromLocation() {
+    readHash();
+    resetBatch();
+    closePick();
+    closeFilter();
+    render();
+  }
+  window.addEventListener('hashchange', applyHashFromLocation);
+
   /* 搜索：输入就筛，收着 180ms 防抖。检索区是静态的，render 不会重建输入框，焦点不丢。 */
   var qEl = el('hh-q');
   if (qEl) {
@@ -1087,6 +1213,27 @@
       }, 180);
     });
   }
+
+  var shareBtn = el('hh-share'), shareMsg = el('hh-share-msg'), shareTimer = null;
+  function showShareMsg(text, ms) {
+    if (!shareMsg) return;
+    shareMsg.textContent = text;
+    shareMsg.hidden = false;
+    clearTimeout(shareTimer);
+    if (ms) shareTimer = setTimeout(function () { shareMsg.hidden = true; }, ms);
+  }
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    syncHash();
+    var url = window.location.href;
+    function done() {
+      showShareMsg('链接已复制：带着当前搜索、筛选、排序和 A/B 对比机型，别人打开看到的就是同一视图。', 3200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { window.prompt('复制这个链接：', url); });
+    } else {
+      window.prompt('复制这个链接：', url);
+    }
+  });
 
   /* 清除条件：复位搜索、选机条件与排序；数据状态保留，回第一批。 */
   var clearEl = el('hh-clear');
@@ -1243,5 +1390,6 @@
     loadObserver.observe(loadSentinel);
   }
 
+  readHash();
   render();
 })();

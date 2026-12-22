@@ -7,7 +7,8 @@
   var FROW = [
     ['Esc', 'Escape'], ['F1', 'F1'], ['F2', 'F2'], ['F3', 'F3'], ['F4', 'F4'],
     ['F5', 'F5'], ['F6', 'F6'], ['F7', 'F7'], ['F8', 'F8'], ['F9', 'F9'],
-    ['F10', 'F10'], ['F11', 'F11'], ['F12', 'F12']
+    ['F10', 'F10'], ['F11', 'F11'], ['F12', 'F12'],
+    ['PrtSc', 'PrintScreen', 1.2], ['ScrLk', 'ScrollLock', 1.2], ['Pause', 'Pause', 1.2]
   ];
   var ROWS = [
     [['`', 'Backquote'], ['1', 'Digit1'], ['2', 'Digit2'], ['3', 'Digit3'], ['4', 'Digit4'],
@@ -30,6 +31,18 @@
     [['', ''], ['↑', 'ArrowUp'], ['', '']],
     [['←', 'ArrowLeft'], ['↓', 'ArrowDown'], ['→', 'ArrowRight']]
   ];
+  var EDIT = [
+    ['Ins', 'Insert'], ['Home', 'Home'], ['PgUp', 'PageUp'],
+    ['Del', 'Delete'], ['End', 'End'], ['PgDn', 'PageDown']
+  ];
+  var NUMPAD = [
+    ['Num', 'NumLock'], ['/', 'NumpadDivide'], ['*', 'NumpadMultiply'], ['-', 'NumpadSubtract'],
+    ['7', 'Numpad7'], ['8', 'Numpad8'], ['9', 'Numpad9'], ['+', 'NumpadAdd', 'kb-key--tall'],
+    ['4', 'Numpad4'], ['5', 'Numpad5'], ['6', 'Numpad6'],
+    ['1', 'Numpad1'], ['2', 'Numpad2'], ['3', 'Numpad3'], ['回车', 'NumpadEnter', 'kb-key--tall'],
+    ['0', 'Numpad0', 'kb-key--span2'], ['.', 'NumpadDecimal']
+  ];
+  var NOTE_DEFAULT = '同时按 6 个以上还能全亮，只说明这几个键不冲突；6KRO 键盘在部分组合仍可能冲突，全键无冲需全键测试或查规格。';
 
   var board = document.getElementById('k-board');
   var countEl = document.getElementById('k-count');
@@ -44,7 +57,7 @@
 
   var down = {};   /* code → true */
   var maxDown = 0;
-  var lastUp = 0;
+  var lastPress = { button: -1, at: 0 };
 
   function keyEl2(label, code, w) {
     var b = document.createElement('span');
@@ -55,11 +68,16 @@
     return b;
   }
 
+  function auxKey(label, code, cls) {
+    var el = keyEl2(label, code);
+    if (cls) el.classList.add(cls);
+    return el;
+  }
+
   function build() {
-    var frag = [];
     var frow = document.createElement('div');
     frow.className = 'kb-row kb-row--fn';
-    FROW.forEach(function (k) { frow.appendChild(keyEl2(k[0], k[1])); });
+    FROW.forEach(function (k) { frow.appendChild(keyEl2(k[0], k[1], k[2])); });
     board.appendChild(frow);
 
     ROWS.forEach(function (row, ri) {
@@ -70,9 +88,17 @@
       board.appendChild(r);
     });
 
-    /* 方向键单独一块，跟真实键盘一样放在右下角，键宽固定 */
+    /* 编辑键、方向键、小键盘单独成块；方向键保持真实键盘的倒 T 排布 */
+    var aux = document.createElement('div');
+    aux.className = 'kb-aux';
+
+    var edit = document.createElement('div');
+    edit.className = 'kb-cluster kb-edit';
+    EDIT.forEach(function (k) { edit.appendChild(keyEl2(k[0], k[1])); });
+    aux.appendChild(edit);
+
     var nav = document.createElement('div');
-    nav.className = 'kb-nav';
+    nav.className = 'kb-cluster kb-nav';
     NAV.forEach(function (line) {
       line.forEach(function (k) {
         if (!k[1]) {
@@ -86,8 +112,14 @@
         nav.appendChild(el);
       });
     });
-    board.appendChild(nav);
-    return frag;
+    aux.appendChild(nav);
+
+    var num = document.createElement('div');
+    num.className = 'kb-cluster kb-numpad';
+    NUMPAD.forEach(function (k) { num.appendChild(auxKey(k[0], k[1], k[2])); });
+    aux.appendChild(num);
+
+    board.appendChild(aux);
   }
 
   function emptyGap(flex) {
@@ -112,18 +144,20 @@
   }
 
   window.addEventListener('keydown', function (e) {
-    /* 带 Ctrl / Cmd / Alt 的组合键放过去：刷新、开发者工具、系统快捷键还要能用 */
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === 'F5' || e.key === 'F12') return;
+    /* 带 Ctrl / Cmd / Alt 的组合键只记录、不拦截：刷新、开发者工具、系统快捷键还要能用。
+       修饰键单独按下时 e.ctrlKey / metaKey / altKey 同样为真，所以不能在这里提前 return。 */
+    var combo = e.ctrlKey || e.metaKey || e.altKey;
     /* Tab 必须始终放行，否则键盘用户会被困在本页；聚焦到按钮、链接等控件后，
        Enter / 空格也交还浏览器，保留它们原本的激活行为（例如「清零」）。 */
     var target = e.target;
     var interactive = target && target.closest && target.closest(
       'button, a, input, select, textarea, summary, [contenteditable="true"], [role="button"], [tabindex]'
     );
-    if (e.key === 'Tab' || e.key === 'Escape' ||
-        ((e.key === 'Enter' || e.key === ' ') && interactive)) return;
-    e.preventDefault();
+    var keepDefault = combo || e.key === 'F5' || e.key === 'F12' || e.key === 'Tab' ||
+      e.key === 'Escape' ||
+      ((e.key === 'Enter' || e.key === ' ') && interactive);
+    if (!keepDefault) e.preventDefault();
+    if (!e.code) return;
     if (!down[e.code]) {
       down[e.code] = true;
       mark(e.code, true);
@@ -132,8 +166,8 @@
       countEl.textContent = n + ' 键按下';
       maxEl.textContent = maxDown + ' 键';
       keyEl.textContent = e.key === ' ' ? '空格' : (e.key.length > 1 ? e.key : e.key.toUpperCase());
-      codeEl.textContent = e.code;
-      if (maxDown >= 6) noteEl.textContent = '已经能同时按到 ' + maxDown + ' 个键，常用的按键组合不会互相吃掉了。';
+      codeEl.textContent = e.code + (combo ? '（组合键）' : '');
+      if (maxDown >= 6) noteEl.textContent = '已经同时按到 ' + maxDown + ' 个键：这几个键不冲突；6KRO 键盘在部分组合仍可能冲突，不代表全键无冲。';
     }
   }, { passive: false });
 
@@ -167,10 +201,14 @@
   /* 右键菜单会挡住测试，遮一下 */
   mouseEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
-  window.addEventListener('dblclick', function () {
-    var now = Date.now();
-    if (lastUp) dblEl.textContent = (now - lastUp) + ' ms（低于 200 容易误判双击）';
-    lastUp = now;
+  /* 同一按键连续两次按下的间隔，用 mousedown 时间算；系统双击判定看的也是这个间隔 */
+  window.addEventListener('mousedown', function (e) {
+    if (e.button < 0 || e.button > 4) return;
+    var now = performance.now();
+    if (lastPress.button === e.button && now - lastPress.at < 1000) {
+      dblEl.textContent = Math.round(now - lastPress.at) + ' ms（同键两次按下；常见系统双击判定上限约 500 ms）';
+    }
+    lastPress = { button: e.button, at: now };
   });
 
   window.addEventListener('wheel', function (e) {
@@ -183,13 +221,13 @@
       el.classList.remove('is-on');
     });
     maxDown = 0;
-    lastUp = 0;
+    lastPress = { button: -1, at: 0 };
     countEl.textContent = '0 键按下';
     maxEl.textContent = '0 键';
     keyEl.textContent = '—';
     codeEl.textContent = '—';
-    dblEl.textContent = '点两下看看';
+    dblEl.textContent = '同键点两下看看';
     wheelEl.textContent = '滚一下看看';
-    noteEl.textContent = '同时按 6 个以上还能全亮，说明这把键盘不冲突（或者至少常用的几个键不冲突）。';
+    noteEl.textContent = NOTE_DEFAULT;
   });
 })();

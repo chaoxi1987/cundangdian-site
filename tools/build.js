@@ -3627,6 +3627,32 @@
 
       var faq = buildFaqItems();
 
+      /* 2026-12-19：来源与核对覆盖数从 hardware.json 现算，不手抄。 */
+      function provStats(list) {
+        var src = 0, ver = 0, latest = '';
+        list.forEach(function (x) {
+          if (/^https?:\/\//i.test(String(x && x.source || ''))) src++;
+          var v = String((x && x.verified) || '').trim();
+          if (/^\d{4}-\d{2}(?:-\d{2})?$/.test(v)) { ver++; if (v > latest) latest = v; }
+        });
+        return { total: list.length, src: src, ver: ver, latest: latest };
+      }
+      var cpuProv = provStats(cpus), gpuProv = provStats(gpus);
+      var extraSpecific = 0, extraVerified = 0, extraLatest = '';
+      ['psu', 'coolers', 'cases'].forEach(function (k) {
+        (HW[k] || []).forEach(function (x) {
+          if (!x || x.specific !== true) return;
+          extraSpecific++;
+          var v = String(x.physicalVerified || '').trim();
+          if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { extraVerified++; if (v > extraLatest) extraLatest = v; }
+        });
+      });
+      function provSentence(st) {
+        return (st.src === st.total ? '每条都附厂商官方来源链接' : '其中 ' + st.src + ' 条附厂商官方来源链接')
+          + '，' + st.ver + ' 条已对照来源页核对过站内数值'
+          + (st.latest ? '（最新 ' + st.latest + '）' : '') + '，其余 ' + (st.total - st.ver) + ' 条尚未逐条复核。';
+      }
+
       return '<div class="prose build-library">'
         + '<h2>预算比例一览</h2>'
         + '<p>下表是装机向导使用的预算比例（公开装机经验的常用值），每个用途 7 项合计 100%，按主机预算计算；'
@@ -3640,7 +3666,8 @@
 
         + '<h2>CPU 天梯速览</h2>'
         + '<p>收 ' + cpus.length + ' 颗桌面 CPU，按本站人工划分的 8 档排列。接口决定能装哪种主板，'
-        + '标称功耗取厂商标称值；带「二手」字样的按二手价考虑。完整天梯与搜索在页面上的工具里。</p>'
+        + '标称功耗取厂商标称值；带「二手」字样的按二手价考虑。' + provSentence(cpuProv)
+        + '完整天梯与搜索在页面上的工具里。</p>'
         + '<div class="table-wrap"><table>'
         + '<thead><tr><th>档位</th><th>型号</th><th>接口</th><th>标称功耗</th></tr></thead>'
         + '<tbody>\n' + tierRows(cpus, true) + '\n</tbody></table></div>'
@@ -3648,11 +3675,15 @@
 
         + '<h2>显卡天梯速览</h2>'
         + '<p>收 ' + gpus.length + ' 张桌面显卡，按档位排列。显存与标称功耗取厂商公开规格；'
-        + '「建议电源」是显卡厂商公开的整机电源建议，没给过官方数字的留「—」，由本站公式估算。</p>'
+        + '「建议电源」是显卡厂商公开的整机电源建议，没给过官方数字的留「—」，由本站公式估算。' + provSentence(gpuProv) + '</p>'
         + '<div class="table-wrap"><table>'
         + '<thead><tr><th>档位</th><th>显卡</th><th>显存</th><th>标称功耗</th><th>建议电源</th></tr></thead>'
         + '<tbody>\n' + tierRows(gpus, false) + '\n</tbody></table></div>'
         + '<p class="table-swipe-hint">← 左右滑动查看完整表格 →</p>'
+        + '<p class="spec-note">主板、内存、硬盘目前只收通用档位，不绑定具体在售型号，没有单型号官方来源可核，'
+        + '只按档位参与兼容检查。电源、散热、机箱里有 ' + extraSpecific + ' 款具体型号带物理尺寸与接口数据，'
+        + '其中 ' + extraVerified + ' 款已对照厂商官方规格页核对' + (extraLatest ? '（最新 ' + extraLatest + '）' : '') + '，'
+        + '其余仍是通用档位；本站不存价格，也不替你自动选型。</p>'
 
         + '<h2>常见问题</h2>'
         + faq.map(function (q) { return '<h3>' + esc(q[0]) + '</h3><p>' + esc(q[1]) + '</p>'; }).join('')
@@ -3906,6 +3937,49 @@
        不进 DEAL_PAGES（那是 PC schema，会被 PC 逻辑误处理），独立生成；交互用 assets/js/ns-deals.js。
        全部表格行构建期输出进 HTML，禁用 JS 也能看全表；前端搜索只做显示过滤。 */
     var NS_DEAL = readJson('data/ns-deals.json', { updated: '', picks: [], sections: [], tips: [] });
+    /* 2026-12-21：NS 数字版到期过滤（对齐 PC 史低的 P3 规则）。
+       截止列写法不统一：12-21 / 约 12-22 / 12-22 至 23 / 12-31 至 1-02 /
+       巴 12-23、港 12-27 / 日/港 1-03、美 1-06 / 12-23 前后 / 以商店页为准。
+       一行里出现的所有「月-日」取最晚那天当截止日（跨年按 updated 年份推断）；
+       只写「以商店页为准」或没日期的行保留，截止当天仍算有效。卡带表无截止列不动。 */
+    function nsDeadlineKey(text, yearHint) {
+      var upd = /^(\d{4})-(\d{2})/.exec(String(yearHint || ''));
+      var y = upd ? parseInt(upd[1], 10) : new Date().getFullYear();
+      var updM = upd ? parseInt(upd[2], 10) : 0;
+      var s = String(text || '');
+      var best = '', m;
+      function add(mo, dy) {
+        if (!(mo >= 1 && mo <= 12) || !(dy >= 1 && dy <= 31)) return;
+        var yy = y;
+        if (updM >= 11 && mo <= 2) yy += 1;
+        var key = yy + '-' + (mo < 10 ? '0' : '') + mo + '-' + (dy < 10 ? '0' : '') + dy;
+        if (key > best) best = key;
+      }
+      var re = /(\d{1,2})-(\d{1,2})/g;
+      while ((m = re.exec(s))) add(parseInt(m[1], 10), parseInt(m[2], 10));
+      /* 「12-22 至 23」「1-06 至 07」结束日只写天数，补成同月的另一天 */
+      var rre = /(\d{1,2})-(\d{1,2})\s*至\s*(\d{1,2})(?![\d-])/g;
+      while ((m = rre.exec(s))) add(parseInt(m[1], 10), parseInt(m[3], 10));
+      return best;
+    }
+    var nsExpired = [];
+    (function () {
+      var todayKey = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+      (NS_DEAL.sections || []).forEach(function (sec) {
+        if (!sec || sec.id === 'card' || !Array.isArray(sec.rows)) return;
+        var idx = Array.isArray(sec.head) ? sec.head.indexOf('截止') : -1;
+        if (idx < 0) return;
+        var before = sec.rows.length;
+        sec.rows = sec.rows.filter(function (r) {
+          var k = nsDeadlineKey(r && r[idx], NS_DEAL.updated);
+          return !k || k >= todayKey;
+        });
+        if (sec.rows.length !== before) nsExpired.push(sec.id + ' 剔掉 ' + (before - sec.rows.length) + ' 条过期');
+      });
+      if (nsExpired.length) {
+        rep.warnings.push('NS 史低有过期条目已自动剔除：' + nsExpired.join('；') + '（仅写「以商店页为准」或没日期的行不判，截止当天仍保留）');
+      }
+    })();
     /* 模板约定：统计数由 sections[].rows 自动计算，日期由 updated / asOf 单点驱动，
        页面文案不再写死「12 月 15 日」「36 款」这类每期都要手改的数字。 */
     function nsCnDate(iso) {

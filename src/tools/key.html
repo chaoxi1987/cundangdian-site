@@ -1,6 +1,6 @@
 <p class="pad-hint kb-touch">这个工具要在电脑上接实体键盘和鼠标用；手机上按不出结果，只能查看说明。</p>
 
-<p class="pad-hint" id="k-hint">在下面这块键位图上敲键盘就行，按到的键会亮。用来验键盘有没有坏键、能同时按下几个键（防冲突）、以及鼠标左中右和侧键是否都还灵。</p>
+<p class="pad-hint" id="k-hint">在下面这块键位图上敲键盘就行，按到的键会亮。用来验键盘有没有坏键、能同时按下几个键（防冲突）、以及鼠标左中右和侧键是否都还灵。带 Ctrl / Alt / Win 的组合键也会记录，但不会拦截浏览器快捷键。</p>
 
 <section class="kb" aria-labelledby="k-kb-title">
   <h3 class="pad-sub" id="k-kb-title">键盘 <span class="pad-sub__n" id="k-count">0 键按下</span>
@@ -16,7 +16,7 @@
       <dt>物理位置 code</dt><dd id="k-code">—</dd>
       <dt>同时按下最多</dt><dd id="k-max">0 键</dd>
     </dl>
-    <p class="pad-note" id="k-note">同时按 6 个以上还能全亮，说明这把键盘不冲突（或者至少常用的几个键不冲突）。</p>
+    <p class="pad-note" id="k-note">同时按 6 个以上还能全亮，只说明这几个键不冲突；6KRO 键盘在部分组合仍可能冲突，全键无冲需全键测试或查规格。</p>
   </section>
 
   <section class="kb-info" aria-labelledby="k-mouse-title">
@@ -29,7 +29,7 @@
       <span class="kb-mbtn" data-b="4">侧键 2</span>
     </div>
     <dl class="kb-read">
-      <dt>双击间隔</dt><dd id="k-dbl">点两下看看</dd>
+      <dt>同键两次按下</dt><dd id="k-dbl">同键点两下看看</dd>
       <dt>滚轮</dt><dd id="k-wheel">滚一下看看</dd>
     </dl>
   </section>

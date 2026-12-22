@@ -55,11 +55,12 @@ let r=mod.build(src);
 const normalReport=r.report;
 console.log('正常:', r.report.errors.length===0?'通过':'失败', '站点',r.report.stats.sites);
 /* 2026-12-02：过期清理按分区分别报（free/steam/third 都可能），以前只白名单了 steam，
-   非 steam 限免一过期就误判成构建警告。这里按同一条已知提醒放宽到三个分区。 */
-const knownExpired=normalReport.warnings.filter(w=>/^史低有过期条目已自动剔除：(?:free|steam|third) 剔掉 \d+ 条过期/.test(w));
+   非 steam 限免一过期就误判成构建警告。这里按同一条已知提醒放宽到三个分区。
+   2026-12-21：NS 数字版也加了到期过滤（soon/week/later），同一策略放宽。 */
+const knownExpired=normalReport.warnings.filter(w=>/^(?:史低有过期条目已自动剔除：(?:free|steam|third) 剔掉 \d+ 条过期|NS 史低有过期条目已自动剔除：(?:soon|week|later) 剔掉 \d+ 条过期)/.test(w));
 console.log('正常构建警告分级:', normalReport.warnings.length===knownExpired.length &&
   Array.isArray(normalReport.infos) && normalReport.infos.some(n=>/第三方资源站/.test(n))
-  ? '通过（仅保留 1 条已知过期史低提醒，第三方资源归入预期信息）'
+  ? ('通过（仅保留已知过期史低提醒 ' + knownExpired.length + ' 条，第三方资源归入预期信息）')
   : '失败：正常构建仍有 ' + normalReport.warnings.length + ' 条警告，或预期信息未分流');
 
 // 1b) 故意制造异常，确认警告没有被一刀切掉
@@ -1525,10 +1526,16 @@ function nameNoindex(p){
     2026-12-14 晚：新增 2026-12-14-pokemon-rs-cut（红蓝宝石废案考据，卡带拾录），共 45 篇。
     2026-12-15：新增 2026-12-15-gpu-market-watch（12 月显卡行情：5070 Ti 半年涨 3000，硬件观察），共 46 篇。
     2026-12-17：新增 2026-12-17-steam-winter-deals（Steam 冬促前好价：14 款细目 + 64 款清单，好价情报），共 47 篇。
+    2026-12-18：新增 2026-12-18-retro-news-04（掌机与复刻情报第四期），共 48 篇。
+    2026-12-19：新增 2026-12-19-castlevania-original-versions（恶魔城初代版本考据，卡带拾录），共 49 篇。
+    2026-12-19：新增 2026-12-19-ns-deals-how-to-judge（NS 好价判断指南，新手攻略），共 50 篇。
+    2026-12-20：新增 2026-12-20-pal98-jinyong-remakes（仙剑98 与金庸群侠传玩家同人重制，卡带拾录），共 51 篇。
+    2026-12-21：新增 2026-12-21-r36s-version-check（R36S 到手版本辨别，新手攻略），共 52 篇。
+    2026-12-22：新增 2026-12-22-amd-gddr6-hike（GDDR6 涨价与 AMD 显卡 1 月调价，硬件观察），共 53 篇。
     跳转页也占 blog/<slug>/index.html 一个名额，所以要按 meta refresh 排掉，只数真文章。 */
   const isPostRedirect=h=>/http-equiv="refresh"/.test(h||'');
   const pc=Object.keys(out).filter(p=>/^blog\/[^/]+\/index\.html$/.test(p)&&!isPostRedirect(out[p])).length;
-  console.log('文章数量恰好 47 篇:', pc===47?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
+  console.log('文章数量恰好 53 篇:', pc===53?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
 
   /* 2026-11-30 金银废案：六节、四图、三处内链与事实边界必须同时保留。 */
   const gs=out['blog/2026-11-30-pokemon-gs-cut/index.html']||'';
@@ -1689,6 +1696,54 @@ function nameNoindex(p){
     .forEach(k=>{if(!pal.includes(k))palMiss.push('缺口径 '+k);});
   if(pal.includes('老登像素迷'))palMiss.push('出现不应有的品牌署名');
   console.log('仙剑一三版本考据契约:', palMiss.length?('失败：'+palMiss.join(' / ')):'通过（3 图 / 3 内链 / 两条事实边界）');
+
+  /* 2026-12-19 恶魔城初代版本考据：五图（封面+四张正文图）、三条内链、五处口径边界。 */
+  const cv=out['blog/2026-12-19-castlevania-original-versions/index.html']||'';
+  const cvMiss=[];
+  if(!/恶魔城初代到底有几个版本/.test(cv))cvMiss.push('标题');
+  ['post-cv1-cover.webp','post-cv1-fds.webp','post-cv1-jp.webp','post-cv1-x68.webp','post-cv1-ps.webp']
+    .forEach(n=>{if(!cv.includes('assets/posts-images/'+n))cvMiss.push('缺图 '+n);});
+  ['../2026-12-03-pal1-versions/index.html','../2026-11-28-metalslug-guide/index.html','../c/cartridge/index.html']
+    .forEach(href=>{if(!linkOk(cv,href))cvMiss.push('缺内链 '+href);});
+  ['8、8、9、9 分','连续打六周目','本文不提供游戏本体与 ROM 下载']
+    .forEach(k=>{if(!cv.includes(k))cvMiss.push('缺口径 '+k);});
+  if((cv.match(/盒绘非实机画面/g)||[]).length<3)cvMiss.push('图注缺「盒绘非实机画面」');
+  if((cv.match(/图源 Castlevania Wiki/g)||[]).length<4)cvMiss.push('图注缺「图源 Castlevania Wiki」');
+  if(cv.includes('34 分'))cvMiss.push('Fami通分数被合并成 34 分');
+  if(cv.includes('老登像素迷'))cvMiss.push('正文出现不应有的品牌署名');
+  console.log('恶魔城初代版本考据契约:', cvMiss.length?('失败：'+cvMiss.join(' / ')):'通过（5 图 / 3 内链 / 日期与分数口径 / 图注）');
+
+  /* 2026-12-19 NS 好价判断指南：题图一张、四条内链、结算页口径；入站前备注与渠道痕迹不能进正文。 */
+  const nsj=out['blog/2026-12-19-ns-deals-how-to-judge/index.html']||'';
+  const nsjMiss=[];
+  if(!/NS 好价怎么判断/.test(nsj))nsjMiss.push('标题');
+  if(!nsj.includes('assets/posts-images/post-ns-deals-judge.webp'))nsjMiss.push('缺题图');
+  ['../../week/ns/index.html','../../c/games/index.html','../2026-12-14-ns-deals/index.html','../2026-12-03-pc-deals-guide/index.html']
+    .forEach(href=>{if(!linkOk(nsj,href))nsjMiss.push('缺内链 '+href);});
+  ['以商品页显示为准','以商店页和结算页当时显示为准','本文不承诺任何价格复现','折扣情报站']
+    .forEach(k=>{if(!nsj.includes(k))nsjMiss.push('缺口径 '+k);});
+  ['入站前备注','待补','BV1wgWU6PEKf','金洋学长','恒源祥']
+    .forEach(k=>{if(nsj.includes(k))nsjMiss.push('正文不应出现 '+k);});
+  console.log('NS 好价判断指南契约:', nsjMiss.length?('失败：'+nsjMiss.join(' / ')):'通过（题图 / 4 内链 / 结算页口径 / 备注已删）');
+
+  /* 2026-12-20 仙剑98 与金庸群侠传玩家同人重制：五图（封面+四张对比）、三条站内互链、两个项目官网外链、自报口径与落款。 */
+  const r2p=out['blog/2026-12-20-pal98-jinyong-remakes/index.html']||'';
+  const r2pMiss=[];
+  if(!/两款老 RPG 同人版改了什么/.test(r2p))r2pMiss.push('标题');
+  ['post-r2-cover.webp','post-r2-pal-village.webp','post-r2-pal-anim.webp','post-r2-jy-bamboo.webp','post-r2-jy-four.webp']
+    .forEach(n=>{if(!r2p.includes('assets/posts-images/'+n))r2pMiss.push('缺图 '+n);});
+  ['../2026-11-20-jinyong-30years/index.html','../2026-12-03-pal1-versions/index.html','../c/cartridge/index.html']
+    .forEach(href=>{if(!linkOk(r2p,href))r2pMiss.push('缺内链 '+href);});
+  ['https://xj.pinrule.com/','https://jy.pinrule.com/']
+    .forEach(href=>{if(!r2p.includes('href="'+href+'"'))r2pMiss.push('缺官网页 '+href);});
+  ['5,407 帧','223 张地图','6,160 张','837 帧仙术特效','100 个法术','190 处','22 层大地图','200 位场景人物','168 个人物头像','106 个招式特效','107 位战斗人物','3.08GB','GPL v3','SDLPal','同一位玩家','非官方','不收费','本文不提供游戏本体与 ROM 下载']
+    .forEach(k=>{if(!r2p.includes(k))r2pMiss.push('缺口径 '+k);});
+  if((r2p.match(/官网自报/g)||[]).length<3)r2pMiss.push('「官网自报」限定不足 3 处');
+  if(!r2p.includes('表中数字均为项目官网自报'))r2pMiss.push('表下缺「表中数字均为项目官网自报」');
+  if((r2p.match(/图源：项目官网/g)||[]).length<4)r2pMiss.push('图注缺「图源：项目官网」');
+  if(r2p.includes('老登像素迷'))r2pMiss.push('正文出现不应有的品牌署名');
+  if(/实测结果|官方数据/.test(r2p))r2pMiss.push('自报数字被写成实测或官方数据');
+  console.log('仙剑98与金庸同人重制契约:', r2pMiss.length?('失败：'+r2pMiss.join(' / ')):'通过（5 图 / 3 内链 / 2 官网页 / 自报口径）');
 
   /* 好价格文会不断累积，历史快照提醒必须由构建器按发布日期自动加，不能靠人工逐篇维护。
      这里按真实日期动态计算预期，避免跨月或跨年后验收本身失效。 */
@@ -2196,16 +2251,22 @@ function nameNoindex(p){
     if (!/Switch 史低与卡带价聚合/.test(nsPage)) miss.push('聚合页 H1 不对');
     if (!/id="nsQ"/.test(nsPage)) miss.push('聚合页没有搜索框 nsQ');
     if (!/ns-deals\.js/.test(nsPage)) miss.push('聚合页没注入 ns-deals.js');
-    const nsPickWant = nsData && Array.isArray(nsData.picks) ? nsData.picks.filter(p => p.cover).length : 4;
+    const nsPickCovers = nsData && Array.isArray(nsData.picks) ? nsData.picks.filter(p => p.cover) : [];
     const nsCoverN = (nsPage.match(/<img class="ns-pick__cover(?:\s|")/g) || []).length;
-    if (nsCoverN !== nsPickWant) miss.push('聚合页重点卡本地封面应 ' + nsPickWant + ' 张，实际 ' + nsCoverN);
+    if (nsCoverN !== nsPickCovers.length) miss.push('聚合页重点卡本地封面应 ' + nsPickCovers.length + ' 张，实际 ' + nsCoverN);
     if (/ns-pick__ph/.test(nsPage)) miss.push('聚合页还残留黄色文字占位块');
-    if (!/assets\/img\/ns-covers\/resident-evil-0\.webp/.test(nsPage)) miss.push('聚合页主推荐封面未本地化');
+    if (!nsPickCovers.length) miss.push('聚合页重点卡没有本地化封面');
+    nsPickCovers.forEach(p => {
+      if (!/^[a-z0-9-]+\.webp$/.test(p.cover)) miss.push('重点卡封面文件名不合规：' + p.cover);
+      if (!src['src/img/ns-covers/' + p.cover]) miss.push('重点卡封面文件不存在：' + p.cover);
+      if (!nsPage.includes('assets/img/ns-covers/' + p.cover + '"')) miss.push('聚合页未输出重点卡封面：' + p.cover);
+    });
     if (!/id="ns-official"/.test(nsPage)) miss.push('聚合页缺官方商店入口段');
     if (!/不抽佣|没有合作|不会让我们拿到分成/.test(nsPage)) miss.push('聚合页缺无合作不抽佣说明');
     if (!/ns-cover-note/.test(nsPage)) miss.push('聚合页缺封面来源说明');
     const nsHtmlBytes = Buffer.byteLength(nsPage, 'utf8');
-    if (nsHtmlBytes > 60 * 1024) miss.push('聚合页 HTML 超过 60 KiB：' + nsHtmlBytes + ' B');
+    /* 2026-12-22 起圣诞大促 87 款筛并、数字版 184 行 + 卡带 32 行，原 72 KiB 上限放宽到 120 KiB（实测 92.6 KiB / gzip 约 18 KB）。 */
+    if (nsHtmlBytes > 120 * 1024) miss.push('聚合页 HTML 超过 120 KiB：' + nsHtmlBytes + ' B');
     if (/data:image\//.test(nsPage)) miss.push('聚合页不该内嵌 base64 封面');
     if (!/以商店和结算页当时显示为准/.test(nsPage)) miss.push('聚合页缺合规底注');
     if (!/ns-arch-item/.test(nsPage)) miss.push('聚合页缺往期归档回链');
@@ -2236,6 +2297,39 @@ function nameNoindex(p){
         nsMiss.push(tag + ' 提示文案缺少购买价说明');
       }
     });
+    const nsRowRaw = JSON.stringify(nsData);
+    /* 2026-12-21：NS 数字版构建期到期过滤（与 tools/build.js 的 nsDeadlineKey 同口径）。
+       原始数据里截止日已过的行不会输出到页面，期望行数/统计条/快捷词一律按过滤后的行算；
+       卡带表没有截止列，不参与。 */
+    const nsDeadlineKey = (text, yearHint) => {
+      const upd = /^(\d{4})-(\d{2})/.exec(String(yearHint || ''));
+      const y = upd ? parseInt(upd[1], 10) : new Date().getFullYear();
+      const updM = upd ? parseInt(upd[2], 10) : 0;
+      const s = String(text || '');
+      let best = '';
+      const add = (mo, dy) => {
+        if (!(mo >= 1 && mo <= 12) || !(dy >= 1 && dy <= 31)) return;
+        let yy = y;
+        if (updM >= 11 && mo <= 2) yy += 1;
+        const key = yy + '-' + String(mo).padStart(2, '0') + '-' + String(dy).padStart(2, '0');
+        if (key > best) best = key;
+      };
+      for (const m of s.matchAll(/(\d{1,2})-(\d{1,2})/g)) add(parseInt(m[1], 10), parseInt(m[2], 10));
+      for (const m of s.matchAll(/(\d{1,2})-(\d{1,2})\s*至\s*(\d{1,2})(?![\d-])/g)) add(parseInt(m[1], 10), parseInt(m[3], 10));
+      return best;
+    };
+    const nsTodayKey = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+    const nsExpiredRows = [];
+    nsSecs.forEach(sec => {
+      if (sec.id === 'card' || !Array.isArray(sec.rows) || !Array.isArray(sec.head)) return;
+      const idx = sec.head.indexOf('截止');
+      if (idx < 0) return;
+      sec.rows = sec.rows.filter(r => {
+        const k = nsDeadlineKey(r && r[idx], nsData.updated);
+        if (k && k < nsTodayKey) { nsExpiredRows.push(r); return false; }
+        return true;
+      });
+    });
     const nsRowTotal = nsSecs.reduce((n, sec) => n + ((sec.rows && sec.rows.length) || 0), 0);
     /* 2026-12-17：空档（rows 为空）构建期不渲染，统计条/表数/行数只按在用分档核对。 */
     const nsActiveSecs = nsSecs.filter(sec => Array.isArray(sec.rows) && sec.rows.length);
@@ -2255,6 +2349,10 @@ function nameNoindex(p){
     if (nsChipN !== nsActiveSecs.length) nsMiss.push('统计条应 ' + nsActiveSecs.length + ' 个，实际 ' + nsChipN);
     const nsTr = (nsPage.match(/<tr class="deal-row">/g) || []).length;
     if (nsTr !== nsActiveTotal) nsMiss.push('在用数据行应 ' + nsActiveTotal + ' 行，实际 ' + nsTr);
+    nsExpiredRows.forEach(r => {
+      const nm = String((r && r[0]) || '');
+      if (nm.length >= 4 && nsPage.includes(nm)) nsMiss.push('NS 页还在挂已过截止时间的条目：' + nm);
+    });
     if (!/class="ns-cards"/.test(nsPage)) nsMiss.push('聚合页缺手机卡片容器 ns-cards');
     const nsRowsText = nsSecs.flatMap(sec => (sec.rows || []).map(r => r.join(' '))).join('\n');
     const nsQuick = Array.from(nsPage.matchAll(/data-k="([^"]+)"/g)).map(m => m[1]);
@@ -2266,7 +2364,7 @@ function nameNoindex(p){
     if (!nsMap) nsMiss.push('sitemap 缺 /week/ns/ 条目');
     else if (nsMap[1] !== nsData.updated) nsMiss.push('sitemap lastmod 应为 ' + nsData.updated + '，实际 ' + nsMap[1]);
     const forbidden = /采集|标注|记录|另有|叠券|碧蓝幻想|拉美/;
-    if (forbidden.test(JSON.stringify(nsData))) nsMiss.push('ns-deals.json 出现内部口径或禁用词');
+    if (forbidden.test(nsRowRaw)) nsMiss.push('ns-deals.json 出现内部口径或禁用词');
     if (forbidden.test(nsPage)) nsMiss.push('聚合页出现内部口径或禁用词');
     const nsWarnN = (nsPage.match(/class="ns-warn"><strong>/g) || []).length;
     const nsWarnWant = nsActiveSecs.filter(sec => sec.warn).length;
@@ -2284,6 +2382,9 @@ function nameNoindex(p){
     console.log('NS 聚合页模板校验:', nsMiss.length
       ? ('失败：' + nsMiss.slice(0, 6).join(' / '))
       : ('通过（' + nsActiveSecs.length + ' 张在用表 / ' + nsActiveTotal + ' 行 / lastmod ' + nsData.updated + '）'));
+    console.log('NS 过期条目不出现在聚合页（到期过滤）:', nsExpiredRows.length
+      ? ('通过（' + nsExpiredRows.length + ' 条已过期的都没出现）')
+      : '通过（当前没有已过截止时间的条目，所以只验了规则不报错）');
   }
   /* week/console 仍是跳转页 */
   const consolePg = out['week/console/index.html'] || '';
@@ -3154,7 +3255,13 @@ function nameNoindex(p){
     2026-12-14：新增 2026-12-14-epic-free-games-guide（Epic 喜加一领取规则，新手攻略），共 44 篇。
     2026-12-14 晚：新增 2026-12-14-pokemon-rs-cut（红蓝宝石废案考据，卡带拾录），共 45 篇。
     2026-12-15：新增 2026-12-15-gpu-market-watch（12 月显卡行情，硬件观察），共 46 篇。
-    2026-12-17：新增 2026-12-17-steam-winter-deals（Steam 冬促前好价，好价情报），共 47 篇。 */
+    2026-12-17：新增 2026-12-17-steam-winter-deals（Steam 冬促前好价，好价情报），共 47 篇。
+    2026-12-18：新增 2026-12-18-retro-news-04（掌机与复刻情报第四期），共 48 篇。
+    2026-12-19：新增 2026-12-19-castlevania-original-versions（恶魔城初代版本考据，卡带拾录），共 49 篇。
+    2026-12-19：新增 2026-12-19-ns-deals-how-to-judge（NS 好价判断指南，新手攻略），共 50 篇。
+    2026-12-20：新增 2026-12-20-pal98-jinyong-remakes（仙剑98 与金庸群侠传玩家同人重制，卡带拾录），共 51 篇。
+    2026-12-21：新增 2026-12-21-r36s-version-check（R36S 到手版本辨别，新手攻略），共 52 篇。
+    2026-12-22：新增 2026-12-22-amd-gddr6-hike（GDDR6 涨价与 AMD 显卡 1 月调价，硬件观察），共 53 篇。 */
   const wantPosts = ['2026-11-18-firered-cut-content', '2026-11-02-hello', '2026-11-19-build-hardware', '2026-11-04-handheld-trend',
     '2026-11-15-tools-manual', '2026-11-15-install-full', '2026-11-16-ns-ns2-deals', '2026-11-20-jinyong-30years',
     '2026-11-21-sfc-36', '2026-11-21-switch-deals', '2026-11-21-redalert-win11',
@@ -3168,7 +3275,9 @@ function nameNoindex(p){
     '2026-12-08-cpu-market-watch', '2026-12-08-ns-deals', '2026-12-09-ssd-market-watch', '2026-12-10-ns-deals',
     '2026-12-11-retro-news-03', '2026-12-11-kage-shadow-ninja', '2026-12-12-ns-deals',
     '2026-12-14-ns-deals', '2026-12-14-epic-free-games-guide', '2026-12-14-pokemon-rs-cut', '2026-12-15-gpu-market-watch',
-    '2026-12-17-steam-winter-deals'];
+    '2026-12-17-steam-winter-deals', '2026-12-18-retro-news-04', '2026-12-19-castlevania-original-versions',
+    '2026-12-19-ns-deals-how-to-judge', '2026-12-20-pal98-jinyong-remakes',
+    '2026-12-21-r36s-version-check', '2026-12-22-amd-gddr6-hike'];
   const gonePosts = ['2026-11-04-changelog', '2026-11-04-indie-picking', '2026-11-03-handheld-screens',
     '2026-11-03-pc-build-guide', '2026-11-03-tools-compare'];
   const postMiss = [];
@@ -5061,6 +5170,66 @@ function nameNoindex(p){
 
   console.log('首页侧栏关注存档点:', miss.length ? ('缺：' + miss.join(' / '))
     : '通过（白底二维码 / 两行外链 + 一行说明小字 / 无追踪参数）');
+}
+
+/* ---- 2026-12-19：装机向导硬件来源与核对状态（来源覆盖 / 核对日期 / 通用档位要分清） ---- */
+{
+  const miss = [];
+  const buildTpl = out['tools/build/index.html'] || '';
+  const buildJs = out['assets/js/tools/build.js'] || '';
+  const tierJs = src['src/js/tools/tier.js'] || '';
+  const css = (src['src/css/site.css'] || '').replace(/\/\*[\s\S]*?\*\//g, '');
+
+  if (buildTpl.indexOf('id="k-provenance"') < 0) miss.push('装机页缺 #k-provenance 来源与核对状态区块');
+  if (buildTpl.indexOf('id="k-prov-summary"') < 0) miss.push('缺 #k-prov-summary 汇总');
+  if (buildTpl.indexOf('id="k-prov-list"') < 0) miss.push('缺 #k-prov-list 已选配件来源列表');
+  if (buildTpl.indexOf('「通用」是档位占位') < 0) miss.push('缺「通用」档位口径说明');
+  if (buildTpl.indexOf('已对照来源页核对过站内数值') < 0) miss.push('静态 CPU/GPU 段缺来源与核对覆盖数');
+  if (!/款具体型号带物理尺寸与接口数据/.test(buildTpl)) miss.push('静态正文缺具体型号与通用档位的区分说明');
+
+  if (buildJs.indexOf('function provenanceOf(') < 0) miss.push('build.js 缺 provenanceOf');
+  if (buildJs.indexOf('function provenanceStats(') < 0) miss.push('build.js 缺 provenanceStats');
+  if (!/renderPhysicalPending\(s\);\s*renderProvenance\(s\);/.test(buildJs)) {
+    miss.push('update() 没调用 renderProvenance');
+  }
+  if (buildJs.indexOf("'未逐条核对'") < 0) miss.push('CPU/显卡选项没标「未逐条核对」');
+  if (buildJs.indexOf('provenanceOf: provenanceOf, provenanceStats: provenanceStats') < 0) {
+    miss.push('__WZ_BUILD__ 没导出 provenance 函数');
+  }
+  if (tierJs.indexOf('tier-row__verify') < 0 || tierJs.indexOf("'未逐条核对'") < 0) {
+    miss.push('天梯行没标核对状态');
+  }
+  if (!/\.kit-provenance\s*\{/.test(css) || !/\.kit-prov__tag\.is-ok\s*\{/.test(css)) {
+    miss.push('site.css 缺来源区块样式');
+  }
+  if (!/\.tier-row__verify\s*\{/.test(css)) miss.push('site.css 缺天梯核对状态样式');
+  if (!/\.kit-prov__meta a\s*\{[^}]*min-height:\s*44px/.test(css)) {
+    miss.push('手机下来源链接没补 44px 触控高度');
+  }
+  let hw = null;
+  try { hw = JSON.parse(src['data/hardware.json'] || '{}'); } catch (e) {}
+  if (!hw) miss.push('hardware.json 解析失败');
+  else {
+    const lists = ['cpus', 'gpus', 'mbs', 'mem', 'ssd', 'psu', 'coolers', 'cases'];
+    let priceLeft = 0, cpuNoSrc = 0, gpuNoSrc = 0, specificBad = 0;
+    lists.forEach(function (k) {
+      (hw[k] || []).forEach(function (x) {
+        if (x && x.price !== null && x.price !== undefined && x.price !== '') priceLeft++;
+        if (x && x.specific === true) {
+          if (!/^https:\/\//i.test(String(x.physicalSource || ''))
+            || !/^\d{4}-\d{2}-\d{2}$/.test(String(x.physicalVerified || ''))) specificBad++;
+        }
+      });
+    });
+    (hw.cpus || []).forEach(function (x) { if (!/^https?:\/\//i.test(String(x && x.source || ''))) cpuNoSrc++; });
+    (hw.gpus || []).forEach(function (x) { if (!/^https?:\/\//i.test(String(x && x.source || ''))) gpuNoSrc++; });
+    if (priceLeft) miss.push('硬件库又出现 ' + priceLeft + ' 条已填价格（站内不存价格）');
+    if (cpuNoSrc || gpuNoSrc) miss.push('CPU/显卡有缺来源链接：' + (cpuNoSrc + gpuNoSrc) + ' 条');
+    if (specificBad) miss.push('具体型号缺官方 physicalSource 或核对日期：' + specificBad + ' 条');
+  }
+
+  console.log('装机向导硬件来源与核对状态:', miss.length ? ('缺：' + miss.join(' / '))
+    : '通过（来源区块 / 核对徽标 / 通用档位口径 / 天梯状态 / 价格仍留空）');
 }
 
 console.log=__rawLog;

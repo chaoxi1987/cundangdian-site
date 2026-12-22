@@ -1315,6 +1315,31 @@
       "emulator": false
     },
     {
+      "id": "jyqxz-hd",
+      "cat": "retro",
+      "name": "金庸群侠传 高清重制",
+      "url": "https://jy.pinrule.com/",
+      "desc": "原版×苍龙逐日双版本，七平台免费下载",
+      "seo": "《金庸群侠传》高清重制正式版，原版 × 苍龙逐日双版本，七平台免费下载，支持网页试玩。",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 96,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-20",
+      "added": "2026-12-20",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "模拟器与游戏合集",
+      "emulator": false
+    },
+    {
       "id": "mame",
       "cat": "retro",
       "name": "MAME",

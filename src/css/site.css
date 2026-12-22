@@ -621,6 +621,7 @@ html[data-motion="off"] .announce-bar__track { animation: none; }
   .quickbar__list { padding: 12px; gap: 6px; }
   .qlink { padding: 5px 9px 5px 5px; gap: 6px; }
   .qlink__ico { width: 20px; height: 20px; font-size: 12px; }
+  .qlink__desc { display: none; }
 }
 
 /* ========== 站点列表（紧凑站点卡，按分类分组�?========== */
@@ -1697,6 +1698,11 @@ a.follow-row:hover .follow-row__name { text-decoration: underline; text-underlin
 .pad-axis__val { text-align: right; font-variant-numeric: tabular-nums; }
 .pad-axis.is-live .pad-axis__name { color: var(--fg); }
 .pad-note { font-size: 12px; line-height: 1.7; color: var(--muted); margin: 10px 0 0; }
+@media (max-width: 760px) {
+  .pad-grid { grid-template-columns: 1fr; }
+  .pad-keys { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pad-axis { grid-template-columns: 72px minmax(0, 1fr) 46px; }
+}
 
 /* ---------- 键鼠测试�?tools/key/�?---------- */
 .kb { margin-bottom: 18px; }
@@ -1706,9 +1712,15 @@ a.follow-row:hover .follow-row__name { text-decoration: underline; text-underlin
 .kb-reset { margin-left: auto; min-height: 32px; font-size: 12px; padding: 4px 12px; }
 .kb-board { display: grid; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
 .kb-row { display: flex; gap: 4px; }
-/* 方向键：3 列固�?44px，靠右，跟真�?104 键一�?*/
-.kb-nav { display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; justify-content: end; margin-top: 8px; }
+/* 下方辅助区：编辑键、方向键、小键盘，固定 44px 键宽，整体靠右 */
+.kb-aux { display: flex; flex-wrap: wrap; gap: 16px; justify-content: flex-end; align-items: flex-start; margin-top: 8px; }
+.kb-cluster { display: grid; gap: 4px; }
+.kb-edit, .kb-nav { grid-template-columns: repeat(3, 44px); }
+.kb-numpad { grid-template-columns: repeat(4, 44px); }
+.kb-cluster .kb-key { flex: none; width: 44px; }
 .kb-key--nav { flex: none; width: 44px; }
+.kb-key--tall { grid-row: span 2; }
+.kb-cluster .kb-key--span2 { grid-column: span 2; width: auto; }
 .kb-nav__gap { display: block; }
 /* 手机上键位图缩到 20px 就没法看了：给它一个最小宽度，整块横向�?*/
 @media (max-width: 760px) {
@@ -1721,6 +1733,7 @@ a.follow-row:hover .follow-row__name { text-decoration: underline; text-underlin
 .kb-key.is-on { background: var(--accent); color: #fff; box-shadow: 0 0 0 2px var(--line), inset 2px 2px 0 0 var(--accent-hi); }
 .kb-gap { flex: 0 0 auto; }
 .kb-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 760px) { .kb-cols { grid-template-columns: 1fr; } }
 .kb-read { margin: 0; font-size: 13px; }
 .kb-read dt { float: left; clear: left; width: 108px; color: var(--muted); }
 .kb-read dd { margin: 0 0 8px 108px; font-variant-numeric: tabular-nums; word-break: break-all; }
@@ -1842,6 +1855,27 @@ a.follow-row:hover .follow-row__name { text-decoration: underline; text-underlin
 .kit-pick__clear[hidden] { display: none; }
 .kit-pick__clear:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .kit-status { min-height: 1.5em; margin: 8px 0 0; color: var(--accent-text); font-size: 12px; line-height: 1.5; }
+.kit-provenance {
+  min-width: 0; margin-top: 10px; padding: 12px 14px;
+  border: 1px solid var(--line); background: var(--panel); font-size: 12px; line-height: 1.65;
+}
+.kit-provenance__title { margin: 0 0 4px; font-family: var(--font-body); font-size: 13px; color: var(--fg); }
+.kit-provenance__summary { margin: 0; color: var(--muted); }
+.kit-provenance__list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; overflow-wrap: anywhere; }
+.kit-provenance__list li { display: grid; gap: 1px; min-width: 0; }
+.kit-provenance__empty { color: var(--muted); }
+.kit-prov__head { color: var(--fg); }
+.kit-prov__tag {
+  display: inline-block; margin-left: 4px; padding: 0 5px; border: 1px dashed var(--line);
+  color: var(--muted); font-size: 11px; line-height: 1.5; white-space: nowrap;
+}
+.kit-prov__tag.is-ok { border-style: solid; border-color: var(--accent-text); color: var(--accent-text); background: var(--inset); }
+.kit-prov__meta { color: var(--muted); }
+.kit-prov__meta a {
+  display: inline-block; min-height: 32px; padding: 2px 0; color: var(--accent-text); text-decoration: underline;
+}
+.kit-prov__meta a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.kit-provenance__tip { margin: 8px 0 0; color: var(--muted); font-size: 11.5px; }
 .kit-physical {
   min-width: 0; margin-top: 12px; padding: 12px 14px;
   border: 1px solid var(--line); background: var(--inset); font-size: 12px; line-height: 1.65;
@@ -1921,6 +1955,9 @@ body.lightbox-open { overflow: hidden; }
 .tier-row__list.no-price li { grid-template-columns: minmax(0, 1fr) 84px 60px 40px; }
 .tier-row__meta { color: var(--muted); font-size: 13px; text-align: right; }
 .tier-row__src { font-size: 12px; color: var(--link); }
+.tier-row__main { display: grid; gap: 1px; min-width: 0; }
+.tier-row__verify { color: var(--muted); font-size: 11px; line-height: 1.35; }
+.tier-row__verify.is-ok { color: var(--accent-text); }
 
 .sc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .sc-card { padding: 14px 16px; }
@@ -2029,6 +2066,17 @@ body.lightbox-open { overflow: hidden; }
 .hh-rank__name .hh-status, .hh-pick__nm .hh-status { margin-left: 6px; }
 .hh-card__id > .hh-status { margin: 4px 0 0; }
 .hh-thumb__name + .hh-status { margin: 4px auto 0; }
+/* 核对月份徽标：只给填了 YYYY-MM 的机型，未填或老型号不贴「已核对」。 */
+.hh-vtag {
+  display: inline-block; margin: 2px 0 0 6px; padding: 1px 5px;
+  font-family: var(--font-body); font-size: 10px; line-height: 1.5; font-style: normal;
+  white-space: nowrap; vertical-align: 1px; color: var(--muted);
+  background: transparent; border: 1px dashed var(--line);
+}
+.hh-vtag--ok { color: var(--accent-text); background: var(--inset); border-style: solid; border-color: var(--accent-text); }
+.hh-card__id > .hh-vtag { margin-left: 0; margin-right: 4px; }
+.hh-one__sub .hh-vtag { margin-left: 4px; }
+.hh-status-note__verify { display: block; margin-top: 4px; }
 @media (min-width: 900px) {
   .hh-guides { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -2309,6 +2357,9 @@ body.lightbox-open { overflow: hidden; }
 .hh-search__field { flex: 1 1 260px; }
 .hh-search__count { flex: 0 0 auto; line-height: 44px; }
 .hh-search__clear { min-height: 44px; padding: 8px 12px; font-size: 12px; }
+.hh-search__share { min-height: 44px; padding: 8px 12px; font-size: 12px; }
+.hh-share-msg { margin: 6px 0 0; }
+.hh-share-msg[hidden] { display: none; }
 .hh-db__title { margin-top: 10px; }
 .hh-load { margin: 16px auto 0; text-align: center; }
 .hh-load[hidden], .hh-load-sentinel[hidden] { display: none; }
@@ -2423,6 +2474,7 @@ body.lightbox-open { overflow: hidden; }
   .kit-pick select.px-input { font-size: 15px; padding: 6px 8px; }
   .kit-pick__clear { min-height: 44px; }
   .kit-physical__links a { min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
+  .kit-prov__meta a { min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
   .kit-row input.px-input { grid-area: price; width: 100%; text-align: right; }
   .tool-panel { padding: 16px 14px 20px; }
   .tier-row__list li { grid-template-columns: minmax(0, 1fr) 70px 48px 52px 34px; font-size: 13px; gap: 6px; }

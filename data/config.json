@@ -44,6 +44,13 @@
       "desc": "收发邮件"
     },
     {
+      "name": "微博",
+      "url": "https://weibo.com/",
+      "orb": "coral",
+      "track": "quick/weibo",
+      "desc": "微博热搜与动态"
+    },
+    {
       "name": "GitHub",
       "url": "https://github.com/",
       "orb": "sky",

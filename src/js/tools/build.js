@@ -30,10 +30,100 @@
     { k: 'case', label: '机箱', arr: HW.cases || [], sel: 'k-case', price: 'k-price-case' }
   ];
 
+  /* ---------------- 硬件来源与核对状态 ----------------
+     2026-12-19：把「有没有来源、有没有核对过」摆到选件和配置单上：
+       - CPU / 显卡：每条都有官方来源链接，标出「已核对 YYYY-MM」或「未逐条核对」；
+       - 电源 / 散热 / 机箱的具体 SKU：标出厂商官方规格核对日期；
+       - 其余条目是通用档位，不对应具体在售型号，没有单型号来源可核。 */
+  var VERIFIED_RE = /^\d{4}-\d{2}(?:-\d{2})?$/;
+  var PHYS_VERIFIED_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var SOURCE_NAMES = {};
+  (HW.sources || []).forEach(function (s) { if (s && s.url) SOURCE_NAMES[s.url] = s.name || ''; });
+  var HOST_NAMES = {
+    'www.intel.cn': 'Intel 官方页', 'www.intel.com': 'Intel 官方页',
+    'www.amd.com': 'AMD 官方页', 'www.nvidia.cn': 'NVIDIA 官方页', 'www.nvidia.com': 'NVIDIA 官方页',
+    'www.asus.com': '华硕官方规格页', 'www.asus.com.cn': '华硕官方规格页',
+    'www.sapphiretech.com.cn': '蓝宝石官方规格页', 'www.asrockchina.com': '华擎官方规格页',
+    'www.corsair.com': '海盗船官方规格页', 'www.thermalright.com': '利民官方规格页',
+    'www.noctua.at': '猫头鹰官方规格页', 'www.coolermaster.com': '酷冷至尊官方规格页',
+    'www.jonsbo.com': '乔思伯官方规格页', 'www.fractal-design.com': 'Fractal 官方规格页',
+    'www.lian-li.com': '联力官方规格页', 'www.seasonic.com': '海韵官方规格页'
+  };
+  function isHttpUrl(u) { return /^https?:\/\//i.test(String(u || '')); }
+  function verifiedOf(x) {
+    var v = String((x && x.verified) || '').trim();
+    return VERIFIED_RE.test(v) ? v : '';
+  }
+  function physicalVerifiedOf(x) {
+    var v = String((x && x.physicalVerified) || '').trim();
+    return PHYS_VERIFIED_RE.test(v) ? v : '';
+  }
+  function sourceLabel(url) {
+    if (!url) return '';
+    if (SOURCE_NAMES[url]) return SOURCE_NAMES[url];
+    var host = '';
+    try { host = new URL(url).hostname.toLowerCase(); } catch (e) {}
+    return HOST_NAMES[host] || (host ? host.replace(/^www\./, '') + ' 官方页' : '官方来源');
+  }
+  function provenanceOf(p, x) {
+    var links = [], seen = {};
+    function addLink(url) {
+      if (!isHttpUrl(url) || seen[url]) return;
+      seen[url] = true;
+      links.push({ url: url, label: sourceLabel(url) });
+    }
+    if (!x) return null;
+    if (p.k === 'cpu' || p.k === 'gpu') {
+      var v = verifiedOf(x);
+      addLink(x.source);
+      if (isHttpUrl(x.physicalSource) && x.physicalSource !== x.source) addLink(x.physicalSource);
+      return {
+        state: v ? 'ok' : 'plain',
+        status: v ? '已核对 ' + v : '未逐条核对',
+        note: v ? '已对照厂商来源页核对过本站数值' : '有厂商来源链接，但还没逐条复核',
+        links: links
+      };
+    }
+    if (x.specific === true) {
+      var pv = physicalVerifiedOf(x);
+      addLink(x.physicalSource);
+      addLink(x.source);
+      return {
+        state: pv ? 'ok' : 'plain',
+        status: pv ? '官方规格已核对 ' + pv : '未标核对日期',
+        note: pv ? '尺寸 / 接口等物理规格已按厂商官方规格页核对' : '具体型号，但物理规格还没标核对日期',
+        links: links
+      };
+    }
+    return {
+      state: 'generic',
+      status: '通用档位',
+      note: '不绑定具体在售型号，没有单型号官方来源可核；只按档位 / 规格类型参与检查',
+      links: links
+    };
+  }
+  function provenanceStats() {
+    var st = { total: 0, concrete: 0, sourced: 0, verified: 0, generic: 0 };
+    PARTS.forEach(function (p) {
+      p.arr.forEach(function (x) {
+        st.total++;
+        if (p.k === 'cpu' || p.k === 'gpu' || x.specific === true) {
+          st.concrete++;
+          if (isHttpUrl(x.source) || isHttpUrl(x.physicalSource)) st.sourced++;
+          if (verifiedOf(x) || physicalVerifiedOf(x)) st.verified++;
+        } else {
+          st.generic++;
+        }
+      });
+    });
+    return st;
+  }
+
   /* ---------------- 填下拉 ----------------
      2026-12-12：电源 / 机箱 / 散热里不带 specific 的是「通用档位」——不是任何一款在售型号，
      没有厂商官方尺寸可核。在选项上直接标出来，别让人以为这些已经核过了。
-     其余品类（CPU、主板、内存、硬盘）本来就是按档位选，不标，避免满屏后缀。 */
+     2026-12-19：CPU / 显卡标出核对状态，具体 SKU 标出官方规格核对日期；
+     主板 / 内存 / 硬盘本身就是通用档位，来源区统一说明，不在每个选项重复标。 */
   var GENERIC_PARTS = { psu: 1, 'case': 1, cooler: 1 };
   PARTS.forEach(function (p) {
     var sel = el(p.sel);
@@ -43,7 +133,12 @@
       var o = document.createElement('option');
       o.value = x.id;
       o.textContent = x.name + (p.meta ? ' · ' + p.meta(x) : '');
-      if (GENERIC_PARTS[p.k] && x.specific !== true) o.textContent += ' · 通用';
+      if (p.k === 'cpu' || p.k === 'gpu') {
+        o.textContent += x.verified ? ' · 已核对 ' + x.verified : ' · 未逐条核对';
+      } else if (GENERIC_PARTS[p.k] && x.specific !== true) o.textContent += ' · 通用';
+      else if (GENERIC_PARTS[p.k] && x.specific === true) {
+        o.textContent += x.physicalVerified ? ' · 已核对 ' + x.physicalVerified : ' · 未标核对日期';
+      }
       o.wzBaseLabel = o.textContent;
       o.wzPhysicalNote = x.physicalNote || '';
       if (o.wzPhysicalNote) o.title = o.wzPhysicalNote;
@@ -268,7 +363,7 @@
           a.href = source.url;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
-          a.textContent = source.label;
+          a.textContent = source.label + (source.verified ? '（' + source.verified + ' 核对）' : '');
           if (source.verified) a.title = '物理数据核对于 ' + source.verified;
           links.appendChild(a);
         });
@@ -582,6 +677,58 @@
     box.setAttribute('data-delta-state', x.deltaState);
   }
 
+  function renderProvenance(s) {
+    var summary = el('k-prov-summary'), list = el('k-prov-list');
+    if (!summary || !list) return;
+    var st = provenanceStats();
+    summary.textContent = '当前硬件库共 ' + st.total + ' 条：' + st.concrete + ' 条为具体型号 / 规格，其中 ' +
+      st.sourced + ' 条附厂商来源链接、' + st.verified + ' 条标注了最近核对日期；' + st.generic +
+      ' 条为通用档位（不绑定具体型号，没有单型号官方来源）。';
+    list.textContent = '';
+    var picked = PARTS.filter(function (p) { return !!s.parts[p.k]; });
+    if (!picked.length) {
+      var empty = document.createElement('li');
+      empty.className = 'kit-provenance__empty';
+      empty.textContent = '还没有选配件：每选一件，这里就列出它的来源链接和核对状态。';
+      list.appendChild(empty);
+      return;
+    }
+    picked.forEach(function (p) {
+      var x = s.parts[p.k];
+      var info = provenanceOf(p, x);
+      if (!info) return;
+      var li = document.createElement('li');
+      var head = document.createElement('span');
+      head.className = 'kit-prov__head';
+      var name = document.createElement('span');
+      name.className = 'kit-prov__name';
+      name.textContent = p.label + '：' + x.name;
+      var tag = document.createElement('span');
+      tag.className = 'kit-prov__tag' + (info.state === 'ok' ? ' is-ok' : '');
+      tag.textContent = info.status;
+      head.appendChild(name);
+      head.appendChild(tag);
+      li.appendChild(head);
+      var meta = document.createElement('span');
+      meta.className = 'kit-prov__meta';
+      meta.appendChild(document.createTextNode(info.note));
+      if (info.links.length) {
+        meta.appendChild(document.createTextNode(' · 来源：'));
+        info.links.forEach(function (link, index) {
+          if (index) meta.appendChild(document.createTextNode(' / '));
+          var a = document.createElement('a');
+          a.href = link.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = link.label;
+          meta.appendChild(a);
+        });
+      }
+      li.appendChild(meta);
+      list.appendChild(li);
+    });
+  }
+
   /* ---------------- 画分享图 ---------------- */
   var FONT = 'FusionPixel, "Microsoft YaHei", monospace';
   function cssv(name, fb) {
@@ -789,6 +936,7 @@
       return '<span class="tool-badge tool-badge--' + b.cls + '">' + b.text + '</span>';
     }).join('');
     renderPhysicalPending(s);
+    renderProvenance(s);
     draw();
     var ids = PARTS.map(function (p) { return el(p.sel).value || ''; }).join('~');
     var prices = PARTS.map(function (p) { return el(p.price).value || ''; }).join('~');
@@ -962,7 +1110,8 @@
     update: update, state: state, showBudgetHints: showBudgetHints,
     summary: configSummary, readHostBudget: readHostBudget,
     compatIssue: compatIssue, physicalChecks: physicalChecks, physicalIssue: physicalIssue,
-    physicalPendingList: physicalPendingList, optionCounts: optionCounts
+    physicalPendingList: physicalPendingList, optionCounts: optionCounts,
+    provenanceOf: provenanceOf, provenanceStats: provenanceStats
   };
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { update(); });

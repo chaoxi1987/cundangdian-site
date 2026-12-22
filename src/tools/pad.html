@@ -16,14 +16,16 @@
     <section class="pad-btn-area" aria-labelledby="p-btn-title">
       <h3 class="pad-sub" id="p-btn-title">按键 <span class="pad-sub__n" id="p-btn-count">0 / 18</span></h3>
       <div class="pad-keys" id="p-keys"></div>
+      <p class="pad-note" id="p-progress">已测 0 / 0 个按键</p>
     </section>
 
     <section class="pad-axis-area" aria-labelledby="p-axis-title">
       <h3 class="pad-sub" id="p-axis-title">摇杆与扳机</h3>
       <div class="pad-axes" id="p-axes"></div>
-      <p class="pad-note" id="p-drift">松手后看这里：漂移超过 0.08 说明摇杆开始老化了。</p>
+      <p class="pad-note" id="p-drift">松开所有按键和摇杆，保持不动约 1 秒，这里会自动测回中偏差；超过 0.08 可能是摇杆老化。</p>
     </section>
   </div>
+  <p class="pad-note" id="p-rumble-msg" aria-live="polite">还没试震动。</p>
 </div>
 
 <div class="tool-out" id="p-out" aria-live="polite">

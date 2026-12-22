@@ -9,8 +9,13 @@
   var TIERS = (C && C.TIERS) || ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8'];
   var LABEL = (C && C.TIER_LABEL) || {};
 
+  function verifiedOf(x) {
+    var v = String((x && x.verified) || '').trim();
+    return /^\d{4}-\d{2}(?:-\d{2})?$/.test(v) ? v : '';
+  }
+
   function verifiedAt(arr) {
-    var ds = arr.map(function (x) { return x.verified; }).filter(Boolean).sort();
+    var ds = arr.map(verifiedOf).filter(Boolean).sort();
     return ds.length ? ds[ds.length - 1] : '';
   }
 
@@ -51,11 +56,14 @@
         '<ul class="tier-row__list' + (anyPrice ? '' : ' no-price') + '">';
       list.forEach(function (x) {
         var extra = isCpu ? (x.socket || '—') : (x.psuRec ? '≥' + x.psuRec + 'W' : '—');
-        h += '<li><span class="tier-row__name">' + x.name + (!isCpu && x.vram ? ' · ' + x.vram + 'GB' : '') + '</span>' +
+        var v = verifiedOf(x);
+        var tip = v ? '最近核对 ' + v : '有厂商来源链接，未逐条复核';
+        h += '<li><span class="tier-row__main"><span class="tier-row__name">' + x.name + (!isCpu && x.vram ? ' · ' + x.vram + 'GB' : '') + '</span>' +
+          '<span class="tier-row__verify' + (v ? ' is-ok' : '') + '">' + (v ? '已核对 ' + v : '未逐条核对') + '</span></span>' +
           '<span class="tier-row__meta">' + extra + '</span>' +
           '<span class="tier-row__meta">' + (x.tdp ? x.tdp + 'W' : '—') + '</span>' +
           (anyPrice ? '<span class="tier-row__meta">' + (x.price ? '¥' + x.price : '—') + '</span>' : '') +
-          '<a class="tier-row__src" href="' + x.source + '" target="_blank" rel="noopener noreferrer">来源</a></li>';
+          '<a class="tier-row__src" href="' + x.source + '" target="_blank" rel="noopener noreferrer" title="' + tip + '">来源</a></li>';
       });
       h += '</ul></section>';
     });
@@ -68,12 +76,21 @@
     out.innerHTML = h;
     syncHash();
     var v = verifiedAt(arr);
-    var noDate = arr.filter(function (x) { return !x.verified; }).length;
+    var okN = arr.filter(function (x) { return !!verifiedOf(x); }).length;
+    var srcN = arr.filter(function (x) { return /^https?:\/\//i.test(String(x.source || '')); }).length;
+    var noDate = arr.length - okN;
     var vEl = document.getElementById('tier-verified');
     if (vEl) {
-      vEl.textContent = v
-        ? '资料更新于 ' + v + (noDate ? ' · 其中 ' + noDate + ' 项未标核对日期' : '')
-        : (noDate ? '资料来自厂商官网与公开标称值，' + noDate + ' 项都未标核对日期' : '资料来自厂商官网与公开标称值');
+      var head = '当前列表 ' + arr.length + ' 项：';
+      if (okN === arr.length) {
+        head += '这 ' + arr.length + ' 项都已对照厂商来源页核对' + (v ? '（最新 ' + v + '）' : '');
+      } else if (okN) {
+        head += okN + ' 项已对照厂商来源页核对' + (v ? '（最新 ' + v + '）' : '') + '，' + noDate + ' 项有来源但未逐条复核';
+      } else {
+        head += '这 ' + arr.length + ' 项都有来源链接，但都没有标注最近核对日期';
+      }
+      head += srcN === arr.length ? '；每行「来源」可打开厂商页面。' : '；其中 ' + srcN + ' 项附厂商来源链接。';
+      vEl.textContent = head;
     }
   }
 

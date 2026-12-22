@@ -4,7 +4,9 @@
     <div class="field hh-search__field"><label for="hh-q">搜索机型</label><input class="px-input" id="hh-q" type="search" placeholder="机型 / 厂商 / 芯片 / 分辨率" autocomplete="off" spellcheck="false"></div>
     <span class="spec-note hh-search__count" id="hh-count" aria-live="polite"></span>
     <button type="button" class="seg seg--btn hh-search__clear" id="hh-clear">清除条件</button>
+    <button type="button" class="seg seg--btn hh-search__share" id="hh-share">复制条件链接</button>
   </div>
+  <p class="spec-note hh-share-msg" id="hh-share-msg" role="status" aria-live="polite" hidden></p>
   <section class="hh-guides" id="hh-guides" aria-label="按选机条件找掌机">
     <article class="hh-guide" data-guide-card="aspect">
       <button type="button" class="hh-guide__toggle" data-guide-toggle="aspect" aria-expanded="false" aria-controls="hh-guide-aspect-options">
@@ -47,7 +49,7 @@
       <div class="hh-guide__options" id="hh-guide-fw-options" hidden>
         <div class="hh-guide__opts" role="group" aria-label="固件选项"></div>
         <button type="button" class="seg seg--btn hh-guide__clear" data-guide-clear="fw" hidden>清除固件</button>
-        <p class="hh-guide__note">按已核对的固件名单筛选；一台机支持多种固件时可同时命中。</p>
+        <p class="hh-guide__note">按已核对的固件名单筛选，一台机支持多种固件时可同时命中；「—」= 已核对名单中未匹配，「未收录」= 本站还没核对到（不代表不能刷），Windows 掌机记「不适用」。</p>
       </div>
     </article>
   </section>
@@ -57,9 +59,9 @@
       <button type="button" class="seg seg--btn is-on" data-state="current" aria-pressed="true">当前维护 <span class="num" id="hh-state-current-count">—</span></button>
       <button type="button" class="seg seg--btn" data-state="old" aria-pressed="false">老型号 <span class="num" id="hh-state-old-count">—</span></button>
     </div>
-    <span class="hh-state__note">只表示资料是否继续维护，不代表是否在售。</span>
+    <span class="hh-state__note">默认显示当前维护机型；老型号资料已冻结，不代表是否在售。</span>
   </div>
-  <p class="spec-note hh-status-note">上市状态单独标注：「已发售」不表示实时有货；「预售」「已官宣」「观察」不代表已开卖。状态按官方信息每月复核，未知规格不猜。</p>
+  <p class="spec-note hh-status-note">上市状态单独标注：「已发售」不表示实时有货；「预售」「已官宣」「观察」不代表已开卖。状态按官方信息每月复核，未知规格不猜。<span class="hh-status-note__verify" id="hh-verify-note"></span></p>
   <details class="hh-filter-disclosure" id="hh-filter-disclosure">
     <summary class="hh-filter-disclosure__summary">筛选与排序<span id="hh-filter-summary"></span></summary>
     <div class="hh-filters" id="hh-filters">
