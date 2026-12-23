@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23 19:30",
+  "updated": "2026-12-24 01:56",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -118,22 +118,6 @@
         "origName": "Wondering Heart"
       },
       {
-        "name": "抓抓地牢",
-        "orig": "¥47.00",
-        "price": "¥0.00",
-        "off": "-100%",
-        "until": "12-24 00:00",
-        "low": "是",
-        "histLow": "¥26.00",
-        "isLow": true,
-        "url": "https://itad.link/01a13b97-f187-73ee-a6dc-f6478dc692db/?app=12d5p4",
-        "src": "Epic Game Store",
-        "heat": 0,
-        "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/018e0ed1-5d8a-720d-a741-9b149e2ea1f0/banner300.jpg?t=1795094464",
-        "origName": "Dungeon Clawler"
-      },
-      {
         "name": "Bunnyhop（四季冒险小兔）",
         "orig": "¥15.00",
         "price": "¥0.00",
@@ -164,6 +148,21 @@
         "heatFrom": "",
         "cover": "https://assets.isthereanydeal.com/019e50cb-3a4f-7226-bc10-3271a9e56577/banner300.png?t=1782490223",
         "origName": "Courier of the Dead"
+      },
+      {
+        "name": "Fortune Seller",
+        "orig": "¥22.00",
+        "price": "¥0.00",
+        "off": "-100%",
+        "until": "12-25 00:00",
+        "low": "是",
+        "histLow": "¥20.30",
+        "isLow": true,
+        "url": "https://itad.link/019d1afa-d56f-70f0-87cb-9a94d52cbacd/?app=12d5p4",
+        "src": "Epic Game Store",
+        "heat": 0,
+        "heatFrom": "",
+        "cover": "https://assets.isthereanydeal.com/0198a7cf-3f7e-7154-8eca-4c58bb4e2dbe/banner300.jpg?t=1797939986"
       }
     ],
     "steam": [
@@ -483,7 +482,7 @@
         "url": "https://itad.link/018d9386-f3bc-70a7-9e9f-b6a1d0d00106/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 474",
+        "heatFrom": "ITAD 热度榜第 475",
         "cover": "",
         "origName": "Wasteland 2: Director's Cut"
       },
@@ -499,7 +498,7 @@
         "url": "https://itad.link/018d9386-2b2f-7226-8ec0-bac175b0428e/?app=12d5p4",
         "src": "Steam",
         "heat": 31,
-        "heatFrom": "ITAD 热度榜第 320",
+        "heatFrom": "ITAD 热度榜第 321",
         "cover": "",
         "origName": "Atomic Heart"
       },
@@ -997,7 +996,7 @@
         "url": "https://itad.link/018d9386-d39f-72af-8772-60710c9a0098/?app=12d5p4",
         "src": "GOG",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 359",
+        "heatFrom": "ITAD 热度榜第 358",
         "cover": "",
         "origName": "SteamWorld Dig"
       },
@@ -1141,7 +1140,7 @@
         "url": "https://itad.link/018d9386-76da-70cf-a2c1-c14ef8c291ae/?app=12d5p4",
         "src": "GOG",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 407",
+        "heatFrom": "ITAD 热度榜第 406",
         "cover": "",
         "origName": "Hotline Miami 2: Wrong Number"
       },
@@ -1189,7 +1188,7 @@
         "url": "https://itad.link/018d959f-061d-729c-91a8-4d7d775be4bf/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 405",
+        "heatFrom": "ITAD 热度榜第 404",
         "cover": "",
         "origName": "Ghostrunner"
       }
