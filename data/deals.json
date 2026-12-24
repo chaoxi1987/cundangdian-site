@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 19:29",
+  "updated": "2026-12-25 01:48",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -7,7 +7,23 @@
   "sections": {
     "free": [
       {
-        "name": "Avatar Legends: The Fighting Game - Tagah Character Pack",
+        "name": "星之海",
+        "orig": "¥108.00",
+        "price": "¥0.00",
+        "off": "-100%",
+        "until": "12-26 00:00",
+        "low": "是",
+        "histLow": "¥82.00",
+        "isLow": true,
+        "url": "https://itad.link/01a2a904-17fa-73e3-99e0-f2181f13b228/?app=12d5p4",
+        "src": "Epic Game Store",
+        "heat": 33,
+        "heatFrom": "ITAD 热度榜第 201",
+        "cover": "https://assets.isthereanydeal.com/018d937f-3fe7-7289-9ef9-8e54432b8fab/banner300.jpg?t=1796956243",
+        "origName": "Sea of Stars"
+      },
+      {
+        "name": "降世神通传奇 - 塔加角色包",
         "orig": "¥27.00",
         "price": "¥0.00",
         "off": "-100%",
@@ -19,7 +35,8 @@
         "src": "Steam",
         "heat": 0,
         "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/01a29999-d122-71ef-b81b-ddd2d50a4a5d/banner300.jpg?t=1797910811"
+        "cover": "https://assets.isthereanydeal.com/01a29999-d122-71ef-b81b-ddd2d50a4a5d/banner300.jpg?t=1797910811",
+        "origName": "Avatar Legends: The Fighting Game - Tagah Character Pack"
       },
       {
         "name": "模拟火车世界 7：Metrolink 假日列车包",
@@ -148,21 +165,6 @@
         "heatFrom": "",
         "cover": "https://assets.isthereanydeal.com/019e50cb-3a4f-7226-bc10-3271a9e56577/banner300.png?t=1782490223",
         "origName": "Courier of the Dead"
-      },
-      {
-        "name": "Fortune Seller",
-        "orig": "¥22.00",
-        "price": "¥0.00",
-        "off": "-100%",
-        "until": "12-25 00:00",
-        "low": "是",
-        "histLow": "¥20.30",
-        "isLow": true,
-        "url": "https://itad.link/019d1afa-d56f-70f0-87cb-9a94d52cbacd/?app=12d5p4",
-        "src": "Epic Game Store",
-        "heat": 0,
-        "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/0198a7cf-3f7e-7154-8eca-4c58bb4e2dbe/banner300.jpg?t=1797939986"
       }
     ],
     "steam": [
@@ -231,22 +233,6 @@
         "origName": "Shadow Warrior"
       },
       {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 70,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
-      },
-      {
         "name": "三位一体：增强版",
         "orig": "¥48.00",
         "price": "¥4.80",
@@ -293,6 +279,22 @@
         "heatFrom": "ITAD 热度榜第 279",
         "cover": "",
         "origName": "Control Ultimate Edition"
+      },
+      {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 65,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
       },
       {
         "name": "友尽高尔夫",
@@ -482,7 +484,7 @@
         "url": "https://itad.link/018d9386-f3bc-70a7-9e9f-b6a1d0d00106/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 474",
+        "heatFrom": "ITAD 热度榜第 475",
         "cover": "",
         "origName": "Wasteland 2: Director's Cut"
       },
@@ -498,7 +500,7 @@
         "url": "https://itad.link/018d9386-2b2f-7226-8ec0-bac175b0428e/?app=12d5p4",
         "src": "Steam",
         "heat": 31,
-        "heatFrom": "ITAD 热度榜第 321",
+        "heatFrom": "ITAD 热度榜第 320",
         "cover": "",
         "origName": "Atomic Heart"
       },
@@ -530,7 +532,7 @@
         "url": "https://itad.link/018d9386-7f75-7079-814c-d9323e7a87de/?app=12d5p4",
         "src": "Steam",
         "heat": 35,
-        "heatFrom": "ITAD 热度榜第 246",
+        "heatFrom": "ITAD 热度榜第 248",
         "cover": "",
         "origName": "Inscryption"
       },
@@ -610,7 +612,7 @@
         "url": "https://itad.link/018d9386-da9b-71a3-a8c8-c73e880c1aba/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 248",
+        "heatFrom": "ITAD 热度榜第 247",
         "cover": "",
         "origName": "System Shock"
       },
@@ -802,7 +804,7 @@
         "url": "https://itad.link/019c9d85-d53d-72be-bfd7-bf845bfaade0/?app=12d5p4",
         "src": "Steam",
         "heat": 25,
-        "heatFrom": "ITAD 热度榜第 351",
+        "heatFrom": "ITAD 热度榜第 352",
         "cover": "",
         "origName": "Resident Evil Requiem"
       }
@@ -1188,7 +1190,7 @@
         "url": "https://itad.link/018d959f-061d-729c-91a8-4d7d775be4bf/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 405",
+        "heatFrom": "ITAD 热度榜第 404",
         "cover": "",
         "origName": "Ghostrunner"
       }
