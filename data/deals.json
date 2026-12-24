@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 01:56",
+  "updated": "2026-12-24 12:17",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -231,22 +231,6 @@
         "origName": "Shadow Warrior"
       },
       {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 70,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
-      },
-      {
         "name": "三位一体：增强版",
         "orig": "¥48.00",
         "price": "¥4.80",
@@ -338,7 +322,7 @@
         "url": "https://itad.link/018d9386-d12a-703e-a262-70389d5f77ad/?app=12d5p4",
         "src": "Steam",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 349",
+        "heatFrom": "ITAD 热度榜第 348",
         "cover": "",
         "origName": "Spyro™ Reignited Trilogy"
       },
@@ -357,6 +341,22 @@
         "heatFrom": "ITAD 热度榜第 307",
         "cover": "",
         "origName": "Besiege"
+      },
+      {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 60,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
       },
       {
         "name": "节奏地牢",
@@ -530,7 +530,7 @@
         "url": "https://itad.link/018d9386-7f75-7079-814c-d9323e7a87de/?app=12d5p4",
         "src": "Steam",
         "heat": 35,
-        "heatFrom": "ITAD 热度榜第 247",
+        "heatFrom": "ITAD 热度榜第 246",
         "cover": "",
         "origName": "Inscryption"
       },
@@ -706,7 +706,7 @@
         "url": "https://itad.link/018d9386-fba2-7375-bdbf-37721c32e069/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 360",
+        "heatFrom": "ITAD 热度榜第 359",
         "cover": "",
         "origName": "Yakuza: Like a Dragon"
       },
@@ -1188,7 +1188,7 @@
         "url": "https://itad.link/018d959f-061d-729c-91a8-4d7d775be4bf/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 404",
+        "heatFrom": "ITAD 热度榜第 405",
         "cover": "",
         "origName": "Ghostrunner"
       }
