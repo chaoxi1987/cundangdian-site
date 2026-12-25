@@ -1,27 +1,11 @@
 {
-  "updated": "2026-12-25 19:33",
+  "updated": "2026-12-26 01:50",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
   "errors": [],
   "sections": {
     "free": [
-      {
-        "name": "星之海",
-        "orig": "¥108.00",
-        "price": "¥0.00",
-        "off": "-100%",
-        "until": "12-26 00:00",
-        "low": "是",
-        "histLow": "¥82.00",
-        "isLow": true,
-        "url": "https://itad.link/01a2a904-17fa-73e3-99e0-f2181f13b228/?app=12d5p4",
-        "src": "Epic Game Store",
-        "heat": 33,
-        "heatFrom": "ITAD 热度榜第 207",
-        "cover": "https://assets.isthereanydeal.com/018d937f-3fe7-7289-9ef9-8e54432b8fab/banner300.jpg?t=1796956243",
-        "origName": "Sea of Stars"
-      },
       {
         "name": "降世神通传奇 - 塔加角色包",
         "orig": "¥27.00",
@@ -165,6 +149,21 @@
         "heatFrom": "",
         "cover": "https://assets.isthereanydeal.com/019e50cb-3a4f-7226-bc10-3271a9e56577/banner300.png?t=1782490223",
         "origName": "Courier of the Dead"
+      },
+      {
+        "name": "DEATHLOOP",
+        "orig": "¥249.00",
+        "price": "¥0.00",
+        "off": "-100%",
+        "until": "12-27 00:00",
+        "low": "是",
+        "histLow": "¥42.33",
+        "isLow": true,
+        "url": "https://itad.link/018d959d-faa6-7260-9940-36c1749cecd6/?app=12d5p4",
+        "src": "Epic Game Store",
+        "heat": 0,
+        "heatFrom": "",
+        "cover": "https://assets.isthereanydeal.com/018d937f-49a8-73fa-9b51-350d881e3fe8/banner300.jpg?t=1786691419"
       }
     ],
     "steam": [
@@ -233,6 +232,22 @@
         "origName": "Shadow Warrior"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 70,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "三位一体：增强版",
         "orig": "¥48.00",
         "price": "¥4.80",
@@ -279,22 +294,6 @@
         "heatFrom": "ITAD 热度榜第 279",
         "cover": "",
         "origName": "Control Ultimate Edition"
-      },
-      {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 65,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
       },
       {
         "name": "友尽高尔夫",
@@ -361,6 +360,22 @@
         "origName": "Besiege"
       },
       {
+        "name": "史莱姆牧场",
+        "orig": "¥70.00",
+        "price": "¥7.00",
+        "off": "-90%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥7.00",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cb2b-70fd-aec6-d0b78f2ac3d3/?app=12d5p4",
+        "src": "Steam",
+        "heat": 38,
+        "heatFrom": "ITAD 热度榜第 335",
+        "cover": "",
+        "origName": "Slime Rancher"
+      },
+      {
         "name": "节奏地牢",
         "orig": "¥48.00",
         "price": "¥4.80",
@@ -375,22 +390,6 @@
         "heatFrom": "ITAD 热度榜第 380",
         "cover": "",
         "origName": "Crypt of the Necrodancer"
-      },
-      {
-        "name": "史莱姆牧场",
-        "orig": "¥70.00",
-        "price": "¥7.00",
-        "off": "-90%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥7.00",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cb2b-70fd-aec6-d0b78f2ac3d3/?app=12d5p4",
-        "src": "Steam",
-        "heat": 37,
-        "heatFrom": "ITAD 热度榜第 335",
-        "cover": "",
-        "origName": "Slime Rancher"
       },
       {
         "name": "无尽空间 2",
@@ -436,7 +435,7 @@
         "url": "https://itad.link/018d9386-171b-71b4-a5ac-f5478a5b8b6a/?app=12d5p4",
         "src": "Steam",
         "heat": 29,
-        "heatFrom": "ITAD 热度榜第 484",
+        "heatFrom": "ITAD 热度榜第 482",
         "cover": "",
         "origName": "Against the Storm"
       },
@@ -452,7 +451,7 @@
         "url": "https://itad.link/018d9386-b7e6-739d-8ea9-54d14e061d15/?app=12d5p4",
         "src": "Steam",
         "heat": 41,
-        "heatFrom": "ITAD 热度榜第 210",
+        "heatFrom": "ITAD 热度榜第 209",
         "cover": "",
         "origName": "RESIDENT EVIL 2 (2019)"
       },
@@ -500,7 +499,7 @@
         "url": "https://itad.link/018d9386-2b2f-7226-8ec0-bac175b0428e/?app=12d5p4",
         "src": "Steam",
         "heat": 31,
-        "heatFrom": "ITAD 热度榜第 320",
+        "heatFrom": "ITAD 热度榜第 321",
         "cover": "",
         "origName": "Atomic Heart"
       },
@@ -708,7 +707,7 @@
         "url": "https://itad.link/018d9386-fba2-7375-bdbf-37721c32e069/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 359",
+        "heatFrom": "ITAD 热度榜第 358",
         "cover": "",
         "origName": "Yakuza: Like a Dragon"
       },
@@ -854,7 +853,7 @@
         "url": "https://itad.link/018d959f-81cd-7093-8988-966a171b7cab/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 54,
-        "heatFrom": "ITAD 热度榜第 155",
+        "heatFrom": "ITAD 热度榜第 156",
         "cover": "",
         "origName": "Super Meat Boy"
       },
@@ -870,7 +869,7 @@
         "url": "https://itad.link/018d9386-30fd-7013-8560-9a6e688a04dc/?app=12d5p4",
         "src": "GOG",
         "heat": 70,
-        "heatFrom": "ITAD 热度榜第 49",
+        "heatFrom": "ITAD 热度榜第 50",
         "cover": "",
         "origName": "BioShock Remastered"
       },
@@ -998,7 +997,7 @@
         "url": "https://itad.link/018d9386-d39f-72af-8772-60710c9a0098/?app=12d5p4",
         "src": "GOG",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 358",
+        "heatFrom": "ITAD 热度榜第 359",
         "cover": "",
         "origName": "SteamWorld Dig"
       },
@@ -1014,7 +1013,7 @@
         "url": "https://itad.link/018d959f-141f-73c5-a1d7-8e54902532c5/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 372",
+        "heatFrom": "ITAD 热度榜第 373",
         "cover": "",
         "origName": "Killing Floor 2"
       },
@@ -1062,7 +1061,7 @@
         "url": "https://itad.link/018d9386-320d-713c-bedd-73acfe969f45/?app=12d5p4",
         "src": "GOG",
         "heat": 41,
-        "heatFrom": "ITAD 热度榜第 304",
+        "heatFrom": "ITAD 热度榜第 303",
         "cover": "",
         "origName": "Blasphemous"
       },
@@ -1094,7 +1093,7 @@
         "url": "https://itad.link/018d9386-241c-719f-aef5-9e1b1da17855/?app=12d5p4",
         "src": "GOG",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 313",
+        "heatFrom": "ITAD 热度榜第 315",
         "cover": "",
         "origName": "A Plague Tale: Innocence"
       },
@@ -1110,7 +1109,7 @@
         "url": "https://itad.link/018d9386-c6e5-73c2-a661-23fd752a364c/?app=12d5p4",
         "src": "GOG",
         "heat": 49,
-        "heatFrom": "ITAD 热度榜第 272",
+        "heatFrom": "ITAD 热度榜第 273",
         "cover": "",
         "origName": "Sid Meier's Civilization® III: Complete"
       },
@@ -1142,7 +1141,7 @@
         "url": "https://itad.link/018d9386-76da-70cf-a2c1-c14ef8c291ae/?app=12d5p4",
         "src": "GOG",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 407",
+        "heatFrom": "ITAD 热度榜第 406",
         "cover": "",
         "origName": "Hotline Miami 2: Wrong Number"
       },
@@ -1174,7 +1173,7 @@
         "url": "https://itad.link/018d9386-4392-7228-b106-80c04fc79de0/?app=12d5p4",
         "src": "GOG",
         "heat": 29,
-        "heatFrom": "ITAD 热度榜第 412",
+        "heatFrom": "ITAD 热度榜第 413",
         "cover": "",
         "origName": "CrossCode"
       },
@@ -1190,7 +1189,7 @@
         "url": "https://itad.link/018d959f-061d-729c-91a8-4d7d775be4bf/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 404",
+        "heatFrom": "ITAD 热度榜第 405",
         "cover": "",
         "origName": "Ghostrunner"
       }
