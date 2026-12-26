@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 12:17",
+  "updated": "2026-12-26 18:59",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -198,6 +198,22 @@
         "origName": "Sid Meier's Civilization V"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 85,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "无主之地：年度加强版",
         "orig": "¥99.00",
         "price": "¥9.90",
@@ -321,7 +337,7 @@
         "url": "https://itad.link/018d9386-d12a-703e-a262-70389d5f77ad/?app=12d5p4",
         "src": "Steam",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 347",
+        "heatFrom": "ITAD 热度榜第 348",
         "cover": "",
         "origName": "Spyro™ Reignited Trilogy"
       },
@@ -356,22 +372,6 @@
         "heatFrom": "ITAD 热度榜第 334",
         "cover": "",
         "origName": "Slime Rancher"
-      },
-      {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 60,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
       },
       {
         "name": "节奏地牢",
@@ -433,7 +433,7 @@
         "url": "https://itad.link/018d9386-171b-71b4-a5ac-f5478a5b8b6a/?app=12d5p4",
         "src": "Steam",
         "heat": 29,
-        "heatFrom": "ITAD 热度榜第 483",
+        "heatFrom": "ITAD 热度榜第 482",
         "cover": "",
         "origName": "Against the Storm"
       },
@@ -481,7 +481,7 @@
         "url": "https://itad.link/018d9386-f3bc-70a7-9e9f-b6a1d0d00106/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 474",
+        "heatFrom": "ITAD 热度榜第 475",
         "cover": "",
         "origName": "Wasteland 2: Director's Cut"
       },
@@ -851,7 +851,7 @@
         "url": "https://itad.link/018d959f-81cd-7093-8988-966a171b7cab/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 54,
-        "heatFrom": "ITAD 热度榜第 156",
+        "heatFrom": "ITAD 热度榜第 157",
         "cover": "",
         "origName": "Super Meat Boy"
       },
@@ -995,7 +995,7 @@
         "url": "https://itad.link/018d9386-d39f-72af-8772-60710c9a0098/?app=12d5p4",
         "src": "GOG",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 359",
+        "heatFrom": "ITAD 热度榜第 360",
         "cover": "",
         "origName": "SteamWorld Dig"
       },
@@ -1091,7 +1091,7 @@
         "url": "https://itad.link/018d9386-241c-719f-aef5-9e1b1da17855/?app=12d5p4",
         "src": "GOG",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 315",
+        "heatFrom": "ITAD 热度榜第 314",
         "cover": "",
         "origName": "A Plague Tale: Innocence"
       },
@@ -1107,7 +1107,7 @@
         "url": "https://itad.link/018d9386-c6e5-73c2-a661-23fd752a364c/?app=12d5p4",
         "src": "GOG",
         "heat": 49,
-        "heatFrom": "ITAD 热度榜第 273",
+        "heatFrom": "ITAD 热度榜第 272",
         "cover": "",
         "origName": "Sid Meier's Civilization® III: Complete"
       },
@@ -1139,7 +1139,7 @@
         "url": "https://itad.link/018d9386-76da-70cf-a2c1-c14ef8c291ae/?app=12d5p4",
         "src": "GOG",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 406",
+        "heatFrom": "ITAD 热度榜第 407",
         "cover": "",
         "origName": "Hotline Miami 2: Wrong Number"
       },
@@ -1187,7 +1187,7 @@
         "url": "https://itad.link/018d959f-061d-729c-91a8-4d7d775be4bf/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 404",
+        "heatFrom": "ITAD 热度榜第 405",
         "cover": "",
         "origName": "Ghostrunner"
       }
