@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 01:50",
+  "updated": "2026-12-26 12:17",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -55,22 +55,6 @@
         "origName": "Train Simulator: The Holiday Express"
       },
       {
-        "name": "战舰世界 — 新手礼包：石锤",
-        "orig": "¥151.25",
-        "price": "¥0.00",
-        "off": "-100%",
-        "until": "12-26 02:00",
-        "low": "是",
-        "histLow": "¥8.00",
-        "isLow": true,
-        "url": "https://itad.link/01a23d1e-9d04-70b0-b5d9-2efeb4b4caef/?app=12d5p4",
-        "src": "Steam",
-        "heat": 0,
-        "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/018d937f-65fa-7257-a16c-66ce45b38171/banner300.jpg?t=1796230209",
-        "origName": "World of Warships — Starter Pack: Ishizuchi"
-      },
-      {
         "name": "Pinlody Midnight Gold（音乐弹珠）",
         "orig": "¥15.00",
         "price": "¥0.00",
@@ -85,22 +69,6 @@
         "heatFrom": "",
         "cover": "https://assets.isthereanydeal.com/01a1b895-5cf9-711a-ab39-c1732c383ed3/banner300.jpg?t=1794134773",
         "origName": "PInlody Midnight Gold"
-      },
-      {
-        "name": "TrayCade（托盘街机合集）",
-        "orig": "¥49.00",
-        "price": "¥0.00",
-        "off": "-100%",
-        "until": "见商店页",
-        "low": "是",
-        "histLow": "¥18.00",
-        "isLow": true,
-        "url": "https://itad.link/01a187ad-2368-72dd-afc8-0c82c317116b/?app=12d5p4",
-        "src": "Microsoft Store",
-        "heat": 0,
-        "heatFrom": "",
-        "cover": "",
-        "origName": "TrayCade"
       },
       {
         "name": "Wondering Heart（治愈拼图）",
@@ -149,6 +117,36 @@
         "heatFrom": "",
         "cover": "https://assets.isthereanydeal.com/019e50cb-3a4f-7226-bc10-3271a9e56577/banner300.png?t=1782490223",
         "origName": "Courier of the Dead"
+      },
+      {
+        "name": "Together After Dark",
+        "orig": "¥9.00",
+        "price": "¥0.00",
+        "off": "-100%",
+        "until": "01-02 11:03",
+        "low": "是",
+        "histLow": "¥0.45",
+        "isLow": true,
+        "url": "https://itad.link/0196faff-71bc-713e-a038-4d8c2e31cd09/?app=12d5p4",
+        "src": "Epic Game Store",
+        "heat": 0,
+        "heatFrom": "",
+        "cover": "https://assets.isthereanydeal.com/018d937f-7af1-705f-8372-8fa63b4d57a8/banner300.jpg?t=1787938214"
+      },
+      {
+        "name": "The Seven Enchantments",
+        "orig": "¥31.00",
+        "price": "¥0.00",
+        "off": "-100%",
+        "until": "12-30 04:02",
+        "low": "是",
+        "histLow": "¥6.20",
+        "isLow": true,
+        "url": "https://itad.link/019681fc-0b1e-704b-93d7-c83a8081057d/?app=12d5p4",
+        "src": "Epic Game Store",
+        "heat": 0,
+        "heatFrom": "",
+        "cover": "https://assets.isthereanydeal.com/019669de-c648-73b0-81f4-4d956a77bcd6/banner300.jpg?t=1787598666"
       },
       {
         "name": "DEATHLOOP",
@@ -230,22 +228,6 @@
         "heatFrom": "ITAD 热度榜第 190",
         "cover": "",
         "origName": "Shadow Warrior"
-      },
-      {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 70,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
       },
       {
         "name": "三位一体：增强版",
@@ -339,7 +321,7 @@
         "url": "https://itad.link/018d9386-d12a-703e-a262-70389d5f77ad/?app=12d5p4",
         "src": "Steam",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 348",
+        "heatFrom": "ITAD 热度榜第 347",
         "cover": "",
         "origName": "Spyro™ Reignited Trilogy"
       },
@@ -371,9 +353,25 @@
         "url": "https://itad.link/018d9386-cb2b-70fd-aec6-d0b78f2ac3d3/?app=12d5p4",
         "src": "Steam",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 335",
+        "heatFrom": "ITAD 热度榜第 334",
         "cover": "",
         "origName": "Slime Rancher"
+      },
+      {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 60,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
       },
       {
         "name": "节奏地牢",
@@ -435,7 +433,7 @@
         "url": "https://itad.link/018d9386-171b-71b4-a5ac-f5478a5b8b6a/?app=12d5p4",
         "src": "Steam",
         "heat": 29,
-        "heatFrom": "ITAD 热度榜第 482",
+        "heatFrom": "ITAD 热度榜第 483",
         "cover": "",
         "origName": "Against the Storm"
       },
@@ -467,7 +465,7 @@
         "url": "https://itad.link/018d9386-63d7-7309-b125-fcda69f26a48/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 225",
+        "heatFrom": "ITAD 热度榜第 224",
         "cover": "",
         "origName": "FINAL FANTASY VII REMAKE INTERGRADE"
       },
@@ -499,7 +497,7 @@
         "url": "https://itad.link/018d9386-2b2f-7226-8ec0-bac175b0428e/?app=12d5p4",
         "src": "Steam",
         "heat": 31,
-        "heatFrom": "ITAD 热度榜第 321",
+        "heatFrom": "ITAD 热度榜第 320",
         "cover": "",
         "origName": "Atomic Heart"
       },
@@ -691,7 +689,7 @@
         "url": "https://itad.link/01926a56-ba2f-7263-bde4-aef38812b956/?app=12d5p4",
         "src": "Steam",
         "heat": 25,
-        "heatFrom": "ITAD 热度榜第 338",
+        "heatFrom": "ITAD 热度榜第 337",
         "cover": "",
         "origName": "SILENT HILL 2"
       },
@@ -1125,7 +1123,7 @@
         "url": "https://itad.link/018d959d-49f4-72ca-bb48-69a92b79a691/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 36,
-        "heatFrom": "ITAD 热度榜第 256",
+        "heatFrom": "ITAD 热度榜第 257",
         "cover": "",
         "origName": "Dead Space (2023)"
       },
@@ -1157,7 +1155,7 @@
         "url": "https://itad.link/018d959d-d266-71b4-9f42-9ab7b2743534/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 35,
-        "heatFrom": "ITAD 热度榜第 238",
+        "heatFrom": "ITAD 热度榜第 237",
         "cover": "",
         "origName": "It Takes Two"
       },
@@ -1189,7 +1187,7 @@
         "url": "https://itad.link/018d959f-061d-729c-91a8-4d7d775be4bf/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 405",
+        "heatFrom": "ITAD 热度榜第 404",
         "cover": "",
         "origName": "Ghostrunner"
       }
