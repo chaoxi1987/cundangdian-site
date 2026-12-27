@@ -1,26 +1,11 @@
 {
-  "updated": "2026-12-27 19:17",
+  "updated": "2026-12-28 01:25",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
   "errors": [],
   "sections": {
     "free": [
-      {
-        "name": "UNBEATABLE",
-        "orig": "¥98.00",
-        "price": "¥0.00",
-        "off": "-100%",
-        "until": "12-28 00:00",
-        "low": "是",
-        "histLow": "¥58.80",
-        "isLow": true,
-        "url": "https://itad.link/01a2b315-a46c-72b4-b031-c703ceb91a02/?app=12d5p4",
-        "src": "Epic Game Store",
-        "heat": 0,
-        "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/018d937f-51ca-733c-ac40-c8eac22f5e90/banner300.jpg?t=1795801821"
-      },
       {
         "name": "降世神通传奇 - 塔加角色包",
         "orig": "¥27.00",
@@ -134,6 +119,22 @@
         "origName": "Courier of the Dead"
       },
       {
+        "name": "纪念碑谷 3",
+        "orig": "¥47.00",
+        "price": "¥0.00",
+        "off": "-100%",
+        "until": "12-29 00:00",
+        "low": "是",
+        "histLow": "¥34.45",
+        "isLow": true,
+        "url": "https://itad.link/019e26b3-b2e5-72b5-8c6e-769631f34129/?app=12d5p4",
+        "src": "Epic Game Store",
+        "heat": 0,
+        "heatFrom": "",
+        "cover": "https://assets.isthereanydeal.com/0195d82e-84c2-7334-9b03-f3e96b1c99b5/banner300.jpg?t=1787517006",
+        "origName": "Monument Valley 3"
+      },
+      {
         "name": "Together After Dark",
         "orig": "¥9.00",
         "price": "¥0.00",
@@ -214,6 +215,22 @@
         "origName": "Borderlands: Game of the Year Enhanced"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 75,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "影子武士",
         "orig": "¥108.00",
         "price": "¥10.80",
@@ -228,22 +245,6 @@
         "heatFrom": "ITAD 热度榜第 190",
         "cover": "",
         "origName": "Shadow Warrior"
-      },
-      {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 70,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
       },
       {
         "name": "三位一体：增强版",
@@ -321,7 +322,7 @@
         "url": "https://itad.link/018d9386-4c18-72a7-9563-451720e3db6d/?app=12d5p4",
         "src": "Steam",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 178",
+        "heatFrom": "ITAD 热度榜第 177",
         "cover": "",
         "origName": "Detroit: Become Human"
       },
@@ -433,7 +434,7 @@
         "url": "https://itad.link/018d9386-171b-71b4-a5ac-f5478a5b8b6a/?app=12d5p4",
         "src": "Steam",
         "heat": 29,
-        "heatFrom": "ITAD 热度榜第 484",
+        "heatFrom": "ITAD 热度榜第 485",
         "cover": "",
         "origName": "Against the Storm"
       },
@@ -449,7 +450,7 @@
         "url": "https://itad.link/018d9386-b7e6-739d-8ea9-54d14e061d15/?app=12d5p4",
         "src": "Steam",
         "heat": 41,
-        "heatFrom": "ITAD 热度榜第 209",
+        "heatFrom": "ITAD 热度榜第 208",
         "cover": "",
         "origName": "RESIDENT EVIL 2 (2019)"
       },
@@ -465,7 +466,7 @@
         "url": "https://itad.link/018d9386-63d7-7309-b125-fcda69f26a48/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 226",
+        "heatFrom": "ITAD 热度榜第 227",
         "cover": "",
         "origName": "FINAL FANTASY VII REMAKE INTERGRADE"
       },
@@ -481,9 +482,25 @@
         "url": "https://itad.link/018d9386-f3bc-70a7-9e9f-b6a1d0d00106/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 476",
+        "heatFrom": "ITAD 热度榜第 477",
         "cover": "",
         "origName": "Wasteland 2: Director's Cut"
+      },
+      {
+        "name": "死亡搁浅：导演剪辑版",
+        "orig": "¥198.00",
+        "price": "¥49.50",
+        "off": "-75%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥49.50",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-4a3d-7172-be35-8d7256f32e8c/?app=12d5p4",
+        "src": "Steam",
+        "heat": 38,
+        "heatFrom": "ITAD 热度榜第 294",
+        "cover": "",
+        "origName": "DEATH STRANDING DIRECTOR'S CUT"
       },
       {
         "name": "原子之心",
@@ -500,22 +517,6 @@
         "heatFrom": "ITAD 热度榜第 320",
         "cover": "",
         "origName": "Atomic Heart"
-      },
-      {
-        "name": "死亡搁浅：导演剪辑版",
-        "orig": "¥198.00",
-        "price": "¥49.50",
-        "off": "-75%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥49.50",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-4a3d-7172-be35-8d7256f32e8c/?app=12d5p4",
-        "src": "Steam",
-        "heat": 37,
-        "heatFrom": "ITAD 热度榜第 294",
-        "cover": "",
-        "origName": "DEATH STRANDING DIRECTOR'S CUT"
       },
       {
         "name": "邪恶冥刻",
@@ -577,7 +578,7 @@
         "url": "https://itad.link/018d9386-a902-714c-adf5-c17426115578/?app=12d5p4",
         "src": "Steam",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 157",
+        "heatFrom": "ITAD 热度榜第 156",
         "cover": "",
         "origName": "Oxygen Not Included"
       },
@@ -915,7 +916,7 @@
         "url": "https://itad.link/018d9386-39df-70bd-9ff0-ff2428bcb4a8/?app=12d5p4",
         "src": "GamersGate",
         "heat": 56,
-        "heatFrom": "ITAD 热度榜第 138",
+        "heatFrom": "ITAD 热度榜第 139",
         "cover": "",
         "origName": "Call of Juarez: Gunslinger"
       },
@@ -1059,7 +1060,7 @@
         "url": "https://itad.link/018d9386-320d-713c-bedd-73acfe969f45/?app=12d5p4",
         "src": "GOG",
         "heat": 41,
-        "heatFrom": "ITAD 热度榜第 303",
+        "heatFrom": "ITAD 热度榜第 304",
         "cover": "",
         "origName": "Blasphemous"
       },
@@ -1139,7 +1140,7 @@
         "url": "https://itad.link/018d9386-76da-70cf-a2c1-c14ef8c291ae/?app=12d5p4",
         "src": "GOG",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 407",
+        "heatFrom": "ITAD 热度榜第 408",
         "cover": "",
         "origName": "Hotline Miami 2: Wrong Number"
       },
@@ -1171,7 +1172,7 @@
         "url": "https://itad.link/018d9386-4392-7228-b106-80c04fc79de0/?app=12d5p4",
         "src": "GOG",
         "heat": 29,
-        "heatFrom": "ITAD 热度榜第 413",
+        "heatFrom": "ITAD 热度榜第 412",
         "cover": "",
         "origName": "CrossCode"
       },
