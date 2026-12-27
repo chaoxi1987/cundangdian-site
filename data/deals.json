@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 12:17",
+  "updated": "2026-12-27 19:11",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -289,7 +289,7 @@
         "url": "https://itad.link/018d9386-4252-7021-8f5d-f2881cf22b54/?app=12d5p4",
         "src": "Steam",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 277",
+        "heatFrom": "ITAD 热度榜第 278",
         "cover": "",
         "origName": "Control Ultimate Edition"
       },
@@ -321,7 +321,7 @@
         "url": "https://itad.link/018d9386-4c18-72a7-9563-451720e3db6d/?app=12d5p4",
         "src": "Steam",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 177",
+        "heatFrom": "ITAD 热度榜第 178",
         "cover": "",
         "origName": "Detroit: Become Human"
       },
@@ -337,7 +337,7 @@
         "url": "https://itad.link/018d9386-d12a-703e-a262-70389d5f77ad/?app=12d5p4",
         "src": "Steam",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 348",
+        "heatFrom": "ITAD 热度榜第 347",
         "cover": "",
         "origName": "Spyro™ Reignited Trilogy"
       },
@@ -481,7 +481,7 @@
         "url": "https://itad.link/018d9386-f3bc-70a7-9e9f-b6a1d0d00106/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 478",
+        "heatFrom": "ITAD 热度榜第 476",
         "cover": "",
         "origName": "Wasteland 2: Director's Cut"
       },
@@ -710,6 +710,22 @@
         "origName": "Yakuza: Like a Dragon"
       },
       {
+        "name": "女神异闻录３ Reload",
+        "orig": "¥268.00",
+        "price": "¥80.40",
+        "off": "-70%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥80.40",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-ab69-7259-a00d-8e36a988cbe8/?app=12d5p4",
+        "src": "Steam",
+        "heat": 25,
+        "heatFrom": "ITAD 热度榜第 415",
+        "cover": "",
+        "origName": "Persona 3 Reload"
+      },
+      {
         "name": "夜族崛起",
         "orig": "¥108.00",
         "price": "¥43.20",
@@ -724,22 +740,6 @@
         "heatFrom": "ITAD 热度榜第 241",
         "cover": "",
         "origName": "V Rising"
-      },
-      {
-        "name": "女神异闻录３ Reload",
-        "orig": "¥268.00",
-        "price": "¥80.40",
-        "off": "-70%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥80.40",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-ab69-7259-a00d-8e36a988cbe8/?app=12d5p4",
-        "src": "Steam",
-        "heat": 24,
-        "heatFrom": "ITAD 热度榜第 416",
-        "cover": "",
-        "origName": "Persona 3 Reload"
       },
       {
         "name": "完美音浪",
@@ -769,7 +769,7 @@
         "url": "https://itad.link/018d9386-ab6b-7286-b947-4631a15918ba/?app=12d5p4",
         "src": "Steam",
         "heat": 36,
-        "heatFrom": "ITAD 热度榜第 293",
+        "heatFrom": "ITAD 热度榜第 292",
         "cover": "",
         "origName": "Persona 4 Golden"
       },
@@ -1139,7 +1139,7 @@
         "url": "https://itad.link/018d9386-76da-70cf-a2c1-c14ef8c291ae/?app=12d5p4",
         "src": "GOG",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 408",
+        "heatFrom": "ITAD 热度榜第 407",
         "cover": "",
         "origName": "Hotline Miami 2: Wrong Number"
       },
