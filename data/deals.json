@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 19:17",
+  "updated": "2026-12-28 21:09",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -305,7 +305,7 @@
         "url": "https://itad.link/018d9386-4252-7021-8f5d-f2881cf22b54/?app=12d5p4",
         "src": "Steam",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 278",
+        "heatFrom": "ITAD 热度榜第 279",
         "cover": "",
         "origName": "Control Ultimate Edition"
       },
@@ -481,7 +481,7 @@
         "url": "https://itad.link/018d9386-63d7-7309-b125-fcda69f26a48/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 227",
+        "heatFrom": "ITAD 热度榜第 228",
         "cover": "",
         "origName": "FINAL FANTASY VII REMAKE INTERGRADE"
       },
@@ -816,7 +816,7 @@
         "isLow": true,
         "url": "https://itad.link/019cbf28-5410-7064-935b-53e4211ca072/?app=12d5p4",
         "src": "Steam",
-        "heat": 60,
+        "heat": 65,
         "heatFrom": "Steam 推荐位",
         "cover": "",
         "origName": "Slay the Spire 2"
@@ -979,7 +979,7 @@
         "url": "https://itad.link/018d959f-7379-7319-b044-b53bf5b98354/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 52,
-        "heatFrom": "ITAD 热度榜第 110",
+        "heatFrom": "ITAD 热度榜第 109",
         "cover": "",
         "origName": "Metro Exodus"
       },
@@ -1155,7 +1155,7 @@
         "url": "https://itad.link/018d9386-76da-70cf-a2c1-c14ef8c291ae/?app=12d5p4",
         "src": "GOG",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 407",
+        "heatFrom": "ITAD 热度榜第 409",
         "cover": "",
         "origName": "Hotline Miami 2: Wrong Number"
       },
