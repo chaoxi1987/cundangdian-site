@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 12:17",
+  "updated": "2026-12-28 19:17",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -198,6 +198,22 @@
         "origName": "Borderlands 2"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 95,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "席德·梅尔的文明V",
         "orig": "¥95.00",
         "price": "¥9.50",
@@ -289,7 +305,7 @@
         "url": "https://itad.link/018d9386-4252-7021-8f5d-f2881cf22b54/?app=12d5p4",
         "src": "Steam",
         "heat": 43,
-        "heatFrom": "ITAD 热度榜第 279",
+        "heatFrom": "ITAD 热度榜第 278",
         "cover": "",
         "origName": "Control Ultimate Edition"
       },
@@ -422,22 +438,6 @@
         "origName": "ASTRONEER"
       },
       {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 55,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
-      },
-      {
         "name": "风暴之城 Against the Storm",
         "orig": "¥99.00",
         "price": "¥9.90",
@@ -481,7 +481,7 @@
         "url": "https://itad.link/018d9386-63d7-7309-b125-fcda69f26a48/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 226",
+        "heatFrom": "ITAD 热度榜第 227",
         "cover": "",
         "origName": "FINAL FANTASY VII REMAKE INTERGRADE"
       },
@@ -577,7 +577,7 @@
         "url": "https://itad.link/018d9386-b8da-7127-8f10-5bd3628d64bf/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 259",
+        "heatFrom": "ITAD 热度榜第 260",
         "cover": "",
         "origName": "Resident Evil 4 (2023)"
       },
@@ -593,7 +593,7 @@
         "url": "https://itad.link/018d9386-a902-714c-adf5-c17426115578/?app=12d5p4",
         "src": "Steam",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 157",
+        "heatFrom": "ITAD 热度榜第 156",
         "cover": "",
         "origName": "Oxygen Not Included"
       },
@@ -806,20 +806,20 @@
         "origName": "Hades II"
       },
       {
-        "name": "生化危机：安魂曲",
-        "orig": "¥348.00",
-        "price": "¥198.36",
-        "off": "-43%",
+        "name": "杀戮尖塔2",
+        "orig": "¥88.00",
+        "price": "¥70.40",
+        "off": "-20%",
         "until": "01-05 02:00",
         "low": "是",
-        "histLow": "¥198.36",
+        "histLow": "¥70.40",
         "isLow": true,
-        "url": "https://itad.link/019c9d85-d53d-72be-bfd7-bf845bfaade0/?app=12d5p4",
+        "url": "https://itad.link/019cbf28-5410-7064-935b-53e4211ca072/?app=12d5p4",
         "src": "Steam",
-        "heat": 25,
-        "heatFrom": "ITAD 热度榜第 350",
+        "heat": 60,
+        "heatFrom": "Steam 推荐位",
         "cover": "",
-        "origName": "Resident Evil Requiem"
+        "origName": "Slay the Spire 2"
       }
     ],
     "third": [
@@ -931,7 +931,7 @@
         "url": "https://itad.link/018d9386-39df-70bd-9ff0-ff2428bcb4a8/?app=12d5p4",
         "src": "GamersGate",
         "heat": 56,
-        "heatFrom": "ITAD 热度榜第 139",
+        "heatFrom": "ITAD 热度榜第 138",
         "cover": "",
         "origName": "Call of Juarez: Gunslinger"
       },
@@ -979,7 +979,7 @@
         "url": "https://itad.link/018d959f-7379-7319-b044-b53bf5b98354/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 52,
-        "heatFrom": "ITAD 热度榜第 109",
+        "heatFrom": "ITAD 热度榜第 110",
         "cover": "",
         "origName": "Metro Exodus"
       },
