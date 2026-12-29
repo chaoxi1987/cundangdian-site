@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29 19:17",
+  "updated": "2026-12-29 20:34",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -306,7 +306,7 @@
         "url": "https://itad.link/018d9386-6cac-70fd-8182-99a8cc1a932f/?app=12d5p4",
         "src": "Steam",
         "heat": 40,
-        "heatFrom": "ITAD 热度榜第 369",
+        "heatFrom": "ITAD 热度榜第 370",
         "cover": "",
         "origName": "Golf With Your Friends"
       },
@@ -754,7 +754,7 @@
         "url": "https://itad.link/018d9386-74da-7132-b32a-a6cda1edbde8/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 284",
+        "heatFrom": "ITAD 热度榜第 285",
         "cover": "",
         "origName": "Hi-Fi RUSH"
       },
