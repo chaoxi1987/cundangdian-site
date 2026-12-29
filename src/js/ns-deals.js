@@ -11,6 +11,7 @@
     return !!sec.querySelector('.ns-table');
   });
   var active = null;
+  var collapsibles = [];
 
   function roleOf(h) {
     if (h === '游戏') return 'game';
@@ -93,30 +94,69 @@
     });
     wrap.hidden = false;
     sec.classList.add('is-card-ready');
+
+    /* 长分档折叠：data-collapse=N 表示默认只显示前 N 行；搜索/筛选时不受限，按底部按钮展开/收起。 */
+    var collapseN = parseInt(sec.getAttribute('data-collapse'), 10);
+    var more = sec.querySelector('.ns-more');
+    var btn = more && more.querySelector('.ns-more__btn');
+    if (collapseN > 0 && more && btn) {
+      var labelEl = sec.querySelector('.label-tab');
+      var st = {
+        sec: sec,
+        first: collapseN,
+        total: tbody.children.length,
+        expanded: false,
+        more: more,
+        btn: btn,
+        label: labelEl ? (labelEl.textContent || '').trim() : ''
+      };
+      btn.addEventListener('click', function () {
+        st.expanded = !st.expanded;
+        apply();
+        if (!st.expanded && st.sec.scrollIntoView) st.sec.scrollIntoView({ block: 'start' });
+      });
+      collapsibles.push(st);
+    }
   });
+
+  function collapseOf(sec) {
+    for (var i = 0; i < collapsibles.length; i++) {
+      if (collapsibles[i].sec === sec) return collapsibles[i];
+    }
+    return null;
+  }
 
   function apply() {
     var raw = q.value.trim();
     var key = (active ? active.k : raw).toLowerCase();
-    var total = 0, shown = 0;
+    var total = 0, shown = 0, limited = null;
     sections.forEach(function (sec) {
       var rows = sec.querySelectorAll('.ns-table tbody tr');
+      var st = collapseOf(sec);
+      var lim = (st && !st.expanded && !key) ? st.first : 0;
       var secShown = 0;
-      Array.prototype.forEach.call(rows, function (tr) {
+      Array.prototype.forEach.call(rows, function (tr, i) {
         var hay = (active && active.field === 'region') ? (tr._nsRegion || '') : (tr.textContent || '');
         var hit = !key || hay.toLowerCase().indexOf(key) !== -1;
-        tr.style.display = hit ? '' : 'none';
-        if (tr._nsCard) tr._nsCard.style.display = hit ? '' : 'none';
-        if (hit) { secShown++; shown++; }
+        var vis = hit && (!lim || i < lim);
+        tr.style.display = vis ? '' : 'none';
+        if (tr._nsCard) tr._nsCard.style.display = vis ? '' : 'none';
+        if (vis) { secShown++; shown++; }
         total++;
       });
       var nm = sec.querySelector('.ns-no-match');
       if (nm) nm.hidden = secShown !== 0;
+      if (st) {
+        st.more.hidden = !!key;
+        st.btn.textContent = st.expanded ? ('收起，只看前 ' + st.first + ' 条') : ('展开剩余 ' + (st.total - st.first) + ' 条');
+        st.btn.setAttribute('aria-expanded', st.expanded ? 'true' : 'false');
+        if (lim) limited = st;
+      }
     });
-    count.textContent = active
-      ? ('按「' + active.label + '」筛选：显示 ' + shown + ' / ' + total + ' 行')
-      : (key ? ('筛选「' + raw + '」：显示 ' + shown + ' / ' + total + ' 行')
-             : ('共 ' + total + ' 行报价，可用搜索或快捷词过滤。'));
+    if (active) count.textContent = '按「' + active.label + '」筛选：显示 ' + shown + ' / ' + total + ' 行';
+    else if (key) count.textContent = '筛选「' + raw + '」：显示 ' + shown + ' / ' + total + ' 行';
+    else if (limited) count.textContent = '共 ' + total + ' 行报价；「' + limited.label + '」先显示前 ' + limited.first + ' 条，点底部按钮展开，搜索与快捷词会查全部。';
+    else count.textContent = '共 ' + total + ' 行报价，可用搜索或快捷词过滤。';
   }
 
   var quickBtns = Array.prototype.slice.call(document.querySelectorAll('.ns-quick button'));

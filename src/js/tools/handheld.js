@@ -189,8 +189,8 @@
     var months = {};
     cur.forEach(function (h) { var v = verifiedOf(h); if (v) months[v] = 1; });
     var latest = Object.keys(months).sort().pop() || '';
-    note.textContent = '核对口径：当前维护 ' + cur.length + ' 台里 ' + curV + ' 台标注了最近核对月份' +
-      (latest ? '（最新 ' + latest + '）' : '') + '，其余取自官网与掌机圈收录原文，未逐条复核；' +
+    note.textContent = '资料说明：当前维护 ' + cur.length + ' 台里 ' + curV + ' 台有最近核对月份' +
+      (latest ? '（最新 ' + latest + '）' : '') + '，其余取自厂商官网与公开资料，未逐条复核；' +
       '冻结老型号 ' + (list.length - cur.length) + ' 台不更新' +
       (oldV ? '（其中 ' + oldV + ' 台有历史核对月份）' : '') + '。';
   })();

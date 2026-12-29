@@ -118,8 +118,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/132223/intel-core-i312100f-processor-12m-cache-up-to-4-30-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i3-14100f",
@@ -132,8 +132,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/236786/intel-core-i3-processor-14100f-12m-cache-up-to-4-70-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i3-13100f",
@@ -160,8 +160,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/134587/intel-core-i512400f-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i5-12400",
@@ -174,8 +174,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i5-13400f",
@@ -188,8 +188,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i5-13490f",
@@ -202,8 +202,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/232140/intel-core-i513490f-processor-24m-cache-up-to-4-80-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i5-14400f",
@@ -216,8 +216,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i5-14490f",
@@ -244,8 +244,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/236788/intel-core-i5-processor-14400-20m-cache-up-to-4-70-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i5-12490f",
@@ -258,8 +258,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/134588/intel-core-i512490f-processor-20m-cache-up-to-4-60-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i5-12600k",
@@ -272,8 +272,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/134589/intel-core-i512600k-processor-20m-cache-up-to-4-90-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i5-12600kf",
@@ -300,8 +300,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/230493/intel-core-i513600k-processor-24m-cache-up-to-5-10-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i5-13600kf",
@@ -328,8 +328,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i5-14600kf",
@@ -356,8 +356,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/134591/intel-core-i712700-processor-25m-cache-up-to-4-90-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i7-13700",
@@ -370,8 +370,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/230490/intel-core-i713700-processor-30m-cache-up-to-5-20-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i7-13700k",
@@ -384,8 +384,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/230500/intel-core-i713700k-processor-30m-cache-up-to-5-40-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i7-14700k",
@@ -398,8 +398,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/236783/intel-core-i7-processor-14700k-33m-cache-up-to-5-60-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i7-14700kf",
@@ -426,8 +426,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/134599/intel-core-i912900k-processor-30m-cache-up-to-5-20-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i9-13900k",
@@ -440,8 +440,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/230496/intel-core-i913900k-processor-36m-cache-up-to-5-80-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "i9-14900k",
@@ -454,8 +454,8 @@
       "socket": "LGA1700",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "ultra5-245k",
@@ -468,8 +468,8 @@
       "socket": "LGA1851",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/241067/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "ultra5-245kf",
@@ -496,8 +496,8 @@
       "socket": "LGA1851",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/241063/intel-core-ultra-7-processor-265k-30m-cache-up-to-5-50-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "ultra9-285k",
@@ -510,8 +510,8 @@
       "socket": "LGA1851",
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/processors/core.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "r5-5500",
@@ -1152,11 +1152,11 @@
       "brand": "NVIDIA",
       "tier": "T1",
       "tdp": 130,
-      "psuRec": 450,
+      "psuRec": 550,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3050/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rx6400",
@@ -1167,8 +1167,8 @@
       "psuRec": 350,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6400.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx3060",
@@ -1179,8 +1179,8 @@
       "psuRec": 550,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3060-3060ti/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rx6600",
@@ -1191,8 +1191,8 @@
       "psuRec": 450,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx5050",
@@ -1212,11 +1212,11 @@
       "brand": "AMD",
       "tier": "T2",
       "tdp": 180,
-      "psuRec": 550,
+      "psuRec": 500,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6650-xt.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "arc-a750",
@@ -1251,8 +1251,8 @@
       "psuRec": 550,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx5060",
@@ -1275,8 +1275,8 @@
       "psuRec": 550,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "rx7600xt",
@@ -1287,8 +1287,8 @@
       "psuRec": 600,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600-xt.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "rx7650gre",
@@ -1309,11 +1309,11 @@
       "brand": "AMD",
       "tier": "T3",
       "tdp": 160,
-      "psuRec": 500,
+      "psuRec": 450,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "arc-b580",
@@ -1324,8 +1324,8 @@
       "psuRec": 600,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/graphics/desktop/arc.html",
-      "verified": ""
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/241598/intel-arc-b580-graphics/specifications.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx3060ti",
@@ -1336,8 +1336,8 @@
       "psuRec": 600,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3060-3060ti/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx4060ti",
@@ -1348,8 +1348,8 @@
       "psuRec": 550,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx5060ti8",
@@ -1384,8 +1384,8 @@
       "psuRec": 650,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3070-3070ti/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rx6700xt",
@@ -1396,8 +1396,8 @@
       "psuRec": 650,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6700-xt.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "rx6750gre",
@@ -1420,8 +1420,8 @@
       "psuRec": 700,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7700-xt.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx4070",
@@ -1456,8 +1456,8 @@
       "psuRec": 650,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070-gre.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "rx9070",
@@ -1468,8 +1468,8 @@
       "psuRec": 650,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "rx7800xt",
@@ -1480,8 +1480,8 @@
       "psuRec": 700,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7800-xt.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx3070ti",
@@ -1492,8 +1492,8 @@
       "psuRec": 750,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3070-3070ti/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx4070s",
@@ -1516,8 +1516,8 @@
       "psuRec": 750,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3080/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx5070ti",
@@ -1552,8 +1552,8 @@
       "psuRec": 750,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx4070tis",
@@ -1600,8 +1600,8 @@
       "psuRec": 850,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5080/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx3080ti",
@@ -1612,8 +1612,8 @@
       "psuRec": 750,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3080/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rx7900xt",
@@ -1624,8 +1624,8 @@
       "psuRec": 750,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xt.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "rx7900xtx",
@@ -1636,8 +1636,8 @@
       "psuRec": 800,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
-      "verified": ""
+      "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx3090",
@@ -1648,8 +1648,8 @@
       "psuRec": 750,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3090/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx4090",
@@ -1660,8 +1660,8 @@
       "psuRec": 850,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx5090",
@@ -1672,8 +1672,8 @@
       "psuRec": 1000,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": ""
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+      "verified": "2026-12-22"
     },
     {
       "id": "rtx5090dv2",

@@ -771,6 +771,31 @@
       "sub": "网页小游戏"
     },
     {
+      "id": "koudaiclick",
+      "cat": "playonline",
+      "name": "精灵奇想物语",
+      "url": "https://koudaiclick.com/",
+      "desc": "需注册账号；删档测试中，可挂机",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 310,
+      "home": false,
+      "noHome": true,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-23",
+      "added": "2026-12-23",
+      "seo": "《精灵奇想物语》是一款网页放置点击养成游戏，受 Pokéclicker 启发，可离线挂机，支持安卓客户端；需注册账号保存进度，目前为删档测试。",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "网页小游戏"
+    },
+    {
       "id": "tgbus",
       "cat": "retro",
       "name": "电玩巴士",
@@ -1289,7 +1314,6 @@
       "sub": "模拟器与游戏合集",
       "emulator": true
     },
-
     {
       "id": "pal98-hd",
       "cat": "retro",
@@ -2648,6 +2672,213 @@
       "sub": "游戏攻略站"
     },
     {
+      "id": "pokelingo",
+      "cat": "games",
+      "name": "Pokelingo 宝可梦地图",
+      "url": "https://pokelingo.com/zh-hans/",
+      "desc": "宝可梦各世代地图，可打勾记捕获进度",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 83,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-24",
+      "added": "2026-12-24",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "游戏攻略站"
+    },
+    {
+      "id": "cngal",
+      "cat": "games",
+      "name": "CnGal 资料站",
+      "url": "https://www.cngal.org/",
+      "desc": "中文 Galgame 资料站，查作品、文章与攻略",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 10,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-24",
+      "added": "2026-12-24",
+      "verified": "2026-12",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "GALGAME"
+    },
+    {
+      "id": "ymgal",
+      "cat": "games",
+      "name": "月幕Galgame",
+      "url": "https://www.ymgal.games/",
+      "desc": "Galgame 档案、评测与社区",
+      "risk": "站外资料与社区内容较杂，请自行判断",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 20,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-24",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "GALGAME"
+    },
+    {
+      "id": "kungal",
+      "cat": "games",
+      "name": "鲲 Galgame 论坛",
+      "url": "https://www.kungal.com/",
+      "desc": "Galgame 论坛与下载库",
+      "risk": "站外资源与社区内容较杂，请自行判断",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 30,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-24",
+      "verified": "",
+      "status": "review",
+      "owner_pick": true,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "GALGAME"
+    },
+    {
+      "id": "kfpromax",
+      "cat": "games",
+      "name": "绯月论坛",
+      "url": "https://bbs.kfpromax.com/",
+      "desc": "Galgame 综合论坛与补丁",
+      "risk": "站外补丁与论坛内容较杂，请自行判断",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 40,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-24",
+      "verified": "",
+      "status": "review",
+      "owner_pick": true,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "GALGAME"
+    },
+    {
+      "id": "touchgal",
+      "cat": "games",
+      "name": "TouchGal",
+      "url": "https://www.touchgal.pro/",
+      "desc": "Galgame 资源与补丁社区",
+      "risk": "站外资源与补丁，请自行判断来源与用途",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 50,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-24",
+      "verified": "",
+      "status": "review",
+      "owner_pick": true,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "GALGAME"
+    },
+    {
+      "id": "nekogal",
+      "cat": "games",
+      "name": "NekoGAL",
+      "url": "https://www.nekogal.com/",
+      "desc": "Galgame 资源库与社区",
+      "risk": "站外资源与社区内容较杂，请自行判断",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 60,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-24",
+      "verified": "",
+      "status": "review",
+      "owner_pick": true,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "GALGAME"
+    },
+    {
+      "id": "vlink-yyks",
+      "cat": "games",
+      "name": "VLink 资源页",
+      "url": "https://vlink.cc/yyks",
+      "desc": "动漫与 Galgame 外链页",
+      "risk": "站外聚合链接，可能跳转网盘，请自行判断",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 70,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-24",
+      "verified": "",
+      "status": "review",
+      "owner_pick": true,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "GALGAME"
+    },
+    {
+      "id": "shinnku",
+      "cat": "games",
+      "name": "真红小站",
+      "url": "https://www.shinnku.com/",
+      "desc": "Galgame 资源站，含汉化与生肉作品",
+      "risk": "站外资源下载，请自行判断来源与用途",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 80,
+      "home": false,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-27",
+      "verified": "",
+      "status": "review",
+      "owner_pick": true,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "GALGAME"
+    },
+    {
       "id": "steam",
       "cat": "games",
       "name": "Steam",
@@ -2944,7 +3175,7 @@
         "external"
       ],
       "icon": "",
-      "order": 330,
+      "order": 310,
       "home": false,
       "lang": "en",
       "access": "cn-ok",
@@ -2954,7 +3185,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "游戏辅助"
+      "sub": "云玩与辅助"
     },
     {
       "id": "wemod",
@@ -2966,7 +3197,7 @@
         "external"
       ],
       "icon": "",
-      "order": 340,
+      "order": 320,
       "home": false,
       "lang": "zh",
       "access": "cn-ok",
@@ -2976,7 +3207,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "游戏辅助"
+      "sub": "云玩与辅助"
     },
     {
       "id": "cheat-engine",
@@ -2988,7 +3219,7 @@
         "external"
       ],
       "icon": "",
-      "order": 350,
+      "order": 330,
       "home": false,
       "lang": "en",
       "access": "cn-ok",
@@ -2998,7 +3229,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "游戏辅助"
+      "sub": "云玩与辅助"
     },
     {
       "id": "mod-organizer-2",
@@ -3010,7 +3241,7 @@
         "external"
       ],
       "icon": "",
-      "order": 360,
+      "order": 340,
       "home": false,
       "lang": "en",
       "access": "cn-ok",
@@ -3020,7 +3251,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "游戏辅助"
+      "sub": "云玩与辅助"
     },
     {
       "id": "nexus-mods",
@@ -3032,7 +3263,7 @@
         "external"
       ],
       "icon": "",
-      "order": 370,
+      "order": 350,
       "home": false,
       "lang": "en",
       "access": "cn-ok",
@@ -3042,7 +3273,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "游戏辅助"
+      "sub": "云玩与辅助"
     },
     {
       "id": "moddb",
@@ -3054,7 +3285,7 @@
         "external"
       ],
       "icon": "",
-      "order": 390,
+      "order": 360,
       "home": false,
       "lang": "en",
       "access": "cn-ok",
@@ -3064,7 +3295,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "游戏辅助"
+      "sub": "云玩与辅助"
     },
     {
       "tags": [
@@ -3080,13 +3311,13 @@
       "home": false,
       "id": "thunderstore",
       "cat": "games",
-      "sub": "游戏辅助",
+      "sub": "云玩与辅助",
       "name": "Thunderstore",
       "url": "https://thunderstore.io/",
       "desc": "Unity 游戏的模组仓库",
       "lang": "en",
       "access": "cn-ok",
-      "order": 400,
+      "order": 370,
       "added": "2026-11-04"
     },
     {
@@ -3099,7 +3330,7 @@
         "external"
       ],
       "icon": "",
-      "order": 410,
+      "order": 380,
       "home": false,
       "lang": "zh",
       "access": "cn-ok",
@@ -3109,7 +3340,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "游戏辅助"
+      "sub": "云玩与辅助"
     },
     {
       "id": "leigod",
@@ -3121,7 +3352,7 @@
         "external"
       ],
       "icon": "",
-      "order": 420,
+      "order": 390,
       "home": false,
       "lang": "zh",
       "access": "cn-ok",
@@ -3131,7 +3362,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "游戏辅助"
+      "sub": "云玩与辅助"
     },
     {
       "id": "steam-2",
@@ -3143,7 +3374,7 @@
         "external"
       ],
       "icon": "",
-      "order": 430,
+      "order": 400,
       "home": false,
       "lang": "zh",
       "access": "cn-ok",
@@ -3153,7 +3384,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "游戏辅助"
+      "sub": "云玩与辅助"
     },
     {
       "id": "qq-gamer",
@@ -3175,7 +3406,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "云端游戏"
+      "sub": "云玩与辅助"
     },
     {
       "id": "netease-cloud",
@@ -3197,7 +3428,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "云端游戏"
+      "sub": "云玩与辅助"
     },
     {
       "id": "dalongyun",
@@ -3209,7 +3440,7 @@
         "external"
       ],
       "icon": "",
-      "order": 310,
+      "order": 270,
       "home": false,
       "lang": "zh",
       "access": "cn-ok",
@@ -3219,7 +3450,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "云端游戏"
+      "sub": "云玩与辅助"
     },
     {
       "tags": [
@@ -3235,13 +3466,13 @@
       "home": false,
       "id": "xbox-cloud",
       "cat": "games",
-      "sub": "云端游戏",
+      "sub": "云玩与辅助",
       "name": "Xbox 云游戏",
       "url": "https://www.xbox.com/zh-CN/play",
       "desc": "Game Pass 云游玩入口",
       "lang": "zh",
       "access": "cn-ok",
-      "order": 320,
+      "order": 280,
       "added": "2026-11-04"
     },
     {
@@ -3254,7 +3485,7 @@
         "external"
       ],
       "icon": "",
-      "order": 370,
+      "order": 290,
       "home": false,
       "lang": "zh",
       "access": "cn-ok",
@@ -3264,7 +3495,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "云端游戏"
+      "sub": "云玩与辅助"
     },
     {
       "id": "geforcenow",
@@ -3276,7 +3507,7 @@
         "external"
       ],
       "icon": "",
-      "order": 380,
+      "order": 300,
       "home": false,
       "lang": "en",
       "access": "cn-ok",
@@ -3286,7 +3517,7 @@
       "owner_pick": false,
       "pin": false,
       "pinPromo": false,
-      "sub": "云端游戏"
+      "sub": "云玩与辅助"
     },
     {
       "id": "youxi360",

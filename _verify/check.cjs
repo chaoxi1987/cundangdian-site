@@ -1246,6 +1246,20 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
   const colFold=(colGroup.split('class="sub-more"')[1]||'');
   console.log('合集折叠区渲染:', moreIds.every(id=>colGroup.includes('data-sid="'+id+'"'))&&/展开全部 \d+ 个/.test(colFold)
     ?'通过':'失败：折叠区或四个站点缺失');
+
+  /* 2026-12-24：GALGAME 六个风险站。要挂风险警示与第三方标记，且不进「最近新收」。 */
+  const galIds=['ymgal','kungal','kfpromax','touchgal','nekogal','vlink-yyks'];
+  const galOut=out['c/games/index.html']||'';
+  const galSec=(galOut.match(/<section class="sub-group" data-sub-group="GALGAME">[\s\S]*?<\/section>/)||[''])[0];
+  const galCard=id=>((galSec.match(new RegExp('<a[^>]*data-sid="'+id+'"[^>]*>[\\s\\S]*?<\\/a>'))||[''])[0]);
+  const galMarkOk=galIds.every(id=>{
+    const card=galCard(id), site=sd.sites.find(s=>s.id===id);
+    return !!card&&/px-badge--warn/.test(card)&&(!site.owner_pick||(/nofollow/.test(card)&&/px-badge--third/.test(card)));
+  });
+  console.log('GALGAME 风险站带警示与第三方标记:', galMarkOk?'通过（'+galIds.length+' 站）':'失败：卡面或 rel 不对');
+  const newSec=(out['index.html'].match(/<section class="new-sites"[\s\S]*?<\/section>/)||[''])[0];
+  console.log('GALGAME 风险站不进最近新收:', galIds.every(id=>!newSec.includes('data-sid="'+id+'"'))?'通过':'失败：仍有站出现在最近新收');
+  console.log('GALGAME 风险站不带新徽标:', galIds.every(id=>{const card=galCard(id);return !!card&&!/px-badge--new/.test(card);})?'通过':'失败：仍有站挂着新徽标');
 }
 
 // 15) 5.16 A2：核验字段落地 + 上线闸门
@@ -1532,10 +1546,15 @@ function nameNoindex(p){
     2026-12-20：新增 2026-12-20-pal98-jinyong-remakes（仙剑98 与金庸群侠传玩家同人重制，卡带拾录），共 51 篇。
     2026-12-21：新增 2026-12-21-r36s-version-check（R36S 到手版本辨别，新手攻略），共 52 篇。
     2026-12-22：新增 2026-12-22-amd-gddr6-hike（GDDR6 涨价与 AMD 显卡 1 月调价，硬件观察），共 53 篇。
+    2026-12-24：新增 2026-12-24-xuanyuanjian-13-games（轩辕剑十三部单机梳理，卡带拾录），共 54 篇。
+    2026-12-24：新增 2026-12-24-langrisser-translation（梦幻模拟战译名考据，卡带拾录），共 55 篇。
+    2026-12-26：新增 2026-12-26-retro-news-05（掌机与复刻情报第五期），共 57 篇。
+    2026-12-26 晚：新增 2026-12-26-steam-digit-games（Steam 冬促个位数游戏 25 款，好价情报），共 58 篇。
+    2026-12-28：新增 2026-12-28-gpu-brand-guide（同芯片显卡差价逐项看，新手攻略），共 59 篇。
     跳转页也占 blog/<slug>/index.html 一个名额，所以要按 meta refresh 排掉，只数真文章。 */
   const isPostRedirect=h=>/http-equiv="refresh"/.test(h||'');
   const pc=Object.keys(out).filter(p=>/^blog\/[^/]+\/index\.html$/.test(p)&&!isPostRedirect(out[p])).length;
-  console.log('文章数量恰好 53 篇:', pc===53?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
+  console.log('文章数量恰好 59 篇:', pc===59?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
 
   /* 2026-11-30 金银废案：六节、四图、三处内链与事实边界必须同时保留。 */
   const gs=out['blog/2026-11-30-pokemon-gs-cut/index.html']||'';
@@ -1993,7 +2012,7 @@ function nameNoindex(p){
   if(!/href="https:\/\/pokesurvivor\.com\/"/.test(pokePg)) miss.push('宝可梦专区 PokeSurvivor 没统一到官网 .com');
   if(!/收录于 2026-11-21/.test(pokePg)) miss.push('宝可梦新闻日期没改成收录日期');
   if(!/可能需要自备网络环境/.test(pokePg)) miss.push('Pokémon Unchosen 缺网络环境提示');
-  if((pokePg.match(/<a class="cart"/g)||[]).length!==36) miss.push('宝可梦专区卡片数不是 36');
+  if((pokePg.match(/<a class="cart"/g)||[]).length!==39) miss.push('宝可梦专区卡片数不是 39');
   /* /tools/ 页图鉴大卡只能有一张；生成 /tools/dex/ 页就是漏了 standalone 过滤 */
   const tp = out['tools/index.html'] || '';
   const dexCards = (tp.match(/tool-card__title">宝可梦图鉴/g) || []).length;
@@ -2349,9 +2368,11 @@ function nameNoindex(p){
     if (nsChipN !== nsActiveSecs.length) nsMiss.push('统计条应 ' + nsActiveSecs.length + ' 个，实际 ' + nsChipN);
     const nsTr = (nsPage.match(/<tr class="deal-row">/g) || []).length;
     if (nsTr !== nsActiveTotal) nsMiss.push('在用数据行应 ' + nsActiveTotal + ' 行，实际 ' + nsTr);
+    const nsGameCells = new Set(Array.from(nsPage.matchAll(/<td class="deal-row__game">([^<]*)<\/td>/g), m => m[1]
+      .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")));
     nsExpiredRows.forEach(r => {
       const nm = String((r && r[0]) || '');
-      if (nm.length >= 4 && nsPage.includes(nm)) nsMiss.push('NS 页还在挂已过截止时间的条目：' + nm);
+      if (nm.length >= 4 && nsGameCells.has(nm)) nsMiss.push('NS 页还在挂已过截止时间的条目：' + nm);
     });
     if (!/class="ns-cards"/.test(nsPage)) nsMiss.push('聚合页缺手机卡片容器 ns-cards');
     const nsRowsText = nsSecs.flatMap(sec => (sec.rows || []).map(r => r.join(' '))).join('\n');
@@ -3261,7 +3282,12 @@ function nameNoindex(p){
     2026-12-19：新增 2026-12-19-ns-deals-how-to-judge（NS 好价判断指南，新手攻略），共 50 篇。
     2026-12-20：新增 2026-12-20-pal98-jinyong-remakes（仙剑98 与金庸群侠传玩家同人重制，卡带拾录），共 51 篇。
     2026-12-21：新增 2026-12-21-r36s-version-check（R36S 到手版本辨别，新手攻略），共 52 篇。
-    2026-12-22：新增 2026-12-22-amd-gddr6-hike（GDDR6 涨价与 AMD 显卡 1 月调价，硬件观察），共 53 篇。 */
+    2026-12-22：新增 2026-12-22-amd-gddr6-hike（GDDR6 涨价与 AMD 显卡 1 月调价，硬件观察），共 53 篇。
+    2026-12-24：新增 2026-12-24-xuanyuanjian-13-games（轩辕剑十三部单机梳理，卡带拾录），共 54 篇。
+    2026-12-24：新增 2026-12-24-langrisser-translation（梦幻模拟战译名考据，卡带拾录），共 55 篇。
+    2026-12-26：新增 2026-12-26-retro-news-05（掌机与复刻情报第五期），共 57 篇。
+    2026-12-26 晚：新增 2026-12-26-steam-digit-games（Steam 冬促个位数游戏 25 款，好价情报），共 58 篇。
+    2026-12-28：新增 2026-12-28-gpu-brand-guide（同芯片显卡差价逐项看，新手攻略），共 59 篇。 */
   const wantPosts = ['2026-11-18-firered-cut-content', '2026-11-02-hello', '2026-11-19-build-hardware', '2026-11-04-handheld-trend',
     '2026-11-15-tools-manual', '2026-11-15-install-full', '2026-11-16-ns-ns2-deals', '2026-11-20-jinyong-30years',
     '2026-11-21-sfc-36', '2026-11-21-switch-deals', '2026-11-21-redalert-win11',
@@ -3277,7 +3303,9 @@ function nameNoindex(p){
     '2026-12-14-ns-deals', '2026-12-14-epic-free-games-guide', '2026-12-14-pokemon-rs-cut', '2026-12-15-gpu-market-watch',
     '2026-12-17-steam-winter-deals', '2026-12-18-retro-news-04', '2026-12-19-castlevania-original-versions',
     '2026-12-19-ns-deals-how-to-judge', '2026-12-20-pal98-jinyong-remakes',
-    '2026-12-21-r36s-version-check', '2026-12-22-amd-gddr6-hike'];
+    '2026-12-21-r36s-version-check', '2026-12-22-amd-gddr6-hike', '2026-12-24-xuanyuanjian-13-games',
+    '2026-12-24-langrisser-translation', '2026-12-26-memory-storage-revisit', '2026-12-26-retro-news-05',
+    '2026-12-26-steam-digit-games', '2026-12-28-gpu-brand-guide'];
   const gonePosts = ['2026-11-04-changelog', '2026-11-04-indie-picking', '2026-11-03-handheld-screens',
     '2026-11-03-pc-build-guide', '2026-11-03-tools-compare'];
   const postMiss = [];
@@ -3858,6 +3886,10 @@ function nameNoindex(p){
     if (/<\/script/i.test(payloadFile)) miss.push('掌机数据脚本含未转义的 script 结束标签');
     /* 前端以后新增字段时，这里会直接报错，逼构建投影同步跟上。 */
     const hhJs = src['src/js/tools/handheld.js'] || '';
+    /* 公开页面与投影数据只写渠道类型和核对方式，不点名第三方来源。 */
+    if (/掌机圈|zhangjiquan|handheldquest|收录原文|采集|抓取/.test(pages.handheld + payloadFile + hhJs)) {
+      miss.push('掌机公开产物仍出现第三方来源名或采集/抓取字样');
+    }
     const fieldReads = hhJs.matchAll(/\b(?:h|p|r\.h)\.([A-Za-z_$][\w$]*)/g);
     for (const match of fieldReads) {
       if (fields.indexOf(match[1]) < 0) miss.push('handheld.js 读取了未投影字段 ' + match[1]);

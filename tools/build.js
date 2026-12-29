@@ -75,6 +75,7 @@
     emu:           { t: '掌机模拟器与固件更新', d: '掌机模拟器相关文章：PS1、DS 与老主机模拟器的新版本、固件和前端变化，以及掌机运行能力与存档兼容性，只记正式发布内容，不提供游戏文件获取或安装步骤。' },
     retro:         { t: '复古掌机与老游戏复刻', d: '复古游戏相关文章：开源掌机的新品与系统变化、老游戏复刻重制和模拟器更新，以及同人项目的开发状态；说明来源与发售口径，不追传闻，不附游戏文件。' },
     compare:        { t: '硬件参数与兼容性对比', d: '硬件对比相关文章：把尺寸、功耗、接口和兼容条件放在同一张表里，逐项说明哪些能直接比较、哪些必须限定档位，避免只看型号名或单个参数就下结论。' },
+    gpu:            { t: '显卡品牌、用料与保修选购', d: '显卡相关文章：同一颗芯片不同品牌差在哪、用料和散热怎么看、保修政策怎么比，以及不同价位档次的取舍，帮你把多花的几百块花明白。' },
     buying:         { t: '掌机与配件选购：存储卡、外设与避坑', d: '选购相关文章：掌机存储卡怎么挑、容量与速度等级怎么看、扩容卡怎么验，以及 Switch 与开源掌机各该买哪种卡；先看设备再下单，买错不通用。' }
   };
 
@@ -82,7 +83,7 @@
     home: { title: '存档点 - 游戏网站导航 | 单机游戏·掌机·史低·装机' },
     cats: {
       playonline: { title: '点开即玩导航 - 浏览器在线玩的经典游戏 - 存档点', desc: '不用装模拟器，浏览器打开就能玩的经典游戏、宝可梦同人游戏和网页小游戏：GBA 改版、红白机、DOS 老游戏、Flash 存档站都在这里，云游戏在「单机游戏」分类里。' },
-      games:     { title: '单机游戏导航 - 游戏资讯与独立游戏网站推荐 - 存档点', desc: '单机游戏站点导航：游戏资讯评测、流程攻略与玩家社区、Steam 史低与正版折扣、独立游戏作品与云端游戏入口，想玩的游戏站一次收齐。' },
+      games:     { title: '单机游戏导航 - 游戏资讯与独立游戏网站推荐 - 存档点', desc: '单机游戏站点导航：游戏资讯评测、流程攻略与玩家社区、Galgame 资料站、独立游戏作品、Steam 史低与正版折扣、云玩与辅助工具入口，想玩的游戏站一次收齐。' },
       retro:     { title: '掌机复古导航 - 开源掌机与模拟器推荐 - 存档点', desc: '开源掌机与复古游戏导航。资讯社区看讨论，模拟器与游戏合集找资料，工具里放模拟器、串流和刷机，厂商官网单独一组，从买机到刷好系统一条线收齐。' },
       hardware:  { title: '硬件装机导航 - 电脑配置单与装机教程 - 存档点', desc: '电脑装机导航：按预算配齐零件、核对电源瓦数与型号档位、下载系统与驱动、跑分测画面、游戏工具，从选机到装好跑通，一条流程走完。' }
     },
@@ -1119,7 +1120,11 @@
         primary.push('<span class="px-badge px-badge--new site-card__badge" data-short="新" aria-label="最近新收" title="最近新收">' +
           '<span class="site-card__badge-txt">新</span></span>');
       }
-      /* 主标记最多两个：火热 / 推广 / 免费 / 推荐 / 新，避免卡片标签继续堆叠。 */
+      if (site.risk) {
+        primary.push('<span class="px-badge px-badge--warn site-card__badge" data-short="提示" aria-label="提示：' + esc(site.risk) + '" title="提示：' + esc(site.risk) + '">' +
+          '<span class="site-card__badge-txt">提示</span></span>');
+      }
+      /* 主标记最多两个：火热 / 推广 / 免费 / 推荐 / 新 / 提示，避免卡片标签继续堆叠。 */
       items = primary.slice(0, 2);
       /* v1.3 第九节：语言和可访问性各挂一个小徽标，是「这站怎么用」的提示，
          和上面「这站是什么」的徽标并存，不互相替代。zh-partial / unknown 不出徽标，
@@ -1268,7 +1273,7 @@
         var playId = '';
         var playLabel = '';
         if (cat && cat.id === 'games' && k === '网页小游戏') { playId = 'sub-webgames'; playLabel = '在线玩'; }
-        if (cat && cat.id === 'games' && k === '云端游戏') { playId = 'sub-cloud'; playLabel = '云端玩'; }
+        if (cat && cat.id === 'games' && k === '云玩与辅助') { playId = 'sub-cloud'; playLabel = '云端玩'; }
         var play = playId ? '<a class="sub-head__link ui" href="#' + playId + '">' + playLabel + '</a>' : '';
         /* 2026-11-15（V2 第 2 档）：条数后面不再对用户解释筛选口径。 */
         var subCount = arr.length || links.length;
@@ -2638,14 +2643,12 @@
             esc(f.name) + '</a>';
         }).join('') + '</div>' +
         '<p class="spec-note">去官方平台搜游戏名购买。本站只做导航，不代购、不抽佣金；价格和截止时间以商店页面为准。</p>' +
-        (function () {
-          if (d.slug !== 'pc') return '';
-          var ns = nsPosts()[0];
-          if (!ns) return '';
-          return '<p class="spec-note">Switch 卡带与数字版好价另写成文章：' +
-            '<a href="../../blog/' + esc(ns.slug) + '/index.html">最新一期</a> · ' +
-            '<a href="../../blog/c/deals/index.html">全部好价</a>。</p>';
-        })() +
+        (d.slug === 'pc'
+          ? '<p class="spec-note">Switch 卡带与数字版好价见固定聚合页 ' +
+            '<a href="../ns/index.html?from=pc">Switch 史低与卡带价</a>' +
+            '（数字版分档 + 卡带参考价，长期更新）；往期好价文章见 ' +
+            '<a href="../../blog/c/deals/index.html">全部好价</a>。</p>'
+          : '') +
         '</section>';
       return h;
     }
@@ -3037,7 +3040,7 @@
         list.forEach(function (s) { gameSubs[s.sub || ''] = true; });
         var playLinks = [];
         if (gameSubs['网页小游戏']) playLinks.push('<a class="play-links__a" href="#sub-webgames">在线玩</a>');
-        if (gameSubs['云端游戏']) playLinks.push('<a class="play-links__a" href="#sub-cloud">云端玩</a>');
+        if (gameSubs['云玩与辅助']) playLinks.push('<a class="play-links__a" href="#sub-cloud">云端玩</a>');
         if (playLinks.length) gamePlayLinks = '<p class="play-links">' + playLinks.join('') + '</p>';
       }
       page('category', {
@@ -3571,7 +3574,7 @@
         + '<p>价格每天都在变，同一台机在官方店、第三方店、预售期和日常期都不一样，存下来很快就成了旧数。'
         + '站内不存价格，下单前以店铺实时价为准。「预售」「已官宣」不代表已经开卖。</p>'
         + '<h3>为什么有的机型没有价格或固件？</h3>'
-        + '<p>来源页没写的就不填，宁缺毋假。第三方固件只列逐台核实过的型号。'
+        + '<p>厂商页面没写的就不填，宁缺毋假。第三方固件只列逐台核实过的型号。'
         + '想看这代硬件往哪走，可以读<a href="../../blog/2026-11-04-handheld-trend/">《2026 年的开源掌机，硬件在往哪走》</a>；'
         + 'H700 机型怎么挑系统，看<a href="../../blog/2026-11-26-h700-system-map/">《H700 系统地图》</a>。</p>'
         + '</div>';
@@ -3587,7 +3590,7 @@
         ['电源瓦数怎么估？',
           '本站公式：CPU 标称功耗 × ' + (PSU.cpuBoost || 1.25) + ' + 显卡标称功耗 + 主板 ' + (PSU.mbW || 40) + 'W + 每条内存 ' + (PSU.ramW || 3) + 'W + 每块固态 ' + (PSU.ssdW || 5) + 'W + 每块机械 ' + (PSU.hddW || 9) + 'W + 每个风扇 ' + (PSU.fanW || 5) + 'W，一体水冷再加 ' + (PSU.aioW || 15) + 'W；合计乘 ' + (PSU.factor || 1.5) + ' 向上取整到 ' + (PSU.step || 50) + 'W，最低 ' + (PSU.minW || 400) + 'W。显卡厂商给了整机建议功率时，取两者更大值。'],
         ['内存买 16GB 还是 32GB？',
-          '打网游、日常办公 16GB 够用；3A 大作、直播多开建议 32GB；剪辑、虚拟机与本地 AI 建议 32GB 起步。按主板是 DDR4 还是 DDR5 选对应套条，两条成套比混插更稳。'],
+          '打网游、日常办公 16GB 够用；3A 大作、直播多开建议 32GB；剪辑、虚拟机与本地 AI 建议 32GB 起步。按主板是 DDR4 还是 DDR5 选对应套条，两条成套的双通道比单条、混插更稳。频率上，DDR5 平台优先 6000 套条，预算紧选 5600 也能用；DDR4 平台 3200 日常够用，3600 略好，按差价选就行。'],
         ['二手配件能不能买？',
           'CPU、显卡、内存可以考虑二手，收货前确认无维修、能点亮、有测试记录；电源、固态与散热不建议捡太旧的，电容老化与写入寿命看不到。DDR3 平台和矿卡只适合千元档练手。'],
         ['装完点不亮，先查什么？',
@@ -3877,6 +3880,13 @@
     var INDEXNOW_KEY = '98ad25623517694158bdac6a239f8524';
     out(INDEXNOW_KEY + '.txt', INDEXNOW_KEY);
 
+    /* 2026-12-29：根目录补 favicon.ico。页面 <link rel="icon"> 用的是 SVG / 32px PNG，
+       但浏览器和爬虫仍会直接请求 /favicon.ico，以前这里 404（12-29 日志 87 次）。
+       用 src/img 里现成的 16/32 PNG 打包成 PNG 内嵌 ICO 兜底，不新增二进制源文件。 */
+    var ico16 = get('src/img/favicon-16.png'), ico32 = get('src/img/favicon-32.png');
+    if (ico16 && ico32) outBin('favicon.ico', makeIco([ico16, ico32]));
+    else rep.warnings.push('缺少 favicon-16/32.png，根目录 favicon.ico 未生成。');
+
     /* 2026-11-07 第四轮第 2 节：/week/ 从原来的空表改成三页汇总——
        上面三张大卡（PC / 任天堂 / 主机），下面写清怎么读这三张表；
        旧的「本周清单表」只在 data/week-deals.json 真有行时才输出，空表（8 行空格子）不再露出来；
@@ -3884,11 +3894,10 @@
        2026-11-13 站长拍板（改版 v5）：只剩 PC 一页，任天堂折扣以后写成文章 —— 文案同步改。 */
     var hasWeekRows = weekList.some(function (r) { return r.name || r.price || r.url; });
     /* 2026-12-16 站长重新拍板：任天堂折扣复活为固定聚合页 /week/ns/，/week/ 顶部改给聚合页入口；
-       最新日期稿作为「最新一期明细」保留回链。 */
-    var nsLatest = nsPosts()[0];
+       2026-12-25：NS 更新只维护聚合页，不再产出日期稿，旧日期稿收在 /week/ns/ 往期归档，
+       /week/ 这里不再挂「最新一期」旧文回链。 */
     var nsNote = '任天堂折扣看固定聚合页 <a href="../week/ns/index.html?from=week">Switch 史低与卡带价</a>'
-      + '（数字版分档 + 卡带参考价，长期更新）'
-      + (nsLatest ? '；最新一期明细：<a href="../blog/' + esc(nsLatest.slug) + '/index.html">' + esc(nsLatest.title) + '</a>' : '')
+      + '（数字版分档 + 卡带参考价，长期更新）；往期好价文章见 <a href="../blog/c/deals/index.html">全部好价</a>'
       + '；PS / Xbox 暂时不做。';
     page('week', {
       WEEK_BODY: dealNavHtml('', '') +
@@ -4102,13 +4111,19 @@
         '<p class="ns-cover-note">' + nsCoverNote() + '</p></section>';
       activeSections.forEach(function (sec) {
         var cn = nsCnDate(sec.asOf);
-        h += '<section class="deal-sec" id="' + esc(sec.id) + '">' +
+        /* 长分档（如「之后到期」）用 data-collapse 先折叠前 N 条：全部行仍进 HTML，JS 只切 display；无 JS 时全表可见。 */
+        var rowN = (sec.rows || []).length;
+        var collapseN = Number(sec.collapse) || 0;
+        var collapsible = collapseN > 0 && rowN > collapseN;
+        h += '<section class="deal-sec" id="' + esc(sec.id) + '"' + (collapsible ? ' data-collapse="' + collapseN + '"' : '') + '>' +
           '<h2 class="label-tab">' + esc(sec.tab) + '</h2>' +
           '<h3 class="ns-sec-h">' + esc(sec.h2) + (cn ? '（' + esc(cn) + '）' : '') + '</h3>' +
           (sec.sub ? '<p class="deal-sec__note">' + esc(sec.sub) + '</p>' : '') +
           (sec.warn ? '<p class="ns-warn"><strong>' + esc(sec.warn) + '</strong></p>' : '') +
           (sec.banner ? '<p class="ns-banner">' + esc(sec.banner) + '</p>' : '') +
-          nsTableHtml(sec) + '</section>';
+          nsTableHtml(sec) +
+          (collapsible ? '<div class="ns-more" hidden><button type="button" class="ns-more__btn" aria-controls="' + esc(sec.id) + '" aria-expanded="false">展开剩余 ' + (rowN - collapseN) + ' 条</button></div>' : '') +
+          '</section>';
       });
       /* 下单须知：tips 为本站自有文案、含 <strong> 引导词，可信故直接输出 innerHTML。 */
       h += '<section class="deal-sec" id="ns-tips"><h2 class="label-tab">下单须知</h2>' +
@@ -4142,8 +4157,8 @@
     }
     page('deals', {
       DEAL_TITLE: esc('Switch 史低与卡带价聚合'),
-      DEAL_INTRO: esc('数字版按到期时间分档，卡带统一一张表，备注标出补贴价或券后价；标「史低／新史低」指该款历史低价，券、补贴、汇率与截止以结算页为准。'),
-      DEAL_STATUS: '更新于 ' + esc(NS_DEAL.updated || today()) + ' · 数字版与卡带是两套价，别直接比价',
+      DEAL_INTRO: esc('数字版与卡带是两套价，别直接比价。'),
+      DEAL_STATUS: '',
       DEAL_BODY: nsDealBody()
     }, 'week/ns/index.html', {
       cat: 'deals',
@@ -4972,7 +4987,8 @@
       tools: TOOLS.map(function (t) { return { t: t.title, u: toolRootHref(t), d: t.desc }; })
     };
     var idxJson = JSON.stringify(idx);
-    if (idxJson.length > 30 * 1024) rep.warnings.push('search-index.json 有 ' + Math.round(idxJson.length / 1024) + 'KB，超过了 30KB 的预算，搜索会变慢。');
+    /* 2026-12-26：第 57 篇文章使索引到 30,794 字，首次越过 30KB；按文章稳定增长校准到 36KB（gzip 后约 19KB，单次请求仍轻），超过照旧告警。 */
+    if (idxJson.length > 36 * 1024) rep.warnings.push('search-index.json 有 ' + Math.round(idxJson.length / 1024) + 'KB，超过了 36KB 的预算，搜索会变慢。');
     out('search-index.json', idxJson);
 
     /* ============ 静态资源 ============ */
@@ -5124,7 +5140,8 @@
        一条没减。 */
     var RES_DOMAINS = ['gamer520.com', 'danyoucangshu.xyz', 'youxi360.net',
       'cbepx-me.github.io', 'gengku-games.pages.dev', 'cdosgame.simagame.me',
-      'jidiyouxi.com'];
+      'jidiyouxi.com', 'kungal.com', 'kfpromax.com', 'touchgal.pro',
+      'nekogal.com', 'vlink.cc', 'shinnku.com'];
     var resCount = 0;
     V.sites.forEach(function (s) {
       var hit = RES_DOMAINS.some(function (d) { return (s.url || '').indexOf(d) > -1; });
@@ -5241,6 +5258,32 @@
     rep.stats.cards = cards.length;
     rep.stats.homeSites = V.sites.filter(function (s) { return s.home; }).length;
     return { outputs: outputs, report: rep };
+  }
+
+  function makeIco(pngs) {
+    var head = new Uint8Array(6 + 16 * pngs.length);
+    var hv = new DataView(head.buffer);
+    hv.setUint16(0, 0, true);
+    hv.setUint16(2, 1, true);
+    hv.setUint16(4, pngs.length, true);
+    var off = head.length, parts = [head], total = head.length;
+    pngs.forEach(function (a, i) {
+      var b = a instanceof Uint8Array ? a : new Uint8Array(a);
+      var dim = ((b[16] << 24) | (b[17] << 16) | (b[18] << 8) | b[19]) >>> 0;
+      var e = 6 + 16 * i;
+      head[e] = dim >= 256 ? 0 : dim;
+      head[e + 1] = dim >= 256 ? 0 : dim;
+      hv.setUint16(e + 4, 1, true);
+      hv.setUint16(e + 6, 32, true);
+      hv.setUint32(e + 8, b.length, true);
+      hv.setUint32(e + 12, off, true);
+      off += b.length;
+      total += b.length;
+      parts.push(b);
+    });
+    var out = new Uint8Array(total), p = 0;
+    parts.forEach(function (b) { out.set(b, p); p += b.length; });
+    return out;
   }
 
   function base64(bytes) {

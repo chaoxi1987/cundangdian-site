@@ -477,6 +477,8 @@
         displayName: Array.from(trim(s.displayName)).length <= 20 ? trim(s.displayName) : '',
         url: trim(s.url),
         desc: trim(s.desc),
+        /* 风险提示短句：卡片挂警示徽标，悬停与读屏给出完整说明 */
+        risk: trim(s.risk),
         /* 2026-12-10：卡片上放不下的长简介，只给搜索索引和 hover 提示用 */
         seo: trim(s.seo),
         groupLast: s.groupLast === true,
