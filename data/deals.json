@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29 05:34",
+  "updated": "2026-12-29 12:17",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -176,7 +176,7 @@
         "url": "https://itad.link/018d9386-3450-713f-a5c1-1fab9049d193/?app=12d5p4",
         "src": "Steam",
         "heat": 91,
-        "heatFrom": "ITAD 热度榜第 15",
+        "heatFrom": "ITAD 热度榜第 16",
         "cover": "",
         "origName": "Borderlands 2"
       },
@@ -195,22 +195,6 @@
         "heatFrom": "ITAD 热度榜第 51",
         "cover": "",
         "origName": "Sid Meier's Civilization V"
-      },
-      {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 85,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
       },
       {
         "name": "无主之地：年度加强版",
@@ -373,6 +357,22 @@
         "origName": "Slime Rancher"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 60,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "节奏地牢",
         "orig": "¥48.00",
         "price": "¥4.80",
@@ -400,7 +400,7 @@
         "url": "https://itad.link/018d9386-582b-7101-97d1-742353093ba4/?app=12d5p4",
         "src": "Steam",
         "heat": 36,
-        "heatFrom": "ITAD 热度榜第 423",
+        "heatFrom": "ITAD 热度榜第 424",
         "cover": "",
         "origName": "Endless Space 2"
       },
@@ -464,7 +464,7 @@
         "url": "https://itad.link/018d9386-63d7-7309-b125-fcda69f26a48/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 227",
+        "heatFrom": "ITAD 热度榜第 228",
         "cover": "",
         "origName": "FINAL FANTASY VII REMAKE INTERGRADE"
       },
@@ -480,7 +480,7 @@
         "url": "https://itad.link/018d9386-f3bc-70a7-9e9f-b6a1d0d00106/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 477",
+        "heatFrom": "ITAD 热度榜第 478",
         "cover": "",
         "origName": "Wasteland 2: Director's Cut"
       },
@@ -544,7 +544,7 @@
         "url": "https://itad.link/0191d791-7141-7153-a266-f4a6375b4ec7/?app=12d5p4",
         "src": "Steam",
         "heat": 32,
-        "heatFrom": "ITAD 热度榜第 235",
+        "heatFrom": "ITAD 热度榜第 234",
         "cover": "",
         "origName": "Warhammer 40,000: Space Marine 2"
       },
@@ -591,7 +591,7 @@
         "isLow": true,
         "url": "https://itad.link/018d9386-2caa-7166-99c3-53160e69d7c5/?app=12d5p4",
         "src": "Steam",
-        "heat": 85,
+        "heat": 84,
         "heatFrom": "ITAD 热度榜第 1",
         "cover": "",
         "origName": "Baldur's Gate 3"
@@ -624,7 +624,7 @@
         "url": "https://itad.link/018d9386-63dd-72c6-83bb-bdba9ef939a1/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 274",
+        "heatFrom": "ITAD 热度榜第 273",
         "cover": "",
         "origName": "FINAL FANTASY XV WINDOWS EDITION"
       },
@@ -704,7 +704,7 @@
         "url": "https://itad.link/018d9386-fba2-7375-bdbf-37721c32e069/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 360",
+        "heatFrom": "ITAD 热度榜第 361",
         "cover": "",
         "origName": "Yakuza: Like a Dragon"
       },
@@ -1106,7 +1106,7 @@
         "url": "https://itad.link/018d9386-c6e5-73c2-a661-23fd752a364c/?app=12d5p4",
         "src": "GOG",
         "heat": 49,
-        "heatFrom": "ITAD 热度榜第 273",
+        "heatFrom": "ITAD 热度榜第 274",
         "cover": "",
         "origName": "Sid Meier's Civilization® III: Complete"
       },
