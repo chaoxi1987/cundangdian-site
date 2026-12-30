@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30 02:55",
+  "updated": "2026-12-30 12:17",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -135,22 +135,6 @@
         "origName": "Together After Dark"
       },
       {
-        "name": "The Seven Enchantments（第一人称民俗恐怖）",
-        "orig": "¥31.00",
-        "price": "¥0.00",
-        "off": "-100%",
-        "until": "12-30 04:02",
-        "low": "是",
-        "histLow": "¥6.20",
-        "isLow": true,
-        "url": "https://itad.link/019681fc-0b1e-704b-93d7-c83a8081057d/?app=12d5p4",
-        "src": "Epic Game Store",
-        "heat": 0,
-        "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/019669de-c648-73b0-81f4-4d956a77bcd6/banner300.jpg?t=1787598666",
-        "origName": "The Seven Enchantments"
-      },
-      {
         "name": "Two Skateboards Driving Simulator",
         "orig": "¥6.00",
         "price": "¥0.00",
@@ -247,22 +231,6 @@
         "origName": "Shadow Warrior"
       },
       {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 70,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
-      },
-      {
         "name": "三位一体：增强版",
         "orig": "¥48.00",
         "price": "¥4.80",
@@ -274,7 +242,7 @@
         "url": "https://itad.link/018d9386-e8a1-71a1-8683-ff5bdfc5f239/?app=12d5p4",
         "src": "Steam",
         "heat": 44,
-        "heatFrom": "ITAD 热度榜第 333",
+        "heatFrom": "ITAD 热度榜第 334",
         "cover": "",
         "origName": "Trine Enchanted Edition"
       },
@@ -322,7 +290,7 @@
         "url": "https://itad.link/018d9386-6cac-70fd-8182-99a8cc1a932f/?app=12d5p4",
         "src": "Steam",
         "heat": 40,
-        "heatFrom": "ITAD 热度榜第 369",
+        "heatFrom": "ITAD 热度榜第 370",
         "cover": "",
         "origName": "Golf With Your Friends"
       },
@@ -370,7 +338,7 @@
         "url": "https://itad.link/018d9386-2fa3-7294-b910-0cc50c028ab5/?app=12d5p4",
         "src": "Steam",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 307",
+        "heatFrom": "ITAD 热度榜第 308",
         "cover": "",
         "origName": "Besiege"
       },
@@ -386,7 +354,7 @@
         "url": "https://itad.link/018d9386-cb2b-70fd-aec6-d0b78f2ac3d3/?app=12d5p4",
         "src": "Steam",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 334",
+        "heatFrom": "ITAD 热度榜第 333",
         "cover": "",
         "origName": "Slime Rancher"
       },
@@ -437,6 +405,22 @@
         "heatFrom": "ITAD 热度榜第 194",
         "cover": "",
         "origName": "ASTRONEER"
+      },
+      {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 55,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
       },
       {
         "name": "风暴之城 Against the Storm",
@@ -1028,7 +1012,7 @@
         "url": "https://itad.link/018d959f-141f-73c5-a1d7-8e54902532c5/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 374",
+        "heatFrom": "ITAD 热度榜第 375",
         "cover": "",
         "origName": "Killing Floor 2"
       },
@@ -1156,7 +1140,7 @@
         "url": "https://itad.link/018d9386-76da-70cf-a2c1-c14ef8c291ae/?app=12d5p4",
         "src": "GOG",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 408",
+        "heatFrom": "ITAD 热度榜第 409",
         "cover": "",
         "origName": "Hotline Miami 2: Wrong Number"
       },
