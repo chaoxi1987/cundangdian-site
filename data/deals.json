@@ -1,11 +1,27 @@
 {
-  "updated": "2026-12-30 19:54",
+  "updated": "2026-12-31 02:31",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
   "errors": [],
   "sections": {
     "free": [
+      {
+        "name": "蟹蟹寻宝奇遇",
+        "orig": "¥98.00",
+        "price": "¥0.00",
+        "off": "-100%",
+        "until": "01-01 00:00",
+        "low": "是",
+        "histLow": "¥24.28",
+        "isLow": true,
+        "url": "https://itad.link/01a2c7ae-c6e9-71fa-a86d-e3ab38224955/?app=12d5p4",
+        "src": "Epic Game Store",
+        "heat": 0,
+        "heatFrom": "",
+        "cover": "https://assets.isthereanydeal.com/018d937f-6eef-70ab-8e44-34ec0d37bf23/banner300.jpg?t=1787108116",
+        "origName": "Another Crab's Treasure"
+      },
       {
         "name": "模拟火车世界 7：Metrolink 假日列车包",
         "orig": "¥26.00",
@@ -101,22 +117,6 @@
         "heatFrom": "",
         "cover": "https://assets.isthereanydeal.com/019e50cb-3a4f-7226-bc10-3271a9e56577/banner300.png?t=1782490223",
         "origName": "Courier of the Dead"
-      },
-      {
-        "name": "岛屿生存者",
-        "orig": "¥98.00",
-        "price": "¥0.00",
-        "off": "-100%",
-        "until": "12-31 00:00",
-        "low": "是",
-        "histLow": "¥6.10",
-        "isLow": true,
-        "url": "https://itad.link/019ce2a7-f7b5-705e-acb5-1f81d1a1e052/?app=12d5p4",
-        "src": "Epic Game Store",
-        "heat": 0,
-        "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/018d937f-3c6c-7114-874b-628e761a5157/banner300.jpg?t=1786393281",
-        "origName": "The Survivalists"
       },
       {
         "name": "暗夜同行",
@@ -231,22 +231,6 @@
         "origName": "Shadow Warrior"
       },
       {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 70,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
-      },
-      {
         "name": "三位一体：增强版",
         "orig": "¥48.00",
         "price": "¥4.80",
@@ -295,6 +279,22 @@
         "origName": "Control Ultimate Edition"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 65,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "友尽高尔夫",
         "orig": "¥70.00",
         "price": "¥7.00",
@@ -306,7 +306,7 @@
         "url": "https://itad.link/018d9386-6cac-70fd-8182-99a8cc1a932f/?app=12d5p4",
         "src": "Steam",
         "heat": 40,
-        "heatFrom": "ITAD 热度榜第 370",
+        "heatFrom": "ITAD 热度榜第 371",
         "cover": "",
         "origName": "Golf With Your Friends"
       },
@@ -642,7 +642,7 @@
         "url": "https://itad.link/018d9386-63dd-72c6-83bb-bdba9ef939a1/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 273",
+        "heatFrom": "ITAD 热度榜第 272",
         "cover": "",
         "origName": "FINAL FANTASY XV WINDOWS EDITION"
       },
@@ -1060,7 +1060,7 @@
         "url": "https://itad.link/018d9386-320d-713c-bedd-73acfe969f45/?app=12d5p4",
         "src": "GOG",
         "heat": 41,
-        "heatFrom": "ITAD 热度榜第 303",
+        "heatFrom": "ITAD 热度榜第 304",
         "cover": "",
         "origName": "Blasphemous"
       },
