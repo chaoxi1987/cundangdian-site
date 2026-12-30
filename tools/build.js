@@ -76,7 +76,8 @@
     retro:         { t: '复古掌机与老游戏复刻', d: '复古游戏相关文章：开源掌机的新品与系统变化、老游戏复刻重制和模拟器更新，以及同人项目的开发状态；说明来源与发售口径，不追传闻，不附游戏文件。' },
     compare:        { t: '硬件参数与兼容性对比', d: '硬件对比相关文章：把尺寸、功耗、接口和兼容条件放在同一张表里，逐项说明哪些能直接比较、哪些必须限定档位，避免只看型号名或单个参数就下结论。' },
     gpu:            { t: '显卡品牌、用料与保修选购', d: '显卡相关文章：同一颗芯片不同品牌差在哪、用料和散热怎么看、保修政策怎么比，以及不同价位档次的取舍，帮你把多花的几百块花明白。' },
-    buying:         { t: '掌机与配件选购：存储卡、外设与避坑', d: '选购相关文章：掌机存储卡怎么挑、容量与速度等级怎么看、扩容卡怎么验，以及 Switch 与开源掌机各该买哪种卡；先看设备再下单，买错不通用。' }
+    buying:         { t: '掌机与配件选购：存储卡、外设与避坑', d: '选购相关文章：掌机存储卡怎么挑、容量与速度等级怎么看、扩容卡怎么验，以及 Switch 与开源掌机各该买哪种卡；先看设备再下单，买错不通用。' },
+    chip:           { t: '掌机芯片档位与选购对照全解', d: '芯片相关文章：同一颗芯片的掌机为什么差价几百块，五档芯片各管哪一段、屏幕形态和摇杆按键的钱花在哪，附预算反查与下单前核对顺序，按掌机库记录价逐项对照，不写帧数也不承诺全库流畅。' },
   };
 
   var SEO_META = {
@@ -2773,16 +2774,59 @@
       return '';
     }
 
-    /* 2026-11-05（修正文件第 8 条）：「大家常找」6 个词，站长人工定，
-       不是实时热搜（静态站没有统计）。点一下填进搜索框、只做站内筛选。 */
-    var hotWordsHtml = (C.hotWords || []).map(function (w) {
+    /* 2026-12-29：热门标签 = config.hotWords 非空时人工覆盖；留空则自动算：
+       候选只取至少两篇文章用过的真实标签，用与站内搜索相同的字段和整串规则数命中数
+       （站点名称/简介/分类、文章标题/摘要/分类、工具名称/简介），按 命中数×10 + 标签篇数
+       排序取前 6 个，保证点下去筛得出结果。词表随内容在每次构建时重算，不写死在代码里。 */
+    function autoHotWords() {
+      var LIMIT = 6;
+      function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+      function siteText(s, cat) {
+        return norm((s.displayName ? s.displayName + ' ' + s.name : s.name) + ' ' + (s.seo || s.desc || '') + ' ' + cat);
+      }
+      var siteTexts = V.sites.map(function (s) { return siteText(s, s.cat); });
+      ['film', 'music'].forEach(function (key) {
+        (((C.leisure || {})[key]) || []).forEach(function (s) {
+          if (s && s.name && s.url) siteTexts.push(siteText(s, '日常休闲'));
+        });
+      });
+      (C.quickLinks || []).forEach(function (s) {
+        if (s && s.name && s.url) siteTexts.push(siteText(s, '便捷工具'));
+      });
+      var postTexts = posts.map(function (p) { return norm(p.title + ' ' + (p.summary || '') + ' ' + (p.cat || '')); });
+      var toolTexts = TOOLS.map(function (t) { return norm(t.title + ' ' + (t.desc || '')); });
+      function count(arr, k) {
+        var n = 0;
+        arr.forEach(function (t) { if (t.indexOf(k) > -1) n++; });
+        return n;
+      }
+      var freq = {};
+      posts.forEach(function (p) {
+        (p.tags || []).forEach(function (t) { freq[t.name] = (freq[t.name] || 0) + 1; });
+      });
+      var rows = Object.keys(freq).filter(function (w) { return freq[w] >= 2; }).map(function (w) {
+        var k = norm(w);
+        var hits = count(siteTexts, k) + count(postTexts, k) + count(toolTexts, k);
+        return { w: w, hits: hits, score: hits * 10 + freq[w] };
+      }).filter(function (r) { return r.hits > 0; });
+      rows.sort(function (a, b) { return b.score - a.score || (a.w < b.w ? -1 : a.w > b.w ? 1 : 0); });
+      var picked = [];
+      rows.forEach(function (r) {
+        if (picked.length >= LIMIT) return;
+        if (picked.some(function (x) { return x.indexOf(r.w) > -1 || r.w.indexOf(x) > -1; })) return;
+        picked.push(r.w);
+      });
+      return picked.length ? picked : ['掌机', '模拟器', '宝可梦', '在线玩', '攻略', '显卡'];
+    }
+    var hotList = (C.hotWords && C.hotWords.length) ? C.hotWords : autoHotWords();
+    var hotWordsHtml = hotList.map(function (w) {
       return '<button class="hotword" type="button" data-hot="' + esc(w) + '">' + esc(w) + '</button>';
     }).join('');
 
     /* 2026-11-14（首页优化打包）：侧栏在「站内工具」与「最新文章」之间补一块
-       「热门标签」，复用配置里的 hotWords，做成可点胶囊（data-hot 沿用站内搜索逻辑）。
+       「热门标签」，复用 hotList，做成可点胶囊（data-hot 沿用站内搜索逻辑）。
        零新增 JS——点击行为由 site.js 里 .hotword 的全局处理接管。 */
-    var sideTags = '<div class="hotwords">' + (C.hotWords || []).map(function (w) {
+    var sideTags = '<div class="hotwords">' + hotList.map(function (w) {
       return '<button class="hotword" type="button" data-hot="' + esc(w) + '">' + esc(w) + '</button>';
     }).join('') + '</div>';
 
@@ -3563,18 +3607,20 @@
         + '<tbody>\n' + rows + '\n</tbody></table></div>'
         + '<p class="table-swipe-hint">← 左右滑动查看完整表格 →</p>'
         + '<h2>常见问题</h2>'
-        + '<h3>开源掌机和安卓掌机怎么选？</h3>'
+        + '<h3>开源掌机、安卓掌机和 Windows 掌机怎么选？</h3>'
         + '<p>先看主要跑什么机种。PS1 及以下，四核 A53 那一档就够；PSP 要 A55 一档，'
         + 'PS2 和 GameCube 看具体机型的实测帧数。屏幕比例同样按用途定：4:3 适合 16 位机，'
-        + '3:2 刚好铺满 GBA，16:9 留给 PSP 和串流。</p>'
+        + '3:2 刚好铺满 GBA，16:9 留给 PSP 和串流。Windows 掌机跑的是 PC 游戏和 Steam 库，'
+        + '性能与价格高一档，体积、重量和续航也要一并算进去，这批 Linux / 安卓第三方固件名单不适用于它们。</p>'
         + '<h3>「当前维护 / 老型号」是什么意思？</h3>'
         + '<p>只表示资料是否继续更新，与能不能买到无关。老型号的参数不再逐月复核，但保留在库里，'
         + '照样能搜、能对比。</p>'
         + '<h3>这里为什么不标价格？</h3>'
         + '<p>价格每天都在变，同一台机在官方店、第三方店、预售期和日常期都不一样，存下来很快就成了旧数。'
         + '站内不存价格，下单前以店铺实时价为准。「预售」「已官宣」不代表已经开卖。</p>'
-        + '<h3>为什么有的机型没有价格或固件？</h3>'
-        + '<p>厂商页面没写的就不填，宁缺毋假。第三方固件只列逐台核实过的型号。'
+        + '<h3>为什么有的机型没有固件？</h3>'
+        + '<p>厂商页面没写的就不填，宁缺毋假。第三方固件只列逐台核实过的型号，还没核对到或名单里没匹配的，'
+        + '分别显示「未收录」和「—」；Windows 掌机不套用这批 Linux / 安卓固件名单，页面显示「不适用」。'
         + '想看这代硬件往哪走，可以读<a href="../../blog/2026-11-04-handheld-trend/">《2026 年的开源掌机，硬件在往哪走》</a>；'
         + 'H700 机型怎么挑系统，看<a href="../../blog/2026-11-26-h700-system-map/">《H700 系统地图》</a>。</p>'
         + '</div>';

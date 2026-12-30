@@ -173,14 +173,7 @@
     "blog/2026-11-04-clean-install/": "blog/2026-11-15-install-full/",
     "blog/c/": "blog/"
   },
-  "hotWords": [
-    "掌机",
-    "模拟器",
-    "宝可梦",
-    "在线玩",
-    "攻略",
-    "显卡"
-  ],
+  "hotWords": [],
   "friendLinks": [
     {
       "name": "精灵游乐场",

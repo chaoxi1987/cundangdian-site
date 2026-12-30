@@ -1,5 +1,5 @@
 {
-  "_说明": "硬件数据。价格一律留空（行情每周变，站内不放会过期的数字），功耗取厂商标称。没有数据的字段留空，不猜。二手配件标在名字里，功耗与接口仍按厂商规格。verified 是最近一次对照厂商官方产品页核对的月份，只标数值一致的条目；空字符串表示尚未逐条核对。CPU / 显卡每条都有 source 厂商来源链接；电源 / 散热 / 机箱里带 specific:true 的是具体型号，物理尺寸与接口以 physicalSource（厂商官方规格页）为准，physicalVerified 是核对日期（YYYY-MM-DD）；其余条目是通用档位，不绑定具体在售型号，没有单型号来源。这个文件是手改的，没有生成脚本；改完直接 build。",
+  "_说明": "硬件数据。价格一律留空（行情每周变，站内不放会过期的数字），功耗取厂商标称。没有数据的字段留空，不猜。二手配件标在名字里，功耗与接口仍按厂商规格。verified 是最近一次对照厂商官方产品页核对的月份，只标数值一致的条目；空字符串表示尚未逐条核对。CPU / 显卡每条都有 source 厂商来源链接；电源 / 散热 / 机箱里带 specific:true 的是具体型号，物理尺寸与接口以 physicalSource（厂商官方规格页）为准，physicalVerified 是核对日期（YYYY-MM-DD）；其余条目是通用档位，不绑定具体在售型号，没有单型号来源。这个文件是手改的，没有生成脚本；改完直接 build。2026-12-30：对照厂商官方页补齐 45 条显卡显存（vram）：AMD 15 条、英伟达 24 条、Intel Arc A750 / B580 2 条、具体型号卡 4 条。AMD 与英伟达已核对条目改用具体产品页/家族页来源并更新核对日期；RX 7900 GRE 显存按官方页补 16GB，但官方页未列电源要求，psuRec 未核对、核对日期仍留空；华硕 DUAL RTX 5060 的来源页改为现行 HK 产品页。GTX 1650 / GTX 1660 SUPER / RX 6750 GRE / RX 9060 XT 8GB 与二手卡、矿卡在官方页查不到显存或已下线，显存留空。Arc A 系列官方规格页没有电源要求字段，psuRec 保持留空。锐龙 5 5500 / 5600、锐龙 7 5700X / 5700X3D 官方产品页已下线，核对日期留空。新增锐龙 9 9950X3D2、酷睿 Ultra 5 250K Plus、Ultra 5 250KF Plus、酷睿 Ultra 7 270K Plus 四颗处理器（参数取自官方产品页）；锐龙 7 5700G、锐龙 5 8600G、锐龙 7 8700G、锐龙 5 9600 按 TDP × 1.35 补 maxW。",
   "sources": [
     {
       "name": "Intel 处理器产品页",
@@ -472,6 +472,34 @@
       "verified": "2026-12-22"
     },
     {
+      "id": "ultra5-250k-plus",
+      "name": "酷睿 Ultra 5 250K Plus",
+      "brand": "Intel",
+      "tier": "T5",
+      "tdp": 125,
+      "maxW": 159,
+      "igpu": true,
+      "socket": "LGA1851",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/245694/intel-core-ultra-5-processor-250k-plus-30m-cache-up-to-5-30-ghz/specifications.html",
+      "verified": "2026-12-30"
+    },
+    {
+      "id": "ultra5-250kf-plus",
+      "name": "Ultra 5 250KF Plus",
+      "brand": "Intel",
+      "tier": "T5",
+      "tdp": 125,
+      "maxW": 159,
+      "igpu": false,
+      "socket": "LGA1851",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/245689/intel-core-ultra-5-processor-250kf-plus-30m-cache-up-to-5-30-ghz/specifications.html",
+      "verified": "2026-12-30"
+    },
+    {
       "id": "ultra5-245kf",
       "name": "Ultra 5 245KF",
       "brand": "Intel",
@@ -498,6 +526,20 @@
       "buyUrl": "",
       "source": "https://www.intel.cn/content/www/cn/zh/products/sku/241063/intel-core-ultra-7-processor-265k-30m-cache-up-to-5-50-ghz/specifications.html",
       "verified": "2026-12-22"
+    },
+    {
+      "id": "ultra7-270k-plus",
+      "name": "酷睿 Ultra 7 270K Plus",
+      "brand": "Intel",
+      "tier": "T7",
+      "tdp": 125,
+      "maxW": 250,
+      "igpu": true,
+      "socket": "LGA1851",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/245692/intel-core-ultra-7-processor-270k-plus-36m-cache-up-to-5-50-ghz/specifications.html",
+      "verified": "2026-12-30"
     },
     {
       "id": "ultra9-285k",
@@ -878,6 +920,20 @@
       "verified": "2026-12"
     },
     {
+      "id": "r9-9950x3d2",
+      "name": "锐龙 9 9950X3D2",
+      "brand": "AMD",
+      "tier": "T8",
+      "tdp": 200,
+      "maxW": 270,
+      "igpu": true,
+      "socket": "AM5",
+      "price": null,
+      "buyUrl": "",
+      "source": "https://www.amd.com/zh-cn/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d2-dual-edition.html",
+      "verified": "2026-12-30"
+    },
+    {
       "id": "e5-2673v3",
       "name": "E5-2673 v3（二手）",
       "brand": "Intel",
@@ -1070,7 +1126,7 @@
       "brand": "AMD",
       "tier": "T4",
       "tdp": 65,
-      "maxW": null,
+      "maxW": 88,
       "igpu": true,
       "socket": "AM4",
       "price": null,
@@ -1084,7 +1140,7 @@
       "brand": "AMD",
       "tier": "T3",
       "tdp": 65,
-      "maxW": null,
+      "maxW": 88,
       "igpu": true,
       "socket": "AM5",
       "price": null,
@@ -1098,7 +1154,7 @@
       "brand": "AMD",
       "tier": "T5",
       "tdp": 65,
-      "maxW": null,
+      "maxW": 88,
       "igpu": true,
       "socket": "AM5",
       "price": null,
@@ -1112,7 +1168,7 @@
       "brand": "AMD",
       "tier": "T3",
       "tdp": 65,
-      "maxW": null,
+      "maxW": 88,
       "igpu": true,
       "socket": "AM5",
       "price": null,
@@ -1153,10 +1209,11 @@
       "tier": "T1",
       "tdp": 130,
       "psuRec": 550,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3050/",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rx6400",
@@ -1165,10 +1222,11 @@
       "tier": "T1",
       "tdp": 53,
       "psuRec": 350,
+      "vram": 4,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6400.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx3060",
@@ -1177,10 +1235,11 @@
       "tier": "T2",
       "tdp": 170,
       "psuRec": 550,
+      "vram": 12,
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3060-3060ti/",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rx6600",
@@ -1189,10 +1248,11 @@
       "tier": "T2",
       "tdp": 132,
       "psuRec": 450,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx5050",
@@ -1201,10 +1261,11 @@
       "tier": "T2",
       "tdp": 130,
       "psuRec": 550,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": "2026-12"
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5050/",
+      "verified": "2026-12-30"
     },
     {
       "id": "rx6650xt",
@@ -1213,10 +1274,11 @@
       "tier": "T2",
       "tdp": 180,
       "psuRec": 500,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6650-xt.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "arc-a750",
@@ -1225,9 +1287,10 @@
       "tier": "T2",
       "tdp": 225,
       "psuRec": 600,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.intel.cn/content/www/cn/zh/products/graphics/desktop/arc.html",
+      "source": "https://www.intel.cn/content/www/cn/zh/products/sku/227954/intel-arc-a750-graphics/specifications.html",
       "verified": ""
     },
     {
@@ -1249,10 +1312,11 @@
       "tier": "T3",
       "tdp": 115,
       "psuRec": 550,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx5060",
@@ -1261,10 +1325,11 @@
       "tier": "T3",
       "tdp": 145,
       "psuRec": 550,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": "2026-12"
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5060-family/",
+      "verified": "2026-12-30"
     },
     {
       "id": "rx7600",
@@ -1273,10 +1338,11 @@
       "tier": "T3",
       "tdp": 165,
       "psuRec": 550,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rx7600xt",
@@ -1285,10 +1351,11 @@
       "tier": "T3",
       "tdp": 190,
       "psuRec": 600,
+      "vram": 16,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600-xt.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rx7650gre",
@@ -1310,10 +1377,11 @@
       "tier": "T3",
       "tdp": 160,
       "psuRec": 450,
+      "vram": 16,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "arc-b580",
@@ -1322,10 +1390,11 @@
       "tier": "T3",
       "tdp": 190,
       "psuRec": 600,
+      "vram": 12,
       "price": null,
       "buyUrl": "",
       "source": "https://www.intel.cn/content/www/cn/zh/products/sku/241598/intel-arc-b580-graphics/specifications.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx3060ti",
@@ -1334,10 +1403,11 @@
       "tier": "T3",
       "tdp": 200,
       "psuRec": 600,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3060-3060ti/",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx4060ti",
@@ -1346,10 +1416,11 @@
       "tier": "T4",
       "tdp": 160,
       "psuRec": 550,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx5060ti8",
@@ -1358,10 +1429,11 @@
       "tier": "T4",
       "tdp": 180,
       "psuRec": 600,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": "2026-12"
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5060-family/",
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx5060ti16",
@@ -1370,10 +1442,11 @@
       "tier": "T4",
       "tdp": 180,
       "psuRec": 600,
+      "vram": 16,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": "2026-12"
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5060-family/",
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx3070",
@@ -1382,10 +1455,11 @@
       "tier": "T4",
       "tdp": 220,
       "psuRec": 650,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3070-3070ti/",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rx6700xt",
@@ -1394,10 +1468,11 @@
       "tier": "T4",
       "tdp": 230,
       "psuRec": 650,
+      "vram": 12,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6700-xt.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rx6750gre",
@@ -1418,10 +1493,11 @@
       "tier": "T4",
       "tdp": 245,
       "psuRec": 700,
+      "vram": 12,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7700-xt.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx4070",
@@ -1430,10 +1506,11 @@
       "tier": "T5",
       "tdp": 200,
       "psuRec": 650,
+      "vram": 12,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": "2026-12"
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4070-family/",
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx5070",
@@ -1442,10 +1519,11 @@
       "tier": "T5",
       "tdp": 250,
       "psuRec": 650,
+      "vram": 12,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": "2026-12"
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5070-family/",
+      "verified": "2026-12-30"
     },
     {
       "id": "rx9070gre",
@@ -1454,10 +1532,11 @@
       "tier": "T5",
       "tdp": 220,
       "psuRec": 650,
+      "vram": 12,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070-gre.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rx9070",
@@ -1466,10 +1545,11 @@
       "tier": "T5",
       "tdp": 220,
       "psuRec": 650,
+      "vram": 16,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rx7800xt",
@@ -1478,10 +1558,11 @@
       "tier": "T5",
       "tdp": 263,
       "psuRec": 700,
+      "vram": 16,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7800-xt.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx3070ti",
@@ -1490,10 +1571,11 @@
       "tier": "T5",
       "tdp": 290,
       "psuRec": 750,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3070-3070ti/",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx4070s",
@@ -1502,10 +1584,11 @@
       "tier": "T6",
       "tdp": 220,
       "psuRec": 650,
+      "vram": 12,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": "2026-12"
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4070-family/",
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx3080",
@@ -1514,10 +1597,11 @@
       "tier": "T6",
       "tdp": 320,
       "psuRec": 750,
+      "vram": 10,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3080/",
-      "verified": "2026-12-22"
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3080-3080ti/",
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx5070ti",
@@ -1526,10 +1610,11 @@
       "tier": "T6",
       "tdp": 300,
       "psuRec": 750,
+      "vram": 16,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": "2026-12"
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5070-family/",
+      "verified": "2026-12-30"
     },
     {
       "id": "rx7900gre",
@@ -1538,6 +1623,7 @@
       "tier": "T6",
       "tdp": 260,
       "psuRec": 700,
+      "vram": 16,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon.html",
@@ -1550,10 +1636,11 @@
       "tier": "T6",
       "tdp": 304,
       "psuRec": 750,
+      "vram": 16,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx4070tis",
@@ -1562,10 +1649,11 @@
       "tier": "T7",
       "tdp": 285,
       "psuRec": 700,
+      "vram": 16,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": "2026-12"
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4070-family/",
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx4080",
@@ -1574,10 +1662,11 @@
       "tier": "T7",
       "tdp": 320,
       "psuRec": 750,
+      "vram": 16,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": "2026-12"
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4080-family/",
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx4080s",
@@ -1586,10 +1675,11 @@
       "tier": "T7",
       "tdp": 320,
       "psuRec": 750,
+      "vram": 16,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/",
-      "verified": "2026-12"
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/40-series/rtx-4080-family/",
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx5080",
@@ -1598,10 +1688,11 @@
       "tier": "T7",
       "tdp": 360,
       "psuRec": 850,
+      "vram": 16,
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5080/",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx3080ti",
@@ -1610,10 +1701,11 @@
       "tier": "T7",
       "tdp": 350,
       "psuRec": 750,
+      "vram": 12,
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3080/",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rx7900xt",
@@ -1622,10 +1714,11 @@
       "tier": "T7",
       "tdp": 315,
       "psuRec": 750,
+      "vram": 20,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xt.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rx7900xtx",
@@ -1634,10 +1727,11 @@
       "tier": "T7",
       "tdp": 355,
       "psuRec": 800,
+      "vram": 24,
       "price": null,
       "buyUrl": "",
       "source": "https://www.amd.com/zh-cn/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx3090",
@@ -1646,10 +1740,11 @@
       "tier": "T7",
       "tdp": 350,
       "psuRec": 750,
+      "vram": 24,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3090/",
-      "verified": "2026-12-22"
+      "source": "https://www.nvidia.cn/geforce/graphics-cards/30-series/rtx-3090-3090ti/",
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx4090",
@@ -1658,10 +1753,11 @@
       "tier": "T8",
       "tdp": 450,
       "psuRec": 850,
+      "vram": 24,
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx5090",
@@ -1670,10 +1766,11 @@
       "tier": "T8",
       "tdp": 575,
       "psuRec": 1000,
+      "vram": 32,
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rtx5090dv2",
@@ -1686,7 +1783,7 @@
       "price": null,
       "buyUrl": "",
       "source": "https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5090-d-v2/",
-      "verified": "2026-12-22"
+      "verified": "2026-12-30"
     },
     {
       "id": "rx580-8g",
@@ -1877,15 +1974,18 @@
       "tier": "T3",
       "tdp": 145,
       "psuRec": 550,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
-      "source": "https://www.asus.com/hk/motherboards-components/graphics-card/dual/dual-rtx5060-o8g/techspec/",
-      "verified": "2026-11-29",
+      "source": "https://www.asus.com/hk/motherboards-components/graphics-cards/dual/dual-rtx5060-o8g/techspec/",
+      "verified": "2026-12-30",
       "specific": true,
       "lengthMm": 228,
-      "powerConnectors": { "pcie8pin": 1 },
-      "physicalSource": "https://www.asus.com/hk/motherboards-components/graphics-card/dual/dual-rtx5060-o8g/techspec/",
-      "physicalVerified": "2026-11-29",
+      "powerConnectors": {
+        "pcie8pin": 1
+      },
+      "physicalSource": "https://www.asus.com/hk/motherboards-components/graphics-cards/dual/dual-rtx5060-o8g/techspec/",
+      "physicalVerified": "2026-12-30",
       "physicalNote": "港版 DUAL-RTX5060-O8G，尺寸 228 × 123 × 50mm；不套用到其他厂商或 OC 版本。"
     },
     {
@@ -1895,13 +1995,16 @@
       "tier": "T3",
       "tdp": 115,
       "psuRec": 550,
+      "vram": 8,
       "price": null,
       "buyUrl": "",
       "source": "https://www.asus.com.cn/motherboards-components/graphics-cards/dual/dual-rtx4060-o8g/techspec/",
       "verified": "2026-11-29",
       "specific": true,
       "lengthMm": 227.2,
-      "powerConnectors": { "pcie8pin": 1 },
+      "powerConnectors": {
+        "pcie8pin": 1
+      },
       "physicalSource": "https://www.asus.com.cn/motherboards-components/graphics-cards/dual/dual-rtx4060-o8g/techspec/",
       "physicalVerified": "2026-11-29",
       "physicalNote": "中国版 DUAL-RTX4060-O8G，尺寸 227.2 × 123.24 × 49.6mm。"
@@ -1913,13 +2016,16 @@
       "tier": "T5",
       "tdp": 263,
       "psuRec": 700,
+      "vram": 16,
       "price": null,
       "buyUrl": "",
       "source": "https://www.sapphiretech.com.cn/en/consumer/pulse-radeon-rx-7800-xt-16g-gddr6",
       "verified": "2026-11-29",
       "specific": true,
       "lengthMm": 280,
-      "powerConnectors": { "pcie8pin": 2 },
+      "powerConnectors": {
+        "pcie8pin": 2
+      },
       "physicalSource": "https://www.sapphiretech.com.cn/en/consumer/pulse-radeon-rx-7800-xt-16g-gddr6",
       "physicalVerified": "2026-11-29",
       "physicalNote": "型号 11330-02-20G，尺寸 280(L) × 128.75(W) × 52.57(H)mm。"
@@ -1931,13 +2037,16 @@
       "tier": "T3",
       "tdp": 190,
       "psuRec": 600,
+      "vram": 12,
       "price": null,
       "buyUrl": "",
       "source": "https://www.asrockchina.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Challenger%2012GB%20OC",
       "verified": "2026-11-29",
       "specific": true,
       "lengthMm": 249,
-      "powerConnectors": { "pcie8pin": 1 },
+      "powerConnectors": {
+        "pcie8pin": 1
+      },
       "physicalSource": "https://www.asrockchina.com/Graphics-Card/Intel/Intel%20Arc%20B580%20Challenger%2012GB%20OC",
       "physicalVerified": "2026-11-29",
       "physicalNote": "型号 B580 CL 12GO，尺寸 249 × 132 × 41mm。"
@@ -2579,7 +2688,10 @@
       "specific": true,
       "form": "SFX",
       "lengthMm": 100,
-      "connectors": { "pcie8pin": 2, "12vhpwr": 1 },
+      "connectors": {
+        "pcie8pin": 2,
+        "12vhpwr": 1
+      },
       "physicalSource": "https://www.corsair.com/cn/zh/p/psu/cp-9020284-cn/sf-series-sf750-fully-modular-80-plus-platinum-sfx-power-supply-cn-cp-9020284-cn",
       "physicalVerified": "2026-11-30",
       "physicalNote": "CN 版 RPS0205，CP-9020284-CN／75-006069。官方 SF 系列指南列尺寸 100×125×63.5mm，沿机箱深度的长度为 100mm；随附 2 条 PCIe 8-pin (6+2) 与 1 条 12VHPWR (12+4) 线缆。只按随附整根线缆数量检查，不默认拆线或用转接线；不套用旧版 SF750。"
@@ -2594,7 +2706,10 @@
       "specific": true,
       "form": "SFX",
       "lengthMm": 100,
-      "connectors": { "pcie8pin": 4, "12vhpwr": 1 },
+      "connectors": {
+        "pcie8pin": 4,
+        "12vhpwr": 1
+      },
       "physicalSource": "https://www.corsair.com/pl/zh/explorer/diy-builder/power-supply-units/corsair-sf-series/",
       "physicalVerified": "2026-11-30",
       "physicalNote": "RPS0176，75-005386；对应 CP-9020257-CN 等地区 SKU。官方 SF 系列指南列尺寸 100×125×63.5mm，沿机箱深度的长度为 100mm；随附 4 条 PCIe 8-pin (6+2) 与 1 条 12VHPWR (12+4) 线缆。只按随附整根线缆数量检查，不默认拆线或用转接线；SF1000L 的 130mm 尺寸及线材不同，不套用。"
@@ -2609,7 +2724,9 @@
       "specific": true,
       "form": "ATX",
       "lengthMm": 160,
-      "connectors": { "pcie8pin": 4 },
+      "connectors": {
+        "pcie8pin": 4
+      },
       "physicalSource": "https://www.corsair.com/cn/zh/p/psu/cp-9020285-cn/rmx-series-rm750x-fully-modular-power-supply-cn-cp-9020285-cn",
       "physicalVerified": "2026-11-30",
       "physicalNote": "CN 版 RPS0199，CP-9020285-CN／75-005878，官方尺寸 160×150×86mm。随附 1 条 PCIe 12V-2x6 转双 8-pin (6+2) 线和 2 条单 8-pin 线，共 4 个 8-pin；CN 规格表的原生 12V-2x6 线为“-”，因此不填 12vhpwr。欧盟版线材组合不同；不套用旧版 CP-9020179-CN，也不默认使用转接线。"
@@ -2762,7 +2879,10 @@
       "specific": true,
       "maxGpuMm": 330,
       "maxCoolerMm": 153,
-      "psuForms": ["SFX", "SFX-L"],
+      "psuForms": [
+        "SFX",
+        "SFX-L"
+      ],
       "maxPsuMm": 130,
       "physicalSource": "https://www.coolermaster.com/zh-tw/products/masterbox-nr200p.html",
       "physicalVerified": "2026-11-29",
@@ -2776,7 +2896,10 @@
       "specific": true,
       "maxGpuMm": 330,
       "maxCoolerMm": 168,
-      "psuForms": ["ATX", "SFX"],
+      "psuForms": [
+        "ATX",
+        "SFX"
+      ],
       "maxPsuMm": 220,
       "physicalSource": "https://www.jonsbo.com/en/products/D31biaozhunban.html",
       "physicalVerified": "2026-11-29",
@@ -2790,7 +2913,9 @@
       "specific": true,
       "maxGpuMm": 300,
       "maxCoolerMm": 145,
-      "psuForms": ["ATX"],
+      "psuForms": [
+        "ATX"
+      ],
       "maxPsuMm": 255,
       "physicalSource": "https://www.fractal-design.com/products/cases/north-series/north/north-chalk-white-tg-clear/",
       "physicalVerified": "2026-11-29",
@@ -2804,7 +2929,9 @@
       "specific": true,
       "maxGpuMm": 430,
       "maxCoolerMm": 174,
-      "psuForms": ["ATX"],
+      "psuForms": [
+        "ATX"
+      ],
       "maxPsuMm": 232,
       "physicalSource": "https://lian-li.com/zh-CN/product/o11-vision-/",
       "physicalVerified": "2026-11-29",

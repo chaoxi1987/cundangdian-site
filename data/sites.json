@@ -796,6 +796,30 @@
       "sub": "网页小游戏"
     },
     {
+      "id": "florr-idle",
+      "cat": "playonline",
+      "name": "Florr Idle",
+      "url": "https://idle.6hx9.com/",
+      "desc": "同人花瓣挂机 RPG，游客可玩",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 320,
+      "home": false,
+      "noHome": true,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-30",
+      "added": "2026-12-30",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "网页小游戏"
+    },
+    {
       "id": "tgbus",
       "cat": "retro",
       "name": "电玩巴士",
@@ -1769,6 +1793,30 @@
       "sub": "工具"
     },
     {
+      "id": "pocketscale",
+      "cat": "retro",
+      "sub": "工具",
+      "name": "PocketScale 掌机尺",
+      "url": "https://pocket.liuxp.me/zh-hans/",
+      "desc": "577 款掌机等比例比大小、看模拟性能",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 480,
+      "home": false,
+      "noHome": true,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-29",
+      "added": "2026-12-29",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false
+    },
+    {
       "id": "nintendo-hk",
       "cat": "retro",
       "name": "任天堂香港官网",
@@ -2687,6 +2735,30 @@
       "access": "cn-ok",
       "accessCheckedAt": "2026-12-24",
       "added": "2026-12-24",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "游戏攻略站"
+    },
+    {
+      "id": "delta-game-hub",
+      "cat": "games",
+      "name": "Delta Game Hub",
+      "url": "https://deltagamehub.com/",
+      "desc": "三角洲行动改枪码、每日密码与地图",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 84,
+      "home": false,
+      "noHome": true,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-30",
+      "added": "2026-12-30",
       "verified": "",
       "status": "review",
       "owner_pick": false,

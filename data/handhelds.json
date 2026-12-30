@@ -1,5 +1,5 @@
 {
-  "_说明": "字段说明：weight 重量 / dimensions 尺寸（mm）/ panel 面板类型 / refresh 刷新率 / storage 存储 / hall 霍尔摇杆 / wifi WiFi / cfw 可刷的第三方固件。数据来源：各厂商官网产品页（Anbernic、Retroid、AYN、Powkiddy、Miyoo、TrimUI 等）2026-11-05 抓取；掌机圈（zhangjiquan.com）逐机型详情页 2026-11-23 补录与回填，每条 source 字段都指向它的来源页。官网没写的字段写「—」，不猜；frozen=true 只表示老型号，与上市状态无关。status 为 released=已发售 / preorder=预售 / announced=已官宣 / watch=观察，旧记录缺省按已发售；announced 为官宣日期，verified 为复查月份。每月按官方来源巡检，未知价格、规格、固件不猜。 2026-11-25 补录 Windows 掌机首批 20 台；第三方固件与人工确认标记字段不猜，拿不到就留空。2026-12 月度巡检：滚动核对 28 台当年上市机型，逐台对照来源详情页复核价格与规格（全部一致），25 台记 verified=2026-12；Windows 机型按验收规则不写 verified，冻结老型号不要求复查；来源页没有销售状态字段的按已发售处理，其余机型按月滚入后续批次。固件口径：cfw 列出固件名 = 已逐台核对支持；「—」= 已核对名单未匹配；留空 = 尚未核对到（不代表不能刷）；Windows 掌机不套用这批 Linux/安卓第三方固件名单，页面显示「不适用」。verified 填 YYYY-MM 表示最近一次对照来源页的月份，留空表示尚未逐条复核，不代表资料有误。",
+  "_说明": "字段说明：weight 重量 / dimensions 尺寸（mm）/ panel 面板类型 / refresh 刷新率 / storage 存储 / hall 霍尔摇杆 / wifi WiFi / cfw 可刷的第三方固件。数据来源：各厂商官网产品页（Anbernic、Retroid、AYN、Powkiddy、Miyoo、TrimUI 等）2026-11-05 抓取；掌机圈（zhangjiquan.com）逐机型详情页 2026-11-23 补录与回填，每条 source 字段都指向它的来源页。官网没写的字段写「—」，不猜；frozen=true 只表示老型号，与上市状态无关。status 为 released=已发售 / preorder=预售 / announced=已官宣 / watch=观察，旧记录缺省按已发售；announced 为官宣日期，verified 为复查月份。每月按官方来源巡检，未知价格、规格、固件不猜。 2026-11-25 补录 Windows 掌机首批 20 台；第三方固件与人工确认标记字段不猜，拿不到就留空。2026-12 月度巡检：滚动核对 28 台当年上市机型，逐台对照来源详情页复核价格与规格（全部一致），25 台记 verified=2026-12；Windows 机型按验收规则不写 verified，冻结老型号不要求复查；来源页没有销售状态字段的按已发售处理，其余机型按月滚入后续批次。固件口径：cfw 列出固件名 = 已逐台核对支持；「—」= 已核对名单未匹配；留空 = 尚未核对到（不代表不能刷）；Windows 掌机不套用这批 Linux/安卓第三方固件名单，页面显示「不适用」。verified 填 YYYY-MM 表示最近一次对照来源页的月份，留空表示尚未逐条复核，不代表资料有误。2026-12-29 补录 2026 年下半年漏收的 4 台（XiFan NGP45HT、XiFan RF45H、GAMEMT PSK5000 / EX5、KinHanK K59），均属当前维护、verified=2026-12；其中 KinHanK K59 国内 2025-11 已开售，按国内首售记 released=2025-11。这 4 台未逐台核对到官方第三方固件名单，cfw 记「—」。2026-12-30 补录 Retroid Pocket Flip 3（2026-12-27 公布官方规格与售价、12-29 开启预订与国行预售，status=preorder，released=2027-01）；Anbernic RG47G1 2026-12-19 国内开售，改 status=released、released=2026-12，并按官方产品页补齐内存、系统、价格、重量、尺寸、存储与无线规格。同步清理 144 条冻结老型号备注里与「数据状态」列重复的前缀「老型号，」与后缀「（资料冻结）」，其余备注内容不变，为掌机数据脚本腾出 200 KB 护栏余量。",
   "sources": [
     {
       "name": "Anbernic 官网",
@@ -103,31 +103,31 @@
       "id": "anbernic-rg47g1",
       "name": "Anbernic RG47G1",
       "vendor": "Anbernic",
-      "released": "2026-11",
+      "released": "2026-12",
       "announced": "2026-11-26",
-      "status": "announced",
+      "status": "released",
       "verified": "2026-12",
       "soc": "高通骁龙 G1 Gen 2",
-      "ram": "—",
+      "ram": "4/8 GB",
       "screen": "4.7 英寸",
       "resolution": "1280×960",
       "battery": "5500 mAh",
-      "os": "—",
-      "price": "—",
-      "url": "https://anbernic.com/blogs/news/anbernic-rg-47g1-first-look",
-      "source": "https://anbernic.com/blogs/news/anbernic-rg-47g1-first-look",
+      "os": "Android 14",
+      "price": "¥949 起（京东券后）/ $149.99 起",
+      "url": "https://anbernic.com/products/rg-47g1",
+      "source": "https://anbernic.com/products/rg-47g1",
       "form": "v",
       "cfw": "—",
       "img": "p-anbernic-rg47g1.webp",
-      "weight": "—",
-      "dimensions": "—",
+      "weight": "334 克",
+      "dimensions": "153 × 105.7 × 23 mm",
       "panel": "LTPS In-Cell，全屏玻璃前盖",
       "refresh": "最高 120Hz",
-      "storage": "—",
+      "storage": "内置 64 GB / 128 GB，外置 TF 卡（最高 2TB）",
       "hall": "有",
-      "wifi": "—",
+      "wifi": "WiFi 5，蓝牙 5.0",
       "frozen": false,
-      "note": "2026-11-26 官方首亮相，12-06 官方演示视频展示 PS2 / GameCube 等模拟效果；双霍尔摇杆、主动散热、RGB 灯环。官方仍未公布内存、存储、尺寸、售价与确切开售日期；2027 年为媒体推测，不作为官方发售日期。"
+      "note": "2026-11-26 官方首亮相，12-19 京东开售；12-20 报道券后 949 元起（领 250 元券，前 72 小时首发；原价与常规价未在官方渠道核对）。海外官方价 $149.99（4+64GB）/ $174.99（8+128GB）。12-06 官方视频曾演示 PS2 / GameCube 模拟。图为官方产品图。"
     },
     {
       "id": "mangmi-air-x-pro",
@@ -1971,7 +1971,7 @@
       "hall": "—",
       "wifi": "WiFi，蓝牙，USB-C OTG",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-a30",
@@ -1999,7 +1999,7 @@
       "hall": "—",
       "wifi": "WiFi (支持WIFI联机游玩)",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-a66",
@@ -2027,7 +2027,7 @@
       "hall": "—",
       "wifi": "USB-C OTG",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-j6",
@@ -2055,7 +2055,7 @@
       "hall": "—",
       "wifi": "—",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-q20-mini",
@@ -2083,7 +2083,7 @@
       "hall": "—",
       "wifi": "—",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-q36-mini",
@@ -2111,7 +2111,7 @@
       "hall": "—",
       "wifi": "—",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-q90",
@@ -2139,7 +2139,7 @@
       "hall": "—",
       "wifi": "—",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-rgb10",
@@ -2167,7 +2167,7 @@
       "hall": "—",
       "wifi": "USB-A OTG，WiFi （外置网卡）",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-rgb10-max",
@@ -2195,7 +2195,7 @@
       "hall": "—",
       "wifi": "双USB-C OTG，蓝牙，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-rgb10-max-2",
@@ -2223,7 +2223,7 @@
       "hall": "—",
       "wifi": "两个 USB-C OTG，蓝牙，WiFi 4",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-rgb10-max-3-pro",
@@ -2279,7 +2279,7 @@
       "hall": "—",
       "wifi": "WiFi，USB-C OTG",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-rgb20",
@@ -2307,7 +2307,7 @@
       "hall": "—",
       "wifi": "USB OTG，WiFi，蓝牙",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-v10",
@@ -2363,7 +2363,7 @@
       "hall": "—",
       "wifi": "—",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-v20",
@@ -2447,7 +2447,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，USB x 2",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-x16",
@@ -2475,7 +2475,7 @@
       "hall": "—",
       "wifi": "—",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-x17",
@@ -2503,7 +2503,7 @@
       "hall": "—",
       "wifi": "蓝牙 4，Wi-Fi 4，GPS，USB-A (2.0) x 2",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-x18",
@@ -2531,7 +2531,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-x18s",
@@ -2559,7 +2559,7 @@
       "hall": "有",
       "wifi": "蓝牙 5.0，WiFi 5，USB-C OTG",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-x19",
@@ -2587,7 +2587,7 @@
       "hall": "—",
       "wifi": "—",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-x2",
@@ -2615,7 +2615,7 @@
       "hall": "—",
       "wifi": "2 x USB",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-x20",
@@ -2643,7 +2643,7 @@
       "hall": "—",
       "wifi": "USB OTG",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-x21",
@@ -2671,7 +2671,7 @@
       "hall": "—",
       "wifi": "—",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "powkiddy-x28",
@@ -2783,7 +2783,7 @@
       "hall": "—",
       "wifi": "USB-A x 2",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "retroid-pocket",
@@ -2811,7 +2811,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，USB OTG",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "retroid-pocket-2s",
@@ -2867,7 +2867,7 @@
       "hall": "有",
       "wifi": "WiFi 5，蓝牙 5.0",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "retroid-pocket-classic",
@@ -2951,7 +2951,7 @@
       "hall": "—",
       "wifi": "USB OTG，WiFi （需要外置网卡）",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "rg-280v",
@@ -2979,7 +2979,7 @@
       "hall": "—",
       "wifi": "—",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "rg-300",
@@ -3007,7 +3007,7 @@
       "hall": "—",
       "wifi": "无",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "rg-300x",
@@ -3035,7 +3035,7 @@
       "hall": "—",
       "wifi": "USB-C OTG",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "rg-34xx-sp",
@@ -3091,7 +3091,7 @@
       "hall": "—",
       "wifi": "USB OTG，WiFi（需外置网卡）",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "rg-350m",
@@ -3119,7 +3119,7 @@
       "hall": "—",
       "wifi": "USB OTG，WiFi（外置无线网卡）",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "rg-350p",
@@ -3147,7 +3147,7 @@
       "hall": "—",
       "wifi": "USB OTG，WiFi（外置网卡）",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "rg-351m",
@@ -3175,7 +3175,7 @@
       "hall": "—",
       "wifi": "双 USB-C OTG，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "rg-351mp",
@@ -3203,7 +3203,7 @@
       "hall": "—",
       "wifi": "USB-C OTG，5 GHz WiFi （通过外置网卡实现）",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "rg-353ps",
@@ -3259,7 +3259,7 @@
       "hall": "—",
       "wifi": "WiFi 5，蓝牙 4.2",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "rg-35xx-2024",
@@ -3539,7 +3539,7 @@
       "hall": "—",
       "wifi": "USB-C OTG",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "rg-rotate",
@@ -3819,7 +3819,7 @@
       "hall": "—",
       "wifi": "USB-C",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "trimui-smart",
@@ -3847,7 +3847,7 @@
       "hall": "—",
       "wifi": "WiFi 4，蓝牙 4.0",
       "frozen": true,
-      "note": "老型号，2026-11 对照公开资料补录（资料冻结）"
+      "note": "2026-11 对照公开资料补录"
     },
     {
       "id": "mangmi-air-y",
@@ -4939,7 +4939,7 @@
       "hall": "—",
       "wifi": "WiFi，蓝牙 4.2",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "pocketstar",
@@ -4967,7 +4967,7 @@
       "hall": "—",
       "wifi": "WiFi，蓝牙 5",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "odroid-go-ultra",
@@ -4995,7 +4995,7 @@
       "hall": "—",
       "wifi": "USB-A，10 Pin Port，蓝牙 & WiFi （需要插入USB外置网卡）",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "piboy-xrs",
@@ -5023,7 +5023,7 @@
       "hall": "—",
       "wifi": "WiFi，蓝牙，USB-A x4，有线网口",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "steam-deck",
@@ -5051,7 +5051,7 @@
       "hall": "—",
       "wifi": "WiFi 5，蓝牙 5.0",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "thumby",
@@ -5079,7 +5079,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "retro-dreamer-game-4-all-cm4",
@@ -5107,7 +5107,7 @@
       "hall": "—",
       "wifi": "WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gpi-case-2",
@@ -5135,7 +5135,7 @@
       "hall": "—",
       "wifi": "WiFi，蓝牙",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gpm280-cm4",
@@ -5163,7 +5163,7 @@
       "hall": "—",
       "wifi": "WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "devterm",
@@ -5191,7 +5191,7 @@
       "hall": "—",
       "wifi": "蓝牙 5.0，WiFi，USB-A x 3，Expansion Port",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gameboy-esp32",
@@ -5219,7 +5219,7 @@
       "hall": "—",
       "wifi": "GB卡带插槽，IR port，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gameforce",
@@ -5247,7 +5247,7 @@
       "hall": "—",
       "wifi": "WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "lcl-cm4-boy",
@@ -5275,7 +5275,7 @@
       "hall": "—",
       "wifi": "USB-A，蓝牙 & WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "funkey-s",
@@ -5303,7 +5303,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录；翻盖机"
+      "note": "2026-11-23 对照公开资料补录；翻盖机"
     },
     {
       "id": "odroid-go-super",
@@ -5331,7 +5331,7 @@
       "hall": "—",
       "wifi": "USB-A，10 Pin Port，WiFi （USB外置网卡）",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "dragonbox-pyra",
@@ -5359,7 +5359,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，USB OTG，USB Host x2，3G/4G & GPS",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录；翻盖机"
+      "note": "2026-11-23 对照公开资料补录；翻盖机"
     },
     {
       "id": "gpm280-cm3",
@@ -5387,7 +5387,7 @@
       "hall": "—",
       "wifi": "WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gamebox-mini",
@@ -5415,7 +5415,7 @@
       "hall": "—",
       "wifi": "WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "game-case-gba-cm3",
@@ -5443,7 +5443,7 @@
       "hall": "—",
       "wifi": "GBA Link cable port",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "pocket-go-s30",
@@ -5471,7 +5471,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "subor-q500",
@@ -5499,7 +5499,7 @@
       "hall": "—",
       "wifi": "USB OTG",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "retro-gp430",
@@ -5527,7 +5527,7 @@
       "hall": "—",
       "wifi": "WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "z-pocket-game-pro",
@@ -5555,7 +5555,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi(仅塑料版)",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "super-pocketgo-cm3",
@@ -5583,7 +5583,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "piboy-dmg",
@@ -5611,7 +5611,7 @@
       "hall": "—",
       "wifi": "USB-A x 4，蓝牙，有线网口，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "subor-q900",
@@ -5639,7 +5639,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "rk2020",
@@ -5667,7 +5667,7 @@
       "hall": "—",
       "wifi": "USB-A，WiFi（外置往卡）",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "odroid-go-advance-black-edition",
@@ -5695,7 +5695,7 @@
       "hall": "—",
       "wifi": "USB-A Host，10 Pin Port，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "q400",
@@ -5723,7 +5723,7 @@
       "hall": "—",
       "wifi": "USB-A x4",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "odroid-go-advance",
@@ -5751,7 +5751,7 @@
       "hall": "—",
       "wifi": "USB-A，10 Pin Port，WiFi （需要USB外置网卡）",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "cartboy",
@@ -5779,7 +5779,7 @@
       "hall": "—",
       "wifi": "USB OTG",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "creoqode-lyra",
@@ -5807,7 +5807,7 @@
       "hall": "—",
       "wifi": "USB OTG",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gkd-350h",
@@ -5835,7 +5835,7 @@
       "hall": "—",
       "wifi": "USB OTG",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "new-pocketgo-playgo-miyoo-max",
@@ -5863,7 +5863,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "retrostone-2",
@@ -5891,7 +5891,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，USB x 3，有线网络接口",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gamepi20",
@@ -5919,7 +5919,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gamepi43",
@@ -5947,7 +5947,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，USB x4，有线网口",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "retro-carnival-cm3",
@@ -5975,7 +5975,7 @@
       "hall": "—",
       "wifi": "USB，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "retro-cm3",
@@ -6003,7 +6003,7 @@
       "hall": "—",
       "wifi": "WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "32blit",
@@ -6031,7 +6031,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gpi-case",
@@ -6059,7 +6059,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "ldk-landscape",
@@ -6087,7 +6087,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "pocketgo",
@@ -6115,7 +6115,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "retrogame-rs-97-anniversary-edition",
@@ -6143,7 +6143,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "tiny-gamepi15",
@@ -6171,7 +6171,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "bittboy-v3",
@@ -6199,7 +6199,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "ldk-game",
@@ -6227,7 +6227,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "1up-pi-boy-xl",
@@ -6255,7 +6255,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，USB x 3，Ethernet",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "family-pocket-fc3000-v2",
@@ -6283,7 +6283,7 @@
       "hall": "—",
       "wifi": "Micro USB",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "mgsp",
@@ -6311,7 +6311,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，USB",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "1up-pix-portable",
@@ -6339,7 +6339,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，USB x4，有线网口",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "digi-retroboy",
@@ -6367,7 +6367,7 @@
       "hall": "—",
       "wifi": "GBA Link Cable",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "game-hat",
@@ -6395,7 +6395,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gameshell",
@@ -6423,7 +6423,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "retrogame-rs-97-plus",
@@ -6451,7 +6451,7 @@
       "hall": "—",
       "wifi": "❌",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "1up-pi-boy-micro",
@@ -6479,7 +6479,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，USB x 4，网口",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "freeplay-cm3-zero",
@@ -6507,7 +6507,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，USB (CM3)",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gopher-2",
@@ -6535,7 +6535,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "lcl-pi-gameboy",
@@ -6563,7 +6563,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，USB，网口 (3B，3B+)",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "retrogame-rs-97",
@@ -6591,7 +6591,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "retromini-rs-90",
@@ -6619,7 +6619,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "pocket-sprite",
@@ -6647,7 +6647,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "pap-kiii-plus",
@@ -6675,7 +6675,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gcw-zero",
@@ -6703,7 +6703,7 @@
       "hall": "—",
       "wifi": "WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "neogeo-x",
@@ -6731,7 +6731,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gamegadget",
@@ -6759,7 +6759,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "k101-plus",
@@ -6787,7 +6787,7 @@
       "hall": "—",
       "wifi": "GBA Link Cable",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "dingoo-a380",
@@ -6815,7 +6815,7 @@
       "hall": "—",
       "wifi": "WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "ritmix-rzx-50",
@@ -6843,7 +6843,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "letcool-n350jp",
@@ -6871,7 +6871,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gp2x-caanoo",
@@ -6899,7 +6899,7 @@
       "hall": "—",
       "wifi": "USB-A，WiFi（外置）",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "dingoo-a330",
@@ -6927,7 +6927,7 @@
       "hall": "—",
       "wifi": "WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gemei-a330",
@@ -6955,7 +6955,7 @@
       "hall": "—",
       "wifi": "2.4 GHz",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "pandora",
@@ -6983,7 +6983,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，USB",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录；翻盖机"
+      "note": "2026-11-23 对照公开资料补录；翻盖机"
     },
     {
       "id": "dingoo-a320",
@@ -7011,7 +7011,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gemei-x760-plus",
@@ -7039,7 +7039,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gp2x-wiz",
@@ -7067,7 +7067,7 @@
       "hall": "—",
       "wifi": "USB，WiFi （需通过外置网卡）",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "retrostone-1",
@@ -7095,7 +7095,7 @@
       "hall": "—",
       "wifi": "网口，USB x4",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gp2x-f-200",
@@ -7123,7 +7123,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gp2x",
@@ -7151,7 +7151,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gp32",
@@ -7179,7 +7179,7 @@
       "hall": "—",
       "wifi": "USB，无线网卡",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "auspice-gear",
@@ -8552,7 +8552,7 @@
       "hall": "—",
       "wifi": "WiFi 5，蓝牙 5.1",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gpd-xp-plus",
@@ -8580,7 +8580,7 @@
       "hall": "有",
       "wifi": "WiFi 6，蓝牙 5.0，5G",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gpd-xp",
@@ -8608,7 +8608,7 @@
       "hall": "—",
       "wifi": "4G，WiFi 5，蓝牙 5.0",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "a380-gamemax",
@@ -8636,7 +8636,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "trdr-pocket",
@@ -8664,7 +8664,7 @@
       "hall": "—",
       "wifi": "蓝牙 4.0，WiFi，USB OTG，4G SIM",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "retro-pixel-dmg",
@@ -8692,7 +8692,7 @@
       "hall": "—",
       "wifi": "USB-A，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "coolbaby-rs-63-rs3128",
@@ -8720,7 +8720,7 @@
       "hall": "—",
       "wifi": "USB-A x 2，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "17pocket-system",
@@ -8748,7 +8748,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "z-pocket-game",
@@ -8776,7 +8776,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，USB OTG",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "moqi-i7s",
@@ -8804,7 +8804,7 @@
       "hall": "—",
       "wifi": "蓝牙 5.0，USB OTG，WiFi 5",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gpd-xd+",
@@ -8832,7 +8832,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录；翻盖机"
+      "note": "2026-11-23 对照公开资料补录；翻盖机"
     },
     {
       "id": "moqi-i7",
@@ -8860,7 +8860,7 @@
       "hall": "—",
       "wifi": "USB OTG，蓝牙，WiFi，GPS",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gpd-xd",
@@ -8888,7 +8888,7 @@
       "hall": "有",
       "wifi": "蓝牙，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录；翻盖机"
+      "note": "2026-11-23 对照公开资料补录；翻盖机"
     },
     {
       "id": "gpd-q9",
@@ -8916,7 +8916,7 @@
       "hall": "—",
       "wifi": "Wifi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "snail-w3d",
@@ -8944,7 +8944,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "much-g2",
@@ -8972,7 +8972,7 @@
       "hall": "—",
       "wifi": "3G，Wi-Fi，蓝牙4.0",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "jxd-s7300c",
@@ -9000,7 +9000,7 @@
       "hall": "—",
       "wifi": "Wi-Fi，OTG外接（3G、网线）",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "wikipad",
@@ -9028,7 +9028,7 @@
       "hall": "—",
       "wifi": "WiFi，蓝牙 4.0",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "gpd-g5a",
@@ -9056,7 +9056,7 @@
       "hall": "—",
       "wifi": "USB，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "much-w1-78p01",
@@ -9084,7 +9084,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，GPS",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "iben-l1",
@@ -9112,7 +9112,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi，3G",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "shield-portable",
@@ -9140,7 +9140,7 @@
       "hall": "—",
       "wifi": "WiFi 4，蓝牙 3.0，GPS",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录；翻盖机"
+      "note": "2026-11-23 对照公开资料补录；翻盖机"
     },
     {
       "id": "tlex-ulike",
@@ -9168,7 +9168,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "yinlips-ydpg18a",
@@ -9196,7 +9196,7 @@
       "hall": "—",
       "wifi": "",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "yinlips-ydpg19",
@@ -9476,7 +9476,7 @@
       "hall": "—",
       "wifi": "蓝牙，WiFi",
       "frozen": true,
-      "note": "老型号，2026-11-23 对照公开资料补录"
+      "note": "2026-11-23 对照公开资料补录"
     },
     {
       "id": "ayaneo-air-1s",
@@ -10151,6 +10151,156 @@
       "wifi": "—",
       "frozen": false,
       "note": "2026-12 补录，参数对照官方店与公开资料交叉核对；廉价复古机，官方未公布刷新率与 WiFi，留空不猜。"
+    },
+    {
+      "id": "xifan-ngp45ht",
+      "name": "XiFan NGP45HT",
+      "vendor": "XiFan",
+      "released": "2026-10",
+      "announced": "2026-10-10",
+      "status": "released",
+      "verified": "2026-12",
+      "soc": "RockChip RK3562",
+      "ram": "2 GB",
+      "screen": "4.5 英寸",
+      "resolution": "1024×768",
+      "battery": "5000 mAh",
+      "os": "Linux",
+      "price": "¥310 / ¥335（64GB / 128GB）",
+      "url": "",
+      "source": "https://www.toutiao.com/article/7695416286490214952/",
+      "form": "h",
+      "cfw": "—",
+      "img": "p-xifan-ngp45ht.webp",
+      "weight": "250 克",
+      "dimensions": "166 × 93 × 31 mm",
+      "panel": "IPS",
+      "refresh": "60Hz",
+      "storage": "内置 4 GB eMMC，双外置 TF 卡槽",
+      "hall": "—",
+      "wifi": "WiFi 2.4GHz（支持网络对战平台）",
+      "frozen": false,
+      "note": "2026-12-29 补录。10-10 官方闲鱼店首发（黑色横版，官方无独立官网产品页）；配置按官方商品信息与 10 月公开报道核对，是否霍尔摇杆资料未写明。图为公开产品渲染图。"
+    },
+    {
+      "id": "xifan-rf45h",
+      "name": "XiFan RF45H",
+      "vendor": "XiFan",
+      "released": "2026-10",
+      "announced": "2026-10-11",
+      "status": "released",
+      "verified": "2026-12",
+      "soc": "RockChip RK3326",
+      "ram": "1 GB",
+      "screen": "4.5 英寸",
+      "resolution": "1024×768",
+      "battery": "5000 mAh",
+      "os": "Linux",
+      "price": "¥205 / ¥230（64GB / 128GB）",
+      "url": "",
+      "source": "https://www.toutiao.com/article/7695416286490214952/",
+      "form": "h",
+      "cfw": "—",
+      "img": "p-xifan-rf45h.webp",
+      "weight": "245.5 克",
+      "dimensions": "166 × 85 × 31 mm",
+      "panel": "IPS",
+      "refresh": "60Hz",
+      "storage": "内置 4 GB eMMC，双外置 TF 卡槽",
+      "hall": "—",
+      "wifi": "WiFi 2.4GHz（支持网络对战平台）",
+      "frozen": false,
+      "note": "2026-12-29 补录。10-11 发布，与 NGP45HT 同批在官方闲鱼店首发（白色横版，无独立官网产品页）；配置按官方商品信息与 10 月公开报道核对，是否霍尔摇杆资料未写明。图为公开产品渲染图。"
+    },
+    {
+      "id": "gamemt-psk5000-ex5",
+      "name": "GAMEMT PSK5000 / EX5",
+      "vendor": "GAMEMT",
+      "released": "2026-02",
+      "announced": "—",
+      "status": "released",
+      "verified": "2026-12",
+      "soc": "联发科 Helio G85",
+      "ram": "3GB LPDDR4X",
+      "screen": "5 英寸",
+      "resolution": "1920×1080",
+      "battery": "4000 mAh",
+      "os": "Android",
+      "price": "$119.99（官方商城）/ ¥549（抖音官方店券后）",
+      "url": "https://gamemt.shop/",
+      "source": "https://gamemt.shop/products/new-gamemt-psk5000-ex5-android-5-inch-ips-screen-helio-g85-8-core-chip-handheld-game-console",
+      "form": "h",
+      "cfw": "—",
+      "img": "p-gamemt-psk5000-ex5.webp",
+      "weight": "195 克",
+      "dimensions": "190 × 81 × 13 mm",
+      "panel": "IPS 全贴合触摸屏",
+      "refresh": "60Hz",
+      "storage": "内置 32GB，外置 TF 卡（最高 512GB）",
+      "hall": "有",
+      "wifi": "WiFi 5（双频），蓝牙 5.0",
+      "frozen": false,
+      "note": "2026-12-29 补录。官方商城以 PSK5000/EX5 同一型号名销售，参数以官方产品页为准；仅左侧单摇杆（无右摇杆与 L2/R2）；官方未写 Android 版本与官宣日期，announced 留「—」，60Hz 与双频 WiFi 按公开评测。图为官方商城产品图。"
+    },
+    {
+      "id": "kinhank-k59",
+      "name": "KinHanK K59",
+      "vendor": "KinHanK",
+      "released": "2025-11",
+      "announced": "—",
+      "status": "released",
+      "verified": "2026-12",
+      "soc": "联发科 Helio G99",
+      "ram": "6GB LPDDR4X",
+      "screen": "5.5 英寸",
+      "resolution": "1920×1080",
+      "battery": "5000 mAh",
+      "os": "Android 14",
+      "price": "¥499（券后，原价 ¥648）/ 约 $160",
+      "url": "https://www.kinhank.com/",
+      "source": "https://post.m.smzdm.com/zz/p/a9k6z2l5/",
+      "form": "h",
+      "cfw": "—",
+      "img": "p-kinhank-k59.webp",
+      "weight": "307 克",
+      "dimensions": "212 × 90 × 17 mm",
+      "panel": "IPS 触摸屏",
+      "refresh": "60Hz",
+      "storage": "内置 128GB UFS 2.0，外置 TF 卡",
+      "hall": "有",
+      "wifi": "WiFi 5，蓝牙 5.0",
+      "frozen": false,
+      "note": "2026-12-29 补录。国内 2025-11 双十一已开售（券后 499 元、原价 648 元），部分海外库标 2026-02，released 以国内首售为准；个别页面写 1280×720 与主流口径不符，未采信；官方未公布官宣日期。图为产品渲染图。"
+    },
+    {
+      "id": "retroid-pocket-flip-3",
+      "name": "Retroid Pocket Flip 3",
+      "vendor": "Retroid",
+      "released": "2027-01",
+      "announced": "2026-12-19",
+      "status": "preorder",
+      "verified": "2026-12",
+      "soc": "高通跃龙 QCS8550",
+      "ram": "12GB LPDDR5X",
+      "screen": "6 英寸",
+      "resolution": "1920×1080",
+      "battery": "5500 mAh",
+      "os": "Android 13",
+      "price": "¥1899 起（国行预售）",
+      "url": "https://www.goretroid.com/products/retroid-pocket-flip-3-handheld",
+      "source": "https://www.goretroid.com/products/retroid-pocket-flip-3-handheld",
+      "form": "h",
+      "cfw": "—",
+      "img": "p-retroid-pocket-flip-3.webp",
+      "weight": "345 克",
+      "dimensions": "162 × 96 × 25.8 mm",
+      "panel": "AMOLED 触摸屏",
+      "refresh": "120Hz",
+      "storage": "内置 128 / 256 / 512 GB UFS 3.1，外置 TF 卡插槽",
+      "hall": "有",
+      "wifi": "WiFi 7，蓝牙 5.3",
+      "frozen": false,
+      "note": "2026-12-19 官宣，12-26 官方产品页上线，12-27 公布完整规格与售价，12-29 开启预订、国行同日预售，2027-01 下旬发货。海外 $289/329/369（128/256/512GB），国行预售 ¥1899/2099/2349（IT之家 12-29 报道）。暂无官方第三方固件名单依据，cfw 记「—」。图为官方产品图。"
     }
   ]
 }

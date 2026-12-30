@@ -1551,10 +1551,12 @@ function nameNoindex(p){
     2026-12-26：新增 2026-12-26-retro-news-05（掌机与复刻情报第五期），共 57 篇。
     2026-12-26 晚：新增 2026-12-26-steam-digit-games（Steam 冬促个位数游戏 25 款，好价情报），共 58 篇。
     2026-12-28：新增 2026-12-28-gpu-brand-guide（同芯片显卡差价逐项看，新手攻略），共 59 篇。
+    2026-12-29：新增 2026-12-29-pokemon-xy-floette（宝可梦 XY 永恒之花花叶蒂考据，卡带拾录），共 60 篇。
+    2026-12-29 晚：新增 2026-12-29-handheld-chip-guide（同芯片开源掌机怎么挑，新手攻略），共 61 篇。
     跳转页也占 blog/<slug>/index.html 一个名额，所以要按 meta refresh 排掉，只数真文章。 */
   const isPostRedirect=h=>/http-equiv="refresh"/.test(h||'');
   const pc=Object.keys(out).filter(p=>/^blog\/[^/]+\/index\.html$/.test(p)&&!isPostRedirect(out[p])).length;
-  console.log('文章数量恰好 59 篇:', pc===59?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
+  console.log('文章数量恰好 61 篇:', pc===61?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
 
   /* 2026-11-30 金银废案：六节、四图、三处内链与事实边界必须同时保留。 */
   const gs=out['blog/2026-11-30-pokemon-gs-cut/index.html']||'';
@@ -1856,12 +1858,12 @@ function nameNoindex(p){
   const fwN=count(h=>(sandbox.fwList(h)||[]).length>0);
   const rock=count(h=>(sandbox.fwList(h)||[]).includes('ROCKNIX'));
   const dataBad=[];
-  if(hh.length!==361)dataBad.push('全库 '+hh.length);
-  if(count(h=>!h.frozen)!==191||count(h=>!!h.frozen)!==170)dataBad.push('状态数不对');
-  if(asp['4:3']!==151||asp['16:9']!==103||asp['3:2']!==38||asp['1:1']!==14||other!==58)dataBad.push('比例数不对');
+  if(hh.length!==366)dataBad.push('全库 '+hh.length);
+  if(count(h=>!h.frozen)!==196||count(h=>!!h.frozen)!==170)dataBad.push('状态数不对');
+  if(asp['4:3']!==153||asp['16:9']!==106||asp['3:2']!==38||asp['1:1']!==14||other!==58)dataBad.push('比例数不对');
   if(multi!==8||!(sandbox.aspectsOf(duo)||[]).includes('4:3'))dataBad.push('双屏比例不对');
   if(fwN!==84||rock!==63)dataBad.push('固件数不对');
-  console.log('掌机数据口径实算:', dataBad.length?('失败：'+dataBad.join(' / ')):'通过（361 = 191 + 170；4:3 151；16:9 103；其他 58；多比例 8；固件 84 / ROCKNIX 63）');
+  console.log('掌机数据口径实算:', dataBad.length?('失败：'+dataBad.join(' / ')):'通过（366 = 196 + 170；4:3 153；16:9 106；其他 58；多比例 8；固件 84 / ROCKNIX 63）');
 }
 
 // 23) 2026-11-09：从「对比工具」改成「数据库为主、对比可选」
@@ -3287,7 +3289,9 @@ function nameNoindex(p){
     2026-12-24：新增 2026-12-24-langrisser-translation（梦幻模拟战译名考据，卡带拾录），共 55 篇。
     2026-12-26：新增 2026-12-26-retro-news-05（掌机与复刻情报第五期），共 57 篇。
     2026-12-26 晚：新增 2026-12-26-steam-digit-games（Steam 冬促个位数游戏 25 款，好价情报），共 58 篇。
-    2026-12-28：新增 2026-12-28-gpu-brand-guide（同芯片显卡差价逐项看，新手攻略），共 59 篇。 */
+    2026-12-28：新增 2026-12-28-gpu-brand-guide（同芯片显卡差价逐项看，新手攻略），共 59 篇。
+    2026-12-29：新增 2026-12-29-pokemon-xy-floette（宝可梦 XY 永恒之花花叶蒂考据，卡带拾录），共 60 篇。
+    2026-12-29 晚：新增 2026-12-29-handheld-chip-guide（同芯片开源掌机怎么挑，新手攻略），共 61 篇。 */
   const wantPosts = ['2026-11-18-firered-cut-content', '2026-11-02-hello', '2026-11-19-build-hardware', '2026-11-04-handheld-trend',
     '2026-11-15-tools-manual', '2026-11-15-install-full', '2026-11-16-ns-ns2-deals', '2026-11-20-jinyong-30years',
     '2026-11-21-sfc-36', '2026-11-21-switch-deals', '2026-11-21-redalert-win11',
@@ -3305,7 +3309,7 @@ function nameNoindex(p){
     '2026-12-19-ns-deals-how-to-judge', '2026-12-20-pal98-jinyong-remakes',
     '2026-12-21-r36s-version-check', '2026-12-22-amd-gddr6-hike', '2026-12-24-xuanyuanjian-13-games',
     '2026-12-24-langrisser-translation', '2026-12-26-memory-storage-revisit', '2026-12-26-retro-news-05',
-    '2026-12-26-steam-digit-games', '2026-12-28-gpu-brand-guide'];
+    '2026-12-26-steam-digit-games', '2026-12-28-gpu-brand-guide', '2026-12-29-pokemon-xy-floette', '2026-12-29-handheld-chip-guide'];
   const gonePosts = ['2026-11-04-changelog', '2026-11-04-indie-picking', '2026-11-03-handheld-screens',
     '2026-11-03-pc-build-guide', '2026-11-03-tools-compare'];
   const postMiss = [];
@@ -3725,9 +3729,10 @@ function nameNoindex(p){
     'retroid-pocket-g2': 'released',
     'acer-predator-atlas-8': 'released',
     'anbernic-rg-dds': 'released',
-    'anbernic-rg47g1': 'announced',
+    'anbernic-rg47g1': 'released',
     'mangmi-air-x-pro': 'released',
-    'retroid-pocket-duo-lite-plus': 'released'
+    'retroid-pocket-duo-lite-plus': 'released',
+    'retroid-pocket-flip-3': 'preorder'
   };
   const verifiedAt = {
     'retroid-pocket-g2': '2026-11',
@@ -3735,7 +3740,8 @@ function nameNoindex(p){
     'anbernic-rg-dds': '2026-12',
     'anbernic-rg47g1': '2026-12',
     'mangmi-air-x-pro': '2026-12',
-    'retroid-pocket-duo-lite-plus': '2026-12'
+    'retroid-pocket-duo-lite-plus': '2026-12',
+    'retroid-pocket-flip-3': '2026-12'
   };
   const officialHosts = ['goretroid.com', 'acer.com', 'news.acer.com', 'anbernic.com', 'x.com'];
   const statuses = ['released', 'preorder', 'announced', 'watch'];
@@ -3782,6 +3788,40 @@ function nameNoindex(p){
   if (!hhSrc || injectedN !== hh.length) miss.push('掌机外部脚本缺失或机型数与源数据不一致');
   console.log('官方补录与月度巡检（来源 / 官宣 / 核验 / 状态 / 图片 / 文案）:',
     miss.length ? ('失败：' + miss.join(' / ')) : '通过（重点机型阶段与官方证据逐条校验）');
+}
+
+/* ---- 2026-12-29：补录 2026 下半年漏收 4 台（XiFan ×2 / GAMEMT PSK5000 / KinHanK K59） ----
+   这 4 台来源是公开报道与厂商产品页（非官方独立产品页），不进官方 hosts 白名单；
+   cfw 没有官方固件名单依据，一律记「—」，固件计数维持 84 / ROCKNIX 63 不变。 */
+{
+  const hh = JSON.parse(src['data/handhelds.json']).handhelds || [];
+  const batch = {
+    'xifan-ngp45ht': { name: 'XiFan NGP45HT', released: '2026-10', announced: '2026-10-10', res: '1024×768' },
+    'xifan-rf45h': { name: 'XiFan RF45H', released: '2026-10', announced: '2026-10-11', res: '1024×768' },
+    'gamemt-psk5000-ex5': { name: 'GAMEMT PSK5000 / EX5', released: '2026-02', announced: '—', res: '1920×1080' },
+    'kinhank-k59': { name: 'KinHanK K59', released: '2025-11', announced: '—', res: '1920×1080' }
+  };
+  const miss = [];
+  Object.keys(batch).forEach(function (id) {
+    const found = hh.filter(function (x) { return x.id === id; });
+    if (found.length !== 1) { miss.push(id + ' 缺失或重复'); return; }
+    const x = found[0], e = batch[id];
+    if (x.name !== e.name || x.released !== e.released || x.announced !== e.announced || x.resolution !== e.res) {
+      miss.push(id + ' 名称/上市/官宣/分辨率不对');
+    }
+    if (x.status !== 'released' || x.frozen !== false || x.verified !== '2026-12') miss.push(id + ' 状态/维护/核验月份不对');
+    if (x.cfw !== '—') miss.push(id + ' cfw 应记「—」');
+    if (!String(x.note || '').trim()) miss.push(id + ' 缺来源边界说明');
+    if (!/^https:\/\//.test(String(x.source || ''))) miss.push(id + ' source 不是 https');
+    if (id.indexOf('xifan-') === 0 && String(x.url || '').trim()) miss.push(id + ' 无官网产品页，url 应留空');
+    const sImg = 'src/img/handhelds/' + String(x.img || '');
+    const oImg = 'assets/img/handhelds/' + String(x.img || '');
+    if (!Object.prototype.hasOwnProperty.call(src, sImg) || !Object.prototype.hasOwnProperty.call(out, oImg)) {
+      miss.push(id + ' 图片缺失');
+    }
+  });
+  console.log('2026-12-29 新机补录（4 台：XiFan ×2 / GAMEMT PSK5000 / KinHanK K59）:',
+    miss.length ? ('失败：' + miss.join(' / ')) : '通过（状态 / 日期 / 固件口径 / 来源 / 图片逐项校验）');
 }
 
 {
@@ -4662,6 +4702,23 @@ function nameNoindex(p){
   console.log('搜索状态读屏反馈:', feedbackOk
     ? '通过（有结果 / 无结果 / 加载失败 / 清空均有独立状态提示，清空后仍可播报）'
     : '失败：搜索状态提示缺失、被结果区隐藏或重复播报');
+
+  /* 2026-12-29：首页热门标签留空自动算，取真实标签 6 个，点下去必须能在搜索索引里命中。 */
+  const hotBtns = [...new Set([...p22Home.matchAll(/<button class="hotword"[^>]*data-hot="([^"]+)"/g)].map(m => m[1]))];
+  let hotIdx = {};
+  try { hotIdx = JSON.parse(out['search-index.json'] || '{}'); } catch (e) {}
+  const hotNorm = s => String(s || '').toLowerCase().replace(/\s+/g, '');
+  const hotHits = hotBtns.map(w => {
+    const k = hotNorm(w);
+    return (hotIdx.sites || []).filter(s => hotNorm(s.n + ' ' + (s.d || '') + ' ' + (s.c || '')).indexOf(k) > -1).length
+      + (hotIdx.posts || []).filter(p => hotNorm(p.t + ' ' + (p.s || '') + ' ' + (p.c || '')).indexOf(k) > -1).length
+      + (hotIdx.tools || []).filter(t => hotNorm(t.t + ' ' + (t.d || '')).indexOf(k) > -1).length;
+  });
+  const autoHotOk = hotBtns.length === 6 && hotHits.every(n => n > 0)
+    && (p22Home.match(/class="hotwords"/g) || []).length === 1;
+  console.log('首页热门标签自动算:', autoHotOk
+    ? '通过（6 个词来自真实标签，每个都能搜出结果：' + hotBtns.join('、') + '）'
+    : '失败：热门标签不是 6 个，或有词搜不出结果（' + hotBtns.join('|') + ' / ' + hotHits.join(',') + '）');
 
   const coarseAt = siteCss.lastIndexOf('@media (pointer: coarse)');
   const coarseCss = coarseAt >= 0 ? siteCss.slice(coarseAt) : '';
