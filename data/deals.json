@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31 19:17",
+  "updated": "2026-12-31 20:21",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -754,7 +754,7 @@
         "url": "https://itad.link/018d9386-74da-7132-b32a-a6cda1edbde8/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 285",
+        "heatFrom": "ITAD 热度榜第 284",
         "cover": "",
         "origName": "Hi-Fi RUSH"
       },
@@ -916,7 +916,7 @@
         "url": "https://itad.link/018d9386-39df-70bd-9ff0-ff2428bcb4a8/?app=12d5p4",
         "src": "GamersGate",
         "heat": 56,
-        "heatFrom": "ITAD 热度榜第 139",
+        "heatFrom": "ITAD 热度榜第 138",
         "cover": "",
         "origName": "Call of Juarez: Gunslinger"
       },
@@ -1140,7 +1140,7 @@
         "url": "https://itad.link/018d9386-76da-70cf-a2c1-c14ef8c291ae/?app=12d5p4",
         "src": "GOG",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 409",
+        "heatFrom": "ITAD 热度榜第 408",
         "cover": "",
         "origName": "Hotline Miami 2: Wrong Number"
       },
