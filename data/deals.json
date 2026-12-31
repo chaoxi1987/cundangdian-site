@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31 02:31",
+  "updated": "2026-12-31 12:17",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -279,22 +279,6 @@
         "origName": "Control Ultimate Edition"
       },
       {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 65,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
-      },
-      {
         "name": "友尽高尔夫",
         "orig": "¥70.00",
         "price": "¥7.00",
@@ -423,6 +407,22 @@
         "origName": "ASTRONEER"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 55,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "风暴之城 Against the Storm",
         "orig": "¥99.00",
         "price": "¥9.90",
@@ -466,7 +466,7 @@
         "url": "https://itad.link/018d9386-63d7-7309-b125-fcda69f26a48/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 228",
+        "heatFrom": "ITAD 热度榜第 229",
         "cover": "",
         "origName": "FINAL FANTASY VII REMAKE INTERGRADE"
       },
@@ -498,7 +498,7 @@
         "url": "https://itad.link/018d9386-4a3d-7172-be35-8d7256f32e8c/?app=12d5p4",
         "src": "Steam",
         "heat": 38,
-        "heatFrom": "ITAD 热度榜第 293",
+        "heatFrom": "ITAD 热度榜第 292",
         "cover": "",
         "origName": "DEATH STRANDING DIRECTOR'S CUT"
       },
@@ -705,7 +705,7 @@
         "isLow": true,
         "url": "https://itad.link/018d9386-fba2-7375-bdbf-37721c32e069/?app=12d5p4",
         "src": "Steam",
-        "heat": 33,
+        "heat": 34,
         "heatFrom": "ITAD 热度榜第 361",
         "cover": "",
         "origName": "Yakuza: Like a Dragon"
@@ -754,7 +754,7 @@
         "url": "https://itad.link/018d9386-74da-7132-b32a-a6cda1edbde8/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 285",
+        "heatFrom": "ITAD 热度榜第 284",
         "cover": "",
         "origName": "Hi-Fi RUSH"
       },
@@ -770,7 +770,7 @@
         "url": "https://itad.link/018d9386-ab6b-7286-b947-4631a15918ba/?app=12d5p4",
         "src": "Steam",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 292",
+        "heatFrom": "ITAD 热度榜第 293",
         "cover": "",
         "origName": "Persona 4 Golden"
       },
@@ -1060,7 +1060,7 @@
         "url": "https://itad.link/018d9386-320d-713c-bedd-73acfe969f45/?app=12d5p4",
         "src": "GOG",
         "heat": 41,
-        "heatFrom": "ITAD 热度榜第 304",
+        "heatFrom": "ITAD 热度榜第 303",
         "cover": "",
         "origName": "Blasphemous"
       },
@@ -1124,7 +1124,7 @@
         "url": "https://itad.link/018d959d-49f4-72ca-bb48-69a92b79a691/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 36,
-        "heatFrom": "ITAD 热度榜第 256",
+        "heatFrom": "ITAD 热度榜第 257",
         "cover": "",
         "origName": "Dead Space (2023)"
       },
