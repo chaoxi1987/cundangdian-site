@@ -1553,10 +1553,11 @@ function nameNoindex(p){
     2026-12-28：新增 2026-12-28-gpu-brand-guide（同芯片显卡差价逐项看，新手攻略），共 59 篇。
     2026-12-29：新增 2026-12-29-pokemon-xy-floette（宝可梦 XY 永恒之花花叶蒂考据，卡带拾录），共 60 篇。
     2026-12-29 晚：新增 2026-12-29-handheld-chip-guide（同芯片开源掌机怎么挑，新手攻略），共 61 篇。
+    2026-12-31：新增 2026-12-31-doubledragon-guide（双截龙系列盘点，卡带拾录），共 62 篇。
     跳转页也占 blog/<slug>/index.html 一个名额，所以要按 meta refresh 排掉，只数真文章。 */
   const isPostRedirect=h=>/http-equiv="refresh"/.test(h||'');
   const pc=Object.keys(out).filter(p=>/^blog\/[^/]+\/index\.html$/.test(p)&&!isPostRedirect(out[p])).length;
-  console.log('文章数量恰好 61 篇:', pc===61?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
+  console.log('文章数量恰好 62 篇:', pc===62?('通过（'+pc+' 篇）'):('只有 '+pc+' 篇'));
 
   /* 2026-11-30 金银废案：六节、四图、三处内链与事实边界必须同时保留。 */
   const gs=out['blog/2026-11-30-pokemon-gs-cut/index.html']||'';
@@ -3291,7 +3292,8 @@ function nameNoindex(p){
     2026-12-26 晚：新增 2026-12-26-steam-digit-games（Steam 冬促个位数游戏 25 款，好价情报），共 58 篇。
     2026-12-28：新增 2026-12-28-gpu-brand-guide（同芯片显卡差价逐项看，新手攻略），共 59 篇。
     2026-12-29：新增 2026-12-29-pokemon-xy-floette（宝可梦 XY 永恒之花花叶蒂考据，卡带拾录），共 60 篇。
-    2026-12-29 晚：新增 2026-12-29-handheld-chip-guide（同芯片开源掌机怎么挑，新手攻略），共 61 篇。 */
+    2026-12-29 晚：新增 2026-12-29-handheld-chip-guide（同芯片开源掌机怎么挑，新手攻略），共 61 篇。
+    2026-12-31：新增 2026-12-31-doubledragon-guide（双截龙系列盘点，卡带拾录），共 62 篇。 */
   const wantPosts = ['2026-11-18-firered-cut-content', '2026-11-02-hello', '2026-11-19-build-hardware', '2026-11-04-handheld-trend',
     '2026-11-15-tools-manual', '2026-11-15-install-full', '2026-11-16-ns-ns2-deals', '2026-11-20-jinyong-30years',
     '2026-11-21-sfc-36', '2026-11-21-switch-deals', '2026-11-21-redalert-win11',
@@ -3309,7 +3311,8 @@ function nameNoindex(p){
     '2026-12-19-ns-deals-how-to-judge', '2026-12-20-pal98-jinyong-remakes',
     '2026-12-21-r36s-version-check', '2026-12-22-amd-gddr6-hike', '2026-12-24-xuanyuanjian-13-games',
     '2026-12-24-langrisser-translation', '2026-12-26-memory-storage-revisit', '2026-12-26-retro-news-05',
-    '2026-12-26-steam-digit-games', '2026-12-28-gpu-brand-guide', '2026-12-29-pokemon-xy-floette', '2026-12-29-handheld-chip-guide'];
+    '2026-12-26-steam-digit-games', '2026-12-28-gpu-brand-guide', '2026-12-29-pokemon-xy-floette', '2026-12-29-handheld-chip-guide',
+    '2026-12-31-doubledragon-guide'];
   const gonePosts = ['2026-11-04-changelog', '2026-11-04-indie-picking', '2026-11-03-handheld-screens',
     '2026-11-03-pc-build-guide', '2026-11-03-tools-compare'];
   const postMiss = [];

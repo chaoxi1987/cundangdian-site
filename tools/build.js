@@ -2840,7 +2840,8 @@
       var GROUPS = [['影视和电视', 'film'], ['音乐', 'music']];
       var all = [];
       GROUPS.forEach(function (g) {
-        (L[g[1]] || []).filter(Boolean).slice(0, 6).forEach(function (it) {
+        /* 2026-12-31：上限与 validate.js 对齐为 8（原先 6，第 7、8 条不进页面） */
+        (L[g[1]] || []).filter(Boolean).slice(0, 8).forEach(function (it) {
           all.push({ sub: g[0], it: it });
         });
       });
@@ -4388,13 +4389,42 @@
         }).join('\n');
       }
 
+      var DEX_GROWTH_ZH = {
+        'slow': '慢', 'medium': '中等', 'fast': '快', 'medium-slow': '中等偏慢',
+        'fast-then-very-slow': '先快后慢', 'slow-then-very-fast': '先慢后快'
+      };
+      var DEX_HABITAT_ZH = {
+        'grassland': '草原', 'mountain': '山地', 'waters-edge': '水边', 'forest': '森林',
+        'rough-terrain': '崎岖地形', 'cave': '洞穴', 'urban': '城市', 'sea': '大海', 'rare': '稀有'
+      };
+      var DEX_COLOR_ZH = {
+        'green': '绿色', 'red': '红色', 'blue': '蓝色', 'white': '白色', 'brown': '咖啡色',
+        'yellow': '黄色', 'purple': '紫色', 'pink': '粉色', 'gray': '灰色', 'black': '黑色'
+      };
+
       /* ---- 详情页各区块 ---- */
+      function dexGender(rate) {
+        if (rate == null) return '';
+        if (rate === -1) return '无性别';
+        if (rate === 0) return '只有雄性';
+        if (rate === 8) return '只有雌性';
+        var f = Math.round(rate / 8 * 1000) / 10;
+        return '雄性 ' + (Math.round((100 - f) * 10) / 10) + '% · 雌性 ' + f + '%';
+      }
       function dexFacts(d) {
         var rows = [];
         function row(k, v) { rows.push('            <dt>' + k + '</dt><dd>' + v + '</dd>'); }
         row('分类', esc(d.genus_zh || '—'));
         row('身高', (d.height_dm / 10).toFixed(1) + ' m');
         row('体重', (d.weight_hg / 10).toFixed(1) + ' kg');
+        var gender = dexGender(d.gender_rate);
+        if (gender) row('性别比例', esc(gender));
+        if (DEX_GROWTH_ZH[d.growth_rate]) row('成长速度', DEX_GROWTH_ZH[d.growth_rate]);
+        if (DEX_COLOR_ZH[d.color]) row('颜色', DEX_COLOR_ZH[d.color]);
+        if (DEX_HABITAT_ZH[d.habitat]) row('栖息地', DEX_HABITAT_ZH[d.habitat]);
+        var ev = (d.stats || []).filter(function (st) { return st.effort > 0; })
+          .map(function (st) { return (st.zh || st.en) + ' +' + st.effort; }).join('、');
+        if (ev) row('努力值产出', esc(ev));
         row('捕获率', d.capture_rate == null ? '—' : String(d.capture_rate));
         row('基础经验', d.base_exp == null ? '—' : String(d.base_exp));
         row('引入世代', '第 ' + d.gen + ' 世代');
@@ -4419,10 +4449,12 @@
 
       function dexAbilities(d) {
         return d.abilities.map(function (a) {
+          var eff = a.effect_en
+            ? '<details class="dex-ability__effect"><summary>效果说明（英文原文）</summary>' +
+              '<p>' + esc(a.effect_en) + '</p></details>'
+            : '';
           return '          <li><b>' + esc(a.zh || a.en) + '</b>' +
-            (a.hidden ? '<span class="tag">隐藏特性</span>' : '') +
-            (a.effect_zh ? '<span class="dex-ability__effect">' + esc(a.effect_zh) + '</span>' : '') +
-            '</li>';
+            (a.hidden ? '<span class="tag">隐藏特性</span>' : '') + eff + '</li>';
         }).join('\n');
       }
 
@@ -4910,6 +4942,13 @@
             })),
             DEX_FACTS: dexFacts(d),
             DEX_FLAVOR: esc(d.flavor_zh[0] || '这只暂时没有中文图鉴说明。'),
+            DEX_FLAVOR_MORE: (function () {
+              var more = (d.flavor_zh || []).slice(1).filter(function (t) { return t && String(t).trim(); });
+              if (!more.length) return '';
+              return '<details class="dex-flavor__more"><summary>更多图鉴说明（共 ' + (more.length + 1) + ' 条）</summary>' +
+                '<ol class="dex-flavor__list">' + more.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
+                '</ol></details>';
+            })(),
             DEX_STATS: dexStats(d),
             DEX_ABILITIES: dexAbilities(d),
             DEX_DEFENSE: dexDefense(d),

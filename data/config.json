@@ -234,6 +234,13 @@
         "desc": "抖音旗下免费短剧平台",
         "orb": "grape",
         "icon": "tv"
+      },
+      {
+        "name": "妖道角",
+        "url": "https://video.yaodaojiao.com/",
+        "desc": "霹雳、金光布袋戏剧集与情报",
+        "orb": "teal",
+        "icon": "tv"
       }
     ],
     "music": [

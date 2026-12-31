@@ -881,6 +881,22 @@ a.dex-gen:hover { background: var(--accent-hi); }
   border-left: 6px solid var(--accent);
 }
 
+.dex-flavor__more {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.dex-flavor__more summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.dex-flavor__list {
+  margin: 8px 0 0;
+  padding: 0 0 0 20px;
+  line-height: 1.7;
+}
+
 .dex-section {
   margin-top: 22px;
 }
@@ -1144,6 +1160,16 @@ a.dex-gen:hover { background: var(--accent-hi); }
   margin-top: 5px;
   font-size: 12px;
   line-height: 1.6;
+}
+
+.dex-ability__effect summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.dex-ability__effect p {
+  margin: 5px 0 0;
+  color: var(--muted);
 }
 
 .dex-abilities .tag {
