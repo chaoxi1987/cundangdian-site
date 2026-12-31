@@ -1,27 +1,11 @@
 {
-  "updated": "2026-12-31 20:21",
+  "updated": "2027-01-01 02:52",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
   "errors": [],
   "sections": {
     "free": [
-      {
-        "name": "蟹蟹寻宝奇遇",
-        "orig": "¥98.00",
-        "price": "¥0.00",
-        "off": "-100%",
-        "until": "01-01 00:00",
-        "low": "是",
-        "histLow": "¥24.28",
-        "isLow": true,
-        "url": "https://itad.link/01a2c7ae-c6e9-71fa-a86d-e3ab38224955/?app=12d5p4",
-        "src": "Epic Game Store",
-        "heat": 0,
-        "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/018d937f-6eef-70ab-8e44-34ec0d37bf23/banner300.jpg?t=1787108116",
-        "origName": "Another Crab's Treasure"
-      },
       {
         "name": "模拟火车世界 7：Metrolink 假日列车包",
         "orig": "¥26.00",
@@ -148,6 +132,22 @@
         "heat": 0,
         "heatFrom": "",
         "cover": "https://assets.isthereanydeal.com/018d937f-6798-70d6-91d8-4b8b86729740/banner300.jpg"
+      },
+      {
+        "name": "PAYDAY3 (收获日3)",
+        "orig": "¥102.00",
+        "price": "¥0.00",
+        "off": "-100%",
+        "until": "01-08 00:00",
+        "low": "是",
+        "histLow": "¥30.60",
+        "isLow": true,
+        "url": "https://itad.link/018d959c-2d03-7130-b4a9-d32ea7492309/?app=12d5p4",
+        "src": "Epic Game Store",
+        "heat": 0,
+        "heatFrom": "",
+        "cover": "https://assets.isthereanydeal.com/018d937f-6b7f-71f5-b1f1-e7cc63ff57e4/banner300.jpg?t=1797550548",
+        "origName": "PAYDAY 3"
       },
       {
         "name": "PlanetCraft: Block Craft Games",
@@ -482,7 +482,7 @@
         "url": "https://itad.link/018d9386-f3bc-70a7-9e9f-b6a1d0d00106/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 477",
+        "heatFrom": "ITAD 热度榜第 478",
         "cover": "",
         "origName": "Wasteland 2: Director's Cut"
       },
@@ -791,20 +791,20 @@
         "origName": "Hades II"
       },
       {
-        "name": "生化危机：安魂曲",
-        "orig": "¥348.00",
-        "price": "¥198.36",
-        "off": "-43%",
+        "name": "杀戮尖塔2",
+        "orig": "¥88.00",
+        "price": "¥70.40",
+        "off": "-20%",
         "until": "01-05 02:00",
         "low": "是",
-        "histLow": "¥198.36",
+        "histLow": "¥70.40",
         "isLow": true,
-        "url": "https://itad.link/019c9d85-d53d-72be-bfd7-bf845bfaade0/?app=12d5p4",
+        "url": "https://itad.link/019cbf28-5410-7064-935b-53e4211ca072/?app=12d5p4",
         "src": "Steam",
-        "heat": 25,
-        "heatFrom": "ITAD 热度榜第 350",
+        "heat": 60,
+        "heatFrom": "Steam 推荐位",
         "cover": "",
-        "origName": "Resident Evil Requiem"
+        "origName": "Slay the Spire 2"
       }
     ],
     "third": [
@@ -916,7 +916,7 @@
         "url": "https://itad.link/018d9386-39df-70bd-9ff0-ff2428bcb4a8/?app=12d5p4",
         "src": "GamersGate",
         "heat": 56,
-        "heatFrom": "ITAD 热度榜第 138",
+        "heatFrom": "ITAD 热度榜第 139",
         "cover": "",
         "origName": "Call of Juarez: Gunslinger"
       },
@@ -1140,7 +1140,7 @@
         "url": "https://itad.link/018d9386-76da-70cf-a2c1-c14ef8c291ae/?app=12d5p4",
         "src": "GOG",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 408",
+        "heatFrom": "ITAD 热度榜第 409",
         "cover": "",
         "origName": "Hotline Miami 2: Wrong Number"
       },
