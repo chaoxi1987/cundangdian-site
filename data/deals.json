@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31 12:17",
+  "updated": "2026-12-31 19:17",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -359,6 +359,22 @@
         "origName": "Slime Rancher"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 60,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "节奏地牢",
         "orig": "¥48.00",
         "price": "¥4.80",
@@ -405,22 +421,6 @@
         "heatFrom": "ITAD 热度榜第 194",
         "cover": "",
         "origName": "ASTRONEER"
-      },
-      {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 55,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
       },
       {
         "name": "风暴之城 Against the Storm",
@@ -705,7 +705,7 @@
         "isLow": true,
         "url": "https://itad.link/018d9386-fba2-7375-bdbf-37721c32e069/?app=12d5p4",
         "src": "Steam",
-        "heat": 34,
+        "heat": 33,
         "heatFrom": "ITAD 热度榜第 361",
         "cover": "",
         "origName": "Yakuza: Like a Dragon"
@@ -754,7 +754,7 @@
         "url": "https://itad.link/018d9386-74da-7132-b32a-a6cda1edbde8/?app=12d5p4",
         "src": "Steam",
         "heat": 33,
-        "heatFrom": "ITAD 热度榜第 284",
+        "heatFrom": "ITAD 热度榜第 285",
         "cover": "",
         "origName": "Hi-Fi RUSH"
       },
@@ -868,7 +868,7 @@
         "url": "https://itad.link/018d9386-30fd-7013-8560-9a6e688a04dc/?app=12d5p4",
         "src": "GOG",
         "heat": 70,
-        "heatFrom": "ITAD 热度榜第 49",
+        "heatFrom": "ITAD 热度榜第 50",
         "cover": "",
         "origName": "BioShock Remastered"
       },
@@ -1140,7 +1140,7 @@
         "url": "https://itad.link/018d9386-76da-70cf-a2c1-c14ef8c291ae/?app=12d5p4",
         "src": "GOG",
         "heat": 37,
-        "heatFrom": "ITAD 热度榜第 408",
+        "heatFrom": "ITAD 热度榜第 409",
         "cover": "",
         "origName": "Hotline Miami 2: Wrong Number"
       },
