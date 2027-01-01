@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 02:52",
+  "updated": "2027-01-01 12:17",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -69,22 +69,6 @@
         "heatFrom": "",
         "cover": "https://assets.isthereanydeal.com/01a13e99-2718-717e-8ab5-d734d4516a7f/banner300.jpg?t=1792142118",
         "origName": "Wondering Heart"
-      },
-      {
-        "name": "Bunnyhop（四季冒险小兔）",
-        "orig": "¥15.00",
-        "price": "¥0.00",
-        "off": "-100%",
-        "until": "01-01 06:00",
-        "low": "是",
-        "histLow": "¥8.80",
-        "isLow": true,
-        "url": "https://itad.link/019fa481-e3cf-7311-8501-1bf6da714a15/?app=12d5p4",
-        "src": "Epic Game Store",
-        "heat": 0,
-        "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/019fa481-e3d9-71c2-bffe-dfa9b1221e96/banner300.jpg?t=1797752426",
-        "origName": "Bunnyhop"
       },
       {
         "name": "Courier of the Dead（亡者信使）",
@@ -290,7 +274,7 @@
         "url": "https://itad.link/018d9386-6cac-70fd-8182-99a8cc1a932f/?app=12d5p4",
         "src": "Steam",
         "heat": 40,
-        "heatFrom": "ITAD 热度榜第 371",
+        "heatFrom": "ITAD 热度榜第 370",
         "cover": "",
         "origName": "Golf With Your Friends"
       },
@@ -357,22 +341,6 @@
         "heatFrom": "ITAD 热度榜第 333",
         "cover": "",
         "origName": "Slime Rancher"
-      },
-      {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 60,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
       },
       {
         "name": "节奏地牢",
@@ -663,6 +631,22 @@
         "origName": "Sekiro™: Shadows Die Twice - GOTY Edition"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 25,
+        "heatFrom": "ITAD 热度榜第 477",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "咩咩启示录",
         "orig": "¥118.00",
         "price": "¥47.20",
@@ -705,7 +689,7 @@
         "isLow": true,
         "url": "https://itad.link/018d9386-fba2-7375-bdbf-37721c32e069/?app=12d5p4",
         "src": "Steam",
-        "heat": 33,
+        "heat": 34,
         "heatFrom": "ITAD 热度榜第 361",
         "cover": "",
         "origName": "Yakuza: Like a Dragon"
@@ -791,20 +775,20 @@
         "origName": "Hades II"
       },
       {
-        "name": "杀戮尖塔2",
-        "orig": "¥88.00",
-        "price": "¥70.40",
-        "off": "-20%",
+        "name": "生化危机：安魂曲",
+        "orig": "¥348.00",
+        "price": "¥198.36",
+        "off": "-43%",
         "until": "01-05 02:00",
         "low": "是",
-        "histLow": "¥70.40",
+        "histLow": "¥198.36",
         "isLow": true,
-        "url": "https://itad.link/019cbf28-5410-7064-935b-53e4211ca072/?app=12d5p4",
+        "url": "https://itad.link/019c9d85-d53d-72be-bfd7-bf845bfaade0/?app=12d5p4",
         "src": "Steam",
-        "heat": 60,
-        "heatFrom": "Steam 推荐位",
+        "heat": 25,
+        "heatFrom": "ITAD 热度榜第 350",
         "cover": "",
-        "origName": "Slay the Spire 2"
+        "origName": "Resident Evil Requiem"
       }
     ],
     "third": [
@@ -820,7 +804,7 @@
         "url": "https://itad.link/018d959f-81ce-7260-a80a-67a280703c10/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 59,
-        "heatFrom": "ITAD 热度榜第 111",
+        "heatFrom": "ITAD 热度榜第 110",
         "cover": "",
         "origName": "Metro 2033 Redux"
       },
@@ -868,7 +852,7 @@
         "url": "https://itad.link/018d9386-30fd-7013-8560-9a6e688a04dc/?app=12d5p4",
         "src": "GOG",
         "heat": 70,
-        "heatFrom": "ITAD 热度榜第 50",
+        "heatFrom": "ITAD 热度榜第 49",
         "cover": "",
         "origName": "BioShock Remastered"
       },
@@ -1060,7 +1044,7 @@
         "url": "https://itad.link/018d9386-320d-713c-bedd-73acfe969f45/?app=12d5p4",
         "src": "GOG",
         "heat": 41,
-        "heatFrom": "ITAD 热度榜第 303",
+        "heatFrom": "ITAD 热度榜第 304",
         "cover": "",
         "origName": "Blasphemous"
       },
