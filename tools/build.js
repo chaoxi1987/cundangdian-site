@@ -1480,10 +1480,33 @@
       return list.sort(cmp);
     }
 
+    /* 2026-12-31：日常休闲条目的稳定 id（用于最近新收 data-sid 与最近访问白名单）。
+       取域名去掉 www 后再把非字母数字压成连字符，比如 video.yaodaojiao.com → leisure-film-video-yaodaojiao-com。 */
+    function leisureId(key, it) {
+      var host = '';
+      try { host = new URL(it.url).hostname; } catch (e) {}
+      host = host.replace(/^www\./, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      return 'leisure-' + key + '-' + (host || 'site');
+    }
+    function leisureAdded() {
+      var out = [];
+      ['film', 'music'].forEach(function (key) {
+        ((C.leisure || {})[key] || []).forEach(function (it) {
+          if (!it || !it.url || !it.added) return;
+          out.push({
+            id: leisureId(key, it), name: it.name, displayName: it.name,
+            desc: it.desc || '', url: it.url, cat: 'leisure', added: it.added
+          });
+        });
+      });
+      return out;
+    }
+
     function newSitesHtml(root) {
       /* 2026-12-15（站长）：原来是「本周一至今」，周一凌晨整栏清空，周二常常一条都没有。
          改成最近 7 天滚动，天天都有参考价值，也不会每周一归零。 */
-      var list = recentSites(V.sites, 7, false).slice(0, 8);
+      /* 2026-12-31：休闲区填了 added 的条目也一起进最近新收（妖道角即当天新增）。 */
+      var list = recentSites(V.sites.concat(leisureAdded()), 7, false).slice(0, 8);
       if (!list.length) return '';
       return '<section class="new-sites" data-cat="new-sites" aria-labelledby="new-sites-title">' +
         '<h2 class="new-sites__label" id="new-sites-title">最近新收</h2>' +
@@ -1587,6 +1610,15 @@
           '<span class="px-orb px-orb--sm orb--' + esc(c.orb) + '"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-' + esc(c.icon) + '"/></svg></span>' +
           esc(c.name) + '</a>';
       }).join('');
+      /* 2026-12-31：手机底栏「分类」抽屉补「日常休闲」——顶栏页签在手机端不显示，
+         之前抽屉只有 5 个分类和全部工具，休闲区在手机上找不到入口。 */
+      var leisureN = ((C.leisure || {}).film || []).length + ((C.leisure || {}).music || []).length;
+      if (leisureN) {
+        var leisureHref = (root ? root + 'index.html' : '') + '#g-leisure';
+        catItems += '<a class="sheet__item sel" href="' + esc(leisureHref) + '">' +
+          '<span class="px-orb px-orb--sm orb--grape"><svg class="pxi" aria-hidden="true" focusable="false"><use href="#pi-cup"/></svg></span>' +
+          '日常休闲</a>';
+      }
       return startItem + catItems;
     }
 
@@ -3034,8 +3066,9 @@
       title: SEO_META.home.title,
       desc: C.description,
       extraHead: websiteJsonLd() + orgJsonLd(),
-      /* 最近访问要滤掉已下架的站，这里内联一份在架 id（约 2KB，只放 id） */
-      extraBody: '<script>window.SITE_IDS=' + JSON.stringify(V.sites.map(function (s) { return s.id; })) +
+      /* 最近访问要滤掉已下架的站，这里内联一份在架 id（约 2KB，只放 id）；
+         2026-12-31：加上日常休闲的 id，最近新收里点过的休闲站才不会被当已下架滤掉。 */
+      extraBody: '<script>window.SITE_IDS=' + JSON.stringify(V.sites.map(function (s) { return s.id; }).concat(leisureAdded().map(function (s) { return s.id; }))) +
         ';window.SP_WEATHER=' + JSON.stringify(C.weather).replace(/</g, '\\u003c') + ';</script>'
     });
 

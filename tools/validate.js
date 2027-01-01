@@ -195,7 +195,9 @@
         .map(function (x) {
           return {
             name: trim(x.name), url: trim(x.url), desc: trim(x.desc),
-            orb: trim(x.orb) || 'mint', icon: trim(x.icon) || 'star'
+            orb: trim(x.orb) || 'mint', icon: trim(x.icon) || 'star',
+            /* 2026-12-31：可选的收录日期，填了才进首页「最近新收」（与站点库同口径 YYYY-MM-DD） */
+            added: realDate(trim(x.added)) ? trim(x.added) : ''
           };
         }).slice(0, 8);   /* 影视/音乐最多 8 条（2026-12-08 加抖音、红果短剧、喜马拉雅后放宽） */
     });

@@ -733,7 +733,13 @@
     });
   });
   $$('dialog.sheet').forEach(function (d) {
-    d.addEventListener('click', function (ev) { if (ev.target === d) d.close(); });
+    /* 2026-12-31：点面板里的链接时先关面板——分类抽屉新加的「日常休闲」是首页内锚点 #g-leisure，
+       不跳页的话 dialog 会留在屏幕上挡住页面。 */
+    d.addEventListener('click', function (ev) {
+      if (ev.target === d) { d.close(); return; }
+      var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (a) d.close();
+    });
   });
   $$('[data-focus-search]').forEach(function (b) {
     b.addEventListener('click', function (ev) {

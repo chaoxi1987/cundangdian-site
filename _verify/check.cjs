@@ -949,7 +949,13 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
   const adminLimit=/pickCount\(s\.cat\) >= 2/.test(src['src/js/admin/sites.js'])&&/data-sub-intro-i/.test(src['src/js/admin/cats.js'])&&/else c\.subs\[i\]\.name = v/.test(src['src/js/admin/cats.js']);
   console.log('后台推荐限额与对象分组兼容:', adminLimit?'通过':'失败：后台约束或对象兼容缺失');
   function navBuild(mutate){
-    const p={...src}; const d=withCats(p['data/sites.json']); mutate(d);
+    const p={...src};
+    /* 2026-12-31：休闲区 added（如妖道角 12-31 入站）也会进最近新收；
+       合成配置里先清掉，旧断言继续只验站点库日期边界，休闲条目单独断言。 */
+    const cf=JSON.parse(JSON.stringify(JSON.parse(p['data/config.json'])));
+    Object.keys(cf.leisure||{}).forEach(k=>(cf.leisure[k]||[]).forEach(x=>{delete x.added;}));
+    p['data/config.json']=JSON.stringify(cf);
+    const d=withCats(p['data/sites.json']); mutate(d);
     p['data/sites.json']=JSON.stringify(d); const rr=mod.build(p); const hh={}; rr.outputs.forEach(o=>{hh[o.path]=o.text||'';});
     return {report:rr.report,home:hh['index.html']||''};
   }
@@ -1005,6 +1011,21 @@ console.log('首页有「不提供游戏文件」的说明:', /不提供游戏�
     edgeExpected.length>0&&edgeExpected.every(id=>edgeNewIds.includes(id))&&
     !(edgeSites[3]&&edgeIds.includes(edgeSites[3].id))
     ?'通过（最近 7 天；未来日期与 8 天前不显示）':'失败：实际 '+edgeIds.join(',')+' / 新标 '+edgeNewIds.join(',')+'，应为 '+edgeExpected.join(','));
+  /* 2026-12-31：休闲区填了 added 的条目进最近新收（妖道角 12-31 入站）；手机底栏「分类」抽屉补日常休闲入口。 */
+  const yaodaoId=(function(){
+    const cf=JSON.parse(src['data/config.json']);
+    const it=(cf.leisure&&cf.leisure.film||[]).find(x=>x&&x.added);
+    if(!it) return '';
+    let host=''; try{host=new URL(it.url).hostname;}catch(e){}
+    return 'leisure-film-'+host.replace(/^www\./,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  })();
+  const yaodaoItem=(home.match(/<a class="new-sites__item"[^>]*>[\s\S]*?<\/a>/g)||[]).find(a=>/妖道角/.test(a));
+  console.log('休闲区 added 进最近新收:', !!yaodaoId&&!!yaodaoItem&&yaodaoItem.includes('data-sid="'+yaodaoId+'"')&&yaodaoItem.includes('data-track="leisure/'+yaodaoId+'"')&&yaodaoItem.includes('妖道角')
+    ?'通过':'失败：最近新收里没有休闲区新增条目');
+  const sheet=(home.match(/<dialog class="sheet" id="cats-sheet"[\s\S]*?<\/dialog>/)||[''])[0];
+  const catPageSheet=(out['c/games/index.html']||'').match(/<dialog class="sheet" id="cats-sheet"[\s\S]*?<\/dialog>/)||[''];
+  console.log('手机分类抽屉含日常休闲:', /href="#g-leisure"[^>]*>[\s\S]*?日常休闲/.test(sheet)&&/href="(?:\.\.\/)+(?:index\.html)?#g-leisure"[^>]*>[\s\S]*?日常休闲/.test(catPageSheet[0])
+    ?'通过':'失败：首页或内页的分类抽屉缺日常休闲入口');
   console.log('新徽标近 14 天规则:', /now - added < 14/.test(src['tools/build.js'])&&/added <= now/.test(src['tools/build.js'])
     ?'通过':'失败：新徽标日期条件不完整');
   const adminNav=/data-ql="desc"/.test(src['src/js/admin/settings.js'])&&/subNames\(target && target\.subs\)/.test(src['src/js/admin/sites.js'])&&

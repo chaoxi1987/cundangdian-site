@@ -2767,6 +2767,30 @@
       "sub": "游戏攻略站"
     },
     {
+      "id": "mountblade",
+      "cat": "games",
+      "name": "骑砍中文站",
+      "url": "https://www.mountblade.com.cn/",
+      "desc": "骑马与砍杀资讯、MOD、汉化与论坛",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 85,
+      "home": false,
+      "noHome": true,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2026-12-31",
+      "added": "2026-12-31",
+      "verified": "",
+      "status": "review",
+      "owner_pick": false,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "游戏攻略站"
+    },
+    {
       "id": "cngal",
       "cat": "games",
       "name": "CnGal 资料站",
