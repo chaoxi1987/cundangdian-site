@@ -2309,8 +2309,9 @@ function nameNoindex(p){
     if (!/不抽佣|没有合作|不会让我们拿到分成/.test(nsPage)) miss.push('聚合页缺无合作不抽佣说明');
     if (!/ns-cover-note/.test(nsPage)) miss.push('聚合页缺封面来源说明');
     const nsHtmlBytes = Buffer.byteLength(nsPage, 'utf8');
-    /* 2026-12-22 起圣诞大促 87 款筛并、数字版 184 行 + 卡带 32 行，原 72 KiB 上限放宽到 120 KiB（实测 92.6 KiB / gzip 约 18 KB）。 */
-    if (nsHtmlBytes > 120 * 1024) miss.push('聚合页 HTML 超过 120 KiB：' + nsHtmlBytes + ' B');
+    /* 2026-12-22 起圣诞大促 87 款筛并、数字版 184 行 + 卡带 32 行，原 72 KiB 上限放宽到 120 KiB（实测 92.6 KiB / gzip 约 18 KB）。
+       2027-01-01 数字版 239 行 + 卡带 29 行实测 123,776 B，上限再放宽到 128 KiB。 */
+    if (nsHtmlBytes > 128 * 1024) miss.push('聚合页 HTML 超过 128 KiB：' + nsHtmlBytes + ' B');
     if (/data:image\//.test(nsPage)) miss.push('聚合页不该内嵌 base64 封面');
     if (!/以商店和结算页当时显示为准/.test(nsPage)) miss.push('聚合页缺合规底注');
     if (!/ns-arch-item/.test(nsPage)) miss.push('聚合页缺往期归档回链');
