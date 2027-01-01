@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 20:50",
+  "updated": "2027-01-02 02:54",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -322,7 +322,7 @@
         "url": "https://itad.link/018d9386-d12a-703e-a262-70389d5f77ad/?app=12d5p4",
         "src": "Steam",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 347",
+        "heatFrom": "ITAD 热度榜第 346",
         "cover": "",
         "origName": "Spyro™ Reignited Trilogy"
       },
@@ -418,7 +418,7 @@
         "url": "https://itad.link/018d9386-171b-71b4-a5ac-f5478a5b8b6a/?app=12d5p4",
         "src": "Steam",
         "heat": 29,
-        "heatFrom": "ITAD 热度榜第 486",
+        "heatFrom": "ITAD 热度榜第 485",
         "cover": "",
         "origName": "Against the Storm"
       },
@@ -466,7 +466,7 @@
         "url": "https://itad.link/018d9386-f3bc-70a7-9e9f-b6a1d0d00106/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 477",
+        "heatFrom": "ITAD 热度榜第 479",
         "cover": "",
         "origName": "Wasteland 2: Director's Cut"
       },
@@ -530,7 +530,7 @@
         "url": "https://itad.link/0191d791-7141-7153-a266-f4a6375b4ec7/?app=12d5p4",
         "src": "Steam",
         "heat": 32,
-        "heatFrom": "ITAD 热度榜第 234",
+        "heatFrom": "ITAD 热度榜第 233",
         "cover": "",
         "origName": "Warhammer 40,000: Space Marine 2"
       },
@@ -775,20 +775,20 @@
         "origName": "Hades II"
       },
       {
-        "name": "生化危机：安魂曲",
-        "orig": "¥348.00",
-        "price": "¥198.36",
-        "off": "-43%",
+        "name": "杀戮尖塔2",
+        "orig": "¥88.00",
+        "price": "¥70.40",
+        "off": "-20%",
         "until": "01-05 02:00",
         "low": "是",
-        "histLow": "¥198.36",
+        "histLow": "¥70.40",
         "isLow": true,
-        "url": "https://itad.link/019c9d85-d53d-72be-bfd7-bf845bfaade0/?app=12d5p4",
+        "url": "https://itad.link/019cbf28-5410-7064-935b-53e4211ca072/?app=12d5p4",
         "src": "Steam",
-        "heat": 25,
-        "heatFrom": "ITAD 热度榜第 349",
+        "heat": 60,
+        "heatFrom": "Steam 推荐位",
         "cover": "",
-        "origName": "Resident Evil Requiem"
+        "origName": "Slay the Spire 2"
       }
     ],
     "third": [
