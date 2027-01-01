@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 19:17",
+  "updated": "2027-01-01 20:50",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -263,6 +263,22 @@
         "origName": "Control Ultimate Edition"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 65,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "友尽高尔夫",
         "orig": "¥70.00",
         "price": "¥7.00",
@@ -306,7 +322,7 @@
         "url": "https://itad.link/018d9386-d12a-703e-a262-70389d5f77ad/?app=12d5p4",
         "src": "Steam",
         "heat": 39,
-        "heatFrom": "ITAD 热度榜第 346",
+        "heatFrom": "ITAD 热度榜第 347",
         "cover": "",
         "origName": "Spyro™ Reignited Trilogy"
       },
@@ -341,22 +357,6 @@
         "heatFrom": "ITAD 热度榜第 333",
         "cover": "",
         "origName": "Slime Rancher"
-      },
-      {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 60,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
       },
       {
         "name": "节奏地牢",
@@ -418,7 +418,7 @@
         "url": "https://itad.link/018d9386-171b-71b4-a5ac-f5478a5b8b6a/?app=12d5p4",
         "src": "Steam",
         "heat": 29,
-        "heatFrom": "ITAD 热度榜第 485",
+        "heatFrom": "ITAD 热度榜第 486",
         "cover": "",
         "origName": "Against the Storm"
       },
@@ -466,7 +466,7 @@
         "url": "https://itad.link/018d9386-f3bc-70a7-9e9f-b6a1d0d00106/?app=12d5p4",
         "src": "Steam",
         "heat": 34,
-        "heatFrom": "ITAD 热度榜第 478",
+        "heatFrom": "ITAD 热度榜第 477",
         "cover": "",
         "origName": "Wasteland 2: Director's Cut"
       },
@@ -530,7 +530,7 @@
         "url": "https://itad.link/0191d791-7141-7153-a266-f4a6375b4ec7/?app=12d5p4",
         "src": "Steam",
         "heat": 32,
-        "heatFrom": "ITAD 热度榜第 235",
+        "heatFrom": "ITAD 热度榜第 234",
         "cover": "",
         "origName": "Warhammer 40,000: Space Marine 2"
       },
@@ -1140,7 +1140,7 @@
         "url": "https://itad.link/018d959d-d266-71b4-9f42-9ab7b2743534/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 35,
-        "heatFrom": "ITAD 热度榜第 234",
+        "heatFrom": "ITAD 热度榜第 235",
         "cover": "",
         "origName": "It Takes Two"
       },
