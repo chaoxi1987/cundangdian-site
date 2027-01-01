@@ -56,8 +56,9 @@ const normalReport=r.report;
 console.log('正常:', r.report.errors.length===0?'通过':'失败', '站点',r.report.stats.sites);
 /* 2026-12-02：过期清理按分区分别报（free/steam/third 都可能），以前只白名单了 steam，
    非 steam 限免一过期就误判成构建警告。这里按同一条已知提醒放宽到三个分区。
-   2026-12-21：NS 数字版也加了到期过滤（soon/week/later），同一策略放宽。 */
-const knownExpired=normalReport.warnings.filter(w=>/^(?:史低有过期条目已自动剔除：(?:free|steam|third) 剔掉 \d+ 条过期|NS 史低有过期条目已自动剔除：(?:soon|week|later) 剔掉 \d+ 条过期)/.test(w));
+   2026-12-21：NS 数字版也加了到期过滤（soon/week/later），同一策略放宽。
+   2027-01-01：NS 分档改为任意分区 id（含 newyear）都可能报过期，不再限定三个旧 id。 */
+const knownExpired=normalReport.warnings.filter(w=>/^(?:史低有过期条目已自动剔除：(?:free|steam|third) 剔掉 \d+ 条过期|NS 史低有过期条目已自动剔除：(?:[a-z]+) 剔掉 \d+ 条过期)/.test(w));
 console.log('正常构建警告分级:', normalReport.warnings.length===knownExpired.length &&
   Array.isArray(normalReport.infos) && normalReport.infos.some(n=>/第三方资源站/.test(n))
   ? ('通过（仅保留已知过期史低提醒 ' + knownExpired.length + ' 条，第三方资源归入预期信息）')

@@ -70,9 +70,12 @@ DEAL_DATA = os.path.join(ROOT, "data", "deals.json")
 DEAL_PAGES = ("/week/", "/week/pc/", "/c/deals/")
 
 # ── 白名单（白名单即闸门，不在这里的一律当改版轮）────────────────────────
+# week/ns/index.html：构建期按北京日期剔除过期 NS 数字版条目，到期日页面会变；
+# 纳入白名单让自动链按日重建并上传，避免过期日被闸门拦住 PC 史低也传不了。
 DEAL_OK_FILES = {
     "c/deals/index.html",
     "week/index.html",
+    "week/ns/index.html",
     "week/pc/index.html",
     "rss.xml",
 }

@@ -66,6 +66,7 @@ HOME = os.path.join(DIST, "index.html")
 DEAL_OK_FILES = {
     "c/deals/index.html",
     "week/index.html",
+    "week/ns/index.html",
     "week/pc/index.html",
     "rss.xml",
 }
