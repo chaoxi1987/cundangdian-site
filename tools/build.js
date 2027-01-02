@@ -5258,7 +5258,7 @@
        一条没减。 */
     var RES_DOMAINS = ['gamer520.com', 'danyoucangshu.xyz', 'youxi360.net',
       'cbepx-me.github.io', 'gengku-games.pages.dev', 'cdosgame.simagame.me',
-      'jidiyouxi.com', 'kungal.com', 'kfpromax.com', 'touchgal.pro',
+      'jidiyouxi.com', '123zyk.com', 'kungal.com', 'kfpromax.com', 'touchgal.pro',
       'nekogal.com', 'vlink.cc', 'shinnku.com'];
     var resCount = 0;
     V.sites.forEach(function (s) {

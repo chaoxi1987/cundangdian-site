@@ -3708,6 +3708,31 @@
       "badge": "第三方资源 · 与本站无关"
     },
     {
+      "id": "zyk123",
+      "cat": "games",
+      "name": "123资源库",
+      "url": "https://www.123zyk.com/",
+      "desc": "免费单机游戏网盘资源，每日更新",
+      "tags": [
+        "external"
+      ],
+      "icon": "",
+      "order": 490,
+      "home": false,
+      "noHome": true,
+      "lang": "zh",
+      "access": "cn-ok",
+      "accessCheckedAt": "2027-01-02",
+      "added": "2027-01-02",
+      "verified": "",
+      "status": "review",
+      "owner_pick": true,
+      "pin": false,
+      "pinPromo": false,
+      "sub": "第三方资源",
+      "badge": "第三方资源 · 与本站无关"
+    },
+    {
       "id": "cpu-tier",
       "cat": "hardware",
       "name": "CPU 天梯图",
