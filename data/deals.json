@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02 02:54",
+  "updated": "2027-01-02 12:17",
   "scope": "pc",
   "sources": "ITAD 官方 API（主流 PC 商店）/ Steam 推荐位（热度）",
   "pending": [],
@@ -85,22 +85,6 @@
         "heatFrom": "",
         "cover": "https://assets.isthereanydeal.com/019e50cb-3a4f-7226-bc10-3271a9e56577/banner300.png?t=1782490223",
         "origName": "Courier of the Dead"
-      },
-      {
-        "name": "暗夜同行",
-        "orig": "¥9.00",
-        "price": "¥0.00",
-        "off": "-100%",
-        "until": "01-02 11:03",
-        "low": "是",
-        "histLow": "¥0.45",
-        "isLow": true,
-        "url": "https://itad.link/0196faff-71bc-713e-a038-4d8c2e31cd09/?app=12d5p4",
-        "src": "Epic Game Store",
-        "heat": 0,
-        "heatFrom": "",
-        "cover": "https://assets.isthereanydeal.com/018d937f-7af1-705f-8372-8fa63b4d57a8/banner300.jpg?t=1787938214",
-        "origName": "Together After Dark"
       },
       {
         "name": "Two Skateboards Driving Simulator",
@@ -263,22 +247,6 @@
         "origName": "Control Ultimate Edition"
       },
       {
-        "name": "森林之子",
-        "orig": "¥108.00",
-        "price": "¥29.16",
-        "off": "-73%",
-        "until": "01-05 02:00",
-        "low": "是",
-        "histLow": "¥29.16",
-        "isLow": true,
-        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
-        "src": "Steam",
-        "heat": 65,
-        "heatFrom": "Steam 推荐位",
-        "cover": "",
-        "origName": "Sons Of The Forest"
-      },
-      {
         "name": "友尽高尔夫",
         "orig": "¥70.00",
         "price": "¥7.00",
@@ -407,6 +375,22 @@
         "origName": "ASTRONEER"
       },
       {
+        "name": "森林之子",
+        "orig": "¥108.00",
+        "price": "¥29.16",
+        "off": "-73%",
+        "until": "01-05 02:00",
+        "low": "是",
+        "histLow": "¥29.16",
+        "isLow": true,
+        "url": "https://itad.link/018d9386-cd37-7029-b485-1dac468a2a15/?app=12d5p4",
+        "src": "Steam",
+        "heat": 55,
+        "heatFrom": "Steam 推荐位",
+        "cover": "",
+        "origName": "Sons Of The Forest"
+      },
+      {
         "name": "风暴之城 Against the Storm",
         "orig": "¥99.00",
         "price": "¥9.90",
@@ -530,7 +514,7 @@
         "url": "https://itad.link/0191d791-7141-7153-a266-f4a6375b4ec7/?app=12d5p4",
         "src": "Steam",
         "heat": 32,
-        "heatFrom": "ITAD 热度榜第 233",
+        "heatFrom": "ITAD 热度榜第 234",
         "cover": "",
         "origName": "Warhammer 40,000: Space Marine 2"
       },
@@ -775,20 +759,20 @@
         "origName": "Hades II"
       },
       {
-        "name": "杀戮尖塔2",
-        "orig": "¥88.00",
-        "price": "¥70.40",
-        "off": "-20%",
+        "name": "生化危机：安魂曲",
+        "orig": "¥348.00",
+        "price": "¥198.36",
+        "off": "-43%",
         "until": "01-05 02:00",
         "low": "是",
-        "histLow": "¥70.40",
+        "histLow": "¥198.36",
         "isLow": true,
-        "url": "https://itad.link/019cbf28-5410-7064-935b-53e4211ca072/?app=12d5p4",
+        "url": "https://itad.link/019c9d85-d53d-72be-bfd7-bf845bfaade0/?app=12d5p4",
         "src": "Steam",
-        "heat": 60,
-        "heatFrom": "Steam 推荐位",
+        "heat": 25,
+        "heatFrom": "ITAD 热度榜第 348",
         "cover": "",
-        "origName": "Slay the Spire 2"
+        "origName": "Resident Evil Requiem"
       }
     ],
     "third": [
@@ -1140,7 +1124,7 @@
         "url": "https://itad.link/018d959d-d266-71b4-9f42-9ab7b2743534/?app=12d5p4",
         "src": "Epic Game Store",
         "heat": 35,
-        "heatFrom": "ITAD 热度榜第 235",
+        "heatFrom": "ITAD 热度榜第 233",
         "cover": "",
         "origName": "It Takes Two"
       },
